@@ -1,0 +1,9 @@
+{
+  "name": "linework",
+  "version": "0.1.0",
+  "description": "Adds Linework's interactive line drawings to web pages: picks the drawing that fits, wires it up from the CDN or a copied file, themes it to the page and checks it moves.",
+  "author": { "name": "Hammad Ashraf", "url": "https://github.com/hammadashraf96" },
+  "homepage": "https://hammadashraf96.github.io/linework/",
+  "repository": "https://github.com/hammadashraf96/linework",
+  "license": "MIT"
+}

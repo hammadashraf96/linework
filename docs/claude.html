@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude skill · Linework</title>
+<meta name="description" content="A Claude Code skill that adds Linework drawings to your pages.">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/syne-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html">Linework</a>
+  <nav aria-label="Pages"><ul class="tabs"><li><a href="index.html">Drawings</a></li><li><a href="use.html">Use it</a></li><li><a href="claude.html" aria-current="page">Claude skill</a></li><li><a href="about.html">About</a></li></ul></nav>
+  <a class="btn btn--secondary" href="https://github.com/hammadashraf96/linework">GitHub</a>
+</div></header>
+<main id="main" class="container">
+<section class="split">
+  <div>
+    <h1>Let Claude add them</h1>
+    <p class="lead" style="margin-top:var(--space-lg)">Ask Claude Code for a drawing, and it adds the right one.</p>
+  </div>
+  <div class="card card-pad"><p class="code" style="color:var(--color-muted)">Try asking</p><ul class="ruled" style="margin-top:var(--space-sm)">
+    <li>Put a Linework drawing beside the sign-in form.</li><li>Add a drawing to each step of the onboarding page, one per step.</li><li>The pricing page feels flat. Add a small line drawing to the hero.</li></ul></div>
+</section>
+<section class="section"><ol class="steps">
+  <li><div><h2>Install it</h2><p>Choose how you want it.</p>
+    <div class="chips" role="group" aria-label="How to install"><button type="button" class="chip" data-way="plugin" aria-pressed="true">As a plugin</button><button type="button" class="chip" data-way="folder" aria-pressed="false">As a skill folder</button></div>
+    <div class="snippet"><pre><code id="code-install"></code></pre><button type="button" class="copy">Copy</button></div></div></li>
+  <li><div><h2>Ask for a drawing</h2><p>Claude Code loads the skill when a request needs it: a drawing, an illustration or a small animation on a page. You can also name Linework to be sure.</p></div></li>
+  <li><div><h2>Check the page</h2><p>The skill ends by opening the page to see the drawing at its size, in your colours, moving under the pointer and still on a phone-sized screen.</p></div></li>
+</ol></section>
+<section class="section split">
+  <div class="prose"><h2>Why a skill</h2><p>The drawings are plain files on a CDN, so Claude needs to know which drawing to choose and how to add it, not a server to fetch from. A skill is that knowledge: one Markdown file, read only when a request needs it.</p></div>
+  <div class="prose"><h2>What it reads</h2><p><a href="https://github.com/hammadashraf96/linework/blob/main/skills/linework/SKILL.md">skills/linework/SKILL.md</a> in the repository: the table of drawings, the import, the options, the colours and the checks.</p></div>
+</section>
+<p class="next"><a class="btn btn--primary" href="about.html">Next: About</a></p>
+</main>
+<footer class="foot"><div class="container">
+  <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Syne, Onest and JetBrains Mono (SIL Open Font License), served from this site.</p></div>
+  <div><p>Theme after Terrazzo in <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
+</div></footer>
+<script src="site.js?v=1" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "linework",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Original isometric line drawings for web pages that answer the pointer. No framework, no build step to use them.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/linework.js",
+  "exports": { ".": "./dist/linework.js", "./*": "./dist/*.js" },
+  "files": ["dist", "LICENSE", "LICENSE-hairline"],
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": { "esbuild": "^0.25.0" },
+  "repository": { "type": "git", "url": "https://github.com/hammadashraf96/linework" },
+  "homepage": "https://hammadashraf96.github.io/linework/"
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linework: line drawings that answer the pointer</title>
+<meta name="description" content="Seven original isometric line drawings for web pages that move when you point at them. No framework, about 11 KB each.">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/syne-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html">Linework</a>
+  <nav aria-label="Pages"><ul class="tabs"><li><a href="index.html" aria-current="page">Drawings</a></li><li><a href="use.html">Use it</a></li><li><a href="claude.html">Claude skill</a></li><li><a href="about.html">About</a></li></ul></nav>
+  <a class="btn btn--secondary" href="https://github.com/hammadashraf96/linework">GitHub</a>
+</div></header>
+<main id="main" class="container">
+<section class="hero">
+  <div>
+    <h1>Line drawings that answer the pointer</h1>
+    <p class="lead">Seven isometric drawings that move when you point at them.</p>
+    <div class="actions"><a class="btn btn--primary" href="use.html">Add one to a page</a><a class="btn btn--secondary" href="claude.html">Get the Claude skill</a></div>
+  </div>
+  <figure class="bench card" id="bench" data-jobs="Job board|A board of twelve cards; the cards near the pointer lift off it." data-scale="Balance|A balance, one card against a stack; it tips toward the pointer’s side." data-resume="Resume|A resume on a desk pad; the lines under the pointer run full width and light." data-envelope="Envelope|An envelope; the flap opens and a letter rises out." data-door="Door|A door in its frame; it swings open, and light falls on the floor." data-form="Form|A form of six fields; fields above the pointer fill and tick; Submit lights." data-steps="Steps|Seven blocks standing as a stair; blocks up to the pointer rise and light." style="margin:0">
+    <div class="lw" id="bench-lw"></div>
+    <figcaption class="bench-foot">
+      <div><h2 id="bench-name">Door</h2><p id="bench-what">A door in its frame; it swings open, and light falls on the floor.</p></div>
+      <div class="toggles" role="group" aria-label="How the drawing shows">
+        <button type="button" class="toggle" id="play" aria-pressed="true">Plays</button>
+        <button type="button" class="toggle" id="dark" aria-pressed="false">On ink</button>
+      </div>
+    </figcaption>
+  </figure>
+</section>
+<section class="section" aria-labelledby="drawer-h">
+  <div class="section-head"><h2 id="drawer-h">The drawer</h2><p>Pick one to put it on the bench above, then point at it there.</p></div>
+  <ul class="drawer"><li><button type="button" class="sample card" data-pick="jobs" aria-pressed="false"><span class="lw" data-lw="jobs" data-label="A board of twelve cards: the cards near the pointer lift off it."></span><span class="sample-cap"><span>Job board</span><span class="code">LW-01</span></span></button></li><li><button type="button" class="sample card" data-pick="scale" aria-pressed="false"><span class="lw" data-lw="scale" data-label="A balance, one card against a stack: it tips toward the pointer’s side."></span><span class="sample-cap"><span>Balance</span><span class="code">LW-02</span></span></button></li><li><button type="button" class="sample card" data-pick="resume" aria-pressed="false"><span class="lw" data-lw="resume" data-label="A resume on a desk pad: the lines under the pointer run full width and light."></span><span class="sample-cap"><span>Resume</span><span class="code">LW-03</span></span></button></li><li><button type="button" class="sample card" data-pick="envelope" aria-pressed="false"><span class="lw" data-lw="envelope" data-label="An envelope: the flap opens and a letter rises out."></span><span class="sample-cap"><span>Envelope</span><span class="code">LW-04</span></span></button></li><li><button type="button" class="sample card" data-pick="door" aria-pressed="true"><span class="lw" data-lw="door" data-label="A door in its frame: it swings open, and light falls on the floor."></span><span class="sample-cap"><span>Door</span><span class="code">LW-05</span></span></button></li><li><button type="button" class="sample card" data-pick="form" aria-pressed="false"><span class="lw" data-lw="form" data-label="A form of six fields: fields above the pointer fill and tick; Submit lights."></span><span class="sample-cap"><span>Form</span><span class="code">LW-06</span></span></button></li><li><button type="button" class="sample card" data-pick="steps" aria-pressed="false"><span class="lw" data-lw="steps" data-label="Seven blocks standing as a stair: blocks up to the pointer rise and light."></span><span class="sample-cap"><span>Steps</span><span class="code">LW-07</span></span></button></li></ul>
+</section>
+<section class="section" aria-labelledby="spec-h">
+  <div class="section-head"><h2 id="spec-h">By code</h2><p>What each drawing shows, what it does, and the size of its file.</p></div>
+  <div class="table-wrap"><table class="spec"><thead><tr><th>Code</th><th>Drawing</th><th>What it does</th><th class="hide-s">Good for</th><th class="num hide-s">File</th></tr></thead><tbody><tr><td class="code">LW-01</td><td class="name">Job board</td><td>A board of twelve cards; the cards near the pointer lift off it.</td><td class="hide-s">search, listings, picking from many</td><td class="num code hide-s">10.6 KB</td></tr><tr><td class="code">LW-02</td><td class="name">Balance</td><td>A balance, one card against a stack; it tips toward the pointer’s side.</td><td class="hide-s">comparing, screening, scoring</td><td class="num code hide-s">11.2 KB</td></tr><tr><td class="code">LW-03</td><td class="name">Resume</td><td>A resume on a desk pad; the lines under the pointer run full width and light.</td><td class="hide-s">documents, editing, writing</td><td class="num code hide-s">10.6 KB</td></tr><tr><td class="code">LW-04</td><td class="name">Envelope</td><td>An envelope; the flap opens and a letter rises out.</td><td class="hide-s">email, messages, sending</td><td class="num code hide-s">10.6 KB</td></tr><tr><td class="code">LW-05</td><td class="name">Door</td><td>A door in its frame; it swings open, and light falls on the floor.</td><td class="hide-s">sign in, access, welcome</td><td class="num code hide-s">10.7 KB</td></tr><tr><td class="code">LW-06</td><td class="name">Form</td><td>A form of six fields; fields above the pointer fill and tick; Submit lights.</td><td class="hide-s">forms, checklists, setup</td><td class="num code hide-s">11.0 KB</td></tr><tr><td class="code">LW-07</td><td class="name">Steps</td><td>Seven blocks standing as a stair; blocks up to the pointer rise and light.</td><td class="hide-s">progress, status, stages</td><td class="num code hide-s">10.2 KB</td></tr></tbody></table></div>
+</section>
+<p class="next"><a class="btn btn--primary" href="use.html">Next: Use it</a></p>
+</main>
+<footer class="foot"><div class="container">
+  <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Syne, Onest and JetBrains Mono (SIL Open Font License), served from this site.</p></div>
+  <div><p>Theme after Terrazzo in <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
+</div></footer>
+<script src="site.js?v=1" type="module"></script>
+</body>
+</html>
