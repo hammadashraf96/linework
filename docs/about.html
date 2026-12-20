@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Linework</title>
+<meta name="description" content="Where Linework came from, what it is built on, and its license.">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/syne-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html">Linework</a>
+  <nav aria-label="Pages"><ul class="tabs"><li><a href="index.html">Drawings</a></li><li><a href="use.html">Use it</a></li><li><a href="claude.html">Claude skill</a></li><li><a href="about.html" aria-current="page">About</a></li></ul></nav>
+  <a class="btn btn--secondary" href="https://github.com/hammadashraf96/linework">GitHub</a>
+</div></header>
+<main id="main" class="container">
+<section class="split">
+  <div class="prose">
+    <h1>About</h1>
+    <p class="lead">Seven drawings, first made for the <a href="https://hammadashraf96.github.io/job-agent/route.html">Job Agent</a> route.</p>
+    <p>Each stop of that seven-step route needed a drawing of its own: a board of jobs, a balance, a resume, an envelope, a door, a form and a stair of states.</p>
+    <p>Those seven are the first set. Each is drawn in code: blocks, sheets and lines placed in an isometric view, with springs that carry them toward the pointer.</p>
+    <h2>Built on Hairline</h2>
+    <p>The drawings are new. The engine under them is the core of <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques: its projection, springs, frame loop, pointer and play mode, and its stylesheet. Its four files are in <code>src/core</code>, unchanged, under their MIT license. That is why the colour properties are named <code>--hairline-*</code>.</p>
+    <h2>License</h2>
+    <p>MIT. Use the drawings anywhere, change them, sell what you build with them. Keep the two license files beside a copied file.</p>
+  </div>
+  <div class="card card-pad"><dl class="ruled">
+    <li><dt>Drawings</dt><dd>7, codes LW-01 to LW-07</dd></li>
+    <li><dt>Size</dt><dd class="code">about 11 KB each, 19 KB for all seven</dd></li>
+    <li><dt>Needs</dt><dd>A browser with ES modules. No framework.</dd></li>
+    <li><dt>Moves</dt><dd>Under the mouse, a finger or a pen; on its own with play; still under reduced motion</dd></li>
+    <li><dt>Source</dt><dd><a href="https://github.com/hammadashraf96/linework">github.com/hammadashraf96/linework</a></dd></li>
+  </dl></div>
+</section>
+<p class="next"><a class="btn btn--primary" href="index.html">Back to the drawings</a></p>
+</main>
+<footer class="foot"><div class="container">
+  <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Syne, Onest and JetBrains Mono (SIL Open Font License), served from this site.</p></div>
+  <div><p>Theme after Terrazzo in <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
+</div></footer>
+<script src="site.js?v=1" type="module"></script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Use it · Linework</title>
+<meta name="description" content="Add a Linework drawing to a page: a box, one import and your colours.">
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/syne-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html">Linework</a>
+  <nav aria-label="Pages"><ul class="tabs"><li><a href="index.html">Drawings</a></li><li><a href="use.html" aria-current="page">Use it</a></li><li><a href="claude.html">Claude skill</a></li><li><a href="about.html">About</a></li></ul></nav>
+  <a class="btn btn--secondary" href="https://github.com/hammadashraf96/linework">GitHub</a>
+</div></header>
+<main id="main" class="container">
+<section>
+  <h1>Use it</h1>
+  <p class="lead" style="margin-top:var(--space-lg)">A box, one import, and your page’s colours.</p>
+</section>
+<section class="section"><ol class="steps">
+  <li><div><h2>Pick a drawing</h2><p>Each drawing is its own file. Choose the one whose subject fits the section it sits in.</p><div class="chips" role="group" aria-label="Drawing"><button type="button" class="chip" data-name="jobs" aria-pressed="false">Job board</button><button type="button" class="chip" data-name="scale" aria-pressed="false">Balance</button><button type="button" class="chip" data-name="resume" aria-pressed="false">Resume</button><button type="button" class="chip" data-name="envelope" aria-pressed="false">Envelope</button><button type="button" class="chip" data-name="door" aria-pressed="true">Door</button><button type="button" class="chip" data-name="form" aria-pressed="false">Form</button><button type="button" class="chip" data-name="steps" aria-pressed="false">Steps</button></div></div></li>
+  <li><div><h2>Give it a box</h2><p>It fills the box’s width at 5:4, so set a width, not a height.</p><div class="snippet"><pre><code id="code-box"></code></pre><button type="button" class="copy">Copy</button></div></div></li>
+  <li><div><h2>Import it</h2><p>From the CDN, pinned to a release, or from a copy of the file on your own site.</p>
+    <div class="chips" role="group" aria-label="Where from"><button type="button" class="chip" data-src="cdn" aria-pressed="true">CDN</button><button type="button" class="chip" data-src="self" aria-pressed="false">Your own copy</button><button type="button" class="chip" data-src="late" aria-pressed="false">Load when seen</button></div>
+    <div class="snippet"><pre><code id="code-import"></code></pre><button type="button" class="copy">Copy</button></div></div></li>
+  <li><div><h2>Match your page</h2><p>Five colours, set from your own tokens on the box or anything around it. The plate must be the colour behind the drawing.</p><div class="snippet"><pre><code id="code-css"></code></pre><button type="button" class="copy">Copy</button></div></div></li>
+</ol></section>
+<section class="section split">
+  <div class="prose"><h2>Options</h2><p>All three are optional. The call returns <code>update(options)</code> and <code>destroy()</code>; call <code>destroy()</code> before you remove the box or draw another drawing into it.</p></div>
+  <div class="table-wrap"><table class="spec"><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
+    <tr><td class="code">label</td><td>The accessible name. Say what the drawing means on your page; the default only describes it.</td></tr>
+    <tr><td class="code">play</td><td><code>true</code> walks the drawing through its answer on its own until someone points at it. It stays still for people who ask for reduced motion.</td></tr>
+    <tr><td class="code">theme</td><td><code>"auto"</code> follows the page; <code>"light"</code> or <code>"dark"</code> force one palette when you set no colours.</td></tr>
+  </tbody></table></div>
+</section>
+<p class="next"><a class="btn btn--primary" href="claude.html">Next: Claude skill</a></p>
+</main>
+<footer class="foot"><div class="container">
+  <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Syne, Onest and JetBrains Mono (SIL Open Font License), served from this site.</p></div>
+  <div><p>Theme after Terrazzo in <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
+</div></footer>
+<script src="site.js?v=1" type="module"></script>
+</body>
+</html>
