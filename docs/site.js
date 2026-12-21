@@ -1,8 +1,8 @@
 import { stage } from "./swap.js?v=1";
 
-const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.2.0/dist";
+const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.3.0/dist";
 let lib = null;
-const load = () => (lib ||= import("./lib/linework.js?v=2"));
+const load = () => (lib ||= import("./lib/linework.js?v=4"));
 
 // Drawings in the drawer load when they come near the screen; inside a button they are decoration, the caption names them
 const lazy = new IntersectionObserver((entries) => {
@@ -44,13 +44,42 @@ if (bench) {
   darkBtn.addEventListener("click", () => { const on = !bench.classList.contains("on-ink"); bench.classList.toggle("on-ink", on); darkBtn.setAttribute("aria-pressed", on); });
   put(name);
 
-  // Sort the drawer by how the drawings move
-  const shown = document.getElementById("shown"), items = [...document.querySelectorAll(".drawer > li")];
-  choose(".filters [data-kind]", "kind", (k) => {
-    let n = 0;
-    for (const li of items) { const on = k === "all" || li.dataset.kind === k; li.hidden = !on; n += on; }
-    shown.textContent = k === "all" ? `Showing all ${n}` : `Showing ${n} of ${items.length}`;
-  });
+  // Sort the drawer by how the drawings move, and show it a page at a time
+  const shown = document.getElementById("shown"), pager = document.getElementById("pager");
+  const items = [...document.querySelectorAll(".drawer > li")], PER = 12;
+  const kinds = new Set([...document.querySelectorAll(".filters [data-kind]")].map((b) => b.dataset.kind));
+  const q = new URLSearchParams(location.search);
+  let kind = kinds.has(q.get("kind")) ? q.get("kind") : "all", page = Math.max(1, parseInt(q.get("page"), 10) || 1);
+  const btn = (text, to, o = {}) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "page" + (o.cls ? " " + o.cls : ""); b.textContent = text;
+    if (o.label) b.setAttribute("aria-label", o.label);
+    if (o.current) b.setAttribute("aria-current", "page");
+    if (to === null) b.disabled = true; else b.addEventListener("click", () => { page = to; render(true); });
+    return b;
+  };
+  const render = (moved) => {
+    const list = items.filter((li) => kind === "all" || li.dataset.kind === kind), pages = Math.max(1, Math.ceil(list.length / PER));
+    page = Math.min(page, pages);
+    const from = (page - 1) * PER;
+    items.forEach((li) => { li.hidden = true; });
+    list.slice(from, from + PER).forEach((li) => { li.hidden = false; });
+    const to = Math.min(from + PER, list.length);
+    shown.textContent = `Showing ${from + 1}–${to} of ${list.length}${kind === "all" ? "" : ` (${document.querySelector(`.filters [data-kind="${kind}"]`).firstChild.textContent.trim()})`}`;
+    pager.replaceChildren(
+      btn("Previous", page > 1 ? page - 1 : null, { cls: "step" }),
+      ...Array.from({ length: pages }, (_, i) => btn(String(i + 1), i + 1 === page ? null : i + 1, { label: `Page ${i + 1}`, current: i + 1 === page })),
+      btn("Next", page < pages ? page + 1 : null, { cls: "step" }));
+    pager.hidden = pages < 2;
+    const u = new URL(location.href);
+    kind === "all" ? u.searchParams.delete("kind") : u.searchParams.set("kind", kind);
+    page === 1 ? u.searchParams.delete("page") : u.searchParams.set("page", page);
+    history.replaceState(null, "", u);
+    if (moved) document.getElementById("drawer-h").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+  };
+  document.querySelectorAll(".filters [data-kind]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.kind === kind));
+  choose(".filters [data-kind]", "kind", (k) => { kind = k; page = 1; render(false); });
+  render(false);
 }
 
 if (document.getElementById("code-import")) {

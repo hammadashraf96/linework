@@ -1,13 +1,13 @@
 {
   "name": "linework",
   "owner": { "name": "Hammad Ashraf", "url": "https://github.com/hammadashraf96" },
-  "metadata": { "description": "Linework: original isometric line drawings for web pages that answer the pointer.", "version": "0.2.0" },
+  "metadata": { "description": "Linework: original isometric line drawings for web pages that answer the pointer.", "version": "0.3.0" },
   "plugins": [
     {
       "name": "linework",
       "source": "./",
       "description": "Adds Linework's interactive line drawings to web pages: picks the drawing that fits, wires it up from the CDN or a copied file, themes it to the page and checks it moves.",
-      "version": "0.2.0",
+      "version": "0.3.0",
       "author": { "name": "Hammad Ashraf", "url": "https://github.com/hammadashraf96" },
       "homepage": "https://hammadashraf96.github.io/linework/",
       "keywords": ["svg", "illustration", "isometric", "line art", "interactive", "web"]
