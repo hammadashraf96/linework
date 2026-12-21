@@ -52,29 +52,58 @@ const circle = (c: V3, r: number, axis: Axis, h: number, n: number): V3[] => {
 const depth = (p: V3) => 0.866 * (p[0] + p[1]) * Math.SQRT1_2 + 0.5 * p[2];
 const mean = (ps: V3[]): V3 => { const s: V3 = [0, 0, 0]; for (const p of ps) { s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; } return [s[0] / ps.length, s[1] / ps.length, s[2] / ps.length]; };
 
-/** The world points of a part (for its outline and its depth) and its crease, at a pose. */
-function geom(p: Part, ps: Pose | null): { sil: V3[]; crease: V3[] | null; closed: boolean; solid: boolean } {
+/* The camera looks along -VIEW: a face whose normal has a positive dot with VIEW is seen. */
+const VIEW: V3 = [0.866 * Math.SQRT1_2, 0.866 * Math.SQRT1_2, 0.5];
+const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** VIEW in the part's own frame, so that tipped and turned parts find their own seen faces. */
+const viewIn = (ps: Pose | null): V3 => (ps?.deg && ps.axis ? rot(VIEW, ps.axis, -ps.deg, [0, 0, 0]) : VIEW);
+/** The longest circular run of indexes where ok holds, in order. */
+const runOf = (ok: boolean[]): number[] => {
+  const n = ok.length, out: number[] = [];
+  if (ok.every(Boolean)) return ok.map((_, i) => i);
+  let s = -1; for (let i = 0; i < n; i++) if (ok[i] && !ok[(i + n - 1) % n]) { s = i; break; }
+  if (s < 0) return out;
+  for (let k = 0; k < n && ok[(s + k) % n]; k++) out.push((s + k) % n);
+  return out;
+};
+type Geom = { sil: V3[]; edges: V3[][]; crease: V3[] | null; closed: boolean; solid: boolean };
+
+/** The world points of a part (for its outline and its depth), its inner edges and its bevel crease, at a pose.
+    Inner edges are where two faces the camera sees meet: the front run of the lid and the near upright corners. */
+function geom(p: Part, ps: Pose | null): Geom {
   if (p.k === "box") {
-    const r = p.r ?? 1.5, [x0, y0, z0] = p.a, [x1, y1, z1] = p.b, b = Math.min(1.2, (x1 - x0) / 4, (y1 - y0) / 4);
+    const r = p.r ?? 1.5, [x0, y0, z0] = p.a, [x1, y1, z1] = p.b, b = Math.min(1.2, (x1 - x0) / 4, (y1 - y0) / 4, (z1 - z0) / 2);
     const ring = rrect(x0, y0, x1, y1, r), inner = rrect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.3, r - b));
     const sil = ringPts(ring, z0).concat(ringPts(ring, z1)).map((q) => place(q, ps));
-    const tilted = ps?.deg && ps.axis !== "z";
-    let crease: V3[] | null = null;
-    if (!tilted) {
-      const turn = ps?.deg && ps.axis === "z" ? ps.deg : 0;
-      // the front run of the inset ring on the lid: normals turned with the part, facing screen-down (+x+y)
-      const ok = inner.map((q) => { const a = (turn * Math.PI) / 180; const nx = q.nu * Math.cos(a) - q.nv * Math.sin(a), ny = q.nu * Math.sin(a) + q.nv * Math.cos(a); return nx + ny > 0; });
-      let s = -1; for (let i = 0; i < ok.length; i++) if (ok[i] && !ok[(i + ok.length - 1) % ok.length]) { s = i; break; }
-      if (s >= 0) { crease = []; for (let k = 0; k < ok.length && ok[(s + k) % ok.length]; k++) crease.push(place([inner[(s + k) % ok.length].u, inner[(s + k) % ok.length].v, z1], ps)); }
+    const V = viewIn(ps), lid = V[2] >= 0 ? z1 : z0, E = 0.02;
+    const seen = (nu: number, nv: number) => nu * V[0] + nv * V[1] > E;
+    const edges: V3[][] = [];
+    if (Math.abs(V[2]) > E) {
+      const run = runOf(ring.map((q) => seen(q.nu, q.nv)));
+      if (run.length > 1) edges.push(run.map((i) => place([ring[i].u, ring[i].v, lid], ps)));
     }
-    return { sil, crease, closed: true, solid: true };
+    const rr = Math.max(0, Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2)), k = rr * (1 - Math.SQRT1_2);
+    for (const [su, sv] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) {
+      if (!seen(su, 0) || !seen(0, sv)) continue;
+      const u = su > 0 ? x1 - k : x0 + k, v = sv > 0 ? y1 - k : y0 + k;
+      edges.push([place([u, v, z0], ps), place([u, v, z1], ps)]);
+    }
+    let crease: V3[] | null = null;
+    if (b >= 0.5 && Math.abs(V[2]) > 0.2) {
+      const run = runOf(inner.map((q) => seen(q.nu, q.nv)));
+      if (run.length > 1) crease = run.map((i) => place([inner[i].u, inner[i].v, lid], ps));
+    }
+    return { sil, edges, crease, closed: true, solid: true };
   }
   if (p.k === "cyl") {
-    const ax = p.axis ?? "z", n = p.n ?? 40;
-    const lo = circle(p.c, p.r, ax, 0, n), hi = circle(p.c, p.r, ax, p.h, n), cap = circle(p.c, Math.max(0.3, p.r - 1), ax, p.h, n);
-    return { sil: lo.concat(hi).map((q) => place(q, ps)), crease: cap.concat([cap[0]]).map((q) => place(q, ps)), closed: true, solid: true };
+    const ax = p.axis ?? "z", n = p.n ?? 40, V = viewIn(ps);
+    const along = ax === "z" ? V[2] : ax === "x" ? V[0] : V[1], h = along >= 0 ? p.h : 0;
+    const lo = circle(p.c, p.r, ax, 0, n), hi = circle(p.c, p.r, ax, p.h, n);
+    const rim = circle(p.c, p.r, ax, h, n), cap = circle(p.c, Math.max(0.3, p.r - Math.min(1, p.r * 0.25)), ax, h, n);
+    const edges = Math.abs(along) > 0.02 ? [rim.concat([rim[0]]).map((q) => place(q, ps))] : [];
+    return { sil: lo.concat(hi).map((q) => place(q, ps)), edges, crease: p.r >= 1.6 ? cap.concat([cap[0]]).map((q) => place(q, ps)) : null, closed: true, solid: true };
   }
-  return { sil: p.pts.map((q) => place(q, ps)), crease: null, closed: p.k === "face", solid: false };
+  return { sil: p.pts.map((q) => place(q, ps)), edges: [], crease: null, closed: p.k === "face", solid: false };
 }
 
 /** A drawing from a spec, built when first drawn: draw(el, { theme, label, play }). */
@@ -104,8 +133,10 @@ export function scene(id: string, label: string, make: () => Spec) {
       const g = mk("g", {}, svg);
       const solid = p.k === "box" || p.k === "cyl";
       const main = mk("path", { class: p.cls ?? (p.k === "line" ? "nf" : "sil") }, g);
+      const faint = /\blo\b/.test(p.cls ?? "");
+      const ed = solid ? mk("path", { class: faint ? "nf lo" : "nf" }, g) : null;
       const cr = solid ? mk("path", { class: "nf lo" }, g) : null;
-      return { p, g, main, cr, base: p.cls ?? (p.k === "line" ? "nf" : "sil"), lit: false };
+      return { p, g, main, ed, cr, base: p.cls ?? (p.k === "line" ? "nf" : "sil"), lit: false };
     });
     let order = "";
     type Box6 = [number, number, number, number, number, number];
@@ -119,9 +150,10 @@ export function scene(id: string, label: string, make: () => Spec) {
         const ps = poseOf(e.p, vals), g = geom(e.p, ps);
         const sc = g.sil.map(PV);
         e.main.setAttribute("d", g.solid ? poly(hull(sc)) : g.closed ? poly(sc) : open(sc));
+        if (e.ed) e.ed.setAttribute("d", g.edges.map((l) => open(l.map(PV))).join(""));
         if (e.cr) e.cr.setAttribute("d", g.crease && g.crease.length > 1 ? open(g.crease.map(PV)) : "");
         const lit = e.p.hi ? e.p.hi(sp[e.p.u ?? 0]?.t ?? 0) : false;
-        if (lit !== e.lit) { e.lit = lit; e.main.classList.toggle("hi", lit); }
+        if (lit !== e.lit) { e.lit = lit; e.main.classList.toggle("hi", lit); e.ed?.classList.toggle("hi", lit); }
         const w: Box6 = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
         for (const q of g.sil) for (let k = 0; k < 3; k++) { w[k] = Math.min(w[k], q[k]); w[k + 3] = Math.max(w[k + 3], q[k]); }
         wb[i] = w;

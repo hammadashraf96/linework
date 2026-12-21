@@ -64,7 +64,7 @@
  },
  {
   "id": "clock",
-  "label": "A desk clock whose hands turn to point at the pointer.",
+  "label": "A twin-bell alarm clock whose hands turn to point at the pointer.",
   "kind": "aim",
   "file": 1,
   "code": "LW-08",
@@ -73,7 +73,7 @@
  },
  {
   "id": "greenhouse",
-  "label": "A greenhouse whose roof vents open one after another as the pointer moves along it.",
+  "label": "A glasshouse on a brick plinth whose roof vents open one after another as the pointer moves along it.",
   "kind": "sweep",
   "file": 1,
   "code": "LW-09",
@@ -82,7 +82,7 @@
  },
  {
   "id": "lever",
-  "label": "A signal lever in its quadrant that swings toward the side the pointer is on.",
+  "label": "A signal box lever in its notched quadrant that swings toward the side the pointer is on.",
   "kind": "side",
   "file": 1,
   "code": "LW-10",
@@ -91,7 +91,7 @@
  },
  {
   "id": "ladder",
-  "label": "A ladder against a wall whose rungs light from the bottom up as the pointer climbs.",
+  "label": "A ladder leaning on a wall whose rungs light from the bottom up as the pointer climbs.",
   "kind": "sweep",
   "file": 1,
   "code": "LW-11",
@@ -109,7 +109,7 @@
  },
  {
   "id": "toolbox",
-  "label": "A toolbox whose two lids fold open as the pointer nears, and the tools inside rise.",
+  "label": "A toolbox whose two lids fold out as the pointer nears, and the tools inside rise.",
   "kind": "near",
   "file": 1,
   "code": "LW-13",
@@ -118,7 +118,7 @@
  },
  {
   "id": "barrier",
-  "label": "A boom barrier whose striped arm lifts as the pointer nears.",
+  "label": "A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights.",
   "kind": "near",
   "file": 1,
   "code": "LW-14",
@@ -127,7 +127,7 @@
  },
  {
   "id": "magnet",
-  "label": "A tray of paper clips: the ones near the pointer jump up, as if a magnet passed over them.",
+  "label": "A tray of paper clips beside a horseshoe magnet: the clips near the pointer jump up, as if it carried one.",
   "kind": "field",
   "file": 1,
   "code": "LW-15",
@@ -154,7 +154,7 @@
  },
  {
   "id": "calendar",
-  "label": "A month on a stand: the days light up, one after another, as far as the pointer.",
+  "label": "A ring-bound month on an easel: the days light up, one after another, as far as the pointer.",
   "kind": "sweep",
   "file": 1,
   "code": "LW-18",
@@ -172,7 +172,7 @@
  },
  {
   "id": "chair",
-  "label": "A chair that tips back on its rear legs as the pointer nears.",
+  "label": "A wooden chair that rocks back on its rear legs as the pointer nears.",
   "kind": "near",
   "file": 2,
   "code": "LW-20",
@@ -181,7 +181,7 @@
  },
  {
   "id": "shutters",
-  "label": "A window in a wall whose two shutters swing open toward you as the pointer nears.",
+  "label": "A window in a brick wall whose two louvred shutters swing open toward you as the pointer nears.",
   "kind": "near",
   "file": 2,
   "code": "LW-21",
@@ -190,7 +190,7 @@
  },
  {
   "id": "wardrobe",
-  "label": "A wardrobe whose two doors open as the pointer nears, showing what hangs inside.",
+  "label": "A wardrobe whose two panelled doors open as the pointer nears, showing what hangs inside.",
   "kind": "near",
   "file": 2,
   "code": "LW-22",
@@ -199,7 +199,7 @@
  },
  {
   "id": "fridge",
-  "label": "A fridge whose door swings open as the pointer nears, with shelves and jars inside.",
+  "label": "A fridge freezer whose door swings open as the pointer nears, with shelves, bottles and jars inside.",
   "kind": "near",
   "file": 2,
   "code": "LW-23",
@@ -208,7 +208,7 @@
  },
  {
   "id": "stove",
-  "label": "A stove whose four rings light one after another as the pointer moves along the knobs.",
+  "label": "A cooker whose four burners light one after another as the pointer moves along the knobs.",
   "kind": "sweep",
   "file": 2,
   "code": "LW-24",
@@ -244,7 +244,7 @@
  },
  {
   "id": "garage",
-  "label": "A garage whose door rolls up as the pointer nears.",
+  "label": "A garage whose sectional door rolls up as the pointer nears.",
   "kind": "near",
   "file": 2,
   "code": "LW-28",
@@ -253,7 +253,7 @@
  },
  {
   "id": "switches",
-  "label": "A plate of four light switches that flip on one after another as the pointer moves along it.",
+  "label": "A panel of four toggle switches that flip up and light their lamps as the pointer moves along it.",
   "kind": "sweep",
   "file": 2,
   "code": "LW-29",
@@ -280,7 +280,7 @@
  },
  {
   "id": "jar",
-  "label": "A storage jar whose lid turns and lifts off as the pointer nears.",
+  "label": "A storage jar whose screw lid turns and lifts off as the pointer nears.",
   "kind": "near",
   "file": 2,
   "code": "LW-32",
@@ -289,7 +289,7 @@
  },
  {
   "id": "cups",
-  "label": "A tray of five cups: the ones near the pointer lift off it.",
+  "label": "A tray of five cups on saucers: the ones near the pointer lift off it.",
   "kind": "field",
   "file": 2,
   "code": "LW-33",
@@ -298,7 +298,7 @@
  },
  {
   "id": "pans",
-  "label": "Three pans on a hob: the lids near the pointer lift off.",
+  "label": "Three saucepans on a hob: the lids near the pointer lift off.",
   "kind": "field",
   "file": 2,
   "code": "LW-34",
@@ -307,7 +307,7 @@
  },
  {
   "id": "spices",
-  "label": "A spice rack of six jars: the one under the pointer tilts out toward you.",
+  "label": "A spice rack of six shaker jars: the one under the pointer tilts out toward you.",
   "kind": "pick",
   "file": 2,
   "code": "LW-35",
@@ -316,7 +316,7 @@
  },
  {
   "id": "cake",
-  "label": "A birthday cake whose candles light one after another as the pointer moves across it.",
+  "label": "A birthday cake on a stand whose candles light one after another as the pointer moves across it.",
   "kind": "sweep",
   "file": 2,
   "code": "LW-36",
@@ -334,7 +334,7 @@
  },
  {
   "id": "desklamp",
-  "label": "A desk lamp on its arm that turns to shine where the pointer is.",
+  "label": "A balanced-arm desk lamp on its base that turns to shine where the pointer is.",
   "kind": "aim",
   "file": 2,
   "code": "LW-38",
@@ -343,7 +343,7 @@
  },
  {
   "id": "bookshelf",
-  "label": "A shelf of ten books: the one under the pointer tips out toward you.",
+  "label": "A shelf of ten books between bookends: the one under the pointer tips out toward you.",
   "kind": "pick",
   "file": 2,
   "code": "LW-39",
@@ -352,7 +352,7 @@
  },
  {
   "id": "windmill",
-  "label": "A windmill whose four sails turn to follow the pointer around the hub.",
+  "label": "A smock windmill whose four lattice sails turn to follow the pointer around the hub.",
   "kind": "aim",
   "file": 3,
   "code": "LW-40",
@@ -379,7 +379,7 @@
  },
  {
   "id": "drawbridge",
-  "label": "A drawbridge whose two leaves rise as the pointer nears.",
+  "label": "A drawbridge whose two railed leaves rise as the pointer nears.",
   "kind": "near",
   "file": 3,
   "code": "LW-43",
@@ -388,7 +388,7 @@
  },
  {
   "id": "tent",
-  "label": "A tent whose door flap folds back as the pointer nears.",
+  "label": "A ridge tent whose door flap folds back as the pointer nears, a sleeping bag inside.",
   "kind": "near",
   "file": 3,
   "code": "LW-44",
@@ -397,7 +397,7 @@
  },
  {
   "id": "sailboat",
-  "label": "A sailboat that heels over toward the side the pointer is on.",
+  "label": "A sailing dinghy that heels over toward the side the pointer is on.",
   "kind": "side",
   "file": 3,
   "code": "LW-45",
@@ -487,7 +487,7 @@
  },
  {
   "id": "forklift",
-  "label": "A forklift whose forks lift a crate as the pointer nears.",
+  "label": "A forklift whose forks lift a crate on its pallet as the pointer nears.",
   "kind": "near",
   "file": 3,
   "code": "LW-55",
@@ -568,7 +568,7 @@
  },
  {
   "id": "speaker",
-  "label": "A speaker cabinet whose two cones push out as the pointer nears.",
+  "label": "A speaker cabinet whose cones push out as the pointer nears.",
   "kind": "near",
   "file": 4,
   "code": "LW-64",

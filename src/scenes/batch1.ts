@@ -1,185 +1,288 @@
-import { box, cyl, face, line, rect, lift, slide, hinge, on, type Spec, type V3, type Part } from "../scene";
+import { box, cyl, face, line, lift, slide, hinge, on, type Spec, type V3, type Part, type Pose } from "../scene";
+import { loop, trace, panel, disc, arcOn, strokes, screw, corners, handle, knob, arc } from "./_kit";
 
-const arc = (c: V3, r: number, a0: number, a1: number, plane: "xz" | "yz" | "xy", n = 16): V3[] =>
-  Array.from({ length: n + 1 }, (_, i) => { const t = ((a0 + ((a1 - a0) * i) / n) * Math.PI) / 180, a = r * Math.cos(t), b = r * Math.sin(t);
-    return plane === "xz" ? [c[0] + a, c[1], c[2] + b] : plane === "yz" ? [c[0], c[1] + a, c[2] + b] : [c[0] + a, c[1] + b, c[2]]; });
-
-/* Clock: a desk clock whose hands turn to point at the pointer. */
-const clockC: V3 = [20, 8, 34];
+/* Clock: a twin-bell alarm clock on two feet. Its minute hand points at the pointer, the hour hand follows. */
+const clockC: V3 = [24, 10, 32];
+const hand = (len: number, w: number, y: number, deg: (v: number) => number, cls: string): Part =>
+  face([[24 - 3, y, 32], [24, y, 32 + w], [24 + len, y, 32], [24, y, 32 - w]], { cls, pose: (v) => ({ axis: "y", at: clockC, deg: deg(v) }) });
 export const clock = (): Spec => ({
-  id: "clock", label: "A desk clock whose hands turn to point at the pointer.",
+  id: "clock", label: "A twin-bell alarm clock whose hands turn to point at the pointer.",
   act: { k: "aim", c: clockC }, rest: [60],
   parts: [
-    box([2, 0, 0], [38, 14, 4], { r: 3 }),
-    cyl([20, 2, 34], 22, 6, { axis: "y", n: 56 }),
-    ...Array.from({ length: 12 }, (_, i): Part => { const t = (i * 30 * Math.PI) / 180, a = Math.cos(t), b = Math.sin(t);
-      return line([[20 + 17 * a, 8.2, 34 + 17 * b], [20 + (i % 3 ? 15.5 : 13.5) * a, 8.2, 34 + (i % 3 ? 15.5 : 13.5) * b]], { cls: "nf lo" }); }),
-    line([[20, 8.4, 34], [20 + 15, 8.4, 34]], { cls: "nf hi", pose: (v) => ({ axis: "y", at: clockC, deg: -v }) }),
-    line([[20, 8.5, 34], [20 + 9, 8.5, 34]], { cls: "nf", pose: (v) => ({ axis: "y", at: clockC, deg: -v / 12 - 60 }) }),
-    cyl([20, 8, 34], 1.4, 0.8, { axis: "y", n: 12 }),
+    box([12, 2, 2], [16, 8, 17], { r: 1 }), box([32, 2, 2], [36, 8, 17], { r: 1 }),
+    cyl([14, 5, 0], 2.8, 2.2, { n: 16 }), cyl([34, 5, 0], 2.8, 2.2, { n: 16 }),
+    ...[[11.5, 48.5], [36.5, 48.5]].flatMap(([x, z]): Part[] => [
+      box([x - 1, 3, z - 6], [x + 1, 5, z - 1], { r: 0.4 }),
+      cyl([x, 0.5, z + 1], 7.2, 6, { axis: "y", n: 32 }),
+      cyl([x, 6.5, z + 1], 1.1, 1.2, { axis: "y", n: 10 }),
+    ]),
+    line(arc([24, 4, 49], 11, 10, 170, "xz", 18)),
+    box([23.2, 3.3, 50], [24.8, 4.7, 57], { r: 0.4 }), cyl([24, 2.6, 57.5], 1.6, 2.8, { axis: "y", n: 12 }),
+    cyl([24, 0, 32], 20, 10, { axis: "y", n: 64 }),
+    disc("y", 10, 24, 32, 17.6, { n: 56, cls: "nf lo" }),
+    ...Array.from({ length: 12 }, (_, i): Part => {
+      const t = (i * 30 * Math.PI) / 180, a = Math.cos(t), b = Math.sin(t), big = i % 3 === 0, r0 = big ? 13 : 14.8;
+      return trace("y", 10, [[24 + 16.4 * a, 32 + 16.4 * b], [24 + r0 * a, 32 + r0 * b]], { cls: big ? "nf" : "nf lo" });
+    }),
+    hand(9.5, 1.4, 10.3, (v) => -v / 12 - 60, "nf"),
+    hand(14.5, 0.9, 10.4, (v) => -v, "nf hi"),
+    line([[24 - 4, 10.5, 32], [24 + 15.5, 10.5, 32]], { cls: "nf lo", pose: () => ({ axis: "y", at: clockC, deg: 125 }) }),
+    cyl([24, 10, 32], 1.3, 0.8, { axis: "y", n: 12 }),
   ],
 });
 
-/* Greenhouse: four roof vents open in turn as the pointer moves along it. */
+/* Greenhouse: a glasshouse on a brick plinth; its roof vents open one after another as the pointer moves along it. */
 export const greenhouse = (): Spec => ({
-  id: "greenhouse", label: "A greenhouse whose roof vents open one after another as the pointer moves along it.",
+  id: "greenhouse", label: "A glasshouse on a brick plinth whose roof vents open one after another as the pointer moves along it.",
   act: { k: "sweep", from: [0, 30, 40], to: [96, 30, 40], n: 4 },
   parts: [
-    box([-4, -4, 0], [100, 48, 3], { r: 3 }),
-    face([[0, 0, 3], [0, 0, 30], [0, 22, 44], [0, 44, 30], [0, 44, 3]]),
-    face([[96, 0, 3], [96, 0, 30], [96, 22, 44], [96, 44, 30], [96, 44, 3]]),
-    ...[0, 1, 2, 3].flatMap((i): Part[] => { const x0 = i * 24, x1 = x0 + 24;
+    box([-3, -3, 0], [99, 47, 8], { r: 1 }),
+    ...strokes("y", 47, -3, 2.7, 99, 5.3, 2), ...strokes("x", 99, -3, 2.7, 47, 5.3, 2),
+    face([[0, 0, 8], [0, 0, 30], [0, 22, 46], [0, 44, 30], [0, 44, 8]]),
+    face([[96, 0, 8], [96, 0, 30], [96, 22, 46], [96, 44, 30], [96, 44, 8]]),
+    ...[8, 15, 29, 36].map((y): Part => trace("x", 96, [[y, 8], [y, y < 22 ? 30 + (y / 22) * 16 : 30 + ((44 - y) / 22) * 16]], { cls: "nf lo" })),
+    trace("x", 96, [[0, 30], [44, 30]], { cls: "nf lo" }),
+    panel("x", 96, 16.5, 8, 27.5, 30), trace("x", 96, [[22, 8], [22, 30]], { cls: "nf lo" }), trace("x", 96, [[16.5, 19], [27.5, 19]], { cls: "nf lo" }),
+    knob("x", 96, 25.6, 18, 0.7, 1, { n: 10 }),
+    box([-1, 21.2, 45.4], [97, 22.8, 47.2], { r: 0.5 }),
+    cyl([-1, 22, 47], 0.9, 3, { n: 10 }), cyl([97, 22, 47], 0.9, 3, { n: 10 }),
+    ...[0, 1, 2, 3].flatMap((i): Part[] => { const x0 = i * 24, x1 = x0 + 24, hv = hinge("x", [0, 22, 46], 36);
       return [
-        face([[x0, 0, 30], [x1, 0, 30], [x1, 22, 44], [x0, 22, 44]], { bias: -2 }),
-        face([[x0, 44, 3], [x1, 44, 3], [x1, 44, 30], [x0, 44, 30]]),
-        line([[x0 + 12, 44.2, 3], [x0 + 12, 44.2, 30]], { cls: "nf lo" }),
-        line([[x0, 44.2, 17], [x1, 44.2, 17]], { cls: "nf lo" }),
-        face([[x0 + 1, 44, 30], [x1 - 1, 44, 30], [x1 - 1, 22, 44], [x0 + 1, 22, 44]], { u: i, pose: hinge("x", [0, 22, 44], 38), hi: on, bias: 3 }),
+        face([[x0, 0, 30], [x1, 0, 30], [x1, 22, 46], [x0, 22, 46]], { bias: -2 }),
+        face([[x0, 44, 8], [x1, 44, 8], [x1, 44, 30], [x0, 44, 30]]),
+        ...[6, 12, 18].map((d): Part => trace("y", 44, [[x0 + d, 8], [x0 + d, 30]], { cls: "nf lo" })),
+        trace("y", 44, [[x0, 21], [x1, 21]], { cls: "nf lo" }),
+        line([[x0 + 6, 44, 30], [x0 + 6, 22, 46]], { cls: "nf lo", bias: 1 }), line([[x0 + 18, 44, 30], [x0 + 18, 22, 46]], { cls: "nf lo", bias: 1 }),
+        face([[x0 + 1, 44, 30], [x1 - 1, 44, 30], [x1 - 1, 22, 46], [x0 + 1, 22, 46]], { u: i, pose: hv, hi: on, bias: 3 }),
+        line([[x0 + 12, 44, 30], [x0 + 12, 22, 46]], { cls: "nf lo", u: i, pose: hv, bias: 4 }),
+        line([[x0 + 4, 42, 31.5], [x0 + 4, 39, 29]], { cls: "nf", u: i, pose: hv, bias: 4 }),
       ]; }),
   ],
 });
 
-/* Lever: a signal lever in its quadrant; it swings toward the side the pointer is on. */
+/* Lever: a signal box lever in its notched quadrant; it swings toward the side the pointer is on. */
+const swing = (v: number): Pose => ({ axis: "y", at: [30, 20, 13], deg: -36 * v });
 export const lever = (): Spec => ({
-  id: "lever", label: "A signal lever in its quadrant that swings toward the side the pointer is on.",
+  id: "lever", label: "A signal box lever in its notched quadrant that swings toward the side the pointer is on.",
   act: { k: "side", c: [30, 20, 30] },
   parts: [
-    box([0, 6, 0], [60, 34, 6], { r: 3 }),
-    box([22, 14, 6], [38, 26, 12], { r: 2 }),
-    line(arc([30, 15, 12], 34, 50, 130, "xz", 20), { cls: "nf lo" }),
-    line(arc([30, 15, 12], 30, 50, 130, "xz", 20), { cls: "nf lo" }),
-    box([28.5, 18, 10], [31.5, 22, 60], { r: 1, pose: (v) => ({ axis: "y", at: [30, 20, 12], deg: -38 * v }), hi: (v) => Math.abs(v) > 0.6 }),
-    cyl([30, 20, 60], 3.4, 9, { pose: (v) => ({ axis: "y", at: [30, 20, 12], deg: -38 * v }) }),
+    box([0, 4, 0], [60, 36, 5], { r: 2 }),
+    ...corners("z", 5, 0, 4, 60, 36, 3, 1),
+    box([8, 13, 5], [52, 15, 9], { r: 0.6 }),
+    face([...arc([30, 15, 13], 26, 130, 50, "xz", 20), [52, 15, 9], [8, 15, 9]]),
+    ...Array.from({ length: 9 }, (_, i): Part => { const t = ((50 + i * 10) * Math.PI) / 180;
+      return trace("y", 15, [[30 + 23 * Math.cos(t), 13 + 23 * Math.sin(t)], [30 + 26 * Math.cos(t), 13 + 26 * Math.sin(t)]], { cls: "nf lo" }); }),
+    line(arc([30, 15.12, 13], 21, 52, 128, "xz", 16), { cls: "nf lo" }),
+    box([22, 15, 5], [38, 26, 12], { r: 1.5 }),
+    cyl([30, 26, 13], 3.2, 2, { axis: "y", n: 18 }),
+    box([28.6, 18.2, 11], [31.4, 21.8, 62], { r: 0.8, pose: swing, hi: (v) => Math.abs(v) > 0.6 }),
+    box([27.6, 17.6, 46], [32.4, 18.2, 54], { r: 0.4, pose: swing }),
+    box([28.2, 21.8, 40], [31.8, 23, 56], { r: 0.5, pose: swing }),
+    cyl([30, 20, 60], 2.6, 10, { n: 16, pose: swing }),
+    cyl([30, 26.2, 13], 1.2, 0.6, { axis: "y", n: 10 }),
   ],
 });
 
-/* Ladder: rungs light from the bottom up as the pointer climbs. */
+/* Ladder: a ladder leaning on a wall; its rungs light from the bottom up as the pointer climbs. */
+const lean = (): Pose => ({ axis: "y", at: [20, 25, 3], deg: -15 });
 export const ladder = (): Spec => ({
-  id: "ladder", label: "A ladder against a wall whose rungs light from the bottom up as the pointer climbs.",
-  act: { k: "sweep", from: [10, 25, 4], to: [10, 25, 84], n: 7 },
+  id: "ladder", label: "A ladder leaning on a wall whose rungs light from the bottom up as the pointer climbs.",
+  act: { k: "sweep", from: [19, 25, 8], to: [-1, 25, 88], n: 8 },
   parts: [
-    box([-10, -6, 0], [40, 56, 3], { r: 3 }),
-    box([-6, 0, 3], [2, 50, 92], { r: 1 }),
-    box([2, 9, 3], [6, 13, 88], { r: 1 }),
-    box([2, 37, 3], [6, 41, 88], { r: 1 }),
-    ...Array.from({ length: 7 }, (_, i): Part => box([2.5, 13, 12 + i * 11], [5.5, 37, 14.5 + i * 11], { r: 0.8, u: i, hi: on, pose: slide(2, 0) })),
-  ],
-});
-
-/* Monitor: a monitor on its stand that turns toward the side the pointer is on. */
-const turn = (deg: number) => (v: number) => ({ axis: "z" as const, at: [30, 20, 0] as V3, deg: deg * v });
-export const monitor = (): Spec => ({
-  id: "monitor", label: "A monitor on its stand that turns toward the side the pointer is on, one long page on its screen.",
-  act: { k: "side", c: [30, 20, 30] },
-  parts: [
-    box([18, 12, 0], [42, 28, 2], { r: 3, pose: turn(-22) }),
-    box([28, 18, 2], [32, 22, 18], { r: 1, pose: turn(-22) }),
-    box([0, 22, 16], [60, 26, 52], { r: 1.5, pose: turn(-22) }),
-    face([[3, 26.1, 19], [57, 26.1, 19], [57, 26.1, 49], [3, 26.1, 49]], { cls: "nf lo", pose: turn(-22) }),
-    ...[0, 1, 2, 3, 4, 5].map((i): Part => line([[6, 26.2, 47 - i * 5], [i % 2 ? 40 : 52, 26.2, 47 - i * 5]], { cls: i === 0 ? "nf" : "nf lo", pose: turn(-22) })),
-  ],
-});
-
-/* Toolbox: the two lids fold open as the pointer nears, and the tools rise. */
-export const toolbox = (): Spec => ({
-  id: "toolbox", label: "A toolbox whose two lids fold open as the pointer nears, and the tools inside rise.",
-  act: { k: "near", c: [35, 17, 20] },
-  parts: [
-    box([0, 0, 0], [70, 34, 24], { r: 2 }),
-    box([8, 6, 14], [12, 10, 26], { r: 2, pose: lift(10) }),
-    box([20, 8, 16], [44, 12, 22], { r: 1, pose: lift(9) }),
-    cyl([54, 10, 16], 2.5, 8, { pose: lift(11) }),
-    box([14, 20, 16], [50, 24, 21], { r: 1, pose: lift(8) }),
-    cyl([60, 24, 14], 3, 9, { pose: lift(10) }),
-    box([0, 0, 24], [70, 17, 27], { r: 1, pose: hinge("x", [0, 0, 27], -115), hi: on }),
-    box([0, 17, 24], [70, 34, 27], { r: 1, pose: hinge("x", [0, 34, 27], 115), hi: on }),
-  ],
-});
-
-/* Barrier: a boom barrier whose arm lifts as the pointer nears. */
-const boom = (v: number) => ({ axis: "y" as const, at: [4, 5, 26] as V3, deg: -78 * v });
-export const barrier = (): Spec => ({
-  id: "barrier", label: "A boom barrier whose striped arm lifts as the pointer nears.",
-  act: { k: "near", c: [40, 5, 26] },
-  parts: [
-    box([-6, -6, 0], [16, 16, 3], { r: 2 }),
-    box([0, 1, 3], [9, 9, 30], { r: 1.5 }),
-    box([9, 3, 23], [96, 7, 29], { r: 1, pose: boom, hi: on }),
-    ...[0, 1, 2, 3, 4, 5].map((i): Part => line([[20 + i * 13, 7.1, 23], [26 + i * 13, 7.1, 29]], { cls: "nf lo", pose: boom })),
-    box([88, 2, 0], [94, 8, 20], { r: 1 }),
-  ],
-});
-
-/* Magnet: paper clips near the pointer rise toward the magnet it carries. */
-const clips: V3[] = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) clips.push([8 + c * 14 + (r % 2) * 5, 8 + r * 14, 3]);
-export const magnet = (): Spec => ({
-  id: "magnet", label: "A tray of paper clips: the ones near the pointer jump up, as if a magnet passed over them.",
-  act: { k: "field", at: clips, R: 26, z: 3 },
-  parts: [
-    box([0, 0, 0], [80, 44, 3], { r: 3 }),
-    ...clips.flatMap((p, i): Part[] => [
-      face([[p[0] - 4, p[1] - 1.5, 3.1], [p[0] + 4, p[1] - 1.5, 3.1], [p[0] + 4, p[1] + 1.5, 3.1], [p[0] - 4, p[1] + 1.5, 3.1]], { u: i, pose: (v) => ({ axis: "x", at: p, deg: 70 * v, t: [0, 0, 12 * v] }), hi: on }),
-      line([[p[0] - 2.6, p[1], 3.2], [p[0] + 2.6, p[1], 3.2]], { cls: "nf lo", u: i, pose: (v) => ({ axis: "x", at: p, deg: 70 * v, t: [0, 0, 12 * v] }), bias: 0.2 }),
+    box([-14, -8, 0], [44, 58, 3], { r: 2 }),
+    box([-14, -8, 3], [-8, 58, 100], { r: 0.8 }),
+    box([-8, -8, 3], [-7, 58, 8], { r: 0.3 }),
+    ...[8, 40].flatMap((y): Part[] => [
+      box([16, y - 1, 3], [24, y + 3, 6], { r: 1, pose: lean }),
+      box([18, y, 4], [22, y + 2, 94], { r: 0.6, pose: lean }),
+      cyl([20, y + 1, 94], 1.1, 2, { n: 10, pose: lean }),
     ]),
+    ...Array.from({ length: 8 }, (_, i): Part[] => { const z = 12 + i * 10.5, o = { u: i, pose: lean };
+      return [
+        box([18.6, 10, z], [21.4, 40, z + 2.6], { r: 0.6, ...o, hi: on }),
+        line([[19.3, 10.5, z + 2.72], [19.3, 39.5, z + 2.72]], { cls: "nf lo", ...o }),
+        line([[20.7, 10.5, z + 2.72], [20.7, 39.5, z + 2.72]], { cls: "nf lo", ...o }),
+      ]; }).flat(),
   ],
 });
 
-/* Traffic light: the pointer's height picks the lamp that is lit; at rest, red. */
+/* Monitor: a monitor on its stand that turns toward the side the pointer is on, one long page on its screen. */
+const turn = (deg: number) => (v: number): Pose => ({ axis: "z", at: [30, 20, 0], deg: deg * v });
+export const monitor = (): Spec => {
+  const o = { pose: turn(-22) };
+  return {
+    id: "monitor", label: "A monitor on its stand that turns toward the side the pointer is on, one long page on its screen.",
+    act: { k: "side", c: [30, 20, 30] },
+    parts: [
+      box([16, 10, 0], [44, 28, 1.6], { r: 6, ...o }),
+      box([27, 14, 1.6], [33, 18, 40], { r: 1, ...o }),
+      disc("y", 18, 30, 8, 1.4, { cls: "nf lo", ...o }),
+      box([10, 18, 24], [50, 22, 46], { r: 3, ...o }),
+      box([0, 22, 14], [60, 25, 50], { r: 1.2, ...o }),
+      panel("y", 25, 1.6, 17.5, 58.4, 48.4, { cls: "nf lo", ...o }),
+      trace("y", 25, [[1.6, 17.5], [58.4, 17.5]], { ...o }),
+      disc("y", 25, 30, 15.7, 0.5, { cls: "nf lo", n: 8, ...o }),
+      box([50, 22.6, 13.3], [52, 24.4, 14], { r: 0.3, ...o }), box([53.5, 22.6, 13.3], [55.5, 24.4, 14], { r: 0.3, ...o }),
+      panel("y", 25, 5, 41.5, 55, 45.5, { cls: "nf lo", ...o }),
+      ...[0, 1, 2, 3, 4, 5].map((i): Part => trace("y", 25, [[7, 38 - i * 3.6], [i % 3 === 2 ? 34 : i === 0 ? 30 : 50, 38 - i * 3.6]], { cls: i === 0 ? "nf" : "nf lo", ...o })),
+      panel("y", 25, 40, 20.5, 54, 30, { cls: "nf lo", ...o }),
+    ],
+  };
+};
+
+/* Toolbox: a cantilever toolbox. As the pointer nears, the two lids fold out and the tools rise from inside. */
+export const toolbox = (): Spec => {
+  const back = hinge("x", [0, 0, 27], -115), front = hinge("x", [0, 34, 27], 115);
+  return {
+    id: "toolbox", label: "A toolbox whose two lids fold out as the pointer nears, and the tools inside rise.",
+    act: { k: "near", c: [35, 17, 20] },
+    parts: [
+      box([0, 0, 0], [70, 34, 24], { r: 2 }),
+      trace("y", 34, [[2, 4.5], [68, 4.5]], { cls: "nf lo" }), trace("y", 34, [[2, 20.5], [68, 20.5]], { cls: "nf lo" }),
+      ...[14, 56].flatMap((x): Part[] => [panel("y", 34, x - 3, 16.5, x + 3, 23, { r: 0.8 }), knob("y", 34, x, 19.5, 1, 0.8, { n: 10 }), ...screw("y", 34, x, 14.5, 0.5)]),
+      box([-1.5, 13, 14], [0, 21, 17], { r: 0.5 }), box([70, 13, 14], [71.5, 21, 17], { r: 0.5 }),
+      // hammer, screwdriver, spanner, tape measure and pliers
+      box([6, 6, 10], [9, 9, 30], { r: 1, pose: lift(10) }), box([3, 5, 28], [13, 10, 32], { r: 0.8, pose: lift(10) }),
+      cyl([20, 10, 13], 1.8, 9, { n: 14, pose: lift(9) }), cyl([20, 10, 22], 0.5, 9, { n: 8, pose: lift(9) }),
+      box([30, 8, 16], [48, 10, 18], { r: 0.6, pose: lift(9) }), cyl([48, 9, 16], 2.6, 2, { n: 18, pose: lift(9) }), cyl([30, 9, 16], 2.2, 2, { n: 16, pose: lift(9) }),
+      cyl([58, 24, 12], 5, 5, { axis: "y", n: 26, pose: lift(11) }), box([56, 29, 11], [60, 29.6, 13], { r: 0.2, pose: lift(11) }),
+      box([16, 20, 14], [42, 23, 18], { r: 0.8, pose: lift(8) }), line([[42, 21.5, 18], [50, 19, 21]], { pose: lift(8) }), line([[42, 21.5, 15], [50, 23, 19]], { pose: lift(8) }),
+      // the lids, and the handle on the front one
+      box([0, 0, 24], [70, 17, 27], { r: 1, pose: back, hi: on }),
+      box([0, 17, 24], [70, 34, 27], { r: 1, pose: front, hi: on }),
+      ...strokes("z", 27, 4, 23, 66, 31, 3, "a", { pose: front }),
+      ...handle("z", 27, 24, 46, 26, { out: 4, t: 1.4, pose: front }),
+    ],
+  };
+};
+
+/* Barrier: a car park barrier whose striped arm lifts as the pointer nears; the lamp on the cabinet lights. */
+const boom = (v: number): Pose => ({ axis: "y", at: [8, 15, 27], deg: -80 * v });
+export const barrier = (): Spec => ({
+  id: "barrier", label: "A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights.",
+  act: { k: "near", c: [34, 10, 26] },
+  parts: [
+    box([-5, -4, 0], [15, 16, 2], { r: 1.5 }),
+    ...corners("z", 2, -5, -4, 15, 16, 2, 0.8),
+    box([-2, -1, 2], [12, 13, 33], { r: 1.2 }),
+    box([-3, -2, 33], [13, 14, 35], { r: 0.8 }),
+    panel("x", 12, 1, 5, 11, 29, { r: 0.6 }), knob("x", 12, 10, 18, 0.6, 0.8, { n: 8 }),
+    ...strokes("y", 13, 1, 26, 9, 30, 4), disc("y", 13, 5, 10, 1.6, { cls: "nf lo" }),
+    cyl([5, 6, 35], 2.4, 4, { n: 16, hi: (v) => v > 0.6 }), cyl([5, 6, 39], 2.8, 0.8, { n: 16 }),
+    cyl([8, 13, 27], 3.4, 2.4, { axis: "y", n: 20 }),
+    box([8, 13.4, 24.6], [80, 16.6, 29.4], { r: 0.8, pose: boom, hi: on }),
+    ...Array.from({ length: 6 }, (_, i): Part[] => [14 + i * 11, 19.5 + i * 11].map((x) => line([[x, 16.72, 24.6], [x, 16.72, 29.52], [x, 13.4, 29.52]], { cls: "nf lo", pose: boom }))).flat(),
+    box([74, 12, 0], [79, 18, 20], { r: 0.8 }),
+    box([73, 12, 20], [74.5, 18, 25], { r: 0.3 }), box([78.5, 12, 20], [80, 18, 25], { r: 0.3 }),
+    box([72, 10, 0], [81, 20, 1.5], { r: 1 }),
+  ],
+});
+
+/* Magnet: a tray of paper clips and a horseshoe magnet; the clips near the pointer jump up, as if it carried one. */
+const clips: V3[] = []; for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) clips.push([10 + c * 13 + (r % 2) * 5, 9 + r * 11, 1.8]);
+const gem: [number, number][] = (() => {
+  const P: [number, number][] = [];
+  const turn = (cx: number, cy: number, r: number, a0: number, a1: number) => { for (let k = 1; k < 8; k++) { const t = ((a0 + ((a1 - a0) * k) / 8) * Math.PI) / 180; P.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } };
+  P.push([-1.4, 0], [2.6, 0]); turn(2.6, -0.45, 0.45, 90, -90);
+  P.push([2.6, -0.9], [-3.4, -0.9]); turn(-3.4, 0, 0.9, -90, -270);
+  P.push([-3.4, 0.9], [3.4, 0.9]); turn(3.4, 0.25, 0.65, 90, -90);
+  P.push([3.4, -0.4], [-2.2, -0.4]);
+  return P.map(([a, b]) => [a * 1.25, b * 1.25] as [number, number]);
+})();
+export const magnet = (): Spec => ({
+  id: "magnet", label: "A tray of paper clips beside a horseshoe magnet: the clips near the pointer jump up, as if it carried one.",
+  act: { k: "field", at: clips, R: 24, z: 3 },
+  parts: [
+    box([0, 0, 0], [80, 40, 1.6], { r: 3 }),
+    box([0, 0, 1.6], [80, 1.6, 4], { r: 0.6 }), box([0, 0, 1.6], [1.6, 40, 4], { r: 0.6 }),
+    box([78.4, 0, 1.6], [80, 40, 4], { r: 0.6 }), box([0, 38.4, 1.6], [80, 40, 4], { r: 0.6 }),
+    ...clips.map((p, i): Part => line(gem.map(([a, b]): V3 => [p[0] + a, p[1] + b, p[2]]), { cls: "nf", u: i, pose: (v) => ({ axis: "x", at: p, deg: 75 * v, t: [0, 0, 13 * v] }), hi: on })),
+    box([92, 6, 0], [104, 34, 6], { r: 9 }),
+    box([86, 6, 0], [93, 12, 6], { r: 1 }), box([86, 28, 0], [93, 34, 6], { r: 1 }),
+    box([83, 6, 0], [86, 12, 6], { r: 0.4 }), box([83, 28, 0], [86, 34, 6], { r: 0.4 }),
+    trace("z", 6, [[96, 12], [96, 28]], { cls: "nf lo" }),
+  ],
+});
+
+/* Traffic light: three lamps with hoods on a backboard; the pointer's height picks the one lit, and at rest it waits on red. */
 export const traffic = (): Spec => ({
   id: "traffic", label: "A traffic light: the pointer's height picks which lamp is lit, and at rest it waits on red.",
   act: { k: "pick", from: [10, 10, 74], to: [10, 10, 34], n: 3 }, rest: [1, 0, 0],
   parts: [
-    box([-2, -2, 0], [22, 22, 3], { r: 2 }),
-    cyl([10, 10, 3], 2.4, 28),
-    box([2, 4, 30], [18, 16, 78], { r: 2 }),
-    ...[0, 1, 2].flatMap((i): Part[] => [
-      cyl([10, 16, 70 - i * 15], 5, 1.5, { axis: "y", u: i, hi: on }),
-      face([[4, 16, 76 - i * 15], [16, 16, 76 - i * 15], [16, 21, 76 - i * 15]], { cls: "nf lo", bias: 1 }),
-    ]),
-  ],
-});
-
-/* Archive: five boxes on a shelf; the one under the pointer slides out. */
-export const archive = (): Spec => ({
-  id: "archive", label: "Five archive boxes on a shelf: the one under the pointer slides out toward you.",
-  act: { k: "pick", from: [0, 20, 20], to: [100, 20, 20], n: 5 }, rest: [0, 0, 1, 0, 0],
-  parts: [
-    box([-4, -2, 0], [104, 34, 4], { r: 2 }),
-    box([-4, -2, 4], [-1, 34, 40], { r: 1 }),
-    ...[0, 1, 2, 3, 4].flatMap((i): Part[] => { const x0 = i * 20 + 1, x1 = x0 + 18, mv = slide(0, 16);
+    box([-3, -3, 0], [23, 23, 2], { r: 2 }), ...corners("z", 2, -3, -3, 23, 23, 2, 0.8),
+    cyl([10, 10, 2], 2.2, 82, { n: 20 }), cyl([10, 10, 84], 2.8, 1, { n: 20 }),
+    box([5, 12, 18], [15, 15, 26], { r: 1 }), panel("y", 15, 7, 20, 13, 24, { r: 0.6, cls: "nf lo" }), disc("y", 15, 10, 22, 1.1),
+    box([4, 12, 38], [16, 15.4, 40], { r: 0.3 }), box([4, 12, 66], [16, 15.4, 68], { r: 0.3 }),
+    box([0, 15.4, 27], [20, 16.4, 81], { r: 1.6 }), panel("y", 16.4, 1.2, 28.2, 18.8, 79.8, { r: 1, cls: "nf lo" }),
+    box([3, 16.4, 30], [17, 21, 78], { r: 2 }),
+    ...[0, 1, 2].flatMap((i): Part[] => { const z = 70 - i * 15;
       return [
-        box([x0, 2, 4], [x1, 32, 34], { r: 1, u: i, pose: mv, hi: on }),
-        face([[x0 + 4, 32.1, 22], [x1 - 4, 32.1, 22], [x1 - 4, 32.1, 29], [x0 + 4, 32.1, 29]], { cls: "nf", u: i, pose: mv }),
-        line([[x0 + 7, 32.2, 12], [x1 - 7, 32.2, 12]], { cls: "nf lo", u: i, pose: mv }),
+        cyl([10, 21, z], 5.4, 0.6, { axis: "y", n: 28 }),
+        cyl([10, 21.6, z], 4.6, 0.8, { axis: "y", n: 28, u: i, hi: on }),
+        face([...arc([10, 21, z], 6, 200, -20, "xz", 14), ...arc([10, 27, z], 6, -20, 200, "xz", 14)], { bias: 2 }),
       ]; }),
   ],
 });
 
-/* Calendar: a month on a stand; the days light up to the pointer. */
-const days: [number, number][] = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) days.push([c, r]);
-export const calendar = (): Spec => ({
-  id: "calendar", label: "A month on a stand: the days light up, one after another, as far as the pointer.",
-  act: { k: "sweep", from: [4, 14, 54], to: [76, 14, 8], n: 24 },
+/* Archive: five archive boxes with hand holes and label frames on a shelf; the one under the pointer slides out. */
+export const archive = (): Spec => ({
+  id: "archive", label: "Five archive boxes on a shelf: the one under the pointer slides out toward you.",
+  act: { k: "pick", from: [0, 20, 20], to: [100, 20, 20], n: 5 }, rest: [0, 0, 1, 0, 0],
   parts: [
-    box([-4, 0, 0], [84, 24, 3], { r: 3 }),
-    box([0, 8, 3], [80, 12, 64], { r: 1.5 }),
-    ...[18, 62].map((x): Part => cyl([x, 6, 64], 2.2, 8, { axis: "y" })),
-    line([[6, 12.1, 58], [40, 12.1, 58]], { cls: "nf" }),
-    ...days.map(([c, r], i): Part => { const x0 = 5 + c * 12.2, z1 = 50 - r * 11;
-      return face([[x0, 12.1, z1], [x0 + 10, 12.1, z1], [x0 + 10, 12.1, z1 - 9], [x0, 12.1, z1 - 9]], { cls: "nf lo", u: i, hi: on }); }),
+    box([-5, -2, 0], [105, 36, 4], { r: 1 }),
+    box([-5, -2, 4], [-2, 36, 42], { r: 0.6 }), box([102, -2, 4], [105, 36, 42], { r: 0.6 }),
+    box([-5, -2, 42], [105, 36, 45], { r: 1 }),
+    box([-2, -2, 4], [102, 0, 42], { r: 0.4 }),
+    ...[0, 1, 2, 3, 4].flatMap((i): Part[] => { const x0 = i * 20 + 0.6, x1 = x0 + 18.8, o = { u: i, pose: slide(0, 16) };
+      return [
+        box([x0, 2, 4], [x1, 32, 31], { r: 0.8, ...o, hi: on }),
+        box([x0 - 0.3, 1.7, 29], [x1 + 0.3, 32.3, 34], { r: 0.8, ...o }),
+        panel("y", 32.3, x0 + 4, 21.5, x1 - 4, 27.5, { r: 0.4, ...o }),
+        panel("y", 32.3, x0 + 5, 22.5, x1 - 5, 26.5, { cls: "nf lo", ...o }),
+        panel("y", 32.3, x0 + 5.5, 10, x1 - 5.5, 13.5, { r: 1.75, ...o }),
+        trace("y", 32.3, [[x0 + 6, 17], [x1 - 9, 17]], { cls: "nf lo", ...o }),
+      ]; }),
   ],
 });
 
-/* Card reader: a key card slides into the reader as the pointer nears, and its light comes on. */
+/* Calendar: a ring-bound month on an easel; the days light up, one after another, as far as the pointer. */
+const days: [number, number][] = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) days.push([c, r]);
+export const calendar = (): Spec => ({
+  id: "calendar", label: "A ring-bound month on an easel: the days light up, one after another, as far as the pointer.",
+  act: { k: "sweep", from: [4, 14, 50], to: [76, 14, 8], n: 24 },
+  parts: [
+    box([-4, -6, 0], [84, 22, 3], { r: 2 }),
+    face([[0, 2, 3], [80, 2, 3], [80, 8, 64], [0, 8, 64]], { bias: -1 }),
+    box([0, 8, 3], [80, 11, 64], { r: 0.8 }),
+    box([0, 11, 3], [80, 11.6, 62], { r: 0.3 }),
+    box([0, 11.6, 3], [80, 12.2, 62], { r: 0.3 }),
+    ...Array.from({ length: 12 }, (_, i): Part => arcOn("x", 6 + i * 6.2, 11, 62.5, 2, -30, 200, { n: 10 })),
+    panel("y", 12.2, 4, 53, 76, 59, { cls: "nf lo" }),
+    trace("y", 12.2, [[8, 56], [32, 56]]),
+    ...Array.from({ length: 6 }, (_, c): Part => trace("y", 12.2, [[7 + c * 12.2, 50.6], [11 + c * 12.2, 50.6]], { cls: "nf lo" })),
+    ...days.map(([c, r], i): Part => { const x0 = 5 + c * 12.2, z1 = 48 - r * 10.8;
+      return panel("y", 12.2, x0, z1 - 9, x0 + 10, z1, { cls: "nf lo", u: i, hi: on }); }),
+  ],
+});
+
+/* Card reader: a reader with a screen and keypad on a post; the key card slides in as the pointer nears, and the light comes on. */
 export const reader = (): Spec => ({
   id: "reader", label: "A card reader on a post: the key card slides in as the pointer nears, and the light comes on.",
   act: { k: "near", c: [24, 12, 40] },
   parts: [
-    box([0, 0, 0], [24, 24, 3], { r: 2 }),
-    box([9, 9, 3], [15, 15, 30], { r: 1 }),
-    box([4, 6, 30], [20, 18, 54], { r: 2 }),
-    line([[6, 18.1, 46], [18, 18.1, 46]], { cls: "nf" }),
-    cyl([12, 18, 38], 2.2, 1, { axis: "y", hi: (v) => v > 0.85 }),
-    box([24, 10.5, 44], [50, 13.5, 47], { r: 0.8, pose: slide(-16, 0), hi: (v) => v > 0.85 }),
+    box([-1, -1, 0], [25, 25, 2], { r: 2 }), ...corners("z", 2, -1, -1, 25, 25, 2.5, 0.7),
+    box([9, 9, 2], [15, 15, 26], { r: 1 }),
+    box([7, 7, 24], [17, 17, 28], { r: 1 }),
+    box([3, 5, 28], [21, 18, 62], { r: 2.5 }),
+    panel("y", 18, 5.5, 49, 18.5, 59, { r: 0.8 }),
+    trace("y", 18, [[7.5, 56], [14, 56]], { cls: "nf lo" }), trace("y", 18, [[7.5, 53], [11, 53]], { cls: "nf lo" }),
+    ...Array.from({ length: 12 }, (_, i): Part => { const c = i % 3, r = Math.floor(i / 3), a = 6 + c * 4.3, b = 43 - r * 3.8;
+      return panel("y", 18, a, b, a + 3.2, b + 2.6, { r: 0.6, cls: "nf lo" }); }),
+    cyl([16.5, 18, 31.5], 1.1, 0.6, { axis: "y", n: 12, hi: (v) => v > 0.85 }),
+    ...[1.2, 2.2, 3.2].map((r): Part => arcOn("y", 18, 9, 31.5, r, -45, 45, { n: 6, cls: "nf lo" })),
+    panel("x", 21, 6, 36, 16, 37.6, { r: 0.6 }),
+    box([21, 6.5, 36.2], [47, 15.5, 37.4], { r: 0.8, pose: slide(-14, 0), hi: (v) => v > 0.85 }),
+    panel("z", 37.4, 38, 9, 41, 12, { r: 0.4, cls: "nf lo", pose: slide(-14, 0) }),
+    trace("z", 37.4, [[30, 7.5], [46, 7.5]], { cls: "nf lo", pose: slide(-14, 0) }),
   ],
 });
