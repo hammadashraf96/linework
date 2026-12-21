@@ -1,0 +1,1 @@
+export { vise } from "../index";

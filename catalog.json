@@ -1,0 +1,902 @@
+[
+ {
+  "id": "jobs",
+  "label": "A board of twelve cards: the cards near the pointer lift off it, the nearest most.",
+  "kind": "field",
+  "file": null,
+  "code": "LW-01",
+  "name": "Job board",
+  "how": "Lifts near"
+ },
+ {
+  "id": "scale",
+  "label": "A balance with a card on one pan and a stack on the other: it tips toward the side the pointer is on.",
+  "kind": "side",
+  "file": null,
+  "code": "LW-02",
+  "name": "Balance",
+  "how": "Tips over"
+ },
+ {
+  "id": "resume",
+  "label": "A resume on a desk pad: the lines under the pointer run out to full width and light up.",
+  "kind": "pick",
+  "file": null,
+  "code": "LW-03",
+  "name": "Resume",
+  "how": "Picks one"
+ },
+ {
+  "id": "envelope",
+  "label": "An envelope: as the pointer nears, the flap swings open and a letter rises out.",
+  "kind": "near",
+  "file": null,
+  "code": "LW-04",
+  "name": "Envelope",
+  "how": "Opens up"
+ },
+ {
+  "id": "door",
+  "label": "A door in its frame: it swings open as the pointer nears, and light falls on the floor.",
+  "kind": "near",
+  "file": null,
+  "code": "LW-05",
+  "name": "Door",
+  "how": "Opens up"
+ },
+ {
+  "id": "form",
+  "label": "A form of six fields: every field above the pointer is filled in and ticked, and Submit lights when all are done.",
+  "kind": "sweep",
+  "file": null,
+  "code": "LW-06",
+  "name": "Form",
+  "how": "Fills along"
+ },
+ {
+  "id": "steps",
+  "label": "Seven blocks standing as a stair: every block up to the pointer rises and lights.",
+  "kind": "sweep",
+  "file": null,
+  "code": "LW-07",
+  "name": "Steps",
+  "how": "Fills along"
+ },
+ {
+  "id": "clock",
+  "label": "A desk clock whose hands turn to point at the pointer.",
+  "kind": "aim",
+  "file": 1,
+  "code": "LW-08",
+  "name": "Clock",
+  "how": "Turns to you"
+ },
+ {
+  "id": "greenhouse",
+  "label": "A greenhouse whose roof vents open one after another as the pointer moves along it.",
+  "kind": "sweep",
+  "file": 1,
+  "code": "LW-09",
+  "name": "Greenhouse",
+  "how": "Fills along"
+ },
+ {
+  "id": "lever",
+  "label": "A signal lever in its quadrant that swings toward the side the pointer is on.",
+  "kind": "side",
+  "file": 1,
+  "code": "LW-10",
+  "name": "Lever",
+  "how": "Tips over"
+ },
+ {
+  "id": "ladder",
+  "label": "A ladder against a wall whose rungs light from the bottom up as the pointer climbs.",
+  "kind": "sweep",
+  "file": 1,
+  "code": "LW-11",
+  "name": "Ladder",
+  "how": "Fills along"
+ },
+ {
+  "id": "monitor",
+  "label": "A monitor on its stand that turns toward the side the pointer is on, one long page on its screen.",
+  "kind": "side",
+  "file": 1,
+  "code": "LW-12",
+  "name": "Monitor",
+  "how": "Tips over"
+ },
+ {
+  "id": "toolbox",
+  "label": "A toolbox whose two lids fold open as the pointer nears, and the tools inside rise.",
+  "kind": "near",
+  "file": 1,
+  "code": "LW-13",
+  "name": "Toolbox",
+  "how": "Opens up"
+ },
+ {
+  "id": "barrier",
+  "label": "A boom barrier whose striped arm lifts as the pointer nears.",
+  "kind": "near",
+  "file": 1,
+  "code": "LW-14",
+  "name": "Barrier",
+  "how": "Opens up"
+ },
+ {
+  "id": "magnet",
+  "label": "A tray of paper clips: the ones near the pointer jump up, as if a magnet passed over them.",
+  "kind": "field",
+  "file": 1,
+  "code": "LW-15",
+  "name": "Paper clips",
+  "how": "Lifts near"
+ },
+ {
+  "id": "traffic",
+  "label": "A traffic light: the pointer's height picks which lamp is lit, and at rest it waits on red.",
+  "kind": "pick",
+  "file": 1,
+  "code": "LW-16",
+  "name": "Traffic light",
+  "how": "Picks one"
+ },
+ {
+  "id": "archive",
+  "label": "Five archive boxes on a shelf: the one under the pointer slides out toward you.",
+  "kind": "pick",
+  "file": 1,
+  "code": "LW-17",
+  "name": "Archive boxes",
+  "how": "Picks one"
+ },
+ {
+  "id": "calendar",
+  "label": "A month on a stand: the days light up, one after another, as far as the pointer.",
+  "kind": "sweep",
+  "file": 1,
+  "code": "LW-18",
+  "name": "Calendar",
+  "how": "Fills along"
+ },
+ {
+  "id": "reader",
+  "label": "A card reader on a post: the key card slides in as the pointer nears, and the light comes on.",
+  "kind": "near",
+  "file": 1,
+  "code": "LW-19",
+  "name": "Card reader",
+  "how": "Opens up"
+ },
+ {
+  "id": "chair",
+  "label": "A chair that tips back on its rear legs as the pointer nears.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-20",
+  "name": "Chair",
+  "how": "Opens up"
+ },
+ {
+  "id": "shutters",
+  "label": "A window in a wall whose two shutters swing open toward you as the pointer nears.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-21",
+  "name": "Shutters",
+  "how": "Opens up"
+ },
+ {
+  "id": "wardrobe",
+  "label": "A wardrobe whose two doors open as the pointer nears, showing what hangs inside.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-22",
+  "name": "Wardrobe",
+  "how": "Opens up"
+ },
+ {
+  "id": "fridge",
+  "label": "A fridge whose door swings open as the pointer nears, with shelves and jars inside.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-23",
+  "name": "Fridge",
+  "how": "Opens up"
+ },
+ {
+  "id": "stove",
+  "label": "A stove whose four rings light one after another as the pointer moves along the knobs.",
+  "kind": "sweep",
+  "file": 2,
+  "code": "LW-24",
+  "name": "Stove",
+  "how": "Fills along"
+ },
+ {
+  "id": "washer",
+  "label": "A washing machine whose round door swings open as the pointer nears.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-25",
+  "name": "Washer",
+  "how": "Opens up"
+ },
+ {
+  "id": "mailbox",
+  "label": "A mailbox on a post: as the pointer nears, the flag goes up and the door drops open.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-26",
+  "name": "Mailbox",
+  "how": "Opens up"
+ },
+ {
+  "id": "gate",
+  "label": "A garden gate in a picket fence that swings open toward you as the pointer nears.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-27",
+  "name": "Gate",
+  "how": "Opens up"
+ },
+ {
+  "id": "garage",
+  "label": "A garage whose door rolls up as the pointer nears.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-28",
+  "name": "Garage",
+  "how": "Opens up"
+ },
+ {
+  "id": "switches",
+  "label": "A plate of four light switches that flip on one after another as the pointer moves along it.",
+  "kind": "sweep",
+  "file": 2,
+  "code": "LW-29",
+  "name": "Switches",
+  "how": "Fills along"
+ },
+ {
+  "id": "teapot",
+  "label": "A teapot that tips to pour toward the side the pointer is on.",
+  "kind": "side",
+  "file": 2,
+  "code": "LW-30",
+  "name": "Teapot",
+  "how": "Tips over"
+ },
+ {
+  "id": "toaster",
+  "label": "A toaster whose two slices pop up as the pointer nears.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-31",
+  "name": "Toaster",
+  "how": "Opens up"
+ },
+ {
+  "id": "jar",
+  "label": "A storage jar whose lid turns and lifts off as the pointer nears.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-32",
+  "name": "Jar",
+  "how": "Opens up"
+ },
+ {
+  "id": "cups",
+  "label": "A tray of five cups: the ones near the pointer lift off it.",
+  "kind": "field",
+  "file": 2,
+  "code": "LW-33",
+  "name": "Cups",
+  "how": "Lifts near"
+ },
+ {
+  "id": "pans",
+  "label": "Three pans on a hob: the lids near the pointer lift off.",
+  "kind": "field",
+  "file": 2,
+  "code": "LW-34",
+  "name": "Pans",
+  "how": "Lifts near"
+ },
+ {
+  "id": "spices",
+  "label": "A spice rack of six jars: the one under the pointer tilts out toward you.",
+  "kind": "pick",
+  "file": 2,
+  "code": "LW-35",
+  "name": "Spice rack",
+  "how": "Picks one"
+ },
+ {
+  "id": "cake",
+  "label": "A birthday cake whose candles light one after another as the pointer moves across it.",
+  "kind": "sweep",
+  "file": 2,
+  "code": "LW-36",
+  "name": "Cake",
+  "how": "Fills along"
+ },
+ {
+  "id": "eggs",
+  "label": "An egg carton whose lid opens as the pointer nears, six eggs inside.",
+  "kind": "near",
+  "file": 2,
+  "code": "LW-37",
+  "name": "Egg box",
+  "how": "Opens up"
+ },
+ {
+  "id": "desklamp",
+  "label": "A desk lamp on its arm that turns to shine where the pointer is.",
+  "kind": "aim",
+  "file": 2,
+  "code": "LW-38",
+  "name": "Desk lamp",
+  "how": "Turns to you"
+ },
+ {
+  "id": "bookshelf",
+  "label": "A shelf of ten books: the one under the pointer tips out toward you.",
+  "kind": "pick",
+  "file": 2,
+  "code": "LW-39",
+  "name": "Bookshelf",
+  "how": "Picks one"
+ },
+ {
+  "id": "windmill",
+  "label": "A windmill whose four sails turn to follow the pointer around the hub.",
+  "kind": "aim",
+  "file": 3,
+  "code": "LW-40",
+  "name": "Windmill",
+  "how": "Turns to you"
+ },
+ {
+  "id": "lighthouse",
+  "label": "A lighthouse whose beam swings round to wherever the pointer is.",
+  "kind": "aim",
+  "file": 3,
+  "code": "LW-41",
+  "name": "Lighthouse",
+  "how": "Turns to you"
+ },
+ {
+  "id": "crane",
+  "label": "A tower crane whose jib turns to point where the pointer is, the hook hanging below.",
+  "kind": "aim",
+  "file": 3,
+  "code": "LW-42",
+  "name": "Crane",
+  "how": "Turns to you"
+ },
+ {
+  "id": "drawbridge",
+  "label": "A drawbridge whose two leaves rise as the pointer nears.",
+  "kind": "near",
+  "file": 3,
+  "code": "LW-43",
+  "name": "Drawbridge",
+  "how": "Opens up"
+ },
+ {
+  "id": "tent",
+  "label": "A tent whose door flap folds back as the pointer nears.",
+  "kind": "near",
+  "file": 3,
+  "code": "LW-44",
+  "name": "Tent",
+  "how": "Opens up"
+ },
+ {
+  "id": "sailboat",
+  "label": "A sailboat that heels over toward the side the pointer is on.",
+  "kind": "side",
+  "file": 3,
+  "code": "LW-45",
+  "name": "Sailboat",
+  "how": "Tips over"
+ },
+ {
+  "id": "seesaw",
+  "label": "A seesaw that tips down toward the side the pointer is on.",
+  "kind": "side",
+  "file": 3,
+  "code": "LW-46",
+  "name": "Seesaw",
+  "how": "Tips over"
+ },
+ {
+  "id": "xylophone",
+  "label": "A xylophone: the bar under the pointer dips and lights, as if struck.",
+  "kind": "pick",
+  "file": 3,
+  "code": "LW-47",
+  "name": "Xylophone",
+  "how": "Picks one"
+ },
+ {
+  "id": "dominoes",
+  "label": "A row of dominoes that topple, one into the next, as far as the pointer.",
+  "kind": "sweep",
+  "file": 3,
+  "code": "LW-48",
+  "name": "Dominoes",
+  "how": "Fills along"
+ },
+ {
+  "id": "telescope",
+  "label": "A telescope on a tripod that turns to look toward the pointer.",
+  "kind": "aim",
+  "file": 3,
+  "code": "LW-49",
+  "name": "Telescope",
+  "how": "Turns to you"
+ },
+ {
+  "id": "fan",
+  "label": "A desk fan that turns its head to blow toward the pointer.",
+  "kind": "aim",
+  "file": 3,
+  "code": "LW-50",
+  "name": "Fan",
+  "how": "Turns to you"
+ },
+ {
+  "id": "vane",
+  "label": "A weathervane on a roof ridge whose arrow swings round to the pointer.",
+  "kind": "aim",
+  "file": 3,
+  "code": "LW-51",
+  "name": "Weathervane",
+  "how": "Turns to you"
+ },
+ {
+  "id": "compass",
+  "label": "A pocket compass whose needle swings to point at the pointer.",
+  "kind": "aim",
+  "file": 3,
+  "code": "LW-52",
+  "name": "Compass",
+  "how": "Turns to you"
+ },
+ {
+  "id": "hourglass",
+  "label": "An hourglass in its frame that turns over toward the side the pointer is on.",
+  "kind": "side",
+  "file": 3,
+  "code": "LW-53",
+  "name": "Hourglass",
+  "how": "Tips over"
+ },
+ {
+  "id": "abacus",
+  "label": "An abacus whose beads slide across, row by row, as far as the pointer.",
+  "kind": "sweep",
+  "file": 3,
+  "code": "LW-54",
+  "name": "Abacus",
+  "how": "Fills along"
+ },
+ {
+  "id": "forklift",
+  "label": "A forklift whose forks lift a crate as the pointer nears.",
+  "kind": "near",
+  "file": 3,
+  "code": "LW-55",
+  "name": "Forklift",
+  "how": "Opens up"
+ },
+ {
+  "id": "conveyor",
+  "label": "A conveyor belt carrying six parcels that light up along it as far as the pointer.",
+  "kind": "sweep",
+  "file": 3,
+  "code": "LW-56",
+  "name": "Conveyor",
+  "how": "Fills along"
+ },
+ {
+  "id": "solar",
+  "label": "Three solar panels on posts that turn together to face the pointer.",
+  "kind": "aim",
+  "file": 3,
+  "code": "LW-57",
+  "name": "Solar panels",
+  "how": "Turns to you"
+ },
+ {
+  "id": "chimes",
+  "label": "Wind chimes: the tube under the pointer swings out and rings.",
+  "kind": "pick",
+  "file": 3,
+  "code": "LW-58",
+  "name": "Wind chimes",
+  "how": "Picks one"
+ },
+ {
+  "id": "printer",
+  "label": "A printer that slides a printed page out as the pointer nears.",
+  "kind": "near",
+  "file": 4,
+  "code": "LW-59",
+  "name": "Printer",
+  "how": "Opens up"
+ },
+ {
+  "id": "stapler",
+  "label": "A stapler whose arm presses shut as the pointer nears.",
+  "kind": "near",
+  "file": 4,
+  "code": "LW-60",
+  "name": "Stapler",
+  "how": "Opens up"
+ },
+ {
+  "id": "microscope",
+  "label": "A microscope whose tube lowers to the slide as the pointer nears.",
+  "kind": "near",
+  "file": 4,
+  "code": "LW-61",
+  "name": "Microscope",
+  "how": "Opens up"
+ },
+ {
+  "id": "tubes",
+  "label": "A rack of six test tubes: the one under the pointer lifts out.",
+  "kind": "pick",
+  "file": 4,
+  "code": "LW-62",
+  "name": "Test tubes",
+  "how": "Picks one"
+ },
+ {
+  "id": "battery",
+  "label": "A battery whose charge bars fill from the bottom up to the pointer.",
+  "kind": "sweep",
+  "file": 4,
+  "code": "LW-63",
+  "name": "Battery",
+  "how": "Fills along"
+ },
+ {
+  "id": "speaker",
+  "label": "A speaker cabinet whose two cones push out as the pointer nears.",
+  "kind": "near",
+  "file": 4,
+  "code": "LW-64",
+  "name": "Speaker",
+  "how": "Opens up"
+ },
+ {
+  "id": "metronome",
+  "label": "A metronome whose arm swings toward the side the pointer is on.",
+  "kind": "side",
+  "file": 4,
+  "code": "LW-65",
+  "name": "Metronome",
+  "how": "Tips over"
+ },
+ {
+  "id": "camera",
+  "label": "A camera on a tripod that turns to follow the pointer.",
+  "kind": "aim",
+  "file": 4,
+  "code": "LW-66",
+  "name": "Camera",
+  "how": "Turns to you"
+ },
+ {
+  "id": "streetlights",
+  "label": "A row of four street lights that switch on along the road as far as the pointer.",
+  "kind": "sweep",
+  "file": 4,
+  "code": "LW-67",
+  "name": "Street lights",
+  "how": "Fills along"
+ },
+ {
+  "id": "rocket",
+  "label": "A rocket that lifts off its pad as the pointer nears.",
+  "kind": "near",
+  "file": 4,
+  "code": "LW-68",
+  "name": "Rocket",
+  "how": "Opens up"
+ },
+ {
+  "id": "gondola",
+  "label": "A cable car that rides along its cable toward the side the pointer is on.",
+  "kind": "side",
+  "file": 4,
+  "code": "LW-69",
+  "name": "Cable car",
+  "how": "Tips over"
+ },
+ {
+  "id": "coins",
+  "label": "Five stacks of coins whose top coins hop up, one stack after another, as far as the pointer.",
+  "kind": "sweep",
+  "file": 4,
+  "code": "LW-70",
+  "name": "Coins",
+  "how": "Fills along"
+ },
+ {
+  "id": "bulbs",
+  "label": "A string of party bulbs that light up along the wire as far as the pointer.",
+  "kind": "sweep",
+  "file": 4,
+  "code": "LW-71",
+  "name": "Party bulbs",
+  "how": "Fills along"
+ },
+ {
+  "id": "pencils",
+  "label": "A pencil cup: the pencil under the pointer rises out of it.",
+  "kind": "pick",
+  "file": 4,
+  "code": "LW-72",
+  "name": "Pencils",
+  "how": "Picks one"
+ },
+ {
+  "id": "dice",
+  "label": "A pair of dice that hop and turn over as the pointer nears.",
+  "kind": "near",
+  "file": 4,
+  "code": "LW-73",
+  "name": "Dice",
+  "how": "Opens up"
+ },
+ {
+  "id": "podium",
+  "label": "A winners' podium: the trophy on the step under the pointer rises.",
+  "kind": "pick",
+  "file": 4,
+  "code": "LW-74",
+  "name": "Podium",
+  "how": "Picks one"
+ },
+ {
+  "id": "thermometer",
+  "label": "A thermometer whose red column rises to the height of the pointer.",
+  "kind": "sweep",
+  "file": 4,
+  "code": "LW-75",
+  "name": "Thermometer",
+  "how": "Fills along"
+ },
+ {
+  "id": "sprinkler",
+  "label": "A lawn sprinkler that turns its spray toward the pointer.",
+  "kind": "aim",
+  "file": 4,
+  "code": "LW-76",
+  "name": "Sprinkler",
+  "how": "Turns to you"
+ },
+ {
+  "id": "swing",
+  "label": "A garden swing whose seat swings toward the side the pointer is on.",
+  "kind": "side",
+  "file": 4,
+  "code": "LW-77",
+  "name": "Swing",
+  "how": "Tips over"
+ },
+ {
+  "id": "car",
+  "label": "A little car that drives along the road toward the side the pointer is on.",
+  "kind": "side",
+  "file": 4,
+  "code": "LW-78",
+  "name": "Car",
+  "how": "Tips over"
+ },
+ {
+  "id": "wheelbarrow",
+  "label": "A wheelbarrow that tips its load forward over the wheel as the pointer nears.",
+  "kind": "near",
+  "file": 4,
+  "code": "LW-79",
+  "name": "Wheelbarrow",
+  "how": "Opens up"
+ },
+ {
+  "id": "dumbbells",
+  "label": "A rack of five dumbbells: the one under the pointer lifts off it.",
+  "kind": "pick",
+  "file": 5,
+  "code": "LW-80",
+  "name": "Dumbbells",
+  "how": "Picks one"
+ },
+ {
+  "id": "vise",
+  "label": "A bench vise whose jaw winds shut on a block as the pointer nears.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-81",
+  "name": "Vise",
+  "how": "Opens up"
+ },
+ {
+  "id": "birdhouse",
+  "label": "A birdhouse on a post: a bird steps out on to the perch as the pointer nears.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-82",
+  "name": "Birdhouse",
+  "how": "Opens up"
+ },
+ {
+  "id": "hive",
+  "label": "An open beehive: the frame under the pointer lifts out.",
+  "kind": "pick",
+  "file": 5,
+  "code": "LW-83",
+  "name": "Beehive",
+  "how": "Picks one"
+ },
+ {
+  "id": "well",
+  "label": "A stone well whose bucket winds up out of it as the pointer nears.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-84",
+  "name": "Well",
+  "how": "Opens up"
+ },
+ {
+  "id": "flag",
+  "label": "A flag that runs up its pole as the pointer nears.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-85",
+  "name": "Flag",
+  "how": "Opens up"
+ },
+ {
+  "id": "chest",
+  "label": "A treasure chest whose lid opens on a heap of coins as the pointer nears.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-86",
+  "name": "Treasure chest",
+  "how": "Opens up"
+ },
+ {
+  "id": "laundry",
+  "label": "Washing on a line: the piece under the pointer blows out in the wind.",
+  "kind": "pick",
+  "file": 5,
+  "code": "LW-87",
+  "name": "Washing line",
+  "how": "Picks one"
+ },
+ {
+  "id": "stools",
+  "label": "Six bar stools: the ones near the pointer spin up on their screws.",
+  "kind": "field",
+  "file": 5,
+  "code": "LW-88",
+  "name": "Bar stools",
+  "how": "Lifts near"
+ },
+ {
+  "id": "cones",
+  "label": "A cluster of traffic cones: the ones near the pointer hop up and light.",
+  "kind": "field",
+  "file": 5,
+  "code": "LW-89",
+  "name": "Traffic cones",
+  "how": "Lifts near"
+ },
+ {
+  "id": "pins",
+  "label": "Six skittles that topple, row by row, as far as the pointer.",
+  "kind": "sweep",
+  "file": 5,
+  "code": "LW-90",
+  "name": "Skittles",
+  "how": "Fills along"
+ },
+ {
+  "id": "tower",
+  "label": "A tower of wooden blocks: the middle block at the pointer's height slides half out.",
+  "kind": "pick",
+  "file": 5,
+  "code": "LW-91",
+  "name": "Block tower",
+  "how": "Picks one"
+ },
+ {
+  "id": "radio",
+  "label": "An old radio whose tuning needle slides toward the side the pointer is on.",
+  "kind": "side",
+  "file": 5,
+  "code": "LW-92",
+  "name": "Radio",
+  "how": "Tips over"
+ },
+ {
+  "id": "ballot",
+  "label": "A ballot box: a folded vote drops into the slot as the pointer nears.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-93",
+  "name": "Ballot box",
+  "how": "Opens up"
+ },
+ {
+  "id": "projector",
+  "label": "A projector that throws a picture on to the screen as the pointer nears.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-94",
+  "name": "Projector",
+  "how": "Opens up"
+ },
+ {
+  "id": "mixer",
+  "label": "A stand mixer whose head tilts back from the bowl as the pointer nears.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-95",
+  "name": "Stand mixer",
+  "how": "Opens up"
+ },
+ {
+  "id": "faucet",
+  "label": "A kitchen tap: the handle turns and the water runs as the pointer nears.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-96",
+  "name": "Tap",
+  "how": "Opens up"
+ },
+ {
+  "id": "hammock",
+  "label": "A hammock between two posts that sways toward the side the pointer is on.",
+  "kind": "side",
+  "file": 5,
+  "code": "LW-97",
+  "name": "Hammock",
+  "how": "Tips over"
+ },
+ {
+  "id": "periscope",
+  "label": "A periscope rising from the water whose head turns to look at the pointer.",
+  "kind": "aim",
+  "file": 5,
+  "code": "LW-98",
+  "name": "Periscope",
+  "how": "Turns to you"
+ },
+ {
+  "id": "book",
+  "label": "An open book whose pages turn over, one after another, as far as the pointer.",
+  "kind": "sweep",
+  "file": 5,
+  "code": "LW-99",
+  "name": "Book",
+  "how": "Fills along"
+ },
+ {
+  "id": "bin",
+  "label": "A pedal bin whose lid flips open as the pointer nears, the pedal pressed down.",
+  "kind": "near",
+  "file": 5,
+  "code": "LW-100",
+  "name": "Pedal bin",
+  "how": "Opens up"
+ }
+]

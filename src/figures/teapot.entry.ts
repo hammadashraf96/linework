@@ -1,0 +1,1 @@
+export { teapot } from "../index";

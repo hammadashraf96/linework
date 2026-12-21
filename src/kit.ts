@@ -4,7 +4,7 @@
 import { inject } from "./core/styles";
 import { tour, LAP, type Tour } from "./core/stage";
 import { type Ring, type Projector, type Vec3 } from "./core/iso";
-export { Cam, proj, fit, rings, prism, facing, poly, open, seg, clamp, lerp, rad, unproj, circ, hull, type Vec2, type Vec3, type Projector, type Camera, type Ring } from "./core/iso";
+export { Cam, proj, fit, rings, prism, facing, poly, open, seg, clamp, lerp, rad, unproj, circ, hull, rrect, type Vec2, type Vec3, type Projector, type Camera, type Ring } from "./core/iso";
 export { spring, stepS, type Spring } from "./core/motion";
 export { mk, solid, put, register, pointer, disposer, type Solid } from "./core/stage";
 export { LAP, type Tour };

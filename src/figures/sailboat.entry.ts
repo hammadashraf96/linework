@@ -1,0 +1,1 @@
+export { sailboat } from "../index";
