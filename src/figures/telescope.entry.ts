@@ -1,0 +1,1 @@
+export { telescope } from "../index";

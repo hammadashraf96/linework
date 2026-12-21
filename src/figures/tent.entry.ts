@@ -1,0 +1,1 @@
+export { tent } from "../index";

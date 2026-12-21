@@ -1,0 +1,1 @@
+export { hammock } from "../index";

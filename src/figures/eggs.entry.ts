@@ -1,0 +1,1 @@
+export { eggs } from "../index";

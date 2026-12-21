@@ -1,0 +1,1 @@
+export { magnet } from "../index";

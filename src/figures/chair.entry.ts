@@ -1,0 +1,1 @@
+export { chair } from "../index";

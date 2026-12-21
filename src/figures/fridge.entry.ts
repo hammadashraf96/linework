@@ -1,0 +1,1 @@
+export { fridge } from "../index";

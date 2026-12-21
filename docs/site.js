@@ -1,8 +1,8 @@
 import { stage } from "./swap.js?v=1";
 
-const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.1.0/dist";
+const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.2.0/dist";
 let lib = null;
-const load = () => (lib ||= import("./lib/linework.js?v=1"));
+const load = () => (lib ||= import("./lib/linework.js?v=2"));
 
 // Drawings in the drawer load when they come near the screen; inside a button they are decoration, the caption names them
 const lazy = new IntersectionObserver((entries) => {
@@ -13,6 +13,13 @@ const lazy = new IntersectionObserver((entries) => {
 }, { rootMargin: "200px" });
 document.querySelectorAll("[data-lw]").forEach((el) => lazy.observe(el));
 
+// Code that follows the choices
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+const set = (id, text) => { const el = document.getElementById(id); if (el) el.innerHTML = esc(text); };
+const choose = (sel, attr, on) => {
+  const btns = [...document.querySelectorAll(sel)];
+  btns.forEach((b) => b.addEventListener("click", () => { btns.forEach((x) => x.setAttribute("aria-pressed", x === b)); on(b.dataset[attr]); }));
+};
 // The bench: the picked drawing, big, with play and ink switches
 const bench = document.getElementById("bench");
 if (bench) {
@@ -23,7 +30,7 @@ if (bench) {
   playBtn.setAttribute("aria-pressed", playing);
   const put = (n) => {
     name = n;
-    const [title, what] = bench.dataset[n].split("|");
+    const pick = document.querySelector(`[data-pick="${n}"]`), title = pick.dataset.name, what = pick.dataset.what;
     document.getElementById("bench-name").textContent = title;
     document.getElementById("bench-what").textContent = what;
     load().then((m) => show(n, (div) => (current = m[n](div, { play: playing, label: `${title}. ${what}` }))), () => box.remove());
@@ -36,15 +43,16 @@ if (bench) {
   playBtn.addEventListener("click", () => { playing = !playing; playBtn.setAttribute("aria-pressed", playing); current?.update({ play: playing }); });
   darkBtn.addEventListener("click", () => { const on = !bench.classList.contains("on-ink"); bench.classList.toggle("on-ink", on); darkBtn.setAttribute("aria-pressed", on); });
   put(name);
+
+  // Sort the drawer by how the drawings move
+  const shown = document.getElementById("shown"), items = [...document.querySelectorAll(".drawer > li")];
+  choose(".filters [data-kind]", "kind", (k) => {
+    let n = 0;
+    for (const li of items) { const on = k === "all" || li.dataset.kind === k; li.hidden = !on; n += on; }
+    shown.textContent = k === "all" ? `Showing all ${n}` : `Showing ${n} of ${items.length}`;
+  });
 }
 
-// Code that follows the choices
-const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const set = (id, text) => { const el = document.getElementById(id); if (el) el.innerHTML = esc(text); };
-const choose = (sel, attr, on) => {
-  const btns = [...document.querySelectorAll(sel)];
-  btns.forEach((b) => b.addEventListener("click", () => { btns.forEach((x) => x.setAttribute("aria-pressed", x === b)); on(b.dataset[attr]); }));
-};
 if (document.getElementById("code-import")) {
   let n = "door", src = "cdn";
   const draw = () => {
@@ -57,7 +65,8 @@ if (document.getElementById("code-import")) {
     }[src]);
     set("code-css", `#${n} {\n  --hairline-plate: var(--color-paper);  /* the colour behind the drawing */\n  --hairline-edge: var(--color-ink);     /* outlines */\n  --hairline-mid: var(--color-muted);    /* inner lines */\n  --hairline-lo: var(--color-rule);      /* faint lines */\n  --hairline-hi: var(--color-accent);    /* what the pointer lights */\n}`);
   };
-  choose("[data-name]", "name", (v) => { n = v; draw(); });
+  const sel = document.getElementById("pick-name");
+  sel.addEventListener("change", () => { n = sel.value; draw(); });
   choose("[data-src]", "src", (v) => { src = v; draw(); });
   draw();
 }
