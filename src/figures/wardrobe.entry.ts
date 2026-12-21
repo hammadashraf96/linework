@@ -1,0 +1,1 @@
+export { wardrobe } from "../index";

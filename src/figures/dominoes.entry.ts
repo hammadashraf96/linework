@@ -1,0 +1,1 @@
+export { dominoes } from "../index";

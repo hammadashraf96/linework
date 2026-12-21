@@ -1,0 +1,1 @@
+export { metronome } from "../index";

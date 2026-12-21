@@ -1,0 +1,1 @@
+export { dumbbells } from "../index";
