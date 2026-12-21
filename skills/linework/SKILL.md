@@ -135,12 +135,12 @@ Pick the one whose subject matches the section it sits in: a door for sign-in, a
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.2.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.3.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing has its own file (`dist/<name>.js`, 11 to 15 KB). `dist/linework.js` has all hundred (about 76 KB); use it only for a gallery. To host it yourself, copy the file into the site (for example `vendor/linework-door.js`), import it from there, and keep `LICENSE` and `LICENSE-hairline` beside it.
+Each drawing has its own file (`dist/<name>.js`, 16 to 19 KB). `dist/linework.js` has all hundred (about 124 KB); use it only for a gallery. To host it yourself, copy the file into the site (for example `vendor/linework-door.js`), import it from there, and keep `LICENSE` and `LICENSE-hairline` beside it.
 
 3. Options, all optional:
 

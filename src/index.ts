@@ -2,114 +2,107 @@
  * Linework: a hundred original isometric line drawings that answer the pointer.
  * One function per drawing: drawing(el, { theme, label, play }) draws into el and returns { update, destroy }.
  */
-import { define } from "./kit";
 import { scene } from "./scene";
 import * as S1 from "./scenes/batch1";
 import * as S2 from "./scenes/batch2";
 import * as S3 from "./scenes/batch3";
 import * as S4 from "./scenes/batch4";
 import * as S5 from "./scenes/batch5";
-import { jobs as jobsE } from "./figures/jobs";
-import { scale as scaleE } from "./figures/scale";
-import { resume as resumeE } from "./figures/resume";
-import { envelope as envelopeE } from "./figures/envelope";
-import { door as doorE } from "./figures/door";
-import { form as formE } from "./figures/form";
-import { steps as stepsE } from "./figures/steps";
+import * as S0 from "./scenes/originals";
 export type { Options, Figure } from "./kit";
 
 /** A board of twelve cards; the cards near the pointer lift off it, the nearest most. */
-export const jobs = /* @__PURE__ */ define("jobs", "A board of twelve cards: the cards near the pointer lift off it, the nearest most.", jobsE);
+export const jobs = /* @__PURE__ */ scene("jobs", "A board of twelve cards: the cards near the pointer lift off it, the nearest most.", S0.jobs);
 /** A balance with one card on a pan and a stack on the other; it tips toward the side the pointer is on. */
-export const scale = /* @__PURE__ */ define("scale", "A balance with a card on one pan and a stack on the other: it tips toward the side the pointer is on.", scaleE);
+export const scale = /* @__PURE__ */ scene("scale", "A balance with a card on one pan and a stack on the other: it tips toward the side the pointer is on.", S0.scale);
 /** A resume on a desk pad; the lines under the pointer run out to full width and light up. */
-export const resume = /* @__PURE__ */ define("resume", "A resume on a desk pad: the lines under the pointer run out to full width and light up.", resumeE);
+export const resume = /* @__PURE__ */ scene("resume", "A resume on a desk pad: the lines under the pointer run out to full width and light up.", S0.resume);
 /** An envelope; as the pointer nears, the flap swings open and a letter rises out. */
-export const envelope = /* @__PURE__ */ define("envelope", "An envelope: as the pointer nears, the flap swings open and a letter rises out.", envelopeE);
+export const envelope = /* @__PURE__ */ scene("envelope", "An envelope: as the pointer nears, the flap swings open and a letter rises out.", S0.envelope);
 /** A door in its frame; it swings open as the pointer nears, and light falls on the floor. */
-export const door = /* @__PURE__ */ define("door", "A door in its frame: it swings open as the pointer nears, and light falls on the floor.", doorE);
+export const door = /* @__PURE__ */ scene("door", "A door in its frame: it swings open as the pointer nears, and light falls on the floor.", S0.door);
 /** A form of six fields; every field above the pointer is filled in and ticked, and Submit lights when all are done. */
-export const form = /* @__PURE__ */ define("form", "A form of six fields: every field above the pointer is filled in and ticked, and Submit lights when all are done.", formE);
+export const form = /* @__PURE__ */ scene("form", "A form of six fields: every field above the pointer is filled in and ticked, and Submit lights when all are done.", S0.form);
 /** Seven blocks standing as a stair; every block up to the pointer rises and lights. */
-export const steps = /* @__PURE__ */ define("steps", "Seven blocks standing as a stair: every block up to the pointer rises and lights.", stepsE);
+export const steps = /* @__PURE__ */ scene("steps", "Seven blocks standing as a stair: every block up to the pointer rises and lights.", S0.steps);
 
 /* Drawn from scenes: parts and one behaviour each (see scene.ts). */
-/** A desk clock whose hands turn to point at the pointer. */
-export const clock = /* @__PURE__ */ scene("clock", "A desk clock whose hands turn to point at the pointer.", S1.clock);
-/** A greenhouse whose roof vents open one after another as the pointer moves along it. */
-export const greenhouse = /* @__PURE__ */ scene("greenhouse", "A greenhouse whose roof vents open one after another as the pointer moves along it.", S1.greenhouse);
-/** A signal lever in its quadrant that swings toward the side the pointer is on. */
-export const lever = /* @__PURE__ */ scene("lever", "A signal lever in its quadrant that swings toward the side the pointer is on.", S1.lever);
-/** A ladder against a wall whose rungs light from the bottom up as the pointer climbs. */
-export const ladder = /* @__PURE__ */ scene("ladder", "A ladder against a wall whose rungs light from the bottom up as the pointer climbs.", S1.ladder);
+/** A twin-bell alarm clock whose hands turn to point at the pointer. */
+export const clock = /* @__PURE__ */ scene("clock", "A twin-bell alarm clock whose hands turn to point at the pointer.", S1.clock);
+/** A glasshouse on a brick plinth whose roof vents open one after another as the pointer moves along it. */
+export const greenhouse = /* @__PURE__ */ scene("greenhouse", "A glasshouse on a brick plinth whose roof vents open one after another as the pointer moves along it.", S1.greenhouse);
+/** A signal box lever in its notched quadrant that swings toward the side the pointer is on. */
+export const lever = /* @__PURE__ */ scene("lever", "A signal box lever in its notched quadrant that swings toward the side the pointer is on.", S1.lever);
+/** A ladder leaning on a wall whose rungs light from the bottom up as the pointer climbs. */
+export const ladder = /* @__PURE__ */ scene("ladder", "A ladder leaning on a wall whose rungs light from the bottom up as the pointer climbs.", S1.ladder);
 /** A monitor on its stand that turns toward the side the pointer is on, one long page on its screen. */
 export const monitor = /* @__PURE__ */ scene("monitor", "A monitor on its stand that turns toward the side the pointer is on, one long page on its screen.", S1.monitor);
-/** A toolbox whose two lids fold open as the pointer nears, and the tools inside rise. */
-export const toolbox = /* @__PURE__ */ scene("toolbox", "A toolbox whose two lids fold open as the pointer nears, and the tools inside rise.", S1.toolbox);
-/** A boom barrier whose striped arm lifts as the pointer nears. */
-export const barrier = /* @__PURE__ */ scene("barrier", "A boom barrier whose striped arm lifts as the pointer nears.", S1.barrier);
-/** A tray of paper clips: the ones near the pointer jump up, as if a magnet passed over them. */
-export const magnet = /* @__PURE__ */ scene("magnet", "A tray of paper clips: the ones near the pointer jump up, as if a magnet passed over them.", S1.magnet);
+/** A toolbox whose two lids fold out as the pointer nears, and the tools inside rise. */
+export const toolbox = /* @__PURE__ */ scene("toolbox", "A toolbox whose two lids fold out as the pointer nears, and the tools inside rise.", S1.toolbox);
+/** A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights. */
+export const barrier = /* @__PURE__ */ scene("barrier", "A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights.", S1.barrier);
+/** A tray of paper clips beside a horseshoe magnet: the clips near the pointer jump up, as if it carried one. */
+export const magnet = /* @__PURE__ */ scene("magnet", "A tray of paper clips beside a horseshoe magnet: the clips near the pointer jump up, as if it carried one.", S1.magnet);
 /** A traffic light: the pointer's height picks which lamp is lit, and at rest it waits on red. */
 export const traffic = /* @__PURE__ */ scene("traffic", "A traffic light: the pointer's height picks which lamp is lit, and at rest it waits on red.", S1.traffic);
 /** Five archive boxes on a shelf: the one under the pointer slides out toward you. */
 export const archive = /* @__PURE__ */ scene("archive", "Five archive boxes on a shelf: the one under the pointer slides out toward you.", S1.archive);
-/** A month on a stand: the days light up, one after another, as far as the pointer. */
-export const calendar = /* @__PURE__ */ scene("calendar", "A month on a stand: the days light up, one after another, as far as the pointer.", S1.calendar);
+/** A ring-bound month on an easel: the days light up, one after another, as far as the pointer. */
+export const calendar = /* @__PURE__ */ scene("calendar", "A ring-bound month on an easel: the days light up, one after another, as far as the pointer.", S1.calendar);
 /** A card reader on a post: the key card slides in as the pointer nears, and the light comes on. */
 export const reader = /* @__PURE__ */ scene("reader", "A card reader on a post: the key card slides in as the pointer nears, and the light comes on.", S1.reader);
-/** A chair that tips back on its rear legs as the pointer nears. */
-export const chair = /* @__PURE__ */ scene("chair", "A chair that tips back on its rear legs as the pointer nears.", S2.chair);
-/** A window in a wall whose two shutters swing open toward you as the pointer nears. */
-export const shutters = /* @__PURE__ */ scene("shutters", "A window in a wall whose two shutters swing open toward you as the pointer nears.", S2.shutters);
-/** A wardrobe whose two doors open as the pointer nears, showing what hangs inside. */
-export const wardrobe = /* @__PURE__ */ scene("wardrobe", "A wardrobe whose two doors open as the pointer nears, showing what hangs inside.", S2.wardrobe);
-/** A fridge whose door swings open as the pointer nears, with shelves and jars inside. */
-export const fridge = /* @__PURE__ */ scene("fridge", "A fridge whose door swings open as the pointer nears, with shelves and jars inside.", S2.fridge);
-/** A stove whose four rings light one after another as the pointer moves along the knobs. */
-export const stove = /* @__PURE__ */ scene("stove", "A stove whose four rings light one after another as the pointer moves along the knobs.", S2.stove);
+/** A wooden chair that rocks back on its rear legs as the pointer nears. */
+export const chair = /* @__PURE__ */ scene("chair", "A wooden chair that rocks back on its rear legs as the pointer nears.", S2.chair);
+/** A window in a brick wall whose two louvred shutters swing open toward you as the pointer nears. */
+export const shutters = /* @__PURE__ */ scene("shutters", "A window in a brick wall whose two louvred shutters swing open toward you as the pointer nears.", S2.shutters);
+/** A wardrobe whose two panelled doors open as the pointer nears, showing what hangs inside. */
+export const wardrobe = /* @__PURE__ */ scene("wardrobe", "A wardrobe whose two panelled doors open as the pointer nears, showing what hangs inside.", S2.wardrobe);
+/** A fridge freezer whose door swings open as the pointer nears, with shelves, bottles and jars inside. */
+export const fridge = /* @__PURE__ */ scene("fridge", "A fridge freezer whose door swings open as the pointer nears, with shelves, bottles and jars inside.", S2.fridge);
+/** A cooker whose four burners light one after another as the pointer moves along the knobs. */
+export const stove = /* @__PURE__ */ scene("stove", "A cooker whose four burners light one after another as the pointer moves along the knobs.", S2.stove);
 /** A washing machine whose round door swings open as the pointer nears. */
 export const washer = /* @__PURE__ */ scene("washer", "A washing machine whose round door swings open as the pointer nears.", S2.washer);
 /** A mailbox on a post: as the pointer nears, the flag goes up and the door drops open. */
 export const mailbox = /* @__PURE__ */ scene("mailbox", "A mailbox on a post: as the pointer nears, the flag goes up and the door drops open.", S2.mailbox);
 /** A garden gate in a picket fence that swings open toward you as the pointer nears. */
 export const gate = /* @__PURE__ */ scene("gate", "A garden gate in a picket fence that swings open toward you as the pointer nears.", S2.gate);
-/** A garage whose door rolls up as the pointer nears. */
-export const garage = /* @__PURE__ */ scene("garage", "A garage whose door rolls up as the pointer nears.", S2.garage);
-/** A plate of four light switches that flip on one after another as the pointer moves along it. */
-export const switches = /* @__PURE__ */ scene("switches", "A plate of four light switches that flip on one after another as the pointer moves along it.", S2.switches);
+/** A garage whose sectional door rolls up as the pointer nears. */
+export const garage = /* @__PURE__ */ scene("garage", "A garage whose sectional door rolls up as the pointer nears.", S2.garage);
+/** A panel of four toggle switches that flip up and light their lamps as the pointer moves along it. */
+export const switches = /* @__PURE__ */ scene("switches", "A panel of four toggle switches that flip up and light their lamps as the pointer moves along it.", S2.switches);
 /** A teapot that tips to pour toward the side the pointer is on. */
 export const teapot = /* @__PURE__ */ scene("teapot", "A teapot that tips to pour toward the side the pointer is on.", S2.teapot);
 /** A toaster whose two slices pop up as the pointer nears. */
 export const toaster = /* @__PURE__ */ scene("toaster", "A toaster whose two slices pop up as the pointer nears.", S2.toaster);
-/** A storage jar whose lid turns and lifts off as the pointer nears. */
-export const jar = /* @__PURE__ */ scene("jar", "A storage jar whose lid turns and lifts off as the pointer nears.", S2.jar);
-/** A tray of five cups: the ones near the pointer lift off it. */
-export const cups = /* @__PURE__ */ scene("cups", "A tray of five cups: the ones near the pointer lift off it.", S2.cups);
-/** Three pans on a hob: the lids near the pointer lift off. */
-export const pans = /* @__PURE__ */ scene("pans", "Three pans on a hob: the lids near the pointer lift off.", S2.pans);
-/** A spice rack of six jars: the one under the pointer tilts out toward you. */
-export const spices = /* @__PURE__ */ scene("spices", "A spice rack of six jars: the one under the pointer tilts out toward you.", S2.spices);
-/** A birthday cake whose candles light one after another as the pointer moves across it. */
-export const cake = /* @__PURE__ */ scene("cake", "A birthday cake whose candles light one after another as the pointer moves across it.", S2.cake);
+/** A storage jar whose screw lid turns and lifts off as the pointer nears. */
+export const jar = /* @__PURE__ */ scene("jar", "A storage jar whose screw lid turns and lifts off as the pointer nears.", S2.jar);
+/** A tray of five cups on saucers: the ones near the pointer lift off it. */
+export const cups = /* @__PURE__ */ scene("cups", "A tray of five cups on saucers: the ones near the pointer lift off it.", S2.cups);
+/** Three saucepans on a hob: the lids near the pointer lift off. */
+export const pans = /* @__PURE__ */ scene("pans", "Three saucepans on a hob: the lids near the pointer lift off.", S2.pans);
+/** A spice rack of six shaker jars: the one under the pointer tilts out toward you. */
+export const spices = /* @__PURE__ */ scene("spices", "A spice rack of six shaker jars: the one under the pointer tilts out toward you.", S2.spices);
+/** A birthday cake on a stand whose candles light one after another as the pointer moves across it. */
+export const cake = /* @__PURE__ */ scene("cake", "A birthday cake on a stand whose candles light one after another as the pointer moves across it.", S2.cake);
 /** An egg carton whose lid opens as the pointer nears, six eggs inside. */
 export const eggs = /* @__PURE__ */ scene("eggs", "An egg carton whose lid opens as the pointer nears, six eggs inside.", S2.eggs);
-/** A desk lamp on its arm that turns to shine where the pointer is. */
-export const desklamp = /* @__PURE__ */ scene("desklamp", "A desk lamp on its arm that turns to shine where the pointer is.", S2.desklamp);
-/** A shelf of ten books: the one under the pointer tips out toward you. */
-export const bookshelf = /* @__PURE__ */ scene("bookshelf", "A shelf of ten books: the one under the pointer tips out toward you.", S2.bookshelf);
-/** A windmill whose four sails turn to follow the pointer around the hub. */
-export const windmill = /* @__PURE__ */ scene("windmill", "A windmill whose four sails turn to follow the pointer around the hub.", S3.windmill);
+/** A balanced-arm desk lamp on its base that turns to shine where the pointer is. */
+export const desklamp = /* @__PURE__ */ scene("desklamp", "A balanced-arm desk lamp on its base that turns to shine where the pointer is.", S2.desklamp);
+/** A shelf of ten books between bookends: the one under the pointer tips out toward you. */
+export const bookshelf = /* @__PURE__ */ scene("bookshelf", "A shelf of ten books between bookends: the one under the pointer tips out toward you.", S2.bookshelf);
+/** A smock windmill whose four lattice sails turn to follow the pointer around the hub. */
+export const windmill = /* @__PURE__ */ scene("windmill", "A smock windmill whose four lattice sails turn to follow the pointer around the hub.", S3.windmill);
 /** A lighthouse whose beam swings round to wherever the pointer is. */
 export const lighthouse = /* @__PURE__ */ scene("lighthouse", "A lighthouse whose beam swings round to wherever the pointer is.", S3.lighthouse);
 /** A tower crane whose jib turns to point where the pointer is, the hook hanging below. */
 export const crane = /* @__PURE__ */ scene("crane", "A tower crane whose jib turns to point where the pointer is, the hook hanging below.", S3.crane);
-/** A drawbridge whose two leaves rise as the pointer nears. */
-export const drawbridge = /* @__PURE__ */ scene("drawbridge", "A drawbridge whose two leaves rise as the pointer nears.", S3.drawbridge);
-/** A tent whose door flap folds back as the pointer nears. */
-export const tent = /* @__PURE__ */ scene("tent", "A tent whose door flap folds back as the pointer nears.", S3.tent);
-/** A sailboat that heels over toward the side the pointer is on. */
-export const sailboat = /* @__PURE__ */ scene("sailboat", "A sailboat that heels over toward the side the pointer is on.", S3.sailboat);
+/** A drawbridge whose two railed leaves rise as the pointer nears. */
+export const drawbridge = /* @__PURE__ */ scene("drawbridge", "A drawbridge whose two railed leaves rise as the pointer nears.", S3.drawbridge);
+/** A ridge tent whose door flap folds back as the pointer nears, a sleeping bag inside. */
+export const tent = /* @__PURE__ */ scene("tent", "A ridge tent whose door flap folds back as the pointer nears, a sleeping bag inside.", S3.tent);
+/** A sailing dinghy that heels over toward the side the pointer is on. */
+export const sailboat = /* @__PURE__ */ scene("sailboat", "A sailing dinghy that heels over toward the side the pointer is on.", S3.sailboat);
 /** A seesaw that tips down toward the side the pointer is on. */
 export const seesaw = /* @__PURE__ */ scene("seesaw", "A seesaw that tips down toward the side the pointer is on.", S3.seesaw);
 /** A xylophone: the bar under the pointer dips and lights, as if struck. */
@@ -128,8 +121,8 @@ export const compass = /* @__PURE__ */ scene("compass", "A pocket compass whose 
 export const hourglass = /* @__PURE__ */ scene("hourglass", "An hourglass in its frame that turns over toward the side the pointer is on.", S3.hourglass);
 /** An abacus whose beads slide across, row by row, as far as the pointer. */
 export const abacus = /* @__PURE__ */ scene("abacus", "An abacus whose beads slide across, row by row, as far as the pointer.", S3.abacus);
-/** A forklift whose forks lift a crate as the pointer nears. */
-export const forklift = /* @__PURE__ */ scene("forklift", "A forklift whose forks lift a crate as the pointer nears.", S3.forklift);
+/** A forklift whose forks lift a crate on its pallet as the pointer nears. */
+export const forklift = /* @__PURE__ */ scene("forklift", "A forklift whose forks lift a crate on its pallet as the pointer nears.", S3.forklift);
 /** A conveyor belt carrying six parcels that light up along it as far as the pointer. */
 export const conveyor = /* @__PURE__ */ scene("conveyor", "A conveyor belt carrying six parcels that light up along it as far as the pointer.", S3.conveyor);
 /** Three solar panels on posts that turn together to face the pointer. */
@@ -146,8 +139,8 @@ export const microscope = /* @__PURE__ */ scene("microscope", "A microscope whos
 export const tubes = /* @__PURE__ */ scene("tubes", "A rack of six test tubes: the one under the pointer lifts out.", S4.tubes);
 /** A battery whose charge bars fill from the bottom up to the pointer. */
 export const battery = /* @__PURE__ */ scene("battery", "A battery whose charge bars fill from the bottom up to the pointer.", S4.battery);
-/** A speaker cabinet whose two cones push out as the pointer nears. */
-export const speaker = /* @__PURE__ */ scene("speaker", "A speaker cabinet whose two cones push out as the pointer nears.", S4.speaker);
+/** A speaker cabinet whose cones push out as the pointer nears. */
+export const speaker = /* @__PURE__ */ scene("speaker", "A speaker cabinet whose cones push out as the pointer nears.", S4.speaker);
 /** A metronome whose arm swings toward the side the pointer is on. */
 export const metronome = /* @__PURE__ */ scene("metronome", "A metronome whose arm swings toward the side the pointer is on.", S4.metronome);
 /** A camera on a tripod that turns to follow the pointer. */
