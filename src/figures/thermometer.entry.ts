@@ -1,0 +1,1 @@
+export { thermometer } from "../index";

@@ -1,0 +1,1 @@
+export { microscope } from "../index";

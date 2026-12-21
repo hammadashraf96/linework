@@ -1,30 +1,123 @@
 # Linework
 
-Original isometric line drawings for web pages that move when you point at them. Point at the door and it swings open; point down the form and it fills in. No framework, about 11 KB a drawing.
+A hundred original isometric line drawings for web pages that move when you point at them. Point at the door and it swings open; point at the clock and its hands turn to you. No framework, 11 to 15 KB a drawing.
 
 **Gallery and docs:** https://hammadashraf96.github.io/linework/
 
-| Code | Drawing | What it does |
+| Code | Name | What it shows and how it answers |
 |---|---|---|
-| LW-01 | `jobs` | A board of twelve cards; the cards near the pointer lift off it. |
-| LW-02 | `scale` | A balance, one card against a stack; it tips toward the pointer's side. |
-| LW-03 | `resume` | A resume on a desk pad; the lines under the pointer run full width and light. |
-| LW-04 | `envelope` | An envelope; the flap opens and a letter rises out. |
-| LW-05 | `door` | A door in its frame; it swings open, and light falls on the floor. |
-| LW-06 | `form` | A form of six fields; fields above the pointer fill and tick, and Submit lights. |
-| LW-07 | `steps` | Seven blocks standing as a stair; blocks up to the pointer rise and light. |
+| LW-01 | `jobs` | A board of twelve cards: the cards near the pointer lift off it, the nearest most. |
+| LW-02 | `scale` | A balance with a card on one pan and a stack on the other: it tips toward the side the pointer is on. |
+| LW-03 | `resume` | A resume on a desk pad: the lines under the pointer run out to full width and light up. |
+| LW-04 | `envelope` | An envelope: as the pointer nears, the flap swings open and a letter rises out. |
+| LW-05 | `door` | A door in its frame: it swings open as the pointer nears, and light falls on the floor. |
+| LW-06 | `form` | A form of six fields: every field above the pointer is filled in and ticked, and Submit lights when all are done. |
+| LW-07 | `steps` | Seven blocks standing as a stair: every block up to the pointer rises and lights. |
+| LW-08 | `clock` | A desk clock whose hands turn to point at the pointer. |
+| LW-09 | `greenhouse` | A greenhouse whose roof vents open one after another as the pointer moves along it. |
+| LW-10 | `lever` | A signal lever in its quadrant that swings toward the side the pointer is on. |
+| LW-11 | `ladder` | A ladder against a wall whose rungs light from the bottom up as the pointer climbs. |
+| LW-12 | `monitor` | A monitor on its stand that turns toward the side the pointer is on, one long page on its screen. |
+| LW-13 | `toolbox` | A toolbox whose two lids fold open as the pointer nears, and the tools inside rise. |
+| LW-14 | `barrier` | A boom barrier whose striped arm lifts as the pointer nears. |
+| LW-15 | `magnet` | A tray of paper clips: the ones near the pointer jump up, as if a magnet passed over them. |
+| LW-16 | `traffic` | A traffic light: the pointer's height picks which lamp is lit, and at rest it waits on red. |
+| LW-17 | `archive` | Five archive boxes on a shelf: the one under the pointer slides out toward you. |
+| LW-18 | `calendar` | A month on a stand: the days light up, one after another, as far as the pointer. |
+| LW-19 | `reader` | A card reader on a post: the key card slides in as the pointer nears, and the light comes on. |
+| LW-20 | `chair` | A chair that tips back on its rear legs as the pointer nears. |
+| LW-21 | `shutters` | A window in a wall whose two shutters swing open toward you as the pointer nears. |
+| LW-22 | `wardrobe` | A wardrobe whose two doors open as the pointer nears, showing what hangs inside. |
+| LW-23 | `fridge` | A fridge whose door swings open as the pointer nears, with shelves and jars inside. |
+| LW-24 | `stove` | A stove whose four rings light one after another as the pointer moves along the knobs. |
+| LW-25 | `washer` | A washing machine whose round door swings open as the pointer nears. |
+| LW-26 | `mailbox` | A mailbox on a post: as the pointer nears, the flag goes up and the door drops open. |
+| LW-27 | `gate` | A garden gate in a picket fence that swings open toward you as the pointer nears. |
+| LW-28 | `garage` | A garage whose door rolls up as the pointer nears. |
+| LW-29 | `switches` | A plate of four light switches that flip on one after another as the pointer moves along it. |
+| LW-30 | `teapot` | A teapot that tips to pour toward the side the pointer is on. |
+| LW-31 | `toaster` | A toaster whose two slices pop up as the pointer nears. |
+| LW-32 | `jar` | A storage jar whose lid turns and lifts off as the pointer nears. |
+| LW-33 | `cups` | A tray of five cups: the ones near the pointer lift off it. |
+| LW-34 | `pans` | Three pans on a hob: the lids near the pointer lift off. |
+| LW-35 | `spices` | A spice rack of six jars: the one under the pointer tilts out toward you. |
+| LW-36 | `cake` | A birthday cake whose candles light one after another as the pointer moves across it. |
+| LW-37 | `eggs` | An egg carton whose lid opens as the pointer nears, six eggs inside. |
+| LW-38 | `desklamp` | A desk lamp on its arm that turns to shine where the pointer is. |
+| LW-39 | `bookshelf` | A shelf of ten books: the one under the pointer tips out toward you. |
+| LW-40 | `windmill` | A windmill whose four sails turn to follow the pointer around the hub. |
+| LW-41 | `lighthouse` | A lighthouse whose beam swings round to wherever the pointer is. |
+| LW-42 | `crane` | A tower crane whose jib turns to point where the pointer is, the hook hanging below. |
+| LW-43 | `drawbridge` | A drawbridge whose two leaves rise as the pointer nears. |
+| LW-44 | `tent` | A tent whose door flap folds back as the pointer nears. |
+| LW-45 | `sailboat` | A sailboat that heels over toward the side the pointer is on. |
+| LW-46 | `seesaw` | A seesaw that tips down toward the side the pointer is on. |
+| LW-47 | `xylophone` | A xylophone: the bar under the pointer dips and lights, as if struck. |
+| LW-48 | `dominoes` | A row of dominoes that topple, one into the next, as far as the pointer. |
+| LW-49 | `telescope` | A telescope on a tripod that turns to look toward the pointer. |
+| LW-50 | `fan` | A desk fan that turns its head to blow toward the pointer. |
+| LW-51 | `vane` | A weathervane on a roof ridge whose arrow swings round to the pointer. |
+| LW-52 | `compass` | A pocket compass whose needle swings to point at the pointer. |
+| LW-53 | `hourglass` | An hourglass in its frame that turns over toward the side the pointer is on. |
+| LW-54 | `abacus` | An abacus whose beads slide across, row by row, as far as the pointer. |
+| LW-55 | `forklift` | A forklift whose forks lift a crate as the pointer nears. |
+| LW-56 | `conveyor` | A conveyor belt carrying six parcels that light up along it as far as the pointer. |
+| LW-57 | `solar` | Three solar panels on posts that turn together to face the pointer. |
+| LW-58 | `chimes` | Wind chimes: the tube under the pointer swings out and rings. |
+| LW-59 | `printer` | A printer that slides a printed page out as the pointer nears. |
+| LW-60 | `stapler` | A stapler whose arm presses shut as the pointer nears. |
+| LW-61 | `microscope` | A microscope whose tube lowers to the slide as the pointer nears. |
+| LW-62 | `tubes` | A rack of six test tubes: the one under the pointer lifts out. |
+| LW-63 | `battery` | A battery whose charge bars fill from the bottom up to the pointer. |
+| LW-64 | `speaker` | A speaker cabinet whose two cones push out as the pointer nears. |
+| LW-65 | `metronome` | A metronome whose arm swings toward the side the pointer is on. |
+| LW-66 | `camera` | A camera on a tripod that turns to follow the pointer. |
+| LW-67 | `streetlights` | A row of four street lights that switch on along the road as far as the pointer. |
+| LW-68 | `rocket` | A rocket that lifts off its pad as the pointer nears. |
+| LW-69 | `gondola` | A cable car that rides along its cable toward the side the pointer is on. |
+| LW-70 | `coins` | Five stacks of coins whose top coins hop up, one stack after another, as far as the pointer. |
+| LW-71 | `bulbs` | A string of party bulbs that light up along the wire as far as the pointer. |
+| LW-72 | `pencils` | A pencil cup: the pencil under the pointer rises out of it. |
+| LW-73 | `dice` | A pair of dice that hop and turn over as the pointer nears. |
+| LW-74 | `podium` | A winners' podium: the trophy on the step under the pointer rises. |
+| LW-75 | `thermometer` | A thermometer whose red column rises to the height of the pointer. |
+| LW-76 | `sprinkler` | A lawn sprinkler that turns its spray toward the pointer. |
+| LW-77 | `swing` | A garden swing whose seat swings toward the side the pointer is on. |
+| LW-78 | `car` | A little car that drives along the road toward the side the pointer is on. |
+| LW-79 | `wheelbarrow` | A wheelbarrow that tips its load forward over the wheel as the pointer nears. |
+| LW-80 | `dumbbells` | A rack of five dumbbells: the one under the pointer lifts off it. |
+| LW-81 | `vise` | A bench vise whose jaw winds shut on a block as the pointer nears. |
+| LW-82 | `birdhouse` | A birdhouse on a post: a bird steps out on to the perch as the pointer nears. |
+| LW-83 | `hive` | An open beehive: the frame under the pointer lifts out. |
+| LW-84 | `well` | A stone well whose bucket winds up out of it as the pointer nears. |
+| LW-85 | `flag` | A flag that runs up its pole as the pointer nears. |
+| LW-86 | `chest` | A treasure chest whose lid opens on a heap of coins as the pointer nears. |
+| LW-87 | `laundry` | Washing on a line: the piece under the pointer blows out in the wind. |
+| LW-88 | `stools` | Six bar stools: the ones near the pointer spin up on their screws. |
+| LW-89 | `cones` | A cluster of traffic cones: the ones near the pointer hop up and light. |
+| LW-90 | `pins` | Six skittles that topple, row by row, as far as the pointer. |
+| LW-91 | `tower` | A tower of wooden blocks: the middle block at the pointer's height slides half out. |
+| LW-92 | `radio` | An old radio whose tuning needle slides toward the side the pointer is on. |
+| LW-93 | `ballot` | A ballot box: a folded vote drops into the slot as the pointer nears. |
+| LW-94 | `projector` | A projector that throws a picture on to the screen as the pointer nears. |
+| LW-95 | `mixer` | A stand mixer whose head tilts back from the bowl as the pointer nears. |
+| LW-96 | `faucet` | A kitchen tap: the handle turns and the water runs as the pointer nears. |
+| LW-97 | `hammock` | A hammock between two posts that sways toward the side the pointer is on. |
+| LW-98 | `periscope` | A periscope rising from the water whose head turns to look at the pointer. |
+| LW-99 | `book` | An open book whose pages turn over, one after another, as far as the pointer. |
+| LW-100 | `bin` | A pedal bin whose lid flips open as the pointer nears, the pedal pressed down. |
 
 ## Use
 
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.1.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.2.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing is `dist/<name>.js`; `dist/linework.js` has all seven. Options: `label` (the accessible name), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`.
+Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred (about 76 KB). Options: `label` (the accessible name), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`.
 
 Colours come from your page through five custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo` and `--hairline-hi` (what the pointer lights), plus `--hairline-stroke` for the line width.
 
@@ -46,7 +139,7 @@ npm install
 npm run build
 ```
 
-`build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The source is `src/figures/` (one file per drawing) and `src/kit.ts`.
+`build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The source is `src/figures/` (the first seven, one file each), `src/scenes/` (the other ninety-three, written as parts and one behaviour each, drawn by `src/scene.ts`) and `src/kit.ts`. `catalog.json` lists every drawing.
 
 ## Credits and license
 

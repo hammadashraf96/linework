@@ -1,0 +1,1 @@
+export { bookshelf } from "../index";

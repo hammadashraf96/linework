@@ -1,0 +1,1 @@
+export { compass } from "../index";

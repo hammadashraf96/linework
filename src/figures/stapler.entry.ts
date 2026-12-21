@@ -1,0 +1,1 @@
+export { stapler } from "../index";
