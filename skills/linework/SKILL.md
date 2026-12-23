@@ -135,7 +135,7 @@ Pick the one whose subject matches the section it sits in: a door for sign-in, a
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.3.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.3.1/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```

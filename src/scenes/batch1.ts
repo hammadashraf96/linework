@@ -1,4 +1,4 @@
-import { box, cyl, face, line, lift, slide, hinge, on, type Spec, type V3, type Part, type Pose } from "../scene";
+import { box, cyl, face, line, lift, slide, hinge, on, shell, type Spec, type V3, type Part, type Pose } from "../scene";
 import { loop, trace, panel, disc, arcOn, strokes, screw, corners, handle, knob, arc } from "./_kit";
 
 /* Clock: a twin-bell alarm clock on two feet. Its minute hand points at the pointer, the hour hand follows. */
@@ -75,10 +75,10 @@ export const lever = (): Spec => ({
     line(arc([30, 15.12, 13], 21, 52, 128, "xz", 16), { cls: "nf lo" }),
     box([22, 15, 5], [38, 26, 12], { r: 1.5 }),
     cyl([30, 26, 13], 3.2, 2, { axis: "y", n: 18 }),
-    box([28.6, 18.2, 11], [31.4, 21.8, 62], { r: 0.8, pose: swing, hi: (v) => Math.abs(v) > 0.6 }),
-    box([27.6, 17.6, 46], [32.4, 18.2, 54], { r: 0.4, pose: swing }),
-    box([28.2, 21.8, 40], [31.8, 23, 56], { r: 0.5, pose: swing }),
-    cyl([30, 20, 60], 2.6, 10, { n: 16, pose: swing }),
+    box([28.6, 18.2, 11], [31.4, 21.8, 55], { r: 0.8, pose: swing, hi: (v) => Math.abs(v) > 0.6 }),
+    cyl([30, 20, 55], 1.9, 11, { n: 16, pose: swing }), cyl([30, 20, 66], 2.2, 1, { n: 16, pose: swing }),
+    box([29.3, 21.8, 20], [30.7, 22.5, 47], { r: 0.3, pose: swing }),
+    box([28.9, 21.8, 47], [31.1, 23.4, 53], { r: 0.5, pose: swing }),
     cyl([30, 26.2, 13], 1.2, 0.6, { axis: "y", n: 10 }),
   ],
 });
@@ -93,8 +93,8 @@ export const ladder = (): Spec => ({
     box([-14, -8, 3], [-8, 58, 100], { r: 0.8 }),
     box([-8, -8, 3], [-7, 58, 8], { r: 0.3 }),
     ...[8, 40].flatMap((y): Part[] => [
-      box([16, y - 1, 3], [24, y + 3, 6], { r: 1, pose: lean }),
-      box([18, y, 4], [22, y + 2, 94], { r: 0.6, pose: lean }),
+      box([16.4, y - 0.8, 3], [23.2, y + 2.8, 4.6], { r: 0.8 }),
+      box([18, y, 3], [22, y + 2, 94], { r: 0.6, pose: lean }),
       cyl([20, y + 1, 94], 1.1, 2, { n: 10, pose: lean }),
     ]),
     ...Array.from({ length: 8 }, (_, i): Part[] => { const z = 12 + i * 10.5, o = { u: i, pose: lean };
@@ -130,28 +130,35 @@ export const monitor = (): Spec => {
   };
 };
 
-/* Toolbox: a cantilever toolbox. As the pointer nears, the two lids fold out and the tools rise from inside. */
+/* Toolbox: a steel toolbox with a carry handle on its lid, two catches, end handles and a label plate; as the pointer nears, the lid swings up and back and the tray of tools rises out. */
 export const toolbox = (): Spec => {
-  const back = hinge("x", [0, 0, 27], -115), front = hinge("x", [0, 34, 27], 115);
+  const L = { pose: hinge("x", [0, 0, 22], 108) }, T = { pose: lift(12), bias: -40 };
   return {
-    id: "toolbox", label: "A toolbox whose two lids fold out as the pointer nears, and the tools inside rise.",
-    act: { k: "near", c: [35, 17, 20] },
+    id: "toolbox", label: "A toolbox whose lid swings open as the pointer nears, and the tray of tools inside rises.",
+    act: { k: "near", c: [36, 16, 20] },
     parts: [
-      box([0, 0, 0], [70, 34, 24], { r: 2 }),
-      trace("y", 34, [[2, 4.5], [68, 4.5]], { cls: "nf lo" }), trace("y", 34, [[2, 20.5], [68, 20.5]], { cls: "nf lo" }),
-      ...[14, 56].flatMap((x): Part[] => [panel("y", 34, x - 3, 16.5, x + 3, 23, { r: 0.8 }), knob("y", 34, x, 19.5, 1, 0.8, { n: 10 }), ...screw("y", 34, x, 14.5, 0.5)]),
-      box([-1.5, 13, 14], [0, 21, 17], { r: 0.5 }), box([70, 13, 14], [71.5, 21, 17], { r: 0.5 }),
-      // hammer, screwdriver, spanner, tape measure and pliers
-      box([6, 6, 10], [9, 9, 30], { r: 1, pose: lift(10) }), box([3, 5, 28], [13, 10, 32], { r: 0.8, pose: lift(10) }),
-      cyl([20, 10, 13], 1.8, 9, { n: 14, pose: lift(9) }), cyl([20, 10, 22], 0.5, 9, { n: 8, pose: lift(9) }),
-      box([30, 8, 16], [48, 10, 18], { r: 0.6, pose: lift(9) }), cyl([48, 9, 16], 2.6, 2, { n: 18, pose: lift(9) }), cyl([30, 9, 16], 2.2, 2, { n: 16, pose: lift(9) }),
-      cyl([58, 24, 12], 5, 5, { axis: "y", n: 26, pose: lift(11) }), box([56, 29, 11], [60, 29.6, 13], { r: 0.2, pose: lift(11) }),
-      box([16, 20, 14], [42, 23, 18], { r: 0.8, pose: lift(8) }), line([[42, 21.5, 18], [50, 19, 21]], { pose: lift(8) }), line([[42, 21.5, 15], [50, 23, 19]], { pose: lift(8) }),
-      // the lids, and the handle on the front one
-      box([0, 0, 24], [70, 17, 27], { r: 1, pose: back, hi: on }),
-      box([0, 17, 24], [70, 34, 27], { r: 1, pose: front, hi: on }),
-      ...strokes("z", 27, 4, 23, 66, 31, 3, "a", { pose: front }),
-      ...handle("z", 27, 24, 46, 26, { out: 4, t: 1.4, pose: front }),
+      box([0, 0, 0], [72, 32, 22], { r: 2 }),
+      trace("y", 32, [[1.5, 19], [70.5, 19]], { cls: "nf lo" }), trace("x", 72, [[1.5, 19], [30.5, 19]], { cls: "nf lo" }),
+      trace("y", 32, [[1.5, 2.4], [70.5, 2.4]], { cls: "nf lo" }), trace("x", 72, [[1.5, 2.4], [30.5, 2.4]], { cls: "nf lo" }),
+      panel("y", 32, 27, 6, 45, 13, { r: 0.6 }), ...screw("y", 32, 28.6, 9.5, 0.45), ...screw("y", 32, 43.4, 9.5, 0.45),
+      trace("y", 32, [[30.5, 10.6], [41, 10.6]], { cls: "nf lo" }), trace("y", 32, [[30.5, 8.4], [37, 8.4]], { cls: "nf lo" }),
+      ...[12, 60].flatMap((x): Part[] => [box([x - 3, 32, 13.5], [x + 3, 32.8, 19], { r: 0.4 }), disc("y", 32.8, x, 15.6, 0.9, { cls: "nf lo", n: 10 })]),
+      ...handle("x", 72, 11, 21, 15, { out: 2.4, t: 1.3 }),
+      // the tray and the tools in it, inside the box until it rises
+      ...shell([2, 2, 9], [70, 30, 19], 1, ["z+"], { r: 0.6, ...T }),
+      box([35.5, 3, 10], [36.5, 29, 17], { r: 0.3, ...T }),
+      box([5, 8, 10], [27, 10.6, 12.4], { r: 0.8, ...T }), box([25, 4.5, 10], [29.5, 14, 14.6], { r: 0.8, ...T }),
+      cyl([5, 21, 12], 4, 4, { n: 24, ...T }), box([8.6, 23.6, 11], [10.6, 24.6, 13.2], { r: 0.3, ...T }),
+      cyl([15, 21.5, 12.4], 1.4, 9, { axis: "x", n: 12, ...T }), cyl([24, 21.5, 12.4], 0.5, 9, { axis: "x", n: 8, ...T }),
+      box([41, 6, 10], [61, 8.6, 11.4], { r: 0.6, ...T }), cyl([41, 7.3, 10], 2.4, 1.4, { n: 16, ...T }), cyl([61, 7.3, 10], 2.8, 1.4, { n: 16, ...T }),
+      box([40, 17, 10], [56, 19, 11.4], { r: 0.6, ...T }), box([40, 22, 10], [56, 24, 11.4], { r: 0.6, ...T }), cyl([57, 20.5, 10], 1.6, 1.6, { n: 12, ...T }),
+      box([58, 16, 10], [66, 25, 11.2], { r: 0.4, ...T }),
+      // the lid: pressed ribs, the catches' hasps and the carry handle; its underside shows once it opens
+      box([0, 0, 22], [72, 32, 27], { r: 2, ...L, hi: on }),
+      trace("z", 27, [[4, 5], [68, 5]], { cls: "nf lo", ...L, side: "z" }), trace("z", 27, [[4, 27], [68, 27]], { cls: "nf lo", ...L, side: "z" }),
+      ...[12, 60].map((x): Part => box([x - 2, 32, 18.4], [x + 2, 33.2, 25], { r: 0.4, ...L })),
+      ...handle("z", 27, 26, 46, 16, { out: 4, t: 1.6, ...L, side: "z" }),
+      panel("z", 21.76, 4, 4, 68, 28, { r: 1, cls: "nf lo", side: "-z", ...L }),
     ],
   };
 };
@@ -172,8 +179,9 @@ export const barrier = (): Spec => ({
     cyl([8, 13, 27], 3.4, 2.4, { axis: "y", n: 20 }),
     box([8, 13.4, 24.6], [80, 16.6, 29.4], { r: 0.8, pose: boom, hi: on }),
     ...Array.from({ length: 6 }, (_, i): Part[] => [14 + i * 11, 19.5 + i * 11].map((x) => line([[x, 16.72, 24.6], [x, 16.72, 29.52], [x, 13.4, 29.52]], { cls: "nf lo", pose: boom }))).flat(),
-    box([74, 12, 0], [79, 18, 20], { r: 0.8 }),
-    box([73, 12, 20], [74.5, 18, 25], { r: 0.3 }), box([78.5, 12, 20], [80, 18, 25], { r: 0.3 }),
+    box([73.5, 12.5, 0], [78.5, 17.5, 22.6], { r: 0.8 }),
+    box([73, 12, 22.6], [79, 18, 24.6], { r: 0.4 }),
+    box([73, 11.4, 24.6], [79, 13.2, 30], { r: 0.3 }), box([73, 16.8, 24.6], [79, 18.6, 30], { r: 0.3 }),
     box([72, 10, 0], [81, 20, 1.5], { r: 1 }),
   ],
 });
@@ -265,24 +273,27 @@ export const calendar = (): Spec => ({
   ],
 });
 
-/* Card reader: a reader with a screen and keypad on a post; the key card slides in as the pointer nears, and the light comes on. */
-export const reader = (): Spec => ({
-  id: "reader", label: "A card reader on a post: the key card slides in as the pointer nears, and the light comes on.",
-  act: { k: "near", c: [24, 12, 40] },
-  parts: [
-    box([-1, -1, 0], [25, 25, 2], { r: 2 }), ...corners("z", 2, -1, -1, 25, 25, 2.5, 0.7),
-    box([9, 9, 2], [15, 15, 26], { r: 1 }),
-    box([7, 7, 24], [17, 17, 28], { r: 1 }),
-    box([3, 5, 28], [21, 18, 62], { r: 2.5 }),
-    panel("y", 18, 5.5, 49, 18.5, 59, { r: 0.8 }),
-    trace("y", 18, [[7.5, 56], [14, 56]], { cls: "nf lo" }), trace("y", 18, [[7.5, 53], [11, 53]], { cls: "nf lo" }),
-    ...Array.from({ length: 12 }, (_, i): Part => { const c = i % 3, r = Math.floor(i / 3), a = 6 + c * 4.3, b = 43 - r * 3.8;
-      return panel("y", 18, a, b, a + 3.2, b + 2.6, { r: 0.6, cls: "nf lo" }); }),
-    cyl([16.5, 18, 31.5], 1.1, 0.6, { axis: "y", n: 12, hi: (v) => v > 0.85 }),
-    ...[1.2, 2.2, 3.2].map((r): Part => arcOn("y", 18, 9, 31.5, r, -45, 45, { n: 6, cls: "nf lo" })),
-    panel("x", 21, 6, 36, 16, 37.6, { r: 0.6 }),
-    box([21, 6.5, 36.2], [47, 15.5, 37.4], { r: 0.8, pose: slide(-14, 0), hi: (v) => v > 0.85 }),
-    panel("z", 37.4, 38, 9, 41, 12, { r: 0.4, cls: "nf lo", pose: slide(-14, 0) }),
-    trace("z", 37.4, [[30, 7.5], [46, 7.5]], { cls: "nf lo", pose: slide(-14, 0) }),
-  ],
-});
+/* Card reader: a reader with a screen and keypad on a post; as the pointer nears, a key card is held up to its contactless mark, and the light comes on. */
+export const reader = (): Spec => {
+  const C = { pose: slide(0, -7.2, 0) };
+  return {
+    id: "reader", label: "A card reader on a post: a key card is tapped on as the pointer nears, and the light comes on.",
+    act: { k: "near", c: [12, 18, 40] },
+    parts: [
+      box([-1, -1, 0], [25, 25, 2], { r: 2 }), ...corners("z", 2, -1, -1, 25, 25, 2.5, 0.7),
+      box([9, 9, 2], [15, 15, 26], { r: 1 }),
+      box([7, 7, 24], [17, 17, 28], { r: 1 }),
+      box([3, 5, 28], [21, 18, 62], { r: 2.5 }),
+      panel("y", 18, 5.5, 49, 18.5, 59, { r: 0.8 }),
+      trace("y", 18, [[7.5, 56], [14, 56]], { cls: "nf lo" }), trace("y", 18, [[7.5, 53], [11, 53]], { cls: "nf lo" }),
+      ...Array.from({ length: 12 }, (_, i): Part => { const c = i % 3, r = Math.floor(i / 3), a = 6 + c * 4.3, b = 44 - r * 3.4;
+        return panel("y", 18, a, b, a + 3.2, b + 2.4, { r: 0.6, cls: "nf lo" }); }),
+      cyl([17.5, 18, 30.5], 1.1, 0.6, { axis: "y", n: 12, hi: (v) => v > 0.85 }),
+      ...[1.4, 2.6, 3.8].map((r): Part => arcOn("y", 18, 9.5, 32, r, -45, 45, { n: 6, cls: "nf lo" })),
+      // the key card: a chip, a logo and a printed number on its face
+      box([4, 26, 28], [17, 26.8, 37], { r: 0.8, ...C, hi: (v) => v > 0.85 }),
+      panel("y", 26.8, 5.6, 31.5, 8.6, 34, { r: 0.4, ...C }), trace("y", 26.8, [[6.2, 32.75], [8, 32.75]], { cls: "nf lo", ...C }),
+      disc("y", 26.8, 14.2, 34.2, 1.2, { cls: "nf lo", n: 10, ...C }), trace("y", 26.8, [[5.6, 29.6], [13, 29.6]], { cls: "nf lo", ...C }),
+    ],
+  };
+};

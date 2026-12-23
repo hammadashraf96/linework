@@ -91,77 +91,90 @@ export const resume = (): Spec => ({
   ],
 });
 
-/* Envelope: an envelope standing on a desk, with a stamp, a postmark and an address; as the pointer nears, the flap swings open and a letter rises out. */
+/* Envelope: an envelope standing on a desk, with a stamp, a postmark and an address; as the pointer nears, the flap on its back folds up and a letter rises out from inside. */
 export const envelope = (): Spec => {
-  const flap = hinge("x", [0, 2, 40], 160);
+  const flap = hinge("x", [0, 0, 40], -165);
   return {
     id: "envelope", label: "An envelope: as the pointer nears, the flap swings open and a letter rises out.",
     act: { k: "near", c: [30, 2, 30] },
     parts: [
       face([[-14, -10, 0], [74, -10, 0], [74, 18, 0], [-14, 18, 0]], { cls: "nf lo" }),
+      // the back sheet, and its flap folded down behind it
+      box([0, 0, 0], [60, 0.8, 40], { r: 0.3 }),
+      ...all([face([[0, -0.1, 40], [60, -0.1, 40], [32, -0.1, 15], [28, -0.1, 15]]), line([[28.5, -0.15, 16.2], [31.5, -0.15, 16.2]], { cls: "nf lo" })], { pose: flap, hi: on }),
+      // the letter between the sheets
       ...all([
         face([[4, 1, 4], [56, 1, 4], [56, 1, 38], [4, 1, 38]]),
         ...[32, 28, 24, 20, 16].map((z, k): Part => line([[9, 1.05, z], [k === 4 ? 34 : 51, 1.05, z]], { cls: "nf lo" })),
         line([[9, 1.05, 35], [20, 1.05, 35]], { cls: "nf" }), line([[38, 1.05, 10], [51, 1.05, 10], [49, 1.05, 8], [53, 1.05, 7]], { cls: "nf lo" }),
-      ], { pose: lift(26), hi: on }),
-      box([0, 0, 0], [60, 2, 40], { r: 0.4 }),
-      line([[0.4, 2.05, 0.4], [26, 2.05, 18]], { cls: "nf lo" }), line([[59.6, 2.05, 0.4], [34, 2.05, 18]], { cls: "nf lo" }),
+      ], { pose: lift(17), hi: on }),
+      // the front sheet: stamp, postmark, address and return address
+      box([0, 1.2, 0], [60, 2, 40], { r: 0.3 }),
       panel("y", 2, 46, 28, 55, 37, { cls: "nf" }), panel("y", 2.05, 47, 29, 54, 36, { cls: "nf lo" }), disc("y", 2.05, 50.5, 32.5, 1.6, { cls: "nf lo", n: 10 }),
       disc("y", 2.05, 42, 31, 4, { cls: "nf lo", n: 18 }), ...[29.6, 31, 32.4].map((z): Part => trace("y", 2.05, [[44.6, z], [52, z + 0.6]], { cls: "nf lo" })),
       ...[14, 11, 8].map((z, k): Part => trace("y", 2.05, [[22, z], [k === 2 ? 34 : 40, z]], { cls: k ? "nf lo" : "nf" })),
       trace("y", 2.05, [[4, 36], [14, 36]], { cls: "nf lo" }), trace("y", 2.05, [[4, 34], [11, 34]], { cls: "nf lo" }),
-      ...all([face([[0, 2.1, 40], [60, 2.1, 40], [33, 2.1, 21], [27, 2.1, 21]]), line([[28, 2.15, 22], [32, 2.15, 22]], { cls: "nf lo" })], { pose: flap, bias: 2, hi: on }),
     ],
   };
 };
 
-/* Door: a panelled door with a knob, hinges and a threshold in a wall with an architrave; it swings open as the pointer nears and light falls on the floor. */
+/* Door: a panelled door with a knob, hinges and a threshold in a wall with an architrave; it swings out toward you on its left-hand hinges as the pointer nears, and light from the room beyond falls on the floor. */
 export const door = (): Spec => {
-  const D = { pose: hinge("z", [10, 0, 0], -88) };
+  const D = { pose: hinge("z", [10, 0, 0], 88) };
+  const back = { side: "-y" as const }; // the door's back face, seen once it swings out
   return {
     id: "door", label: "A door in its frame: it swings open as the pointer nears, and light falls on the floor.",
     act: { k: "near", c: [25, 10, 30] },
     parts: [
+      // the room beyond: its floor and back wall, with a picture on the wall
       face([[10, -12, 0], [40, -12, 0], [40, 0, 0], [10, 0, 0]], { cls: "nf lo" }),
-      face([[10, -12, 0], [40, -12, 0], [40, -12, 60], [10, -12, 60]], { cls: "nf lo" }), panel("y", -12, 18, 30, 32, 50, { cls: "nf lo" }), trace("y", -12, [[25, 30], [25, 50]], { cls: "nf lo" }),
+      face([[10, -12, 0], [40, -12, 0], [40, -12, 60], [10, -12, 60]], { cls: "nf lo" }), panel("y", -12, 18, 30, 32, 46, { cls: "nf lo" }), panel("y", -12, 20, 32, 30, 44, { cls: "nf lo" }),
+      // the wall, its top edge and end, and the skirting
       face([[-24, 0, 0], [10, 0, 0], [10, 0, 72], [-24, 0, 72]]), face([[40, 0, 0], [64, 0, 0], [64, 0, 72], [40, 0, 72]]), face([[10, 0, 60], [40, 0, 60], [40, 0, 72], [10, 0, 72]]),
       face([[-24, 0, 72], [64, 0, 72], [64, -4, 72], [-24, -4, 72]]), face([[64, 0, 0], [64, -4, 0], [64, -4, 72], [64, 0, 72]]),
-      box([-24, 0, 0], [64, 1, 4], { r: 0.3 }),
-      box([6, 0, 4], [10, 2, 64], { r: 0.4 }), box([40, 0, 4], [44, 2, 64], { r: 0.4 }), box([6, 0, 60], [44, 2, 64], { r: 0.4 }),
-      box([9, -1, 0], [41, 1.5, 1], { r: 0.3 }),
-      face([[10, 1.5, 0.02], [40, 1.5, 0.02], [52, 34, 0.02], [4, 34, 0.02]], { cls: "nf lo", hi: (v) => v > 0.4 }),
-      ...[0.3, 0.6].map((t): Part => line([[10 - 6 * t, 1.5 + 32.5 * t, 0.03], [40 + 12 * t, 1.5 + 32.5 * t, 0.03]], { cls: "nf lo", hi: (v) => v > 0.4 })),
-      ...[8, 50].flatMap((z): Part[] => [box([9.4, 0.4, z], [10.6, 1.6, z + 5], { r: 0.3 })]),
+      box([-24, 0, 0], [6, 1, 4], { r: 0.3 }), box([44, 0, 0], [64, 1, 4], { r: 0.3 }),
+      // the architrave and the threshold
+      box([6, 0, 0], [10, 2, 64], { r: 0.4 }), box([40, 0, 0], [44, 2, 64], { r: 0.4 }), box([6, 0, 60], [44, 2.2, 64], { r: 0.4 }),
+      box([10, -1, 0], [40, 1.5, 1], { r: 0.3 }),
+      // light from the room beyond, falling through the doorway on the floor
+      face([[11, 1.5, 0.02], [40, 1.5, 0.02], [50, 34, 0.02], [12, 34, 0.02]], { cls: "nf lo", hi: (v) => v > 0.4 }),
+      ...[0.35, 0.7].map((t): Part => line([[11 + t, 1.5 + 32.5 * t, 0.03], [40 + 10 * t, 1.5 + 32.5 * t, 0.03]], { cls: "nf lo", hi: (v) => v > 0.4 })),
+      ...[8, 50].map((z): Part => box([9.4, 0.4, z], [10.6, 1.6, z + 5], { r: 0.3 })),
+      // the door: two raised panels, a knob on a back plate and a keyhole
       ...all([
-        box([10, -1, 0], [40, 1, 60], { r: 0.5 }),
+        box([10, -1, 0.4], [40, 1, 60], { r: 0.5 }),
         panel("y", 1, 14, 34, 36, 56, { r: 0.4 }), panel("y", 1, 15.4, 35.4, 34.6, 54.6, { cls: "nf lo" }),
         panel("y", 1, 14, 4, 36, 30, { r: 0.4 }), panel("y", 1, 15.4, 5.4, 34.6, 28.6, { cls: "nf lo" }),
         box([34.6, 1, 27], [37.4, 1.6, 33], { r: 0.4 }), cyl([36, 1.6, 30], 1.8, 2.2, { axis: "y", n: 14 }),
         disc("y", 1.6, 36, 26, 0.5, { n: 6 }),
+        panel("y", -1.24, 14, 34, 36, 56, { r: 0.4, ...back }), panel("y", -1.24, 15.4, 35.4, 34.6, 54.6, { cls: "nf lo", ...back }),
+        panel("y", -1.24, 14, 4, 36, 30, { r: 0.4, ...back }), panel("y", -1.24, 15.4, 5.4, 34.6, 28.6, { cls: "nf lo", ...back }),
+        box([34.6, -1.6, 27], [37.4, -1, 33], { r: 0.4 }), cyl([36, -3.8, 30], 1.8, 2.2, { axis: "y", n: 14 }),
       ], { ...D, hi: on }),
     ],
   };
 };
 
-/* Form: a form on a clipboard: six labelled fields, each with placeholder text and a tick; every field above the pointer is filled in and ticked, and Submit lights when all are done. */
+/* Form: a form on a clipboard standing in a slotted base: six labelled fields, each with placeholder text and a tick; every field above the pointer is filled in and ticked, and Submit lights when all are done. */
 export const form = (): Spec => ({
   id: "form", label: "A form of six fields: every field above the pointer is filled in and ticked, and Submit lights when all are done.",
-  act: { k: "sweep", from: [30, 2, 72], to: [30, 2, 14], n: 6 },
+  act: { k: "sweep", from: [30, 2, 76], to: [30, 2, 22], n: 6 },
   parts: [
-    face([[0, 4, 0], [60, 4, 0], [60, 12, 0], [0, 12, 0]], { cls: "nf lo" }),
-    box([4, 0, 0], [56, 3, 6], { r: 1 }),
-    box([0, 2, 4], [60, 4, 94], { r: 2 }),
-    face([[4, 4.05, 6], [56, 4.05, 6], [56, 4.05, 86], [4, 4.05, 86]]),
+    face([[-6, -4, 0], [66, -4, 0], [66, 12, 0], [-6, 12, 0]], { cls: "nf lo" }),
+    box([-2, -1.5, 0], [62, 2, 5], { r: 1 }),
+    box([0, 2, 0.5], [60, 4, 94], { r: 2 }),
+    box([-2, 4, 0], [62, 7.5, 5], { r: 1 }), ...screw("y", 7.5, 6, 2.5, 0.7), ...screw("y", 7.5, 54, 2.5, 0.7),
+    face([[4, 4.05, 8], [56, 4.05, 8], [56, 4.05, 86], [4, 4.05, 86]]),
     box([20, 4, 84], [40, 7, 92], { r: 1.6 }), cyl([30, 7, 88], 2, 1, { axis: "y", n: 14 }), box([24, 6, 81], [36, 7, 84], { r: 0.6 }),
-    trace("y", 4.1, [[8, 78], [28, 78]]), trace("y", 4.1, [[8, 76.4], [24, 76.4]], { cls: "nf lo" }),
-    ...Array.from({ length: 6 }, (_, i): Part[] => { const z = 66 - i * 9.6, o = { u: i };
+    trace("y", 4.1, [[8, 79], [28, 79]]), trace("y", 4.1, [[8, 77.4], [24, 77.4]], { cls: "nf lo" }),
+    ...Array.from({ length: 6 }, (_, i): Part[] => { const z = 69 - i * 9, o = { u: i };
       return [
-        trace("y", 4.1, [[8, z + 4.6], [8 + 6 + ((i * 3) % 5), z + 4.6]], { cls: "nf lo" }),
-        panel("y", 4.1, 8, z - 2.4, 44, z + 2.6, { r: 0.6, ...o, hi: on }),
-        trace("y", 4.15, [[10, z], [18 + ((i * 7) % 13), z]], { cls: "nf lo", ...o, hi: on }),
-        disc("y", 4.1, 49, z, 2.6, { n: 16, ...o, hi: on }), trace("y", 4.15, [[47.6, z + 0.2], [48.6, z - 1], [50.6, z + 1.4]], { cls: "nf lo", ...o, hi: on }),
+        trace("y", 4.1, [[8, z + 4.4], [8 + 6 + ((i * 3) % 5), z + 4.4]], { cls: "nf lo" }),
+        panel("y", 4.1, 8, z - 2.2, 44, z + 2.6, { r: 0.6, ...o, hi: on }),
+        trace("y", 4.15, [[10, z + 0.2], [18 + ((i * 7) % 13), z + 0.2]], { cls: "nf lo", ...o, hi: on }),
+        disc("y", 4.1, 49.5, z + 0.2, 2.4, { n: 16, ...o, hi: on }), trace("y", 4.15, [[48.2, z + 0.4], [49.2, z - 0.7], [51, z + 1.4]], { cls: "nf lo", ...o, hi: on }),
       ]; }).flat(),
-    panel("y", 4.1, 30, 8, 52, 13, { r: 2.4, u: 5, hi: (v) => v > 0.9 }), trace("y", 4.15, [[35, 10.5], [47, 10.5]], { cls: "nf lo", u: 5, hi: (v) => v > 0.9 }),
+    panel("y", 4.1, 18, 11, 42, 17, { r: 3, u: 5, hi: (v) => v > 0.9 }), trace("y", 4.15, [[24, 14], [36, 14]], { cls: "nf lo", u: 5, hi: (v) => v > 0.9 }),
   ],
 });
 

@@ -9,7 +9,9 @@ export type V3 = Vec3;
 export type Axis = "x" | "y" | "z";
 /** Where a part goes for its unit's value: turned about `at` on `axis` by `deg`, then moved by `t`. */
 export type Pose = { t?: V3; axis?: Axis; deg?: number; at?: V3 };
-type Common = { u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number };
+type Common = { u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Axis | "-x" | "-y" | "-z" };
+/* side: a detail drawn on a face that looks toward +side (see scenes/_kit.ts). It is hidden while that face turns away,
+   and it is drawn after anything wholly behind its face and before anything wholly in front of it. */
 export type Part =
   | (Common & { k: "box"; a: V3; b: V3; r?: number })
   | (Common & { k: "cyl"; c: V3; r: number; h: number; axis?: Axis; n?: number })
@@ -145,7 +147,7 @@ export function scene(id: string, label: string, make: () => Spec) {
     const behind = (a: Box6, b: Box6) => a[3] <= b[0] + E || a[4] <= b[1] + E || a[5] <= b[2] + E;
     const draw = () => {
       const vals = sp.map((x) => x.x), n = els.length;
-      const wb: Box6[] = [], sb: number[][] = [], dep: number[] = [];
+      const wb: Box6[] = [], sb: number[][] = [], dep: number[] = [], sl: V3[][] = [], nm: (V3 | null)[] = [], p0: V3[] = [];
       els.forEach((e, i) => {
         const ps = poseOf(e.p, vals), g = geom(e.p, ps);
         const sc = g.sil.map(PV);
@@ -153,7 +155,16 @@ export function scene(id: string, label: string, make: () => Spec) {
         if (e.ed) e.ed.setAttribute("d", g.edges.map((l) => open(l.map(PV))).join(""));
         if (e.cr) e.cr.setAttribute("d", g.crease && g.crease.length > 1 ? open(g.crease.map(PV)) : "");
         const lit = e.p.hi ? e.p.hi(sp[e.p.u ?? 0]?.t ?? 0) : false;
-        if (lit !== e.lit) { e.lit = lit; e.main.classList.toggle("hi", lit); e.ed?.classList.toggle("hi", lit); }
+        // a faint line that lights loses its faintness, or the lit colour would not show
+        if (lit !== e.lit) { e.lit = lit; e.main.classList.toggle("hi", lit); e.ed?.classList.toggle("hi", lit); if (/\blo\b/.test(e.base)) e.main.classList.toggle("lo", !lit); }
+        sl[i] = g.sil; nm[i] = null;
+        if (e.p.side) {
+          const ax = e.p.side.slice(-1), sg = e.p.side[0] === "-" ? -1 : 1, n0: V3 = [ax === "x" ? sg : 0, ax === "y" ? sg : 0, ax === "z" ? sg : 0];
+          const nv = ps?.deg && ps.axis ? rot(n0, ps.axis, ps.deg, [0, 0, 0]) : n0, away = dot(nv, VIEW) < 0.03;
+          e.g.style.display = away ? "none" : "";
+          if (!away) { nm[i] = nv; p0[i] = mean(g.sil); }
+          else { wb[i] = [1e9, 1e9, 1e9, 1e9, 1e9, 1e9]; sb[i] = [1e9, 1e9, 1e9, 1e9]; dep[i] = 0; return; }
+        }
         const w: Box6 = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
         for (const q of g.sil) for (let k = 0; k < 3; k++) { w[k] = Math.min(w[k], q[k]); w[k + 3] = Math.max(w[k + 3], q[k]); }
         wb[i] = w;
@@ -166,6 +177,13 @@ export function scene(id: string, label: string, make: () => Spec) {
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
         const A = sb[i], B = sb[j];
         if (A[2] < B[0] || B[2] < A[0] || A[3] < B[1] || B[3] < A[1]) continue;
+        // a detail and a part not on its face: which side of the face the part is on decides
+        const pl = (d: number, o: number): number => { const n = nm[d]!, c = p0[d]; let lo = 1e9, hi = -1e9;
+          for (const q of sl[o]) { const t = (q[0] - c[0]) * n[0] + (q[1] - c[1]) * n[1] + (q[2] - c[2]) * n[2]; lo = Math.min(lo, t); hi = Math.max(hi, t); }
+          return hi <= 0.05 ? 1 : lo >= -0.05 ? -1 : 0; };
+        const side = nm[i] && !nm[j] ? pl(i, j) : nm[j] && !nm[i] ? -pl(j, i) : 0; // 1: j is behind i's face (i after j)
+        if (side === 1) { after[j].push(i); need[i]++; continue; }
+        if (side === -1) { after[i].push(j); need[j]++; continue; }
         const ij = behind(wb[i], wb[j]), ji = behind(wb[j], wb[i]);
         if (ij && !ji) { after[i].push(j); need[j]++; } else if (ji && !ij) { after[j].push(i); need[i]++; }
       }
