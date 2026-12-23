@@ -1,0 +1,5 @@
+# Playground seesaw parts, in Linework units.
+plank = box(82, 7, 2.6) | bevel(vertical, 2.6, segs=4) | bevel(top_rim, 0.6, segs=2) | move(41, 10, 15.3)
+seat = box(11, 11, 1.8) | bevel(vertical, 2.4, segs=4) | bevel(top_rim, 0.7, segs=2) | move(0, 0, 0.9)
+tyre = torus(4, 1.6, segs=32) | rot(90, 0, 0)
+frame = tube([(31, 0, 0), (40, 0, 14.2), (49, 0, 0)], r=0.9)

@@ -1,0 +1,2 @@
+# A stapler's arm, in Linework units: its side profile in x and z, 10 wide in y from y 3 to 13.
+arm = extrude2d([(3, 5.5), (58, 5.5), (61, 6.4), (62.6, 8.4), (62.2, 10.8), (60.4, 12.4), (50, 13), (30, 13.3), (12, 12.8), (5, 12), (2.2, 10.4), (2, 7.4)], -13, -3) | rot(90, 0, 0)

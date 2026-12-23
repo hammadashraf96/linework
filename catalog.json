@@ -109,7 +109,7 @@
  },
  {
   "id": "toolbox",
-  "label": "A toolbox whose two lids fold out as the pointer nears, and the tools inside rise.",
+  "label": "A toolbox whose lid swings open as the pointer nears, and the tray of tools inside rises.",
   "kind": "near",
   "file": 1,
   "code": "LW-13",
@@ -163,7 +163,7 @@
  },
  {
   "id": "reader",
-  "label": "A card reader on a post: the key card slides in as the pointer nears, and the light comes on.",
+  "label": "A card reader on a post: a key card is tapped on as the pointer nears, and the light comes on.",
   "kind": "near",
   "file": 1,
   "code": "LW-19",
@@ -217,7 +217,7 @@
  },
  {
   "id": "washer",
-  "label": "A washing machine whose round door swings open as the pointer nears.",
+  "label": "A washing machine whose round door swings open as the pointer nears, and the drum spins.",
   "kind": "near",
   "file": 2,
   "code": "LW-25",
@@ -244,7 +244,7 @@
  },
  {
   "id": "garage",
-  "label": "A garage whose sectional door rolls up as the pointer nears.",
+  "label": "A garage whose roller door rolls up into its drum as the pointer nears.",
   "kind": "near",
   "file": 2,
   "code": "LW-28",
@@ -361,7 +361,7 @@
  },
  {
   "id": "lighthouse",
-  "label": "A lighthouse whose beam swings round to wherever the pointer is.",
+  "label": "A lighthouse whose lit beam swings round to wherever the pointer is.",
   "kind": "aim",
   "file": 3,
   "code": "LW-41",
@@ -388,7 +388,7 @@
  },
  {
   "id": "tent",
-  "label": "A ridge tent whose door flap folds back as the pointer nears, a sleeping bag inside.",
+  "label": "A ridge tent whose door flap folds back against its side as the pointer nears, a sleeping bag inside.",
   "kind": "near",
   "file": 3,
   "code": "LW-44",
@@ -442,7 +442,7 @@
  },
  {
   "id": "fan",
-  "label": "A desk fan that turns its head to blow toward the pointer.",
+  "label": "A desk fan that turns its head to blow toward the pointer, its blades spinning.",
   "kind": "aim",
   "file": 3,
   "code": "LW-50",
@@ -469,7 +469,7 @@
  },
  {
   "id": "hourglass",
-  "label": "An hourglass in its frame that turns over toward the side the pointer is on.",
+  "label": "An hourglass that turns over toward the side the pointer is on, its sand running down.",
   "kind": "side",
   "file": 3,
   "code": "LW-53",
@@ -496,12 +496,12 @@
  },
  {
   "id": "conveyor",
-  "label": "A conveyor belt carrying six parcels that light up along it as far as the pointer.",
-  "kind": "sweep",
+  "label": "A conveyor belt whose parcels ride along toward the side the pointer is on.",
+  "kind": "side",
   "file": 3,
   "code": "LW-56",
   "name": "Conveyor",
-  "how": "Fills along"
+  "how": "Tips over"
  },
  {
   "id": "solar",
@@ -586,7 +586,7 @@
  },
  {
   "id": "camera",
-  "label": "A camera on a tripod that turns to follow the pointer.",
+  "label": "A camera on a tripod that turns to frame the pointer in its view.",
   "kind": "aim",
   "file": 4,
   "code": "LW-66",
@@ -730,7 +730,7 @@
  },
  {
   "id": "birdhouse",
-  "label": "A birdhouse on a post: a bird steps out on to the perch as the pointer nears.",
+  "label": "A birdhouse on a post: a bird hops down from the roof to the perch as the pointer nears.",
   "kind": "near",
   "file": 5,
   "code": "LW-82",
@@ -739,7 +739,7 @@
  },
  {
   "id": "hive",
-  "label": "An open beehive: the frame under the pointer lifts out.",
+  "label": "An open beehive: the frame under the pointer lifts out with its comb.",
   "kind": "pick",
   "file": 5,
   "code": "LW-83",
@@ -748,7 +748,7 @@
  },
  {
   "id": "well",
-  "label": "A stone well whose bucket winds up out of it as the pointer nears.",
+  "label": "A stone well whose handle turns and whose bucket winds up out of it as the pointer nears.",
   "kind": "near",
   "file": 5,
   "code": "LW-84",
@@ -775,7 +775,7 @@
  },
  {
   "id": "laundry",
-  "label": "Washing on a line: the piece under the pointer blows out in the wind.",
+  "label": "Washing on a line: the piece under the pointer billows out in the wind.",
   "kind": "pick",
   "file": 5,
   "code": "LW-87",
@@ -784,7 +784,7 @@
  },
  {
   "id": "stools",
-  "label": "Six bar stools: the ones near the pointer spin up on their screws.",
+  "label": "Four bar stools round a bar table: the ones near the pointer spin up on their screws.",
   "kind": "field",
   "file": 5,
   "code": "LW-88",
@@ -838,7 +838,7 @@
  },
  {
   "id": "projector",
-  "label": "A projector that throws a picture on to the screen as the pointer nears.",
+  "label": "A projector that throws a beam and a picture on to the screen as the pointer nears.",
   "kind": "near",
   "file": 5,
   "code": "LW-94",

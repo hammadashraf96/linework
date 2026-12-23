@@ -1,6 +1,6 @@
 # Linework
 
-A hundred original isometric line drawings for web pages that move when you point at them. Point at the door and it swings open; point at the clock and its hands turn to you. No framework, 16 to 19 KB a drawing.
+A hundred original isometric line drawings for web pages that move when you point at them. Point at the door and it swings open; point at the clock and its hands turn to you. No framework, 23 to 57 KB a drawing.
 
 **Gallery and docs:** https://hammadashraf96.github.io/linework/
 
@@ -18,22 +18,22 @@ A hundred original isometric line drawings for web pages that move when you poin
 | LW-10 | `lever` | A signal box lever in its notched quadrant that swings toward the side the pointer is on. |
 | LW-11 | `ladder` | A ladder leaning on a wall whose rungs light from the bottom up as the pointer climbs. |
 | LW-12 | `monitor` | A monitor on its stand that turns toward the side the pointer is on, one long page on its screen. |
-| LW-13 | `toolbox` | A toolbox whose two lids fold out as the pointer nears, and the tools inside rise. |
+| LW-13 | `toolbox` | A toolbox whose lid swings open as the pointer nears, and the tray of tools inside rises. |
 | LW-14 | `barrier` | A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights. |
 | LW-15 | `magnet` | A tray of paper clips beside a horseshoe magnet: the clips near the pointer jump up, as if it carried one. |
 | LW-16 | `traffic` | A traffic light: the pointer's height picks which lamp is lit, and at rest it waits on red. |
 | LW-17 | `archive` | Five archive boxes on a shelf: the one under the pointer slides out toward you. |
 | LW-18 | `calendar` | A ring-bound month on an easel: the days light up, one after another, as far as the pointer. |
-| LW-19 | `reader` | A card reader on a post: the key card slides in as the pointer nears, and the light comes on. |
+| LW-19 | `reader` | A card reader on a post: a key card is tapped on as the pointer nears, and the light comes on. |
 | LW-20 | `chair` | A wooden chair that rocks back on its rear legs as the pointer nears. |
 | LW-21 | `shutters` | A window in a brick wall whose two louvred shutters swing open toward you as the pointer nears. |
 | LW-22 | `wardrobe` | A wardrobe whose two panelled doors open as the pointer nears, showing what hangs inside. |
 | LW-23 | `fridge` | A fridge freezer whose door swings open as the pointer nears, with shelves, bottles and jars inside. |
 | LW-24 | `stove` | A cooker whose four burners light one after another as the pointer moves along the knobs. |
-| LW-25 | `washer` | A washing machine whose round door swings open as the pointer nears. |
+| LW-25 | `washer` | A washing machine whose round door swings open as the pointer nears, and the drum spins. |
 | LW-26 | `mailbox` | A mailbox on a post: as the pointer nears, the flag goes up and the door drops open. |
 | LW-27 | `gate` | A garden gate in a picket fence that swings open toward you as the pointer nears. |
-| LW-28 | `garage` | A garage whose sectional door rolls up as the pointer nears. |
+| LW-28 | `garage` | A garage whose roller door rolls up into its drum as the pointer nears. |
 | LW-29 | `switches` | A panel of four toggle switches that flip up and light their lamps as the pointer moves along it. |
 | LW-30 | `teapot` | A teapot that tips to pour toward the side the pointer is on. |
 | LW-31 | `toaster` | A toaster whose two slices pop up as the pointer nears. |
@@ -46,22 +46,22 @@ A hundred original isometric line drawings for web pages that move when you poin
 | LW-38 | `desklamp` | A balanced-arm desk lamp on its base that turns to shine where the pointer is. |
 | LW-39 | `bookshelf` | A shelf of ten books between bookends: the one under the pointer tips out toward you. |
 | LW-40 | `windmill` | A smock windmill whose four lattice sails turn to follow the pointer around the hub. |
-| LW-41 | `lighthouse` | A lighthouse whose beam swings round to wherever the pointer is. |
+| LW-41 | `lighthouse` | A lighthouse whose lit beam swings round to wherever the pointer is. |
 | LW-42 | `crane` | A tower crane whose jib turns to point where the pointer is, the hook hanging below. |
 | LW-43 | `drawbridge` | A drawbridge whose two railed leaves rise as the pointer nears. |
-| LW-44 | `tent` | A ridge tent whose door flap folds back as the pointer nears, a sleeping bag inside. |
+| LW-44 | `tent` | A ridge tent whose door flap folds back against its side as the pointer nears, a sleeping bag inside. |
 | LW-45 | `sailboat` | A sailing dinghy that heels over toward the side the pointer is on. |
 | LW-46 | `seesaw` | A seesaw that tips down toward the side the pointer is on. |
 | LW-47 | `xylophone` | A xylophone: the bar under the pointer dips and lights, as if struck. |
 | LW-48 | `dominoes` | A row of dominoes that topple, one into the next, as far as the pointer. |
 | LW-49 | `telescope` | A telescope on a tripod that turns to look toward the pointer. |
-| LW-50 | `fan` | A desk fan that turns its head to blow toward the pointer. |
+| LW-50 | `fan` | A desk fan that turns its head to blow toward the pointer, its blades spinning. |
 | LW-51 | `vane` | A weathervane on a roof ridge whose arrow swings round to the pointer. |
 | LW-52 | `compass` | A pocket compass whose needle swings to point at the pointer. |
-| LW-53 | `hourglass` | An hourglass in its frame that turns over toward the side the pointer is on. |
+| LW-53 | `hourglass` | An hourglass that turns over toward the side the pointer is on, its sand running down. |
 | LW-54 | `abacus` | An abacus whose beads slide across, row by row, as far as the pointer. |
 | LW-55 | `forklift` | A forklift whose forks lift a crate on its pallet as the pointer nears. |
-| LW-56 | `conveyor` | A conveyor belt carrying six parcels that light up along it as far as the pointer. |
+| LW-56 | `conveyor` | A conveyor belt whose parcels ride along toward the side the pointer is on. |
 | LW-57 | `solar` | Three solar panels on posts that turn together to face the pointer. |
 | LW-58 | `chimes` | Wind chimes: the tube under the pointer swings out and rings. |
 | LW-59 | `printer` | A printer that slides a printed page out as the pointer nears. |
@@ -71,7 +71,7 @@ A hundred original isometric line drawings for web pages that move when you poin
 | LW-63 | `battery` | A battery whose charge bars fill from the bottom up to the pointer. |
 | LW-64 | `speaker` | A speaker cabinet whose cones push out as the pointer nears. |
 | LW-65 | `metronome` | A metronome whose arm swings toward the side the pointer is on. |
-| LW-66 | `camera` | A camera on a tripod that turns to follow the pointer. |
+| LW-66 | `camera` | A camera on a tripod that turns to frame the pointer in its view. |
 | LW-67 | `streetlights` | A row of four street lights that switch on along the road as far as the pointer. |
 | LW-68 | `rocket` | A rocket that lifts off its pad as the pointer nears. |
 | LW-69 | `gondola` | A cable car that rides along its cable toward the side the pointer is on. |
@@ -87,19 +87,19 @@ A hundred original isometric line drawings for web pages that move when you poin
 | LW-79 | `wheelbarrow` | A wheelbarrow that tips its load forward over the wheel as the pointer nears. |
 | LW-80 | `dumbbells` | A rack of five dumbbells: the one under the pointer lifts off it. |
 | LW-81 | `vise` | A bench vise whose jaw winds shut on a block as the pointer nears. |
-| LW-82 | `birdhouse` | A birdhouse on a post: a bird steps out on to the perch as the pointer nears. |
-| LW-83 | `hive` | An open beehive: the frame under the pointer lifts out. |
-| LW-84 | `well` | A stone well whose bucket winds up out of it as the pointer nears. |
+| LW-82 | `birdhouse` | A birdhouse on a post: a bird hops down from the roof to the perch as the pointer nears. |
+| LW-83 | `hive` | An open beehive: the frame under the pointer lifts out with its comb. |
+| LW-84 | `well` | A stone well whose handle turns and whose bucket winds up out of it as the pointer nears. |
 | LW-85 | `flag` | A flag that runs up its pole as the pointer nears. |
 | LW-86 | `chest` | A treasure chest whose lid opens on a heap of coins as the pointer nears. |
-| LW-87 | `laundry` | Washing on a line: the piece under the pointer blows out in the wind. |
-| LW-88 | `stools` | Six bar stools: the ones near the pointer spin up on their screws. |
+| LW-87 | `laundry` | Washing on a line: the piece under the pointer billows out in the wind. |
+| LW-88 | `stools` | Four bar stools round a bar table: the ones near the pointer spin up on their screws. |
 | LW-89 | `cones` | A cluster of traffic cones: the ones near the pointer hop up and light. |
 | LW-90 | `pins` | Six skittles that topple, row by row, as far as the pointer. |
 | LW-91 | `tower` | A tower of wooden blocks: the middle block at the pointer's height slides half out. |
 | LW-92 | `radio` | An old radio whose tuning needle slides toward the side the pointer is on. |
 | LW-93 | `ballot` | A ballot box: a folded vote drops into the slot as the pointer nears. |
-| LW-94 | `projector` | A projector that throws a picture on to the screen as the pointer nears. |
+| LW-94 | `projector` | A projector that throws a beam and a picture on to the screen as the pointer nears. |
 | LW-95 | `mixer` | A stand mixer whose head tilts back from the bowl as the pointer nears. |
 | LW-96 | `faucet` | A kitchen tap: the handle turns and the water runs as the pointer nears. |
 | LW-97 | `hammock` | A hammock between two posts that sways toward the side the pointer is on. |
@@ -112,14 +112,14 @@ A hundred original isometric line drawings for web pages that move when you poin
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.3.1/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.4.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred (about 124 KB). Options: `label` (the accessible name), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`.
+Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred (about 410 KB, 140 KB gzipped). Options: `label` (the accessible name), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`.
 
-Colours come from your page through five custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo` and `--hairline-hi` (what the pointer lights), plus `--hairline-stroke` for the line width.
+Colours come from your page through six custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width.
 
 ## Claude skill
 
@@ -141,8 +141,16 @@ npm run build
 
 `build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The source is `src/figures/` (the first seven, one file each), `src/scenes/` (the other ninety-three, written as parts and one behaviour each, drawn by `src/scene.ts`) and `src/kit.ts`. `catalog.json` lists every drawing.
 
+The rounded parts (a teapot, a rocket, the bowl of a mixer) are meshes: each `src/meshes/<name>.sculta` is a short [Sculta](https://github.com/wrong-nebula/sculta) script, and `tools/meshes.mjs` turns it into `src/meshes/<name>.ts`, which is committed, so building needs no Sculta. Only to change a mesh:
+
+```
+SCULTA=/path/to/sculta node tools/meshes.mjs teapot
+```
+
+A scene places a mesh with `mesh(M.part, { at, s, rz, rx, crease })` and poses it like any other part. A pose turns about an axis (`"x"`, `"y"`, `"z"` or any vector), can spin a part inside that turn (`pre`), and can cut it at a height (`zlo`, `zhi`) or a depth (`ylo`), so that a slice drops into its slot or sand runs out of a bulb. Parts can be `glow` (lamps and beams), `glow solid` (sand), `glass` (unfilled) or `lit-only` (seen only while lit, as running water).
+
 ## Credits and license
 
-MIT, see `LICENSE`. The drawings are original. The engine under them is the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT): its four files are in `src/core/`, unchanged, with their license in `LICENSE-hairline`.
+MIT, see `LICENSE`. The drawings are original. The meshes are made with Sculta (GPL-3.0), used only as a tool: none of it is in this repository or in `dist/`, only the shapes it made. The engine under them is the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT): its four files are in `src/core/`, unchanged, with their license in `LICENSE-hairline`.
 
 The site is built with [Hallmark](https://github.com/Nutlope/hallmark) (Terrazzo theme, MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT); its code snippets take their structure from [Snippet](https://21st.dev/@aadixc0de/components/snippet) on 21st.dev. Fonts: Syne, Onest and JetBrains Mono (SIL Open Font License).

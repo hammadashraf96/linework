@@ -1,10 +1,18 @@
-import { box, cyl, face, line, lift, slide, hinge, on, shell, type Spec, type V3, type Part, type Pose } from "../scene";
+import { box, cyl, face, line, lift, slide, hinge, on, shell, mesh, type Spec, type V3, type Part, type Pose } from "../scene";
 import { trace, panel, disc, arcOn, strokes, screw, corners, knob, arc, band, crook } from "./_kit";
+import * as SP from "../meshes/speaker";
+import * as ST from "../meshes/stapler";
+import * as RK from "../meshes/rocket";
+import * as PC from "../meshes/pencils";
+import * as TH from "../meshes/thermometer";
+import * as CR from "../meshes/car";
+import * as WB from "../meshes/wheelbarrow";
 
 const all = (parts: Part[], o: Partial<Part>): Part[] => parts.map((p) => ({ ...p, ...o }) as Part);
 const turnZ = (c: V3, k = 1) => (v: number): Pose => ({ axis: "z", at: c, deg: v * k });
 
-/* Printer: an inkjet with its paper support up; a printed page slides out onto the tray as the pointer nears. */
+/* Printer: an inkjet with its paper support up; a printed page slides out of its slot onto the tray as the pointer nears. */
+const out = (v: number): Pose => ({ t: [0, 12 * v, 0], ylo: 34 }); // only what has left the slot is seen
 export const printer = (): Spec => ({
   id: "printer", label: "A printer that slides a printed page out as the pointer nears.",
   act: { k: "near", c: [25, 30, 16] },
@@ -18,8 +26,8 @@ export const printer = (): Spec => ({
     ...[39, 42.5].map((x): Part => cyl([x, 28, 18], 1.1, 0.6, { n: 12 })), cyl([46, 28, 18], 1.1, 0.6, { n: 12, hi: (v) => v > 0.2 }),
     panel("z", 18, 4, 6, 32, 30, { r: 1, cls: "nf lo" }),
     box([9, 30, 8.6], [41, 44, 9.4], { r: 0.4 }), box([9, 43, 8.6], [41, 44, 11], { r: 0.3 }),
-    face([[11, 20, 11], [39, 20, 11], [39, 34, 11], [11, 34, 11]], { pose: slide(0, 9), hi: on }),
-    ...[0, 1, 2, 3].map((i): Part => line([[14, 25 + i * 2.6, 11.1], [i === 3 ? 26 : 36, 25 + i * 2.6, 11.1]], { cls: "nf lo", pose: slide(0, 9) })),
+    face([[11, 21, 9.6], [39, 21, 9.6], [39, 34, 9.6], [11, 34, 9.6]], { pose: out, hi: on }),
+    ...[0, 1, 2, 3].map((i): Part => line([[14, 25 + i * 2.6, 9.7], [i === 3 ? 26 : 36, 25 + i * 2.6, 9.7]], { cls: "nf lo", pose: out })),
     trace("x", 50, [[4, 3], [30, 3]], { cls: "nf lo" }),
   ],
 });
@@ -34,17 +42,16 @@ export const stapler = (): Spec => ({
     box([0, 2, 0], [64, 14, 4], { r: 2 }), panel("z", 4, 50, 6, 58, 10, { r: 0.8 }), trace("z", 4, [[52, 8], [56, 8]], { cls: "nf lo" }),
     box([0, 3, 4], [8, 13, 9], { r: 1 }), cyl([4, 2, 7], 1.2, 12, { axis: "y", n: 12 }),
     ...all([
-      box([3, 4, 5.5], [58, 12, 9], { r: 1.6 }),
-      box([2, 3, 9], [61, 13, 12.5], { r: 3 }),
-      ...strokes("z", 12.5, 32, 5, 52, 11, 6, "b"),
-      trace("y", 13, [[6, 10.5], [58, 10.5]], { cls: "nf lo" }),
+      mesh(ST.arm, { crease: 50 }),
+      line([[5, 13.05, 8.6], [58, 13.05, 8.6]], { cls: "nf lo" }),
+      ...strokes("z", 13.3, 32, 5.5, 50, 10.5, 6, "b"),
     ], { pose: press, hi: on }),
   ],
 });
 
 /* Microscope: a microscope with a nosepiece, stage clips and focus knobs; its tube lowers to the lit slide as the pointer nears. */
 export const microscope = (): Spec => {
-  const dn = slide(0, 0, -6);
+  const dn = slide(0, 0, -2.4); // the longest objective stops just clear of the slide
   return {
     id: "microscope", label: "A microscope whose tube lowers to the slide as the pointer nears.",
     act: { k: "near", c: [20, 16, 30] },
@@ -64,24 +71,29 @@ export const microscope = (): Spec => {
   };
 };
 
-/* Test tubes: a two-tier rack of six test tubes with their liquids; the one under the pointer lifts out. */
-export const tubes = (): Spec => ({
-  id: "tubes", label: "A rack of six test tubes: the one under the pointer lifts out.",
-  act: { k: "pick", from: [2, 10, 20], to: [70, 10, 20], n: 6 },
-  parts: [
-    box([0, 2, 0], [72, 18, 3], { r: 1 }),
-    ...Array.from({ length: 6 }, (_, i): Part => disc("z", 3, 7 + i * 11.6, 10, 3.6, { cls: "nf lo", n: 16 })),
-    box([0, 2, 3], [3, 18, 21], { r: 0.5 }), box([69, 2, 3], [72, 18, 21], { r: 0.5 }),
-    ...Array.from({ length: 6 }, (_, i): Part[] => { const x = 7 + i * 11.6, fill = 8 + (i % 3) * 5, o = { u: i, pose: lift(18) };
-      return [
-        cyl([x, 10, 2], 3.2, 30, { n: 20, ...o, hi: on }), cyl([x, 10, 32], 3.6, 0.8, { n: 20, ...o }),
-        cyl([x, 10, 2], 3.25, fill, { n: 20, cls: "nf lo", ...o }),
-        ...(i % 2 ? [cyl([x, 10, 31], 2.8, 4.4, { n: 16, ...o })] : []),
-      ]; }).flat(),
-    box([0, 2, 18], [72, 18, 21], { r: 1 }),
-    ...Array.from({ length: 6 }, (_, i): Part => disc("z", 21, 7 + i * 11.6, 10, 3.6, { n: 16 })),
-  ],
-});
+/* Test tubes: a two-tier rack of six test tubes with their liquids standing through its holes; the one under the pointer lifts out. */
+export const tubes = (): Spec => {
+  const up = lift(18), seg = (lo: number, hi?: number) => (v: number): Pose => ({ ...up(v), zlo: lo, zhi: hi });
+  return {
+    id: "tubes", label: "A rack of six test tubes: the one under the pointer lifts out.",
+    act: { k: "pick", from: [2, 10, 20], to: [70, 10, 20], n: 6 },
+    parts: [
+      box([0, 2, 0], [72, 18, 3], { r: 1 }),
+      ...Array.from({ length: 6 }, (_, i): Part => disc("z", 3, 7 + i * 11.6, 10, 3.6, { cls: "nf lo", n: 16 })),
+      box([0, 2, 3], [3, 18, 21], { r: 0.5 }), box([69, 2, 3], [72, 18, 21], { r: 0.5 }),
+      // each tube in two pieces: below the top board, drawn before it, and above it, drawn after
+      ...Array.from({ length: 6 }, (_, i): Part[] => { const x = 7 + i * 11.6, fill = 8 + (i % 3) * 5, u = { u: i };
+        return [3, 21].flatMap((lo): Part[] => { const o = { ...u, pose: seg(lo, lo === 3 ? 18 : undefined) };
+          return [
+            cyl([x, 10, 2], 3.2, 30, { n: 20, ...o, hi: on }), cyl([x, 10, 32], 3.6, 0.8, { n: 20, ...o }),
+            cyl([x, 10, 2], 3.25, fill, { n: 20, cls: "nf lo", ...o }),
+            ...(i % 2 ? [cyl([x, 10, 31], 2.8, 4.4, { n: 16, ...o })] : []),
+          ]; }); }).flat(),
+      box([0, 2, 18], [72, 18, 21], { r: 1 }),
+      ...Array.from({ length: 6 }, (_, i): Part => disc("z", 21, 7 + i * 11.6, 10, 3.6, { n: 16, cls: "nf lo" })),
+    ],
+  };
+};
 
 /* Battery: a cell with its wrap and contacts; the charge bars in its window fill from the bottom up to the pointer. */
 export const battery = (): Spec => ({
@@ -99,19 +111,21 @@ export const battery = (): Spec => ({
   ],
 });
 
-/* Speaker: a three-way speaker cabinet with a port; its cones push out as the pointer nears. */
+/* Speaker: a three-way speaker cabinet with a port; its cones, each with a dust cap, push out as the pointer nears. */
 export const speaker = (): Spec => ({
   id: "speaker", label: "A speaker cabinet whose cones push out as the pointer nears.",
   act: { k: "near", c: [17, 26, 30] },
   parts: [
     ...[[3, 3], [31, 3], [3, 23], [31, 23]].map(([x, y]): Part => cyl([x, y, 0], 1.8, 1.6, { n: 12 })),
-    box([0, 0, 1.6], [34, 26, 64], { r: 1.6 }),
+    box([0, 0, 1.6], [34, 26, 64], { r: 1.6, bias: -8 }),
     trace("y", 26, [[1, 60], [33, 60]], { cls: "nf lo" }),
-    cyl([17, 26, 20], 12.6, 0.8, { axis: "y", n: 48 }), ...[0, 90, 180, 270].flatMap((a): Part[] => screw("y", 26.8, 17 + 11.6 * Math.cos(((a + 45) * Math.PI) / 180), 20 + 11.6 * Math.sin(((a + 45) * Math.PI) / 180), 0.6)),
-    cyl([17, 26.6, 20], 10.4, 1, { axis: "y", n: 44, pose: slide(0, 2.6), hi: on }), disc("y", 27.6, 17, 20, 8.4, { cls: "nf lo", n: 36, pose: slide(0, 2.6) }),
-    cyl([17, 27, 20], 3.4, 2.2, { axis: "y", n: 20, pose: slide(0, 3.4) }),
-    cyl([17, 26, 41], 7, 0.8, { axis: "y", n: 32 }), cyl([17, 26.6, 41], 5.4, 1, { axis: "y", n: 26, pose: slide(0, 1.6), hi: on }), cyl([17, 27, 41], 1.8, 1.6, { axis: "y", n: 14, pose: slide(0, 2) }),
-    cyl([17, 26, 54], 4, 0.8, { axis: "y", n: 22 }), cyl([17, 26.6, 54], 2.4, 1.2, { axis: "y", n: 16 }),
+    mesh(SP.frame, { at: [17, 26.6, 20], crease: 50 }), ...[0, 90, 180, 270].flatMap((a): Part[] => screw("y", 26.8, 17 + 11.6 * Math.cos(((a + 45) * Math.PI) / 180), 20 + 11.6 * Math.sin(((a + 45) * Math.PI) / 180), 0.6)),
+    mesh(SP.woofer, { at: [17, 26.8, 20], crease: 22, pose: slide(0, 2.4), hi: on }),
+    disc("y", 24.6, 17, 20, 3.6, { cls: "nf", n: 24, pose: slide(0, 2.4), bias: 2 }), disc("y", 26.4, 17, 20, 1.6, { cls: "nf lo", n: 14, pose: slide(0, 2.4), bias: 2 }),
+    mesh(SP.frame, { at: [17, 26.5, 41], s: 0.555, crease: 50 }),
+    mesh(SP.woofer, { at: [17, 26.8, 41], s: 0.54, crease: 22, pose: slide(0, 1.4), hi: on }),
+    disc("y", 25.6, 17, 41, 1.95, { cls: "nf", n: 18, pose: slide(0, 1.4), bias: 2 }),
+    mesh(SP.frame, { at: [17, 26.4, 54], s: 0.35, crease: 50 }), mesh(SP.tweeter, { at: [17, 26.8, 54], crease: 30 }),
     disc("y", 26, 27, 6, 2.6, { n: 16 }), disc("y", 26, 27, 6, 1.8, { cls: "nf lo", n: 14 }),
   ],
 });
@@ -137,8 +151,8 @@ export const metronome = (): Spec => ({
 
 /* Camera: a mirrorless camera with a ribbed lens on a tripod with leg locks; it turns to follow the pointer. */
 export const camera = (): Spec => ({
-  id: "camera", label: "A camera on a tripod that turns to follow the pointer.",
-  act: { k: "aim", c: [20, 20, 40] }, rest: [-30],
+  id: "camera", label: "A camera on a tripod that turns to frame the pointer in its view.",
+  act: { k: "aim", c: [20, 20, 46] }, rest: [-30],
   parts: [
     ...[[6, 8], [34, 10], [20, 38]].flatMap(([x, y]): Part[] => [
       line([[20, 20, 34], [x, y, 0]], { cls: "nf sil" }),
@@ -156,6 +170,10 @@ export const camera = (): Spec => ({
       cyl([39, 20, 46], 5.8, 4, { axis: "x", n: 28 }), cyl([43, 20, 46], 7, 3, { axis: "x", n: 28 }),
       disc("x", 46, 20, 46, 4.4, { cls: "nf lo", n: 24 }),
       cyl([8, 20, 47], 1.4, 0.6, { axis: "y", n: 10 }),
+      box([4.6, 16, 47], [8, 24, 52], { r: 1 }), panel("x", 4.6, 17, 48, 23, 51, { cls: "nf lo", side: "-x" }),
+      face([[92, -6, 31], [92, 46, 31], [92, 46, 61], [92, -6, 61]], { cls: "glow", bias: -1 }),
+      line([[46.2, 20, 46], [92, -6, 31]], { cls: "nf lo" }), line([[46.2, 20, 46], [92, 46, 31]], { cls: "nf lo" }), line([[46.2, 20, 46], [92, 46, 61]], { cls: "nf lo" }), line([[46.2, 20, 46], [92, -6, 61]], { cls: "nf lo" }),
+      line([[92, -6, 31], [92, 46, 31], [92, 46, 61], [92, -6, 61], [92, -6, 31]], { cls: "nf lo" }),
     ], { pose: turnZ([20, 20, 0]) }),
   ],
 });
@@ -176,12 +194,14 @@ export const streetlights = (): Spec => ({
         box([x - 0.6, 11, 54.4], [x + 0.6, 20, 55.6], { r: 0.3 }),
         box([x - 3.4, 18, 50], [x + 3.4, 26, 54.4], { r: 1.4 }),
         box([x - 2.6, 18.8, 48.6], [x + 2.6, 25.2, 50], { r: 1, u: i, hi: on }),
-        face([[x - 2.6, 19, 48.6], [x + 2.6, 19, 48.6], [x + 10, 32, -0.8], [x - 10, 32, -0.8]], { cls: "nf lo", u: i, hi: on }),
+        disc("z", 48.55, x, 22, 2.2, { cls: "glow", side: "-z", u: i, hi: on }),
+        face([[x - 2.6, 19, 48.5], [x + 2.6, 19, 48.5], [x + 2.6, 25, 48.5], [x + 11, 34, -0.8], [x - 11, 34, -0.8], [x - 2.6, 25, 48.5]], { cls: "glow", u: i, hi: on, bias: -2 }),
+        face(Array.from({ length: 24 }, (_, k): V3 => { const t = (k / 24) * Math.PI * 2; return [x + 13 * Math.cos(t), 24 + 9 * Math.sin(t), -0.85]; }), { cls: "glow", u: i, hi: on, bias: -300 }),
       ]; }).flat(),
   ],
 });
 
-/* Rocket: a finned rocket with a porthole beside its launch tower; it lifts off its pad as the pointer nears. */
+/* Rocket: a smooth finned rocket with a porthole beside its launch tower; it lifts off its pad on a plume as the pointer nears. */
 const go = lift(30);
 export const rocket = (): Spec => ({
   id: "rocket", label: "A rocket that lifts off its pad as the pointer nears.",
@@ -194,14 +214,12 @@ export const rocket = (): Spec => ({
     ]).flat(),
     box([28, 18, 52], [35, 20, 54], { r: 0.3 }), box([28, 18, 36], [35, 20, 38], { r: 0.3 }),
     ...all([
-      cyl([20, 20, 6], 4, 4, { n: 20 }), cyl([20, 20, 10], 8, 34, { n: 36 }),
-      cyl([20, 20, 44], 7.2, 6, { n: 34 }), cyl([20, 20, 50], 5.6, 5, { n: 30 }), cyl([20, 20, 55], 3.6, 4, { n: 24 }), cyl([20, 20, 59], 1.6, 3, { n: 14 }),
-      line(arc([20, 20, 30], 8.05, -45, 135, "xy", 14), { cls: "nf lo" }), line(arc([20, 20, 16], 8.05, -45, 135, "xy", 14), { cls: "nf lo" }),
-      face([[20, 28, 10], [20, 35, 5], [20, 35, 15], [20, 28, 24]]), face([[28, 20, 10], [35, 20, 5], [35, 20, 15], [28, 20, 24]]),
-      face([[12, 20, 10], [5, 20, 5], [5, 20, 15], [12, 20, 24]]),
+      mesh(RK.body, { at: [20, 20, 0], crease: 40 }),
+      line(arc([20, 20, 30], 8.05, -45, 135, "xy", 16), { cls: "nf lo" }), line(arc([20, 20, 16], 8.05, -45, 135, "xy", 16), { cls: "nf lo" }),
+      ...[15, 135, 255].map((a): Part => mesh(RK.fin, { rz: a, at: [20 + 7.6 * Math.cos((a * Math.PI) / 180), 20 + 7.6 * Math.sin((a * Math.PI) / 180), 11], crease: 50 })),
       cyl([20 + 8 * Math.cos(0.785), 20 + 8 * Math.sin(0.785), 37], 2.4, 0.6, { axis: "y", n: 16 }),
     ], { pose: go, hi: on }),
-    face([[15, 20, 5], [25, 20, 5], [22, 20, -4], [20, 20, -10], [18, 20, -4]], { cls: "nf lo", pose: go, hi: on }),
+    face([[16, 20, 6], [24, 20, 6], [22, 20, -2], [20, 20, -8], [18, 20, -2]], { cls: "glow", pose: go, hi: on }),
   ],
 });
 
@@ -262,21 +280,20 @@ export const bulbs = (): Spec => ({
   ],
 });
 
-/* Pencils: hexagonal sharpened pencils in a cup; the pencil under the pointer rises out of it. */
+/* Pencils: hexagonal sharpened pencils standing in an open cup; the pencil under the pointer rises out of it. */
 export const pencils = (): Spec => ({
   id: "pencils", label: "A pencil cup: the pencil under the pointer rises out of it.",
   act: { k: "pick", from: [2, 16, 40], to: [34, 16, 40], n: 5 },
   parts: [
-    cyl([18, 16, 0], 14, 1.2, { n: 48 }),
-    ...Array.from({ length: 5 }, (_, i): Part[] => { const x = 7 + i * 5.6, y = 14 + ((i * 5) % 7) - 3, h = 40 + ((i * 7) % 9), o = { u: i, pose: lift(16) };
+    mesh(PC.cup, { at: [18, 16, 0], crease: 50 }),
+    line(arc([18, 16, 8], 15.25, -40, 130, "xy", 16), { cls: "nf lo", bias: 1 }), line(arc([18, 16, 22], 15.25, -40, 130, "xy", 16), { cls: "nf lo", bias: 1 }),
+    // only what stands above the rim is drawn, over the cup
+    ...Array.from({ length: 5 }, (_, i): Part[] => { const x = 9 + i * 4.6, y = 15 + ((i * 5) % 7) - 3, h = 40 + ((i * 7) % 9), o = { u: i, pose: (v: number): Pose => ({ t: [0, 0, 16 * v], zlo: 30 }), bias: 40 };
       return [
         cyl([x, y, 4], 1.8, h - 4, { n: 6, ...o, hi: on }),
-        cyl([x, y, h], 1.4, 2, { n: 12, ...o }), cyl([x, y, h + 2], 0.9, 2, { n: 10, ...o }), cyl([x, y, h + 4], 0.4, 1.4, { n: 8, ...o }),
+        mesh(PC.tip, { at: [x, y, h], crease: 35, ...o }),
         line([[x + 1.8 * Math.cos(0.5), y + 1.8 * Math.sin(0.5), h - 10], [x + 1.8 * Math.cos(0.5), y + 1.8 * Math.sin(0.5), h - 4]], { cls: "nf lo", ...o }),
       ]; }).flat(),
-    cyl([18, 16, 1.2], 15, 28.8, { n: 48, bias: 20 }),
-    cyl([18, 16, 28], 15.4, 2, { n: 48, bias: 21 }),
-    line(arc([18, 16, 8], 15.05, -40, 130, "xy", 16), { cls: "nf lo", bias: 21 }), line(arc([18, 16, 22], 15.05, -40, 130, "xy", 16), { cls: "nf lo", bias: 21 }),
   ],
 });
 
@@ -289,6 +306,9 @@ const die = (x: number, y: number, k: number, top: number, fx: number, fy: numbe
     ...face3[top - 1].map(([a, b]): Part => disc("z", 14, x + 7 + a * d, y + 7 + b * d, 1.1, { n: 10, ...o })),
     ...face3[fx - 1].map(([a, b]): Part => disc("x", x + 14, y + 7 + a * d, 7 + b * d, 1.1, { n: 10, ...o })),
     ...face3[fy - 1].map(([a, b]): Part => disc("y", y + 14, x + 7 + a * d, 7 + b * d, 1.1, { n: 10, ...o })),
+    // the far faces too (opposite faces add up to seven): a quarter turn brings one round to face you
+    ...face3[6 - fx].map(([a, b]): Part => disc("x", x, y + 7 + a * d, 7 + b * d, 1.1, { n: 10, side: "-x", ...o })),
+    ...face3[6 - fy].map(([a, b]): Part => disc("y", y, x + 7 + a * d, 7 + b * d, 1.1, { n: 10, side: "-y", ...o })),
   ];
 };
 export const dice = (): Spec => ({
@@ -321,16 +341,21 @@ export const thermometer = (): Spec => ({
     face([[0, 6, 0], [20, 6, 0], [20, 6, 74], ...arc([10, 6, 74], 10, 0, 180, "xz", 14).slice(1), [0, 6, 74]].map((p): V3 => [p[0], 6, p[2]]), { bias: 1 }),
     box([0, 0, 0], [20, 6, 74], { r: 0.6 }), cyl([10, 0, 74], 10, 6, { axis: "y", n: 32 }),
     disc("y", 6, 10, 78, 1.4, { cls: "nf lo", n: 10 }),
-    box([8, 6, 10], [12, 8, 74], { r: 1.8 }),
-    cyl([10, 6, 10], 3.6, 3, { axis: "y", n: 22, cls: "sil hi" }),
-    ...Array.from({ length: 10 }, (_, i): Part => box([9.2, 7.6, 14 + i * 6], [10.8, 8.6, 20 + i * 6], { r: 0.3, u: i, hi: on })),
+    mesh(TH.glass, { at: [10, 7.4, 10], crease: 60, bias: 2 }),
+    disc("y", 10.8, 10, 10, 2.6, { cls: "nf hi", n: 18, bias: 3 }),
+    ...Array.from({ length: 10 }, (_, i): Part => box([9.4, 8.2, 13 + i * 6], [10.6, 8.9, 19 + i * 6], { r: 0.3, u: i, hi: on, bias: 3 })),
     ...Array.from({ length: 21 }, (_, i): Part => trace("y", 6, [[13.4, 17 + i * 3], [i % 2 ? 14.8 : 16.4, 17 + i * 3]], { cls: "nf lo" })),
     ...Array.from({ length: 21 }, (_, i): Part => trace("y", 6, [[6.6, 17 + i * 3], [i % 2 ? 5.2 : 3.6, 17 + i * 3]], { cls: "nf lo" })),
     ...[0, 1, 2, 3, 4, 5].map((i): Part => trace("y", 6, [[17.2, 16 + i * 12], [18.4, 18 + i * 12]], { cls: "nf lo" })),
   ],
 });
 
-/* Sprinkler: a rotary lawn sprinkler on a sled with its hose; its spray turns toward the pointer. */
+/* Sprinkler: a rotary lawn sprinkler on a sled with its hose; its fan of droplets turns toward the pointer. */
+/** Arcs of droplets thrown from a nozzle at x0 (k: which way) to reach r, spread across the angles in degrees. */
+const spray = (x0: number, k: number, r: number, spread: number[], cls: string): Part[] => spread.flatMap((a) => {
+  const t = (a * Math.PI) / 180, at = (u: number): V3 => [x0 + k * r * u * Math.cos(t), 30 + r * u * Math.sin(t), 14 + r * 0.9 * u - (14 + r * 0.9) * u * u];
+  return Array.from({ length: 9 }, (_, i): Part => line([at(0.08 + i * 0.11), at(0.12 + i * 0.11)], { cls }));
+});
 export const sprinkler = (): Spec => ({
   id: "sprinkler", label: "A lawn sprinkler that turns its spray toward the pointer.",
   act: { k: "aim", c: [30, 30, 0] }, rest: [45],
@@ -343,8 +368,7 @@ export const sprinkler = (): Spec => ({
     ...all([
       cyl([30, 30, 12], 2.6, 2, { n: 16 }),
       box([16, 29.2, 12.6], [44, 30.8, 13.8], { r: 0.5 }), cyl([44, 30, 12.4], 1.2, 2.4, { n: 10 }), cyl([16, 30, 12.4], 1.2, 2.4, { n: 10 }),
-      ...[-14, 0, 14].map((d): Part => line([[45, 30, 14], [54, 30 + d * 0.3, 23], [65, 30 + d, 11], [72, 30 + d * 1.4, 0]], { cls: "nf hi" })),
-      ...[-8, 8].map((d): Part => line([[15, 30, 14], [9, 30 + d * 0.3, 19], [3, 30 + d, 8], [0, 30 + d * 1.2, 0]], { cls: "nf lo" })),
+      ...spray(44.5, 1, 30, [-20, -10, 0, 10, 20], "nf"), ...spray(15.5, -1, 18, [-12, 0, 12], "nf lo"),
     ], { pose: turnZ([30, 30, 0]) }),
   ],
 });
@@ -372,45 +396,43 @@ export const swing = (): Spec => ({
   ],
 });
 
-/* Car: a hatchback with windows, lights and wheels that drives along the road toward the side the pointer is on. */
+/* Car: a rounded hatchback with windows, lights and wheels that drives along the road toward the side the pointer is on. */
 export const car = (): Spec => ({
   id: "car", label: "A little car that drives along the road toward the side the pointer is on.",
   act: { k: "side", c: [40, 14, 10] },
   parts: [
-    face([[-30, -4, 0], [110, -4, 0], [110, 32, 0], [-30, 32, 0]], { cls: "nf lo" }),
-    line([[-30, 30, 0], [110, 30, 0]], { cls: "nf" }),
+    face([[-30, -6, 0], [110, -6, 0], [110, 34, 0], [-30, 34, 0]], { cls: "nf lo" }),
+    line([[-30, 32, 0], [110, 32, 0]], { cls: "nf" }),
     ...[0, 1, 2, 3, 4].map((i): Part => face([[-24 + i * 28, 13.5, 0.1], [-12 + i * 28, 13.5, 0.1], [-12 + i * 28, 14.5, 0.1], [-24 + i * 28, 14.5, 0.1]], { cls: "nf lo" })),
     ...all([
-      ...[[28, 5], [52, 5], [28, 23], [52, 23]].flatMap(([x, y]): Part[] => [cyl([x, y - 1.2, 4.6], 4.6, 2.4, { axis: "y", n: 24 }), disc("y", y + 1.2, x, 4.6, 2.6, { cls: "nf lo", n: 14 })]),
-      box([20, 6, 3], [60, 22, 13], { r: 3 }),
-      face([[46, 7.5, 13], [46, 20.5, 13], [36, 19.5, 23], [36, 8.5, 23]]),
-      box([24, 7.5, 13], [37, 20.5, 23], { r: 2 }),
-      face([[45, 7.6, 13.4], [45, 20.4, 13.4], [36.5, 19.4, 22], [36.5, 8.6, 22]], { cls: "nf lo" }),
-      panel("y", 20.5, 26, 14.5, 35, 21.5, { r: 1 }), panel("y", 22, 37, 13.4, 43.5, 15, { cls: "nf lo" }),
-      trace("y", 22, [[36, 4], [36, 13]], { cls: "nf lo" }), trace("y", 22, [[44, 4], [45, 13]], { cls: "nf lo" }),
-      box([31, 22, 10], [34, 22.6, 10.8], { r: 0.2 }),
-      box([43, 20.5, 13.4], [45, 23, 15.4], { r: 0.4 }),
-      panel("x", 60, 8, 8, 12, 11, { r: 0.6 }), panel("x", 60, 16, 8, 20, 11, { r: 0.6 }), panel("x", 60, 12.6, 6, 15.4, 9, { cls: "nf lo" }),
-      box([59, 6, 3], [61, 22, 5.4], { r: 0.8 }), box([19, 6, 3], [21, 22, 5.4], { r: 0.8 }),
+      mesh(CR.body, { crease: 34 }),
+      ...[27, 54].map((x): Part => line(arc([x, 25.05, 5.2], 6.4, 0, 180, "xz", 14).map((p): V3 => [p[0], 25.05, p[2]]), { cls: "nf" })),
+      ...[[27, 2.4], [54, 2.4], [27, 25.6], [54, 25.6]].flatMap(([x, y]): Part[] => [mesh(CR.tyre, { at: [x, y, 5.2], crease: 60, bias: 1 }), disc("y", y + 1.6, x, 5.2, 2.2, { cls: "nf lo", n: 14, side: "y", bias: 1.2 })]),
+      line([[46, 25.05, 14.8], [40.2, 25.05, 22.4], [26, 25.05, 22.4], [23.4, 25.05, 21.6], [21.4, 25.05, 14.8], [46, 25.05, 14.8]], { cls: "nf" }),
+      line([[33.5, 25.05, 22.4], [33.5, 25.05, 14.8]], { cls: "nf" }), line([[33.5, 25.05, 13.4], [34.5, 25.05, 4]], { cls: "nf lo" }), line([[47, 25.05, 13.6], [47.5, 25.05, 4]], { cls: "nf lo" }),
+      box([40, 25, 11], [43, 25.6, 11.8], { r: 0.2 }), box([28, 25, 11], [31, 25.6, 11.8], { r: 0.2 }),
+      box([45.6, 24.4, 13.6], [47.4, 27, 15.4], { r: 0.4 }),
+      line([[47.8, 3.2, 14.6], [40.8, 3.2, 22.8], [41, 24.8, 22.8], [48, 24.8, 14.6]], { cls: "nf lo" }),
+      panel("x", 63, 5.5, 8, 10.5, 10.6, { r: 0.8, cls: "glow" }), panel("x", 63, 17.5, 8, 22.5, 10.6, { r: 0.8, cls: "glow" }), panel("x", 63, 12, 5.4, 16, 8.4, { cls: "nf lo" }),
+      box([62, 3.4, 3], [64, 24.6, 5], { r: 0.8 }), box([17, 3.4, 3], [19, 24.6, 5], { r: 0.8 }),
     ], { pose: (v) => ({ t: [30 * v, 0, 0] }), hi: (v) => Math.abs(v) > 0.6 }),
   ],
 });
 
-/* Wheelbarrow: a wheelbarrow with a pressed tray of soil, grips and legs; it tips its load forward over the wheel as the pointer nears. */
+/* Wheelbarrow: a wheelbarrow with a rounded pressed tray of soil, tube handles and legs; it tips its load forward over the wheel as the pointer nears. */
 const dump = (v: number): Pose => ({ axis: "y", at: [50, 14, 6], deg: 40 * v });
 export const wheelbarrow = (): Spec => ({
   id: "wheelbarrow", label: "A wheelbarrow that tips its load forward over the wheel as the pointer nears.",
   act: { k: "near", c: [30, 14, 16] },
   parts: [
-    cyl([50, 10.6, 6], 6, 6.8, { axis: "y", n: 28 }), disc("y", 17.4, 50, 6, 3, { cls: "nf lo", n: 16 }), cyl([50, 17.4, 6], 1, 1, { axis: "y", n: 10 }),
+    mesh(WB.tyre, { at: [50, 14, 6], crease: 60 }), disc("y", 15.5, 50, 6, 2.6, { cls: "nf lo", n: 16, side: "y" }), cyl([50, 15.5, 6], 1, 1, { axis: "y", n: 10 }),
     ...all([
-      ...shell([14, 3, 12], [48, 25, 26], 1.2, ["z+"], { r: 1.6 }),
-      trace("y", 25, [[15, 23.5], [47, 23.5]], { cls: "nf lo" }),
-      box([-14, 4, 16], [54, 6, 18], { r: 0.5 }), box([-14, 22, 16], [54, 24, 18], { r: 0.5 }),
-      box([-15, 3.6, 15.6], [-6, 6.4, 18.4], { r: 1.2 }), box([-15, 21.6, 15.6], [-6, 24.4, 18.4], { r: 1.2 }),
-      box([14, 5, 0], [16, 7, 16], { r: 0.4 }), box([14, 21, 0], [16, 23, 16], { r: 0.4 }), box([12, 4.6, 0], [18, 7.4, 1], { r: 0.4 }), box([12, 20.6, 0], [18, 23.4, 1], { r: 0.4 }),
-      box([46, 5, 6], [54, 6, 18], { r: 0.3 }), box([46, 22, 6], [54, 23, 18], { r: 0.3 }),
-      cyl([31, 14, 22], 9, 3, { n: 28, hi: on }), cyl([31, 14, 25], 6.6, 2.4, { n: 24, hi: on }), cyl([30, 13, 27.4], 3.6, 1.4, { n: 18 }),
+      mesh(WB.tray, { crease: 40 }),
+      mesh(WB.soil, { crease: 60, hi: on }),
+      cyl([-14, 5, 17], 1.1, 66, { axis: "x", n: 12 }), cyl([-14, 23, 17], 1.1, 66, { axis: "x", n: 12 }),
+      cyl([-16, 5, 17], 1.6, 9, { axis: "x", n: 14 }), cyl([-16, 23, 17], 1.6, 9, { axis: "x", n: 14 }),
+      box([14, 4.2, 0], [15.8, 5.8, 17], { r: 0.6 }), box([14, 22.2, 0], [15.8, 23.8, 17], { r: 0.6 }), box([12.4, 3.6, 0], [17.4, 6.4, 0.8], { r: 0.4 }), box([12.4, 21.6, 0], [17.4, 24.4, 0.8], { r: 0.4 }),
+      box([47, 4.4, 6], [53, 5.6, 17], { r: 0.4 }), box([47, 22.4, 6], [53, 23.6, 17], { r: 0.4 }),
     ], { pose: dump }),
   ],
 });

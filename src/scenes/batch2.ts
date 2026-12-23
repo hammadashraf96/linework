@@ -1,4 +1,8 @@
-import { box, cyl, face, line, lift, slide, hinge, on, shell, type Spec, type V3, type Part, type Pose } from "../scene";
+import { box, cyl, face, line, lift, slide, hinge, on, shell, mesh, type Spec, type V3, type Part, type Pose } from "../scene";
+import * as TP from "../meshes/teapot";
+import * as EG from "../meshes/egg";
+import * as KT from "../meshes/kitchen";
+import * as MB from "../meshes/mailbox";
 import { loop, trace, panel, disc, arcOn, strokes, screw, corners, handle, knob, knuckle, arc } from "./_kit";
 
 const with_ = (parts: Part[], o: Partial<Part>): Part[] => parts.map((p) => ({ ...p, ...o }) as Part);
@@ -126,10 +130,10 @@ export const stove = (): Spec => ({
   ],
 });
 
-/* Washer: a front-loading washing machine whose round door swings open as the pointer nears. */
-const wdoor = hinge("z", [7, 40, 0], 100);
+/* Washer: a front-loading washing machine whose round door swings open as the pointer nears, and the drum inside spins. */
+const wdoor = hinge("z", [7, 40, 0], 100), spin = hinge("y", [22, 40.25, 24], 540);
 export const washer = (): Spec => ({
-  id: "washer", label: "A washing machine whose round door swings open as the pointer nears.",
+  id: "washer", label: "A washing machine whose round door swings open as the pointer nears, and the drum spins.",
   act: { k: "near", c: [20, 40, 30] },
   parts: [
     box([1, 1, 0], [43, 39, 2], { r: 0.4 }),
@@ -141,7 +145,10 @@ export const washer = (): Spec => ({
     panel("y", 40, 4, 4, 40, 8, { r: 0.6, cls: "nf lo" }),
     cyl([22, 39, 24], 13.4, 1.2, { axis: "y", n: 44 }),
     disc("y", 40.2, 22, 24, 11, { n: 40, cls: "nf lo" }),
-    ...[90, 210, 330].map((a): Part => { const t = (a * Math.PI) / 180; return trace("y", 40.2, [[22 + 8 * Math.cos(t), 24 + 8 * Math.sin(t)], [22 + 11 * Math.cos(t), 24 + 11 * Math.sin(t)]], { cls: "nf lo" }); }),
+    disc("y", 40.22, 22, 24, 2.2, { n: 16, cls: "nf lo", pose: spin }),
+    ...[90, 210, 330].map((a): Part => { const t = (a * Math.PI) / 180, c = Math.cos(t), s = Math.sin(t), q = (r: number, w: number): [number, number] => [22 + r * c - w * s, 24 + r * s + w * c];
+      return trace("y", 40.25, [q(10.6, -1.6), q(6.4, -1), q(6.4, 1), q(10.6, 1.6)], { pose: spin, hi: on }); }),
+    ...Array.from({ length: 12 }, (_, k): Part => { const t = ((k * 30 + 15) * Math.PI) / 180; return disc("y", 40.24, 22 + 8.4 * Math.cos(t), 24 + 8.4 * Math.sin(t), 0.45, { n: 6, cls: "nf lo", pose: spin }); }),
     cyl([22, 40, 24], 14, 2.6, { axis: "y", n: 44, pose: wdoor, hi: on }),
     cyl([22, 42.6, 24], 10, 0.4, { axis: "y", n: 40, cls: "nf lo", pose: wdoor }),
     box([33, 42.6, 21], [36, 44, 27], { r: 0.8, pose: wdoor }),
@@ -158,10 +165,7 @@ export const mailbox = (): Spec => ({
     box([11, 4, 0], [19, 14, 2], { r: 0.4 }),
     box([13, 6, 0], [19, 12, 31], { r: 0.6 }),
     box([4, 6, 29], [34, 12, 32], { r: 0.5 }), line([[16, 12.1, 16], [8, 12.1, 29]], { cls: "nf" }), box([7, 6, 16], [9, 8, 29], { r: 0.4, cls: "sil lo" }),
-    box([0, 0, 32], [36, 18, 41], { r: 1 }),
-    cyl([0, 9, 41], 9, 36, { axis: "x", n: 40 }),
-    ...[6, 18, 30].map((x): Part => line(arc([x, 9, 41], 9.15, -10, 190, "yz", 16).map((p): V3 => [p[0], p[1], p[2]]), { cls: "nf lo" })),
-    ...[6, 18, 30].map((x): Part => trace("y", 18, [[x, 32.5], [x, 41]], { cls: "nf lo" })),
+    mesh(MB.mailbox, { at: [0, 0, 32] }),
     face([[37.5, 0, 32], [37.5, 18, 32], ...arc([37.5, 9, 41], 9, 0, 180, "yz", 16)], { pose: hinge("y", [36.5, 9, 32], 85), hi: on }),
     box([37.5, 7.5, 44], [39.5, 10.5, 47], { r: 0.4, pose: hinge("y", [36.5, 9, 32], 85) }),
     box([21, 18, 37], [23, 19.6, 41], { r: 0.4 }),
@@ -181,28 +185,28 @@ const fence = (x0: number, x1: number): Part[] => {
   return [box([x0, 0, 10], [x0 + w, 2, 13], { r: 0.5 }), box([x0, 0, 28], [x0 + w, 2, 31], { r: 0.5 }), ...Array.from({ length: n }, (_, i): Part[] => picket(x0 + 1.5 + i * 7, 2, 37)).flat()];
 };
 export const gate = (): Spec => {
-  const o = { pose: hinge("z", [37, 4, 0], 95), hi: on };
+  const o = { pose: hinge("z", [63, 4, 0], -90), hi: on };
   return {
     id: "gate", label: "A garden gate in a picket fence that swings open toward you as the pointer nears.",
-    act: { k: "near", c: [48, 4, 20] },
+    act: { k: "near", c: [52, 4, 20] },
     parts: [
       ...fence(0, 34), ...fence(66, 100),
       ...[33, 63].flatMap((x): Part[] => [box([x, -0.5, 0], [x + 4, 4, 44], { r: 0.8 }), box([x - 0.5, -1, 44], [x + 4.5, 4.5, 45.5], { r: 0.5 }), cyl([x + 2, 1.75, 45.5], 1.4, 2.2, { n: 12 })]),
-      ...[10, 32].map((z): Part => box([36.6, 4, z], [38.4, 5, z + 4], { r: 0.3 })),
-      box([61.5, 4, 22], [63, 5.5, 25], { r: 0.3 }),
+      ...[10, 32].map((z): Part => box([61.6, 4, z], [63.4, 5, z + 4], { r: 0.3 })),
+      box([37, 4, 22], [38.5, 5.5, 25], { r: 0.3 }),
       ...with_([
-        box([37.5, 2, 9], [62.5, 4, 12], { r: 0.5 }), box([37.5, 2, 29], [62.5, 4, 32], { r: 0.5 }),
-        face([[38.5, 4, 12], [41.5, 4, 12], [61.5, 4, 29], [58.5, 4, 29]]),
-        ...[0, 1, 2, 3].flatMap((i): Part[] => picket(38.5 + i * 6.3, 4, 38)),
-        box([60, 5.5, 21.5], [62, 7, 24], { r: 0.3 }),
+        box([37.5, 2, 9], [62.5, 4, 12], { r: 0.5, bias: -4 }), box([37.5, 2, 29], [62.5, 4, 32], { r: 0.5, bias: -4 }),
+        face([[61.5, 3.9, 12], [58.5, 3.9, 12], [38.5, 3.9, 29], [41.5, 3.9, 29]], { bias: -3 }),
+        ...[0, 1, 2, 3].flatMap((i): Part[] => picket(38.5 + i * 6.3, 4, 38, { side: "y" })), // the pickets stand in front of the rails
+        box([38, 5.5, 21.5], [40, 7, 24], { r: 0.3 }),
       ], o),
     ],
   };
 };
 
-/* Garage: a garage with a pitched roof whose sectional door rolls up as the pointer nears. */
+/* Garage: a garage with a pitched roof whose roller door rolls up into its drum over the opening as the pointer nears. */
 export const garage = (): Spec => ({
-  id: "garage", label: "A garage whose sectional door rolls up as the pointer nears.",
+  id: "garage", label: "A garage whose roller door rolls up into its drum as the pointer nears.",
   act: { k: "near", c: [30, 50, 20] },
   parts: [
     box([-2, -2, -1], [62, 70, 0], { r: 1 }),
@@ -210,10 +214,11 @@ export const garage = (): Spec => ({
     face([[0, 0, 40], [0, 25, 56], [0, 50, 40]]), face([[60, 0, 40], [60, 25, 56], [60, 50, 40]]),
     face([[-2, -3, 39], [62, -3, 39], [62, 25, 56.5], [-2, 25, 56.5]]), face([[-2, 53, 39], [62, 53, 39], [62, 25, 56.5], [-2, 25, 56.5]]),
     ...Array.from({ length: 5 }, (_, i): Part => line([[-2, 53 - i * 5.6, 39 + i * 3.4], [62, 53 - i * 5.6, 39 + i * 3.4]], { cls: "nf lo" })),
-    box([6, 50, 0], [8, 51.5, 34], { r: 0.3 }), box([52, 50, 0], [54, 51.5, 34], { r: 0.3 }), box([6, 50, 32.5], [54, 51.5, 34], { r: 0.3 }),
+    box([6, 50, 0], [8, 51.5, 32], { r: 0.3 }), box([52, 50, 0], [54, 51.5, 32], { r: 0.3 }),
+    box([5, 50, 31.6], [55, 55, 38.6], { r: 1.6 }), trace("y", 55, [[7, 33.4], [53, 33.4]], { cls: "nf lo" }),
     box([56, 50, 22], [58.5, 52, 27], { r: 0.5 }), cyl([57.25, 52, 22], 1.6, 1.4, { n: 12, hi: on }),
     face([[8, 50.05, 1], [52, 50.05, 1], [52, 50.05, 32], [8, 50.05, 32]], { cls: "nf lo" }),
-    ...[0, 1, 2, 3, 4].flatMap((i): Part[] => { const z0 = 1 + i * 6.2, mv = (v: number): Pose => ({ t: [0, 0, Math.min(v * 34, 31 - i * 6.2)] }), o = { u: 0, pose: mv };
+    ...[0, 1, 2, 3, 4].flatMap((i): Part[] => { const z0 = 1 + i * 6.2, mv = (v: number): Pose => ({ t: [0, 0, Math.min(v * 34, 32 - z0)] }), o = { u: 0, pose: mv };
       return [
         face([[8, 50.2, z0], [52, 50.2, z0], [52, 50.2, z0 + 6.2], [8, 50.2, z0 + 6.2]], { ...o, hi: on }),
         ...(i === 4 ? [10, 21, 32, 43].map((x): Part => panel("y", 50.2, x, z0 + 1.6, x + 7, z0 + 4.8, { cls: "nf lo", ...o }))
@@ -247,12 +252,7 @@ export const teapot = (): Spec => ({
   id: "teapot", label: "A teapot that tips to pour toward the side the pointer is on.",
   act: { k: "side", c: [20, 15, 20] },
   parts: with_([
-    cyl([20, 15, 0], 10, 1.6, { n: 40 }), cyl([20, 15, 1.6], 14, 4, { n: 48 }), cyl([20, 15, 5.6], 16, 9, { n: 52 }),
-    cyl([20, 15, 14.6], 14, 4, { n: 48 }), cyl([20, 15, 18.6], 10.5, 2.2, { n: 40 }),
-    cyl([20, 15, 20.8], 9, 1.6, { n: 36 }), cyl([20, 15, 22.4], 7, 1.6, { n: 32 }), cyl([20, 15, 24], 2, 1.6, { n: 12 }), cyl([20, 15, 25.6], 3, 2, { n: 14 }),
-    disc("z", 22.4, 25, 17, 0.6, { cls: "nf lo", n: 8 }),
-    ...[[34, 8, 3.2], [37.5, 10.5, 2.8], [41, 13.5, 2.4], [44, 16.8, 2], [46.6, 20, 1.7]].map(([x, z, r]): Part => cyl([x, 15, z], r, 4, { axis: "x", n: 18 })),
-    crook(4, 15, 12, 6, 8.4, 60, 300, {}),
+    mesh(TP.body, { at: [20, 15, 0] }), mesh(TP.lid, { at: [20, 15, 0] }), mesh(TP.spout, { at: [20, 15, 0] }), mesh(TP.handle, { at: [20, 15, 0] }),
   ], { pose: pour, hi: (v) => Math.abs(v) > 0.6 }),
 });
 
@@ -262,11 +262,9 @@ export const toaster = (): Spec => ({
   act: { k: "near", c: [22, 14, 20] },
   parts: [
     ...[3, 41].flatMap((x) => [3, 25].map((y): Part => box([x - 1.5, y - 1.5, 0], [x + 1.5, y + 1.5, 1.2], { r: 0.6 }))),
-    box([0, 0, 1.2], [44, 28, 25], { r: 5 }),
-    trace("y", 28, [[3, 8], [41, 8]], { cls: "nf lo" }),
-    ...[8, 17].flatMap((y): Part[] => [panel("z", 25, 5, y - 0.6, 39, y + 3.6, { r: 1.6 }), panel("z", 25, 6, y, 38, y + 3, { r: 1.2, cls: "nf lo" })]),
-    ...[8.5, 17.5].map((y): Part => face([[8, y, 10], [36, y, 10], [36, y, 22], ...arc([30, y, 24], 6, 0, 90, "xz", 6), ...arc([14, y, 24], 6, 90, 180, "xz", 6), [8, y, 22]].map((p): V3 => [p[0], y + 2, p[2]]), { pose: lift(14), hi: on, bias: -0.5 })),
-    ...[8.5, 17.5].map((y): Part => box([8, y, 10], [36, y + 2, 22], { r: 1, pose: lift(14), bias: -0.6 })),
+    mesh(KT.toaster, { crease: 50 }),
+    trace("y", 28.05, [[5, 8], [39, 8]], { cls: "nf lo" }),
+    ...[9.5, 18.5].map((y): Part => mesh(KT.bread, { s: [0.96, 0.9, 1], at: [10, y - 0.9, 4.4], above: 25.2, pose: lift(12), hi: on, crease: 60 })),
     panel("x", 44, 11, 6, 17, 22, { r: 0.8, cls: "nf lo" }),
     box([44, 12, 18], [48, 16, 20.5], { r: 1, pose: slide(0, 0, -10) }),
     knob("y", 28, 22, 6, 2.4, 1.2, { n: 18 }), trace("y", 29.2, [[22, 6], [22, 8]], { cls: "nf lo" }),
@@ -339,16 +337,16 @@ export const spices = (): Spec => ({
   act: { k: "pick", from: [2, 10, 14], to: [86, 10, 14], n: 6 }, rest: [0, 0, 1, 0, 0, 0],
   parts: [
     box([0, 0, 0], [88, 4, 36], { r: 1 }), ...screw("y", 4, 6, 31, 0.8), ...screw("y", 4, 82, 31, 0.8),
-    box([0, 4, 4], [3, 16, 22], { r: 0.6 }), box([85, 4, 4], [88, 16, 22], { r: 0.6 }),
-    box([0, 4, 3], [88, 16, 5], { r: 0.6 }),
-    ...[0, 1, 2, 3, 4, 5].flatMap((i): Part[] => { const x = 9 + i * 14, o = { u: i, pose: (v: number): Pose => ({ axis: "x", at: [x, 14, 5], deg: -24 * v }) };
+    box([0, 4, 3], [3, 22, 24], { r: 0.6 }), box([85, 4, 3], [88, 22, 24], { r: 0.6 }),
+    box([0, 4, 3], [88, 22, 5], { r: 0.6 }),
+    ...[0, 1, 2, 3, 4, 5].flatMap((i): Part[] => { const x = 9 + i * 14, o = { u: i, pose: (v: number): Pose => ({ axis: "x", at: [x, 14.3, 5], deg: -27 * v }) };
       return [
         cyl([x, 9.5, 5], 4.8, 15, { n: 30, ...o, hi: on }),
         line(arc([x, 9.5, 8], 4.9, -10, 100, "xy", 10), { cls: "nf lo", ...o }), line(arc([x, 9.5, 15], 4.9, -10, 100, "xy", 10), { cls: "nf lo", ...o }),
         cyl([x, 9.5, 20], 4.2, 1.2, { n: 26, ...o }), cyl([x, 9.5, 21.2], 5, 3.6, { n: 30, ...o }),
         ...[[-1.6, 0], [0, 1.6], [1.6, 0], [0, -1.6], [0, 0]].map(([a, b]): Part => disc("z", 24.8, x + a, 9.5 + b, 0.45, { cls: "nf lo", n: 6, ...o })),
       ]; }),
-    box([0, 15, 15], [88, 16.4, 16.4], { r: 0.6 }),
+    box([0, 20.2, 14.6], [88, 21.8, 16.2], { r: 0.6 }),
   ],
 });
 
@@ -374,19 +372,19 @@ export const cake = (): Spec => ({
 
 /* Eggs: an egg carton whose lid opens as the pointer nears, six eggs in their cups. */
 export const eggs = (): Spec => {
-  const lid = hinge("x", [0, 0, 9], 115);
+  const lid = hinge("x", [0, 0, 6.4], 115);
   return {
     id: "eggs", label: "An egg carton whose lid opens as the pointer nears, six eggs inside.",
     act: { k: "near", c: [24, 15, 10] },
     parts: [
-      box([0, 0, 0], [48, 30, 9], { r: 2 }),
-      ...[16, 31].map((x): Part => trace("y", 30, [[x, 1], [x, 8]], { cls: "nf lo" })),
-      box([20, 30, 4], [28, 32, 8], { r: 0.6 }),
+      box([0, 0, 0], [48, 30, 6.4], { r: 2 }),
+      ...[16, 31].map((x): Part => trace("y", 30, [[x, 1], [x, 5.4]], { cls: "nf lo" })),
+      box([20, 30, 2], [28, 32, 5.6], { r: 0.6 }),
       ...[0, 1, 2].flatMap((c) => [0, 1].flatMap((r): Part[] => { const x = 9 + c * 15, y = 8 + r * 14;
-        return [cyl([x, y, 6], 4.6, 3.4, { n: 24 }), cyl([x, y, 9.4], 4.2, 2.4, { n: 24 }), cyl([x, y, 11.8], 3.2, 1.6, { n: 20 }), cyl([x, y, 13.4], 1.8, 0.8, { n: 14 })]; })),
-      ...shell([0, 0, 9], [48, 30, 16], 1, ["z-"], { pose: lid, hi: on }),
-      panel("z", 16, 10, 7, 38, 23, { r: 1.2, pose: lid }), trace("z", 16, [[14, 15], [30, 15]], { cls: "nf lo", pose: lid }), trace("z", 16, [[14, 11.5], [24, 11.5]], { cls: "nf lo", pose: lid }),
-      ...strokes("y", 30, 3, 10.5, 45, 14.5, 3, "a", { pose: lid }),
+        return [mesh(EG.cup, { at: [x, y, 3.2], crease: 30, above: 6.4 }), mesh(EG.egg, { at: [x, y, 4], s: 0.88, above: 6.4 })]; })),
+      ...shell([0, 0, 6.4], [48, 30, 15.6], 1, ["z-"], { pose: lid, hi: on }),
+      panel("z", 15.6, 10, 7, 38, 23, { r: 1.2, pose: lid, side: "z" }), trace("z", 15.6, [[14, 15], [30, 15]], { cls: "nf lo", pose: lid, side: "z" }), trace("z", 15.6, [[14, 11.5], [24, 11.5]], { cls: "nf lo", pose: lid, side: "z" }),
+      ...strokes("y", 30, 3, 8.4, 45, 12.6, 3, "a", { pose: lid }),
     ],
   };
 };
@@ -408,8 +406,9 @@ export const desklamp = (): Spec => {
       cyl([52, 18.5, 30], 1.6, 3, { axis: "y", n: 12, ...o }),
       cyl([54, 20, 14], 9, 12, { n: 36, ...o }), cyl([54, 20, 26], 6, 2.4, { n: 30, ...o }), cyl([54, 20, 28.4], 3.6, 1.6, { n: 20, ...o }),
       box([55, 18.8, 30], [57, 21.2, 32], { r: 0.4, ...o }),
-      disc("z", 14.4, 54, 20, 4.2, { cls: "nf lo", ...o }),
-      line([[45, 20, 14], [38, 20, 0]], { cls: "nf lo", ...o }), line([[63, 20, 14], [74, 20, 0]], { cls: "nf lo", ...o }),
+      face(Array.from({ length: 28 }, (_, k): V3 => { const t = (k / 28) * Math.PI * 2; return [56 + 17 * Math.cos(t), 20 + 12 * Math.sin(t), 0.05]; }), { cls: "glow", bias: -200, ...o, hi: () => true }),
+      disc("z", 14.4, 54, 20, 4.2, { cls: "glow", ...o, hi: () => true, side: "-z" }),
+      line([[45, 20, 14], [39, 20, 0]], { cls: "nf lo", ...o }), line([[63, 20, 14], [73, 20, 0]], { cls: "nf lo", ...o }),
       line([[20, 32, 1], [4, 34, 0.2], [-6, 30, 0.2]], { cls: "nf lo" }),
     ],
   };
@@ -428,6 +427,9 @@ export const bookshelf = (): Spec => ({
     ...spines.flatMap((w, i): Part[] => { const x = bookX[i], h = 30 + ((i * 7) % 11), o = { u: i, pose: (v: number): Pose => ({ axis: "x", at: [x, 22, 3], deg: -22 * v }) };
       return [
         box([x, 4, 3], [x + w, 22, 3 + h], { r: 0.8, ...o, hi: on }),
+        trace("z", 3 + h, [[x + 0.8, 4.2], [x + 0.8, 21.2]], { cls: "nf", ...o }), trace("z", 3 + h, [[x + w - 0.8, 4.2], [x + w - 0.8, 21.2]], { cls: "nf", ...o }),
+        ...Array.from({ length: Math.max(2, Math.round(w / 2.2)) }, (_, k): Part => { const px = x + 0.8 + ((w - 1.6) * (k + 1)) / (Math.max(2, Math.round(w / 2.2)) + 1); return trace("z", 3 + h, [[px, 4.6], [px, 20.8]], { cls: "nf lo", ...o }); }),
+        trace("x", x + w, [[4.6, 3.6], [4.6, 2.4 + h]], { cls: "nf lo", ...o }),
         trace("y", 22, [[x + 0.8, 3 + h - 3], [x + w - 0.8, 3 + h - 3]], { cls: "nf lo", ...o }),
         trace("y", 22, [[x + 0.8, 6], [x + w - 0.8, 6]], { cls: "nf lo", ...o }),
         i % 3 === 0 ? panel("y", 22, x + 1.6, 3 + h * 0.55, x + w - 1.6, 3 + h * 0.75, { cls: "nf lo", ...o }) : trace("y", 22, [[x + w / 2, 3 + h * 0.4], [x + w / 2, 3 + h * 0.75]], { cls: "nf lo", ...o }),
