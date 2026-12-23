@@ -1,0 +1,2 @@
+# A thermometer's glass, in Linework units: the bulb and its tube about the z axis, the bulb centred at z 0.
+glass = revolve([(0, -3.4), (0.88, -3.284), (1.7, -2.944), (2.404, -2.404), (2.944, -1.7), (3.284, -0.88), (3.4, -0), (3.284, 0.88), (2.944, 1.7), (1.4, 2.3), (1.4, 62), (1.1, 63.4), (0.6, 64), (0, 64.2)], segs=28)

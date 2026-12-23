@@ -7,16 +7,23 @@ import { Cam, proj, fit, unproj, clamp, hull, poly, open, rrect, circ, mk, regis
 
 export type V3 = Vec3;
 export type Axis = "x" | "y" | "z";
-/** Where a part goes for its unit's value: turned about `at` on `axis` by `deg`, then moved by `t`. */
-export type Pose = { t?: V3; axis?: Axis; deg?: number; at?: V3 };
-type Common = { u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Axis | "-x" | "-y" | "-z" };
+/** Where a part goes for its unit's value (an axis is x, y, z or any direction): turned about `pre.at` on `pre.axis` (a spin inside the turn), then about `at` on
+    `axis` by `deg`, then moved by `t`. `zlo` and `zhi`: only what lies between these heights is drawn (see `above`); `ylo`: only what lies past this y, for a
+    part sliding out of a slot (each point is moved to it; meshes are cut for real at zlo and zhi). */
+export type Pose = { t?: V3; axis?: Axis | V3; deg?: number; at?: V3; pre?: { axis: Axis; at: V3; deg: number }; zlo?: number; zhi?: number; ylo?: number };
+type Common = { u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Axis | "-x" | "-y" | "-z"; above?: number };
 /* side: a detail drawn on a face that looks toward +side (see scenes/_kit.ts). It is hidden while that face turns away,
-   and it is drawn after anything wholly behind its face and before anything wholly in front of it. */
+   and it is drawn after anything wholly behind its face and before anything wholly in front of it.
+   above: only what is above this height is drawn (each point is raised to it), for a part that rises out of a slot or a hole. */
 export type Part =
   | (Common & { k: "box"; a: V3; b: V3; r?: number })
   | (Common & { k: "cyl"; c: V3; r: number; h: number; axis?: Axis; n?: number })
   | (Common & { k: "face"; pts: V3[] })
-  | (Common & { k: "line"; pts: V3[] });
+  | (Common & { k: "line"; pts: V3[] })
+  | (Common & { k: "mesh"; v: V3[]; f: number[]; crease?: number; adj?: MeshAdj });
+/* mesh: a triangle mesh built with Sculta (src/meshes). It is drawn as one filled shape with its outline and its sharp
+   creases on top, each line cut where a nearer part of the same mesh hides it, so a smooth surface shows no facets. */
+type MeshAdj = { e: [number, number, number, number, boolean][]; flip: boolean }; // a, b, tri 1, tri 2 (-1 at a border), sharp; wound inward
 
 export type Behaviour =
   | { k: "field"; at: V3[]; R?: number; z?: number }          // value per unit: nearness of the pointer on the ground plane
@@ -29,15 +36,20 @@ export type Behaviour =
 export type Spec = { id: string; label: string; parts: Part[]; act: Behaviour; rest?: number[]; units?: number; stiff?: number };
 
 const ZF = Math.sqrt(1 - 0.25);
-const rot = (p: V3, axis: Axis, deg: number, at: V3): V3 => {
+const rot = (p: V3, axis: Axis | V3, deg: number, at: V3): V3 => {
   const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
   const x = p[0] - at[0], y = p[1] - at[1], z = p[2] - at[2];
+  if (typeof axis !== "string") { // any line through `at`: Rodrigues' turn
+    const n = Math.hypot(...axis), [u, v, w] = axis.map((k) => k / n), d = (u * x + v * y + w * z) * (1 - c);
+    return [at[0] + x * c + (v * z - w * y) * s + u * d, at[1] + y * c + (w * x - u * z) * s + v * d, at[2] + z * c + (u * y - v * x) * s + w * d];
+  }
   const q: V3 = axis === "z" ? [x * c - y * s, x * s + y * c, z] : axis === "x" ? [x, y * c - z * s, y * s + z * c] : [x * c + z * s, y, -x * s + z * c];
   return [q[0] + at[0], q[1] + at[1], q[2] + at[2]];
 };
 const place = (p: V3, ps: Pose | null): V3 => {
   if (!ps) return p;
-  let q = ps.deg && ps.axis ? rot(p, ps.axis, ps.deg, ps.at ?? [0, 0, 0]) : p;
+  let q = ps.pre && ps.pre.deg ? rot(p, ps.pre.axis, ps.pre.deg, ps.pre.at) : p;
+  q = ps.deg && ps.axis ? rot(q, ps.axis, ps.deg, ps.at ?? [0, 0, 0]) : q;
   if (ps.t) q = [q[0] + ps.t[0], q[1] + ps.t[1], q[2] + ps.t[2]];
   return q;
 };
@@ -73,6 +85,12 @@ type Geom = { sil: V3[]; edges: V3[][]; crease: V3[] | null; closed: boolean; so
 /** The world points of a part (for its outline and its depth), its inner edges and its bevel crease, at a pose.
     Inner edges are where two faces the camera sees meet: the front run of the lid and the near upright corners. */
 function geom(p: Part, ps: Pose | null): Geom {
+  const g = geom0(p, ps), z = ps?.zlo ?? p.above ?? -1e9, z1 = ps?.zhi ?? 1e9, y0 = ps?.ylo ?? -1e9;
+  if (z === -1e9 && z1 === 1e9 && y0 === -1e9) return g;
+  const c = (q: V3): V3 => [q[0], Math.max(q[1], y0), Math.min(Math.max(q[2], z), z1)];
+  return { ...g, sil: g.sil.map(c), edges: g.edges.map((l) => l.map(c)), crease: g.crease ? g.crease.map(c) : null };
+}
+function geom0(p: Part, ps: Pose | null): Geom {
   if (p.k === "box") {
     const r = p.r ?? 1.5, [x0, y0, z0] = p.a, [x1, y1, z1] = p.b, b = Math.min(1.2, (x1 - x0) / 4, (y1 - y0) / 4, (z1 - z0) / 2);
     const ring = rrect(x0, y0, x1, y1, r), inner = rrect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.3, r - b));
@@ -98,14 +116,137 @@ function geom(p: Part, ps: Pose | null): Geom {
     return { sil, edges, crease, closed: true, solid: true };
   }
   if (p.k === "cyl") {
-    const ax = p.axis ?? "z", n = p.n ?? 40, V = viewIn(ps);
+    const ax = p.axis ?? "z", n = smooth(p.n ?? 40, p.r), V = viewIn(ps);
     const along = ax === "z" ? V[2] : ax === "x" ? V[0] : V[1], h = along >= 0 ? p.h : 0;
     const lo = circle(p.c, p.r, ax, 0, n), hi = circle(p.c, p.r, ax, p.h, n);
     const rim = circle(p.c, p.r, ax, h, n), cap = circle(p.c, Math.max(0.3, p.r - Math.min(1, p.r * 0.25)), ax, h, n);
     const edges = Math.abs(along) > 0.02 ? [rim.concat([rim[0]]).map((q) => place(q, ps))] : [];
     return { sil: lo.concat(hi).map((q) => place(q, ps)), edges, crease: p.r >= 1.6 ? cap.concat([cap[0]]).map((q) => place(q, ps)) : null, closed: true, solid: true };
   }
+  if (p.k === "mesh") return { sil: p.v.map((q) => place(q, ps)), edges: [], crease: null, closed: true, solid: false };
   return { sil: p.pts.map((q) => place(q, ps)), edges: [], crease: null, closed: p.k === "face", solid: false };
+}
+
+/** Which edges of a mesh join which triangles, and which are sharp: worked out once per mesh. */
+function adjOf(p: Extract<Part, { k: "mesh" }>): MeshAdj {
+  return p.adj ?? (p.adj = adjFrom(p.v, p.f, p.crease));
+}
+function adjFrom(v: V3[], f: number[], creaseDeg?: number): MeshAdj {
+  const nT = f.length / 3, nrm: V3[] = [], map = new Map<string, number>(), e: MeshAdj["e"] = [];
+  for (let t = 0; t < nT; t++) {
+    const a = v[f[3 * t]], b = v[f[3 * t + 1]], c = v[f[3 * t + 2]];
+    const u: V3 = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w: V3 = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    const n: V3 = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n) || 1;
+    nrm.push([n[0] / l, n[1] / l, n[2] / l]);
+    for (let k = 0; k < 3; k++) {
+      const i = f[3 * t + k], j = f[3 * t + ((k + 1) % 3)], key = i < j ? i + "," + j : j + "," + i, at = map.get(key);
+      if (at === undefined) { map.set(key, e.length); e.push([i, j, t, -1, false]); } else e[at][3] = t;
+    }
+  }
+  const lim = Math.cos(((creaseDeg ?? 38) * Math.PI) / 180);
+  for (const x of e) x[4] = x[3] < 0 || dot(nrm[x[2]], nrm[x[3]]) < lim;
+  // a closed mesh wound inward has a negative volume: its seen faces are then the ones that turn away on screen
+  let vol = 0;
+  for (let t = 0; t < nT; t++) { const a = v[f[3 * t]], b = v[f[3 * t + 1]], c = v[f[3 * t + 2]]; vol += a[0] * (b[1] * c[2] - b[2] * c[1]) - a[1] * (b[0] * c[2] - b[2] * c[0]) + a[2] * (b[0] * c[1] - b[1] * c[0]); }
+  return { e, flip: vol < 0 };
+}
+
+/** A placed mesh cut by the level plane z = h, keeping the side below it (keep = -1) or above it (keep = 1), and closed
+    with a flat cap where it was cut. Points made on a cut edge are shared, so the cut mesh stays whole. */
+export function cutMesh(v: V3[], f: number[], h: number, keep: 1 | -1, flip: boolean): { v: V3[]; f: number[] } {
+  while (v.some((q) => Math.abs(q[2] - h) < 1e-6)) h += 1e-4; // a level through a point would leave the cut ragged
+  const ins = v.map((q) => (q[2] - h) * keep >= 0), V = v.slice(), F: number[] = [], mid = new Map<string, number>(), seg: [number, number][] = [];
+  const at = (i: number, j: number) => {
+    const key = i < j ? i + "," + j : j + "," + i, got = mid.get(key);
+    if (got !== undefined) return got;
+    const a = v[i], b = v[j], u = (h - a[2]) / (b[2] - a[2] || 1e-9);
+    V.push([a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, h]); mid.set(key, V.length - 1); return V.length - 1;
+  };
+  for (let t = 0; t < f.length; t += 3) {
+    const tri = [f[t], f[t + 1], f[t + 2]], n = tri.filter((i) => ins[i]).length;
+    if (n === 3) { F.push(...tri); continue; }
+    if (n === 0) continue;
+    const r = tri.findIndex((i, k) => (n === 1 ? ins[i] : !ins[i])), a = tri[r], b = tri[(r + 1) % 3], c = tri[(r + 2) % 3];
+    const ab = at(a, b), ca = at(c, a);
+    if (n === 1) { F.push(a, ab, ca); seg.push([ab, ca]); }
+    else { F.push(ab, b, c, ab, c, ca); seg.push([ca, ab]); }
+  }
+  // close each loop of cut edges with a fan about its middle, wound to face out of the kept side
+  const next = new Map<number, number>(); for (const [a, b] of seg) next.set(a, b);
+  const done = new Set<number>();
+  for (const [s0] of seg) {
+    if (done.has(s0)) continue;
+    const loop: number[] = []; let k: number | undefined = s0;
+    while (k !== undefined && !done.has(k)) { done.add(k); loop.push(k); k = next.get(k); }
+    if (loop.length < 3) continue;
+    const c: V3 = [0, 0, h]; for (const i of loop) { c[0] += V[i][0] / loop.length; c[1] += V[i][1] / loop.length; }
+    V.push(c); const ci = V.length - 1;
+    for (let i = 0; i < loop.length; i++) {
+      const a = loop[i], b = loop[(i + 1) % loop.length], A = V[a], B = V[b];
+      const up = (A[0] - c[0]) * (B[1] - c[1]) - (A[1] - c[1]) * (B[0] - c[0]) > 0;
+      F.push(...(up === (keep < 0) !== flip ? [ci, a, b] : [ci, b, a]));
+    }
+  }
+  return { v: V, f: F };
+}
+
+/** The outline and the sharp creases of a mesh at a pose, as path data, with every hidden stretch left out; and its fill. */
+function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3) => Vec2): { fill: string; line: string; crease: string } {
+  let A = adjOf(p), f = p.f;
+  const z0 = p.above ?? -1e9;
+  let w = p.v.map((q) => { const r = place(q, ps); return r[2] < z0 ? ([r[0], r[1], z0] as V3) : r; });
+  if (ps?.zhi !== undefined || ps?.zlo !== undefined) { // a pose's levels cut the mesh for real, and cap it
+    let m = { v: w, f };
+    if (ps.zhi !== undefined) m = cutMesh(m.v, m.f, ps.zhi, -1, A.flip);
+    if (ps.zlo !== undefined) m = cutMesh(m.v, m.f, ps.zlo, 1, A.flip);
+    w = m.v; f = m.f; A = { ...adjFrom(w, f, p.crease), flip: A.flip };
+  }
+  const nT = f.length / 3, s = w.map(PV), dz = w.map(depth);
+  const front: boolean[] = new Array(nT);
+  let fill = "";
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+  for (const q of s) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+  const G = 24, gw = (x1 - x0) / G || 1, gh = (y1 - y0) / G || 1, grid: number[][] = Array.from({ length: G * G }, () => []);
+  const cell = (x: number, y: number) => Math.min(G - 1, Math.max(0, Math.floor((x - x0) / gw))) + G * Math.min(G - 1, Math.max(0, Math.floor((y - y0) / gh)));
+  for (let t = 0; t < nT; t++) {
+    const a = s[f[3 * t]], b = s[f[3 * t + 1]], c = s[f[3 * t + 2]];
+    const ar = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    front[t] = A.flip ? ar < 0 : ar > 0;
+    if (!front[t]) continue;
+    fill += poly([a, b, c]);
+    const cx0 = cell(Math.min(a[0], b[0], c[0]), Math.min(a[1], b[1], c[1])), cx1 = cell(Math.max(a[0], b[0], c[0]), Math.max(a[1], b[1], c[1]));
+    const i0 = cx0 % G, j0 = Math.floor(cx0 / G), i1 = cx1 % G, j1 = Math.floor(cx1 / G);
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) grid[i + G * j].push(t);
+  }
+  // is the point q (depth d) behind a seen triangle other than t1 and t2?
+  const hid = (q: Vec2, d: number, t1: number, t2: number) => {
+    for (const t of grid[cell(q[0], q[1])]) {
+      if (t === t1 || t === t2) continue;
+      const ia = f[3 * t], ib = f[3 * t + 1], ic = f[3 * t + 2], a = s[ia], b = s[ib], c = s[ic];
+      const den = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
+      if (Math.abs(den) < 1e-9) continue;
+      const l1 = ((b[1] - c[1]) * (q[0] - c[0]) + (c[0] - b[0]) * (q[1] - c[1])) / den, l2 = ((c[1] - a[1]) * (q[0] - c[0]) + (a[0] - c[0]) * (q[1] - c[1])) / den, l3 = 1 - l1 - l2;
+      if (l1 < 0.002 || l2 < 0.002 || l3 < 0.002) continue;
+      if (l1 * dz[ia] + l2 * dz[ib] + l3 * dz[ic] > d + 0.02) return true;
+    }
+    return false;
+  };
+  let line = "", crease = "";
+  for (const [i, j, t1, t2, sharp] of A.e) {
+    const f1 = front[t1], f2 = t2 >= 0 && front[t2], outl = (f1 !== f2 && t2 >= 0) || (t2 < 0 && f1);
+    if (!outl && !(sharp && f1 && f2)) continue;
+    let out = "";
+    const a = s[i], b = s[j], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.5));
+    let run: Vec2[] = [];
+    for (let k = 0; k <= n; k++) {
+      const u = k / n, q: Vec2 = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+      if (!hid(q, dz[i] + (dz[j] - dz[i]) * u, t1, t2)) run.push(q);
+      else { if (run.length > 1) out += open(run); run = []; }
+    }
+    if (run.length > 1) out += open(run);
+    if (outl) line += out; else crease += out;
+  }
+  return { fill, line, crease };
 }
 
 /** A drawing from a spec, built when first drawn: draw(el, { theme, label, play }). */
@@ -133,6 +274,11 @@ export function scene(id: string, label: string, make: () => Spec) {
 
     const els = s.parts.map((p) => {
       const g = mk("g", {}, svg);
+      if (p.k === "mesh") {
+        const lo = /\blo\b/.test(p.cls ?? ""), main = mk("path", { class: "fo" + (p.cls ? " " + p.cls.replace(/\b(lo|sil|nf)\b/g, "").trim() : "") }, g);
+        const cr = mk("path", { class: "nf lo" }, g), ed = mk("path", { class: lo ? "nf lo" : "nf sil" }, g);
+        return { p, g, main, ed, cr, base: p.cls ?? "", lit: false };
+      }
       const solid = p.k === "box" || p.k === "cyl";
       const main = mk("path", { class: p.cls ?? (p.k === "line" ? "nf" : "sil") }, g);
       const faint = /\blo\b/.test(p.cls ?? "");
@@ -151,12 +297,15 @@ export function scene(id: string, label: string, make: () => Spec) {
       els.forEach((e, i) => {
         const ps = poseOf(e.p, vals), g = geom(e.p, ps);
         const sc = g.sil.map(PV);
+        if (e.p.k === "mesh") { const m = meshPaths(e.p, ps, PV); e.main.setAttribute("d", m.fill); e.ed!.setAttribute("d", m.line); e.cr!.setAttribute("d", m.crease); }
+        else {
         e.main.setAttribute("d", g.solid ? poly(hull(sc)) : g.closed ? poly(sc) : open(sc));
         if (e.ed) e.ed.setAttribute("d", g.edges.map((l) => open(l.map(PV))).join(""));
+        }
         if (e.cr) e.cr.setAttribute("d", g.crease && g.crease.length > 1 ? open(g.crease.map(PV)) : "");
         const lit = e.p.hi ? e.p.hi(sp[e.p.u ?? 0]?.t ?? 0) : false;
         // a faint line that lights loses its faintness, or the lit colour would not show
-        if (lit !== e.lit) { e.lit = lit; e.main.classList.toggle("hi", lit); e.ed?.classList.toggle("hi", lit); if (/\blo\b/.test(e.base)) e.main.classList.toggle("lo", !lit); }
+        if (lit !== e.lit) { e.lit = lit; if (e.p.k !== "mesh" || /\bglow\b/.test(e.base)) e.main.classList.toggle("hi", lit); if (!(e.p.k === "mesh" && /\bglow\b/.test(e.base))) e.ed?.classList.toggle("hi", lit); if (/\blo\b/.test(e.base)) { e.main.classList.toggle("lo", !lit); if (e.p.k === "mesh") e.ed?.classList.toggle("lo", !lit); } }
         sl[i] = g.sil; nm[i] = null;
         if (e.p.side) {
           const ax = e.p.side.slice(-1), sg = e.p.side[0] === "-" ? -1 : 1, n0: V3 = [ax === "x" ? sg : 0, ax === "y" ? sg : 0, ax === "z" ? sg : 0];
@@ -233,9 +382,42 @@ export function scene(id: string, label: string, make: () => Spec) {
 
 /* Helpers for writing parts */
 export const box = (a: V3, b: V3, o: Partial<Common> & { r?: number } = {}): Part => ({ k: "box", a, b, ...o });
+/** Enough sides for a round part to read as round at its size; fewer than 8 sides is a deliberate polygon (a hex nut) and is kept. */
+export const smooth = (n: number, r: number): number => (n < 8 ? n : Math.max(n, Math.min(72, Math.round(10 + 4.5 * r))));
 export const cyl = (c: V3, r: number, h: number, o: Partial<Common> & { axis?: Axis; n?: number } = {}): Part => ({ k: "cyl", c, r, h, ...o });
 export const face = (pts: V3[], o: Partial<Common> = {}): Part => ({ k: "face", pts, ...o });
 export const line = (pts: V3[], o: Partial<Common> = {}): Part => ({ k: "line", cls: "nf", ...o, pts });
+/** A Sculta mesh (see src/meshes) placed at `at`, scaled by `s` and turned `rz` degrees about z, then posed like any part.
+    `crease`: the angle in degrees between faces above which their shared edge is drawn (default 38). */
+/** Unpacks a mesh as tools/meshes.mjs packs it (see there); a mesh given as { v, f } is used as it is. */
+const unpacked = new WeakMap<object, { v: number[]; f: number[] }>();
+const unpack = (m: { q: string } | { v: number[]; f: number[] }): { v: number[]; f: number[] } => {
+  if ("v" in m) return m;
+  const hit = unpacked.get(m);
+  if (hit) return hit;
+  const b = atob(m.q);
+  let i = 0;
+  const get = (): number => { let n = 0, s = 1, c: number; do { c = b.charCodeAt(i++); n += (c & 127) * s; s *= 128; } while (c & 128); return n % 2 ? -(n + 1) / 2 : n / 2; };
+  const nv = get(), nt = get(), v: number[] = [], f: number[] = [], pv = [0, 0, 0];
+  for (let j = 0; j < nv; j++) for (let k = 0; k < 3; k++) { pv[k] += get(); v.push(pv[k] / 100); }
+  let pa = 0;
+  for (let t = 0; t < nt; t++) { pa += get(); f.push(pa, pa + get(), pa + get()); }
+  const r = { v, f };
+  unpacked.set(m, r);
+  return r;
+};
+export const mesh = (mm: { q: string } | { v: number[]; f: number[] }, o: Partial<Common> & { at?: V3; s?: number | V3; rz?: number; rx?: number; crease?: number } = {}): Part => {
+  const m = unpack(mm);
+  const at = o.at ?? [0, 0, 0], sc: V3 = typeof o.s === "object" ? o.s : [o.s ?? 1, o.s ?? 1, o.s ?? 1], v: V3[] = [];
+  for (let i = 0; i < m.v.length; i += 3) {
+    let q: V3 = [m.v[i] * sc[0], m.v[i + 1] * sc[1], m.v[i + 2] * sc[2]];
+    if (o.rx) q = rot(q, "x", o.rx, [0, 0, 0]);
+    if (o.rz) q = rot(q, "z", o.rz, [0, 0, 0]);
+    v.push([q[0] + at[0], q[1] + at[1], q[2] + at[2]]);
+  }
+  const { at: _a, s: _s, rz: _r, rx: _x, ...rest } = o;
+  return { k: "mesh", v, f: m.f, ...rest };
+};
 /** A flat rectangle at height z, or on a vertical plane when `on` is "x" (x fixed) or "y" (y fixed). */
 export const rect = (x0: number, y0: number, x1: number, y1: number, z: number, o: Partial<Common> = {}): Part => face([[x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]], o);
 export const lift = (h: number) => (v: number): Pose => ({ t: [0, 0, h * v] });

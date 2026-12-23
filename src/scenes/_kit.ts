@@ -2,7 +2,7 @@
    A face is named by its plane and where it sits: "x" is the plane x = c (seen from +x), "y" the plane y = c
    (seen from +y), "z" the plane z = c (seen from above). Points on it are given as (a, b): (y, z) on "x",
    (x, z) on "y" and (x, y) on "z". Details sit a hair in front of the face, so they are drawn after it. */
-import { box, cyl, face, line, type Part, type Pose, type V3 } from "../scene";
+import { box, cyl, face, line, smooth, type Part, type Pose, type V3 } from "../scene";
 
 export type Plane = "x" | "y" | "z";
 export type O = { u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Plane | "-x" | "-y" | "-z" };
@@ -24,8 +24,10 @@ export const panel = (pl: Plane, c: number, a0: number, b0: number, a1: number, 
   return loop(pl, c, pts, o);
 };
 /** A circle on a face. */
-export const disc = (pl: Plane, c: number, a: number, b: number, r: number, o: O & { n?: number } = {}): Part =>
-  loop(pl, c, Array.from({ length: o.n ?? Math.max(10, Math.round(r * 6)) }, (_, i) => { const t = (i / (o.n ?? Math.max(10, Math.round(r * 6)))) * Math.PI * 2; return [a + r * Math.cos(t), b + r * Math.sin(t)] as [number, number]; }), o);
+export const disc = (pl: Plane, c: number, a: number, b: number, r: number, o: O & { n?: number } = {}): Part => {
+  const n = smooth(o.n ?? Math.max(10, Math.round(r * 6)), r);
+  return loop(pl, c, Array.from({ length: n }, (_, i) => { const t = (i / n) * Math.PI * 2; return [a + r * Math.cos(t), b + r * Math.sin(t)] as [number, number]; }), o);
+};
 /** An arc on a face, from d0 to d1 degrees. */
 export const arcOn = (pl: Plane, c: number, a: number, b: number, r: number, d0: number, d1: number, o: O & { n?: number } = {}): Part =>
   trace(pl, c, Array.from({ length: (o.n ?? 16) + 1 }, (_, i) => { const t = ((d0 + ((d1 - d0) * i) / (o.n ?? 16)) * Math.PI) / 180; return [a + r * Math.cos(t), b + r * Math.sin(t)] as [number, number]; }), o);

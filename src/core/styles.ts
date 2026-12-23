@@ -1,5 +1,5 @@
 /* From Hairline (https://github.com/lucasmarkes/hairline), MIT License, Copyright (c) 2026 Lucas Marques.
-   Unchanged except for this note. See LICENSE-hairline. */
+   Changed for Linework: a "glow" colour and the .glow rule, for lamps and lights, .glow.solid, an opaque glow colour (sand), .glass, a shape left unfilled, and .lit-only, a part seen only while it is lit (a beam, running water). See LICENSE-hairline. */
 /**
  * Hairline — the stylesheet, as a string, and the one function that puts it
  * in a document or a shadow root.
@@ -11,9 +11,9 @@
  * read them with the palette as the fallback.
  */
 
-const LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4" };
-const DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d" };
-const KEYS = ["plate", "hi", "edge", "mid", "lo"] as const;
+const LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4", glow: "#f6c34f" };
+const DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d", glow: "#d9a336" };
+const KEYS = ["plate", "hi", "edge", "mid", "lo", "glow"] as const;
 type Palette = Record<(typeof KEYS)[number], string>;
 
 const vars = (p: Palette) => KEYS.map((k) => `--hl-${k}:var(--hairline-${k},${p[k]});`).join("");
@@ -44,6 +44,14 @@ export function css(lightDark: boolean): string {
     `${SVG} :where(.sil){stroke:var(--hl-edge)}`,
     `${SVG} :where(.hi){stroke:var(--hl-hi)}`,
     `${SVG} :where(.lo){stroke:var(--hl-lo)}`,
+    `${SVG} :where(.glass){fill:none}`,
+    `${SVG} :where(.glow){fill:var(--hl-glow);fill-opacity:0.16;stroke:none;transition:fill-opacity 260ms ${EASE}}`,
+    `${SVG} :where(.glow.hi){fill-opacity:0.6}`,
+    `${SVG} :where(.glow.solid){fill:color-mix(in srgb,var(--hl-glow) 58%,var(--hl-plate));fill-opacity:1}`,
+    `${SVG} :where(.lit-only){opacity:0;transition:opacity 260ms ${EASE},stroke 260ms ${EASE}}`,
+    `${SVG} :where(.lit-only.hi){opacity:1}`,
+    `${SVG} :where(.glow.lit-only.hi){fill-opacity:0.3}`,
+    `${SVG} :where(.glow.lit-only.beam.hi){fill-opacity:0.09}`,
     `${SVG} :where(.dash){stroke-dasharray:1 3}`,
     `${SVG} :where(.dot){stroke:none;fill:var(--hl-hi);transition:fill 260ms ${EASE}}`,
     `${SVG} :where(.dot.m){fill:var(--hl-edge)}`,

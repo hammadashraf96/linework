@@ -1,8 +1,16 @@
-import { box, cyl, face, line, lift, slide, hinge, on, type Spec, type V3, type Part, type Pose } from "../scene";
+import { box, cyl, face, line, lift, slide, hinge, on, mesh, type Spec, type V3, type Part, type Pose } from "../scene";
 import { trace, panel, disc, strokes, screw, corners, knob, arc } from "./_kit";
+import * as LH from "../meshes/lighthouse";
+import * as HG from "../meshes/hourglass";
+import * as FN from "../meshes/fan";
+import * as SB from "../meshes/sailboat";
+import * as SS from "../meshes/seesaw";
+import * as XY from "../meshes/xylophone";
+import * as AB from "../meshes/abacus";
 
 const all = (parts: Part[], o: Partial<Part>): Part[] => parts.map((p) => ({ ...p, ...o }) as Part);
 const turnZ = (c: V3, k = 1) => (v: number): Pose => ({ axis: "z", at: c, deg: v * k });
+const always = () => true;
 /** A point on a quad by its two fractions: corners in order a, b, c, d. */
 const quadPt = (q: V3[], s: number, t: number): V3 => {
   const lerp = (p: V3, r: V3, k: number): V3 => [p[0] + (r[0] - p[0]) * k, p[1] + (r[1] - p[1]) * k, p[2] + (r[2] - p[2]) * k];
@@ -55,26 +63,34 @@ export const windmill = (): Spec => {
   };
 };
 
-/* Lighthouse: a banded lighthouse with a gallery and lantern; the lamp's beam swings to the pointer. */
-export const lighthouse = (): Spec => ({
-  id: "lighthouse", label: "A lighthouse whose beam swings round to wherever the pointer is.",
-  act: { k: "aim", c: [20, 20, 70] }, rest: [-40],
-  parts: [
-    cyl([20, 20, 0], 18, 3, { n: 48 }),
-    ...Array.from({ length: 5 }, (_, i): Part => cyl([20, 20, 3 + i * 11.2], 13 - i * 0.8, 11.2, { n: 44, cls: i % 2 ? "sil" : "sil" })),
-    ...band([20, 20, 0], 13.05, 30, 60, 3, 11, {}), line([[20 + 13.05 * Math.cos(0.785), 20 + 13.05 * Math.sin(0.785), 3], [20 + 13.05 * Math.cos(0.785), 20 + 13.05 * Math.sin(0.785), 11]], { cls: "nf lo" }),
-    box([18, 32, 0], [32, 36, 1.5], { r: 0.4 }),
-    ...[[20, 1], [32, 3], [44, 4]].flatMap(([z, k]): Part[] => band([20, 20, 0], 12.9 - k * 0.8 + 0.1, 35 + k * 6, 55 + k * 6, z, z + 4)),
-    cyl([20, 20, 59], 14.5, 1.6, { n: 48 }),
-    line(arc([20, 20, 64], 14.2, -60, 150, "xy", 24), { cls: "nf" }),
-    ...Array.from({ length: 9 }, (_, i): Part => { const t = ((-60 + i * 26.25) * Math.PI) / 180; return line([[20 + 14.2 * Math.cos(t), 20 + 14.2 * Math.sin(t), 60.6], [20 + 14.2 * Math.cos(t), 20 + 14.2 * Math.sin(t), 64]], { cls: "nf lo" }); }),
-    cyl([20, 20, 60.6], 8, 1.6, { n: 32 }), cyl([20, 20, 62.2], 7, 9, { n: 28 }),
-    ...[-10, 30, 70, 110].map((a): Part => { const t = (a * Math.PI) / 180; return line([[20 + 7.05 * Math.cos(t), 20 + 7.05 * Math.sin(t), 62.2], [20 + 7.05 * Math.cos(t), 20 + 7.05 * Math.sin(t), 71.2]], { cls: "nf lo" }); }),
-    cyl([20, 20, 71.2], 9, 1.4, { n: 32 }), cyl([20, 20, 72.6], 7, 2, { n: 28 }), cyl([20, 20, 74.6], 4.4, 1.8, { n: 22 }), cyl([20, 20, 76.4], 1.6, 1.4, { n: 12 }),
-    line([[20, 20, 77.8], [20, 20, 83]]),
-    face([[27, 20, 66], [70, 6, 61], [70, 34, 73]], { cls: "nf hi", pose: turnZ([20, 20, 0]) }),
-  ],
-});
+/* Lighthouse: a tapering striped tower with a gallery and a lit lantern under its dome; the beam swings to the pointer. */
+const lhR = (z: number) => 9.2 + 3.8 * (1 - (z - 3) / 56) ** 1.6;
+export const lighthouse = (): Spec => {
+  const at = (a: number, z: number, d = 0.06): V3 => [20 + (lhR(z) + d) * Math.cos((a * Math.PI) / 180), 20 + (lhR(z) + d) * Math.sin((a * Math.PI) / 180), z];
+  const ring = (z: number): Part => line(Array.from({ length: 19 }, (_, k) => at(-45 + k * 10, z)), { cls: "nf" });
+  const win = (a: number, z: number): Part[] => [line([at(a - 5, z), at(a + 5, z), at(a + 5, z + 4), at(a - 5, z + 4), at(a - 5, z)], { cls: "nf" }), line([at(a, z), at(a, z + 4)], { cls: "nf lo" })];
+  return {
+    id: "lighthouse", label: "A lighthouse whose lit beam swings round to wherever the pointer is.",
+    act: { k: "aim", c: [20, 20, 66] }, rest: [-40],
+    parts: [
+      cyl([20, 20, 0], 18, 3, { n: 48, bias: -2 }), box([16, 36.6, 0], [24, 40, 1.6], { r: 0.4, bias: -2 }),
+      mesh(LH.tower, { at: [20, 20, 0], crease: 50 }),
+      ...[17, 24, 31, 38, 45, 52].map(ring),
+      ...[17, 31, 45].flatMap((z): Part[] => Array.from({ length: 16 }, (_, k): Part => line([at(-37.5 + k * 10.5, z), at(-37.5 + k * 10.5, z + 7)], { cls: "nf lo" }))),
+      line([at(80, 3), at(80, 11.5), at(100, 11.5), at(100, 3)], { cls: "nf", bias: 12 }), line([at(90, 3), at(90, 11.5)], { cls: "nf lo", bias: 12 }),
+      ...win(20, 26), ...win(60, 40), ...win(100, 26),
+      cyl([20, 20, 59], 14.5, 1.6, { n: 48 }),
+      line(arc([20, 20, 64], 14.2, -60, 150, "xy", 24), { cls: "nf" }),
+      ...Array.from({ length: 9 }, (_, i): Part => { const t = ((-60 + i * 26.25) * Math.PI) / 180; return line([[20 + 14.2 * Math.cos(t), 20 + 14.2 * Math.sin(t), 60.6], [20 + 14.2 * Math.cos(t), 20 + 14.2 * Math.sin(t), 64]], { cls: "nf lo" }); }),
+      cyl([20, 20, 60.6], 8, 1.6, { n: 32 }),
+      mesh(LH.lamp, { at: [20, 20, 0], cls: "glow", hi: always, bias: 1 }),
+      ...[-10, 30, 70, 110].map((a): Part => { const t = (a * Math.PI) / 180; return line([[20 + 7 * Math.cos(t), 20 + 7 * Math.sin(t), 62.2], [20 + 7 * Math.cos(t), 20 + 7 * Math.sin(t), 71.2]], { cls: "nf lo", bias: 1.5 }); }),
+      cyl([20, 20, 71.2], 9, 1.4, { n: 32, bias: 2 }), mesh(LH.dome, { at: [20, 20, 0], bias: 3 }), mesh(LH.ball, { at: [20, 20, 0], bias: 4 }),
+      line([[20, 20, 82.2], [20, 20, 87]]),
+      face([[26, 20, 66.5], [72, 4, 61], [72, 36, 74]], { cls: "glow", hi: always, pose: turnZ([20, 20, 0]) }),
+    ],
+  };
+};
 
 /* Crane: a lattice tower crane whose jib turns to point where the pointer is, the hook hanging below. */
 export const crane = (): Spec => {
@@ -138,88 +154,101 @@ export const drawbridge = (): Spec => {
   };
 };
 
-/* Tent: a ridge tent with poles and guy lines; its door flap folds back as the pointer nears, a sleeping bag inside. */
-export const tent = (): Spec => ({
-  id: "tent", label: "A ridge tent whose door flap folds back as the pointer nears, a sleeping bag inside.",
-  act: { k: "near", c: [56, 20, 14] },
-  parts: [
-    face([[-8, -8, 0], [72, -8, 0], [72, 48, 0], [-8, 48, 0]], { cls: "nf lo" }),
-    box([20, 14, 0], [50, 26, 3], { r: 3 }), cyl([22, 20, 3], 3, 1.2, { n: 14 }),
-    face([[0, 0, 0], [56, 0, 0], [56, 20, 30], [0, 20, 30]]),
-    face([[0, 40, 0], [56, 40, 0], [56, 20, 30], [0, 20, 30]]),
-    ...[14, 28, 42].map((x): Part => line([[x, 40, 0], [x, 20, 30]], { cls: "nf lo" })),
-    line([[0, 39, 1.5], [56, 39, 1.5]], { cls: "nf lo" }),
-    face([[56, 0, 0], [56, 40, 0], [56, 20, 30]], { cls: "nf lo" }),
-    face([[56, 20, 0], [56, 40, 0], [56, 20, 30]], { pose: hinge("z", [56, 40, 0], -150), hi: on, bias: 2 }),
-    line([[56.1, 34, 4], [56.1, 36, 4]], { cls: "nf lo", pose: hinge("z", [56, 40, 0], -150), bias: 2.1 }),
-    face([[56, 0, 0], [56, 20, 0], [56, 20, 30]], { bias: 2 }),
-    line([[56.1, 20, 0], [56.1, 20, 30]], { cls: "nf", bias: 2.2 }),
-    cyl([56.5, 20, 0], 0.6, 32, { n: 8, bias: 2.3 }), cyl([-0.5, 20, 0], 0.6, 32, { n: 8 }),
-    line([[56.5, 20, 31], [68, 20, 0]]), line([[-0.5, 20, 31], [-8, 20, 0]]),
-    line([[28, 40, 14], [30, 50, 0]], { cls: "nf lo" }), line([[10, 40, 4], [8, 46, 0]], { cls: "nf lo" }), line([[46, 40, 4], [48, 46, 0]], { cls: "nf lo" }),
-    ...[[68, 20], [30, 50], [8, 46], [48, 46]].map(([x, y]): Part => line([[x - 1, y, 1.5], [x, y, 0], [x, y, -0.5]], { cls: "nf" })),
-  ],
-});
+/* Tent: a ridge tent with a sagging fly, poles, guy lines and pegs; one door flap folds back against its side as the pointer nears, a sleeping bag inside. */
+export const tent = (): Spec => {
+  const zr = (x: number) => 30 - 1.5 * Math.sin((Math.PI * x) / 56), hem = (x: number) => 1.2 * Math.sin((Math.PI * (x % 14)) / 14);
+  const X = Array.from({ length: 15 }, (_, i) => i * 4), top = X.map((x): V3 => [x, 20, zr(x)]);
+  const side = (y: number): V3[] => [...top, ...X.slice().reverse().map((x): V3 => [x, y, hem(x)])];
+  const door = (v: number): Pose => ({ axis: [0, -20, 30], at: [56, 40, 0], deg: 246 * v });
+  return {
+    id: "tent", label: "A ridge tent whose door flap folds back against its side as the pointer nears, a sleeping bag inside.",
+    act: { k: "near", c: [56, 20, 14] },
+    parts: [
+      face([[-12, -8, 0], [76, -8, 0], [76, 52, 0], [-12, 52, 0]], { cls: "nf lo" }),
+      face([[1, 1, 0.1], [55, 1, 0.1], [55, 39, 0.1], [1, 39, 0.1]], { cls: "nf lo" }),
+      box([16, 23, 0.1], [50, 35, 3.2], { r: 2.6 }), box([44, 24, 3.2], [50, 34, 5], { r: 1.6 }),
+      trace("z", 3.2, [[17, 29], [44, 29]], { cls: "nf lo" }), line([[16, 34.9, 2], [44, 34.9, 2]], { cls: "nf lo" }),
+      face(side(0)), face([[0, 0, 0], [0, 40, 0], [0, 20, zr(0)]]),
+      face(side(40)),
+      ...[14, 28, 42].map((x): Part => line([[x, 20, zr(x)], [x, 30, 14.4], [x, 40, 0]], { cls: "nf lo" })),
+      line(X.map((x): V3 => [x, 39.4, hem(x) + 1.3]), { cls: "nf lo" }),
+      face([[56, 0, 0], [56, 20, 0], [56, 20, 30]], { bias: 2 }),
+      face([[56, 20, 0], [56, 40, 0], [56, 20, 30]], { pose: door, hi: on, bias: 2.4 }),
+      line([[56.1, 33, 3.4], [56.1, 35.6, 3.4]], { cls: "nf lo", pose: door, bias: 2.5 }),
+      line([[56.1, 20, 0], [56.1, 20, 30]], { cls: "nf", bias: 2.2 }),
+      cyl([56.8, 20, 0], 0.6, 32, { n: 8, bias: 2.6 }), cyl([-0.8, 20, 0], 0.6, 32, { n: 8 }),
+      line([[56.8, 20, 31.4], [72, 20, 0]]), line([[-0.8, 20, 31.4], [-10, 20, 0]]),
+      ...[14, 28, 42].map((x): Part => line([[x, 30, 15], [x, 48, 0]], { cls: "nf lo" })),
+      ...[[72, 20], [-10, 20], [14, 48], [28, 48], [42, 48], [0, 40], [56, 40], [0, 0], [56, 0]].map(([x, y]): Part => line([[x - 1, y, 1.4], [x, y, 0], [x, y, -0.6]], { cls: "nf" })),
+    ],
+  };
+};
 
-/* Sailboat: a dinghy with mainsail, jib and rudder that heels over toward the side the pointer is on. */
+/* Sailboat: a dinghy with a rounded hull, mainsail, jib, shrouds and rudder that heels over toward the side the pointer is on. */
 const heel = (v: number): Pose => ({ axis: "x", at: [0, 12, 0], deg: 18 * v });
-export const sailboat = (): Spec => ({
-  id: "sailboat", label: "A sailing dinghy that heels over toward the side the pointer is on.",
-  act: { k: "side", c: [30, 12, 20] },
-  parts: [
-    ...[0, 1, 2, 3].map((i): Part => line(Array.from({ length: 11 }, (_, k): V3 => [-10 + k * 9, -6 + i * 11, Math.sin(k * 1.3 + i) * 0.5]), { cls: "nf lo" })),
-    ...all([
-      face([[0, 12, 8], [10, 4, 8], [56, 4, 8], [66, 12, 8], [56, 20, 8], [10, 20, 8]]),
-      face([[10, 4, 8], [56, 4, 8], [52, 8, 0], [14, 8, 0]]), face([[10, 20, 8], [56, 20, 8], [52, 16, 0], [14, 16, 0]]),
-      face([[56, 4, 8], [66, 12, 8], [56, 20, 8], [52, 16, 0], [52, 8, 0]]),
-      line([[2, 12, 8.1], [11, 5.5, 8.1], [55, 5.5, 8.1], [64, 12, 8.1], [55, 18.5, 8.1], [11, 18.5, 8.1], [2, 12, 8.1]], { cls: "nf lo" }),
-      face([[14, 7, 8.1], [36, 7, 8.1], [36, 17, 8.1], [14, 17, 8.1]], { cls: "nf" }),
-      box([64, 11.4, -6], [66, 12.6, 8], { r: 0.3 }), line([[64, 12, 9], [72, 12, 11]], { cls: "nf" }),
-      box([28, 11.4, -8], [34, 12.6, 0], { r: 0.3 }),
-      box([30, 11, 8], [32, 13, 72], { r: 0.5 }), box([31, 11.5, 17], [60, 12.5, 18.4], { r: 0.4 }),
-      line([[31, 12, 72], [2, 12, 8.5]], { cls: "nf" }),
-      face([[33, 12, 19], [33, 12, 70], [60, 12, 19]]),
-      ...[30, 42, 54].map((z): Part => line([[33, 12.1, z], [33 + (60 - 33) * (70 - z) / 51, 12.1, z - 2]], { cls: "nf lo" })),
-      disc("y", 12.1, 40, 58, 2.6, { cls: "nf lo", n: 16 }),
-      face([[29, 12, 20], [29, 12, 64], [5, 12, 11]], { cls: "nf lo" }),
-      line([[60, 12, 19], [62, 12, 8.5]], { cls: "nf lo" }),
-    ], { pose: heel, hi: (v) => Math.abs(v) > 0.6 }),
-  ],
-});
+export const sailboat = (): Spec => {
+  const half = (x: number) => { const s = Math.max(0, (64 - x) / 64); return 0.3 + 8.6 * Math.max(0, 1 - s ** 2.2) ** 0.55; };
+  const rim = (d: number): V3[] => { const xs = Array.from({ length: 17 }, (_, k) => 1 + k * 3.94); return [...xs.map((x): V3 => [x, 12 - half(x) + d, 8.06]), ...xs.reverse().map((x): V3 => [x, 12 + half(x) - d, 8.06])]; };
+  const leech = Array.from({ length: 11 }, (_, k): V3 => { const t = k / 10; return [60 - 27.4 * t + 3.6 * Math.sin(Math.PI * t), 12, 19 + 51 * t]; });
+  const fs = (t: number): V3 => [1 + 30 * t, 12, 8.5 + 55.5 * t];
+  return {
+    id: "sailboat", label: "A sailing dinghy that heels over toward the side the pointer is on.",
+    act: { k: "side", c: [30, 12, 20] },
+    parts: [
+      ...[0, 1, 2, 3].map((i): Part => line(Array.from({ length: 11 }, (_, k): V3 => [-10 + k * 9, -6 + i * 11, Math.sin(k * 1.3 + i) * 0.5]), { cls: "nf lo" })),
+      ...all([
+        box([28, 11.4, -8], [34, 12.6, 3], { r: 0.4, bias: -2 }),
+        mesh(SB.hull, { rx: 90, rz: 180, at: [64, 12, 8], crease: 40 }),
+        line([...rim(0.9), rim(0.9)[0]], { cls: "nf lo" }),
+        line([[40, 7.4, 8.08], [60, 6.8, 8.08], [60, 17.2, 8.08], [40, 16.6, 8.08], [40, 7.4, 8.08]], { cls: "nf" }),
+        line([[42, 8.6, 8.08], [58.4, 8.2, 8.08]], { cls: "nf lo" }), line([[42, 15.4, 8.08], [58.4, 15.8, 8.08]], { cls: "nf lo" }),
+        box([64, 11.4, -6], [66.4, 12.6, 9], { r: 0.4 }), line([[65, 12, 9.4], [52, 12, 10.4]], { cls: "nf" }),
+        cyl([31, 12, 8], 0.9, 64, { n: 12 }), cyl([31.6, 12, 17.6], 0.7, 28.6, { axis: "x", n: 10 }),
+        face([[32, 12, 19], [32, 12, 70], ...leech.slice().reverse()]),
+        ...[0.25, 0.5, 0.75].map((t): Part => { const q = leech[Math.round(t * 10)]; return line([[q[0] - 0.4, 12.1, q[2]], [q[0] - 7, 12.1, q[2] + 0.6]], { cls: "nf lo" }); }),
+        disc("y", 12.1, 41, 56, 2.6, { cls: "nf lo", n: 16 }),
+        line([fs(0), fs(1)], { cls: "nf" }), line([[31, 12, 72], [64.5, 12, 8.4]], { cls: "nf lo" }),
+        face([fs(0.04), fs(0.84), [25, 12, 12], [8, 12, 9.6]], { cls: "nf" }),
+        line([[25, 12, 12], [34, 18.4, 8.1]], { cls: "nf lo" }),
+        line([[31, 12, 62], [31, 4.4, 8.1]], { cls: "nf lo" }), line([[31, 12, 62], [31, 19.6, 8.1]], { cls: "nf lo" }),
+        face([[31, 12, 72], [36, 12, 71], [31, 12, 70]], { cls: "nf" }),
+      ], { pose: heel, hi: (v) => Math.abs(v) > 0.6 }),
+    ],
+  };
+};
 
-/* Seesaw: a playground seesaw with seats and handles that tips down toward the side the pointer is on. */
-const tilt = (v: number): Pose => ({ axis: "y", at: [40, 10, 14], deg: -14 * v });
+/* Seesaw: a playground seesaw on a steel A-frame, with moulded seats, T handles and tyre bumpers; it tips down toward the side the pointer is on. */
+const tilt = (v: number): Pose => ({ axis: "y", at: [40, 10, 15], deg: -17 * v });
 export const seesaw = (): Spec => ({
   id: "seesaw", label: "A seesaw that tips down toward the side the pointer is on.",
   act: { k: "side", c: [40, 10, 14] },
   parts: [
-    box([30, 0, -1], [50, 20, 0], { r: 1 }),
-    ...[2, 17].flatMap((y): Part[] => [box([35, y, 0], [37, y + 1.6, 13], { r: 0.4 }), box([43, y, 0], [45, y + 1.6, 13], { r: 0.4 })]),
-    ...[2, 17].flatMap((y): Part[] => [box([34, y - 0.4, 0], [38, y + 2, 1], { r: 0.4 }), box([42, y - 0.4, 0], [46, y + 2, 1], { r: 0.4 })]),
+    ...[2, 18].flatMap((y): Part[] => [box([29, y - 1.8, 0], [33, y + 1.8, 0.7], { r: 0.3 }), box([47, y - 1.8, 0], [51, y + 1.8, 0.7], { r: 0.3 }), mesh(SS.frame, { at: [0, y, 0] })]),
+    line([[35, 2, 7.2], [35, 18, 7.2]], { cls: "nf lo" }), line([[45, 2, 7.2], [45, 18, 7.2]], { cls: "nf lo" }),
+    cyl([40, 0.6, 15], 1.4, 18.8, { axis: "y", n: 16 }),
     ...all([
-      box([0, 6.5, 14], [80, 13.5, 16.5], { r: 1 }),
-      ...[[2, 14], [64, 78]].flatMap(([x0, x1]): Part[] => [box([x0, 5.5, 16.5], [x1, 14.5, 18], { r: 1.2 }), ...strokes("z", 18, x0 + 2, 7, x1 - 2, 13, 3)]),
-      ...[16, 61].flatMap((x): Part[] => [box([x, 9, 16.5], [x + 2, 11, 27], { r: 0.4 }), box([x - 0.5, 5, 26], [x + 2.5, 15, 28], { r: 0.8 })]),
+      box([36.5, 6.5, 15], [43.5, 13.5, 16.4], { r: 0.5 }),
+      mesh(SS.plank, { at: [-1, 0, 2.4] }),
+      mesh(SS.seat, { at: [5, 10, 19] }), mesh(SS.seat, { at: [75, 10, 19] }),
+      ...[15, 65].flatMap((x): Part[] => [cyl([x, 10, 19], 0.8, 10, { n: 10 }), cyl([x, 4, 29], 0.75, 12, { axis: "y", n: 10 }), cyl([x, 3, 29], 0.95, 1.6, { axis: "y", n: 10 }), cyl([x, 15.4, 29], 0.95, 1.6, { axis: "y", n: 10 })]),
     ], { pose: tilt, hi: (v) => Math.abs(v) > 0.6 }),
-    cyl([40, 1, 14], 2.2, 18, { axis: "y", n: 16 }),
-    ...[5, 75].map((x): Part => cyl([x, 10, 0], 3.2, 3, { n: 16 })),
+    mesh(SS.tyre, { at: [5, 10, 0], above: 0 }), mesh(SS.tyre, { at: [75, 10, 0], above: 0 }),
   ],
 });
 
-/* Xylophone: a xylophone with its bars pinned on a frame and a pair of mallets; the bar under the pointer dips and lights. */
+/* Xylophone: a xylophone with its bars pinned on two rails and a pair of mallets; the bar under the pointer dips and lights. */
 export const xylophone = (): Spec => ({
   id: "xylophone", label: "A xylophone: the bar under the pointer dips and lights, as if struck.",
   act: { k: "pick", from: [4, 20, 10], to: [92, 20, 10], n: 8 },
   parts: [
-    box([0, 6, 0], [96, 9, 6], { r: 0.5 }), face([[0, 36, 0], [96, 30, 0], [96, 33, 6], [0, 39, 6]]),
-    line([[0, 7.5, 6.1], [96, 7.5, 6.1]], { cls: "nf lo" }), line([[0, 37.5, 6.1], [96, 31.5, 6.1]], { cls: "nf lo" }),
-    ...Array.from({ length: 8 }, (_, i): Part[] => { const x0 = 3 + i * 11.6, x1 = x0 + 9, y1 = 40 - i * 1.4, o = { u: i, pose: slide(0, 0, -1.5) };
+    mesh(XY.rails, { at: [0, 4, 0], bias: -5 }), mesh(XY.near, { at: [0, -2.5, 0], bias: -5 }),
+    ...Array.from({ length: 8 }, (_, i): Part[] => { const x0 = 3 + i * 11.6, x1 = x0 + 9, xc = x0 + 4.5, y1 = 40 - 1.4 * i, yn = 32.75 - 0.073 * xc - 2.5, o = { u: i, pose: slide(0, 0, -0.7) };
       return [
         box([x0, 4, 6], [x1, y1, 9], { r: 1, ...o, hi: on }),
-        disc("z", 9, (x0 + x1) / 2, 7.5, 0.7, { cls: "nf lo", n: 8, ...o }), disc("z", 9, (x0 + x1) / 2, y1 - 3, 0.7, { cls: "nf lo", n: 8, ...o }),
+        disc("z", 9, xc, 11.75, 0.7, { cls: "nf lo", n: 8, ...o }), disc("z", 9, xc, yn, 0.7, { cls: "nf lo", n: 8, ...o }),
         trace("y", y1, [[x0 + 2, 7.5], [x1 - 2, 7.5]], { cls: "nf lo", ...o }),
       ]; }).flat(),
-    ...[[46, 46], [52, 50]].flatMap(([y, x]): Part[] => [box([x + 10, y - 0.7, 10.3], [x + 40, y + 0.7, 11.7], { r: 0.6 }), cyl([x + 6.5, y, 11], 3.4, 3.4, { axis: "x", n: 20 })]),
+    ...[[46, 46], [52, 50]].flatMap(([y, x]): Part[] => [box([x + 10, y - 0.7, 0], [x + 40, y + 0.7, 1.4], { r: 0.6 }), cyl([x + 6.5, y, 3.4], 3.4, 3.4, { axis: "x", n: 20 })]),
   ],
 });
 
@@ -259,26 +288,32 @@ export const telescope = (): Spec => ({
   ],
 });
 
-/* Fan: a desk fan with a wire guard that turns its head to blow toward the pointer. */
-export const fan = (): Spec => ({
-  id: "fan", label: "A desk fan that turns its head to blow toward the pointer.",
-  act: { k: "aim", c: [20, 20, 0] }, rest: [45],
-  parts: [
-    cyl([20, 20, 0], 14, 2.4, { n: 44 }), cyl([20, 20, 2.4], 12, 1.4, { n: 40 }),
-    ...[0, 1, 2].map((i): Part => panel("z", 3.8, 13 + i * 5, 25, 16.6 + i * 5, 29, { r: 0.6, cls: "nf lo" })),
-    cyl([20, 20, 3.8], 2.4, 28, { n: 16 }), cyl([20, 20, 30], 3, 2, { n: 16 }), cyl([20, 20, 32], 1.6, 8, { n: 12 }),
-    ...all([
-      cyl([10, 20, 44], 5, 10, { axis: "x", n: 24 }), cyl([8, 20, 44], 3, 2, { axis: "x", n: 18 }), box([18, 18.5, 38], [21, 21.5, 41], { r: 0.4 }),
-      cyl([22, 20, 44], 18, 0.6, { axis: "x", n: 56 }),
-      ...[0, 120, 240].map((a): Part => face([[25, 20, 44], [25, 20 + 15 * Math.cos(((a + 22) * Math.PI) / 180), 44 + 15 * Math.sin(((a + 22) * Math.PI) / 180)], [25, 20 + 15 * Math.cos(((a - 18) * Math.PI) / 180), 44 + 15 * Math.sin(((a - 18) * Math.PI) / 180)]], { cls: "nf lo" })),
-      cyl([22, 20, 44], 3, 4, { axis: "x", n: 18 }),
-      cyl([28, 20, 44], 18, 0.6, { axis: "x", n: 56 }),
-      ...[6, 10, 14].map((r): Part => disc("x", 28.6, 20, 44, r, { cls: "nf lo", n: 40 })),
-      ...Array.from({ length: 12 }, (_, i): Part => { const t = (i * 30 * Math.PI) / 180; return trace("x", 28.6, [[20 + 4 * Math.cos(t), 44 + 4 * Math.sin(t)], [20 + 17.6 * Math.cos(t), 44 + 17.6 * Math.sin(t)]], { cls: "nf lo" }); }),
-      cyl([28.6, 20, 44], 4, 1, { axis: "x", n: 20 }),
-    ], { pose: turnZ([20, 20, 0]) }),
-  ],
-});
+/* Fan: a desk fan on a round foot that turns its head to blow toward the pointer, its blades spinning as it turns. */
+export const fan = (): Spec => {
+  const turn = turnZ([20, 20, 0]), spin = (v: number): Pose => ({ pre: { axis: "x", at: [25, 20, 44], deg: v * 9 }, axis: "z", at: [20, 20, 0], deg: v });
+  return {
+    id: "fan", label: "A desk fan that turns its head to blow toward the pointer, its blades spinning.",
+    act: { k: "aim", c: [20, 20, 44] }, rest: [45],
+    parts: [
+      mesh(FN.foot, { at: [20, 20, 0], crease: 45 }),
+      ...[0, 1, 2].map((i): Part => disc("z", 2.7, 29.5 + i * 2.6, 27.6 - i * 2.6, 0.9, { cls: "nf lo", n: 10 })),
+      cyl([20, 20, 5.4], 2.2, 26.6, { n: 16 }), cyl([20, 20, 30], 3, 2, { n: 16 }), cyl([20, 20, 32], 1.6, 6.4, { n: 12 }),
+      ...all([
+        box([16, 18.6, 38], [20, 21.4, 40], { r: 0.5 }),
+        mesh(FN.can, { at: [7.6, 20, 44], crease: 50 }),
+        ...[1.2, 2.4].map((r): Part => disc("x", 7.55, 20, 44, r, { cls: "nf lo", n: 14, side: "-x" })),
+        mesh(FN.rim, { at: [22, 20, 44] }),
+        ...Array.from({ length: 12 }, (_, i): Part => { const t = (i * 30 * Math.PI) / 180; return line([[22.3, 20 + 17.6 * Math.cos(t), 44 + 17.6 * Math.sin(t)], [28.3, 20 + 17.6 * Math.cos(t), 44 + 17.6 * Math.sin(t)]], { cls: "nf lo" }); }),
+        mesh(FN.spinner, { at: [24.6, 20, 44] }),
+        mesh(FN.rim, { at: [28.3, 20, 44] }),
+        ...[6, 10, 14].map((r): Part => disc("x", 28.6, 20, 44, r, { cls: "nf lo", n: 40 })),
+        ...Array.from({ length: 12 }, (_, i): Part => { const t = (i * 30 * Math.PI) / 180; return trace("x", 28.6, [[20 + 4 * Math.cos(t), 44 + 4 * Math.sin(t)], [20 + 17.6 * Math.cos(t), 44 + 17.6 * Math.sin(t)]], { cls: "nf lo" }); }),
+        cyl([28.6, 20, 44], 4, 1, { axis: "x", n: 20 }),
+      ], { pose: turn }),
+      ...[0, 120, 240].map((a): Part => mesh(FN.blade, { rx: a, at: [25, 20, 44], pose: spin, crease: 60, bias: 0.5 })),
+    ],
+  };
+};
 
 /* Weathervane: an arrow with a feathered tail over the four points of the compass, on a tiled roof ridge. */
 const letters: [number, number, [number, number][][]][] = [
@@ -329,42 +364,55 @@ export const compass = (): Spec => ({
   ],
 });
 
-/* Hourglass: an hourglass in a turned wooden frame that turns over toward the side the pointer is on. */
-const flip = (v: number): Pose => ({ axis: "y", at: [20, 20, 28], deg: 180 * v });
+/* Hourglass: a glass hourglass between turned spindles that turns over toward the side the pointer is on; its sand runs down. */
 export const hourglass = (): Spec => {
-  const bulb = (s: number): V3[] => Array.from({ length: 11 }, (_, i): V3 => { const t = i / 10, w = 1.4 + 10 * Math.sin(Math.PI * (0.55 - 0.5 * t)) ** 1.2; return [20 + s * w, 20, 4 + t * 24]; });
-  const glass = (s: number): V3[] => [...bulb(s), ...bulb(s).reverse().map((p): V3 => [p[0], p[1], 56 - p[2]])];
+  const c: V3 = [20, 20, 28], r = (t: number) => 1.2 + 9.6 * Math.sin(Math.PI * (0.5 - 0.5 * t)) ** 1.15;
+  // the lowest and highest a bulb reaches (k = 1 above the neck at rest, -1 below) when the frame is turned by deg
+  const span = (k: number, deg: number): [number, number] => {
+    const a = (deg * Math.PI) / 180, sn = Math.sin(a), cs = Math.cos(a); let lo = 1e9, hi = -1e9;
+    for (let i = 0; i <= 12; i++) { const t = i / 12, dz = k * 22 * (1 - t); for (const x of [-r(t) + 0.5, r(t) - 0.5]) { const z = 28 - x * sn + dz * cs; lo = Math.min(lo, z); hi = Math.max(hi, z); } }
+    return [lo, hi];
+  };
+  const run = (v: number) => { const u = Math.min(1, Math.max(0, (Math.abs(v) - 0.55) / 0.45)); return u * u * (3 - 2 * u); };
+  const sand = (k: number) => (v: number): Pose => {
+    // the sand settles to the bottom of its bulb, whichever way up: once the glass is turned past level it runs across
+    const deg = 180 * v, [lo, hi] = span(k, deg), f = run(v), amt = k < 0 ? 0.5 - 0.4 * f : 0.42 + 0.4 * f;
+    return { axis: "y", at: c, deg, zhi: lo + amt * (hi - lo) };
+  };
+  const stream = (v: number): Pose => { const up = Math.abs(Math.cos((Math.PI * v))) > 0.8; return { zlo: up ? 10 : 28, zhi: 28 }; };
+  const flip = (v: number): Pose => ({ axis: "y", at: c, deg: 180 * v });
   return {
-    id: "hourglass", label: "An hourglass in its frame that turns over toward the side the pointer is on.",
+    id: "hourglass", label: "An hourglass that turns over toward the side the pointer is on, its sand running down.",
     act: { k: "side", c: [20, 20, 28], span: 140 },
-    parts: all([
-      cyl([20, 20, 0], 16, 2, { n: 40 }), cyl([20, 20, 2], 14.5, 1.4, { n: 40 }), cyl([20, 20, 52.6], 14.5, 1.4, { n: 40 }), cyl([20, 20, 54], 16, 2, { n: 40 }),
-      ...[[7, 7], [33, 7], [7, 33], [33, 33]].flatMap(([x, y]): Part[] => [cyl([x, y, 3.4], 1.1, 49.2, { n: 10 }), ...[9, 28, 47].map((z): Part => cyl([x, y, z - 1], 1.9, 2, { n: 12 })), ...[17, 39].map((z): Part => cyl([x, y, z - 0.6], 1.5, 1.2, { n: 12 }))]),
-      face([...glass(-1), ...glass(1).reverse()]),
-      face([[11, 20.1, 4], [29, 20.1, 4], [24, 20.1, 9], [20, 20.1, 11], [16, 20.1, 9]], { cls: "nf hi" }),
-      face([[13.5, 20.1, 47], [26.5, 20.1, 47], [22.4, 20.1, 40], [20, 20.1, 30.5], [17.6, 20.1, 40]], { cls: "nf hi" }),
-      line([[20, 20.1, 28.5], [20, 20.1, 10.5]], { cls: "nf lo" }),
-    ], { pose: flip }),
+    parts: [
+      mesh(HG.sandlow, { at: [20, 20, 2], cls: "glow solid", hi: always, pose: sand(-1), bias: -1 }),
+      mesh(HG.sandtop, { at: [20, 20, 2], cls: "glow solid", hi: always, pose: sand(1), bias: -1 }),
+      line([[20, 20, 28], [20, 20, 6]], { cls: "nf lo", pose: stream }),
+      ...all([
+        mesh(HG.glass, { at: [20, 20, 2], cls: "glass", crease: 70 }),
+        mesh(HG.plate, { at: [20, 20, 0] }), mesh(HG.plate, { at: [20, 20, 56], s: [1, 1, -1] }),
+        ...[105, 225, 345].map((a): Part => mesh(HG.spindle, { at: [20 + 13 * Math.cos((a * Math.PI) / 180), 20 + 13 * Math.sin((a * Math.PI) / 180), 3.4], crease: 50 })),
+      ], { pose: flip }),
+    ],
   };
 };
 
-/* Abacus: an abacus on feet whose beads slide across, row by row, as far as the pointer. */
+/* Abacus: an abacus on feet whose rounded beads slide across, row by row, as far as the pointer. */
 export const abacus = (): Spec => ({
   id: "abacus", label: "An abacus whose beads slide across, row by row, as far as the pointer.",
   act: { k: "sweep", from: [8, 4, 54], to: [8, 4, 6], n: 5 },
   parts: [
-    box([-3, -4, 0], [7, 12, 2], { r: 0.6 }), box([81, -4, 0], [91, 12, 2], { r: 0.6 }),
+    box([-3, -4, 0], [7, 12, 2], { r: 0.6, bias: -3 }), box([81, -4, 0], [91, 12, 2], { r: 0.6, bias: -3 }),
     box([0, 2, 2], [4, 6, 62], { r: 0.8 }), box([84, 2, 2], [88, 6, 62], { r: 0.8 }), box([-1, 1.5, 58], [89, 6.5, 62], { r: 0.8 }), box([-1, 1.5, 2], [89, 6.5, 6], { r: 0.8 }),
     ...corners("y", 6.5, -1, 2, 89, 62, 2.5, 0.5),
     ...[0, 1, 2, 3, 4].flatMap((r): Part[] => { const z = 51 - r * 10.5, o = { u: r, pose: slide(40, 0) };
       return [line([[4, 4, z], [84, 4, z]], { cls: "nf lo" }),
-        ...[0, 1, 2, 3, 4].flatMap((b): Part[] => { const x = 5.5 + b * 7.2;
-          return [cyl([x, 4, z], 2.6, 1, { axis: "x", n: 16, ...o }), cyl([x + 1, 4, z], 3.5, 4.4, { axis: "x", n: 20, ...o, hi: on }), cyl([x + 5.4, 4, z], 2.6, 1, { axis: "x", n: 16, ...o })]; })]; }),
+        ...[0, 1, 2, 3, 4].map((b): Part => mesh(AB.bead, { at: [7.4 + b * 7.2, 4, z], crease: 55, ...o, hi: on }))]; }),
   ],
 });
 
-/* Forklift: a forklift with an overhead guard and a mast; its forks lift a pallet and crate as the pointer nears. */
-const up = lift(22);
+/* Forklift: a forklift with an overhead guard and a two-stage mast; its forks lift a pallet and crate as the pointer nears, the inner mast rising with them. */
+const up = lift(22), up2 = lift(11);
 export const forklift = (): Spec => ({
   id: "forklift", label: "A forklift whose forks lift a crate on its pallet as the pointer nears.",
   act: { k: "near", c: [40, 20, 20] },
@@ -378,36 +426,44 @@ export const forklift = (): Spec => ({
     box([1, 5, 46], [28.6, 31.6, 47.4], { r: 0.6 }), ...strokes("z", 47.4, 4, 7, 26, 30, 4, "b"),
     ...[[9, 2], [24, 2], [9, 34], [24, 34]].flatMap(([x, y]): Part[] => [cyl([x, y, 6], 6, 2.6, { axis: "y", n: 26 }), disc("y", y + 2.6, x, 6, 3, { cls: "nf lo", n: 16 })]),
     cyl([30, 14, 18], 1.6, 6, { axis: "y", n: 10 }),
-    box([30, 6, 2], [33, 9, 52], { r: 0.4 }), box([30, 27, 2], [33, 30, 52], { r: 0.4 }), box([30, 9, 26], [33, 27, 28], { r: 0.3 }), box([30, 9, 50], [33, 27, 52], { r: 0.3 }),
-    box([33, 6, 2], [35, 30, 16], { r: 0.4, pose: up }), ...strokes("x", 35, 8, 4, 28, 14, 4, "b", { pose: up }),
-    box([35, 8, 2], [56, 12, 4], { r: 0.5, pose: up }), box([35, 24, 2], [56, 28, 4], { r: 0.5, pose: up }),
-    ...[6, 17, 28].map((y): Part => box([36, y, 4], [56, y + 3, 6], { r: 0.3, pose: up })),
-    box([36, 4, 6], [56, 32, 7.4], { r: 0.4, pose: up }),
-    box([37, 5, 7.4], [55, 31, 25], { r: 1, pose: up, hi: on }),
-    ...[11, 17].map((z): Part => trace("y", 31, [[37.5, z], [54.5, z]], { cls: "nf lo", pose: up })),
-    trace("y", 31, [[38, 7.8], [54, 24.6]], { cls: "nf lo", pose: up }),
+    box([30, 6, 2], [33, 9, 46], { r: 0.4 }), box([30, 27, 2], [33, 30, 46], { r: 0.4 }), box([30, 9, 26], [33, 27, 28], { r: 0.3 }),
+    cyl([31.5, 18, 4], 1.6, 24, { n: 12 }), cyl([31.5, 18, 28], 0.9, 18, { n: 10, pose: up2 }),
+    box([30.4, 9, 6], [32.6, 11, 50], { r: 0.3, pose: up2 }), box([30.4, 25, 6], [32.6, 27, 50], { r: 0.3, pose: up2 }), box([30.4, 9, 48], [32.6, 27, 50], { r: 0.3, pose: up2 }),
+    line([[33.1, 14, 47], [33.1, 14, 16]], { cls: "nf lo", pose: up2 }), line([[33.1, 22, 47], [33.1, 22, 16]], { cls: "nf lo", pose: up2 }),
+    box([33, 6, 4], [35, 30, 16], { r: 0.4, pose: up }), ...strokes("x", 35, 8, 6, 28, 14, 4, "b", { pose: up }),
+    ...[8, 24].flatMap((y): Part[] => [box([35, y, 2], [36.6, y + 4, 14], { r: 0.4, pose: up }), box([35, y, 2], [56, y + 4, 3.6], { r: 0.5, pose: up })]),
+    ...[6, 17, 28].map((y): Part => box([37, y, 3.6], [56, y + 3, 5.6], { r: 0.3, pose: up })),
+    box([37, 4, 5.6], [56, 32, 7], { r: 0.4, pose: up }),
+    box([38, 5, 7], [55, 31, 25], { r: 1, pose: up, hi: on }),
+    ...[11, 17].map((z): Part => trace("y", 31, [[38.5, z], [54.5, z]], { cls: "nf lo", pose: up })),
+    trace("y", 31, [[39, 7.8], [54, 24.6]], { cls: "nf lo", pose: up }),
   ],
 });
 
-/* Conveyor: a roller-ended belt conveyor on braced legs carrying six taped parcels, which light up as far as the pointer. */
-export const conveyor = (): Spec => ({
-  id: "conveyor", label: "A conveyor belt carrying six parcels that light up along it as far as the pointer.",
-  act: { k: "sweep", from: [0, 10, 18], to: [100, 10, 18], n: 6 },
-  parts: [
-    ...[0, 48, 96].flatMap((x): Part[] => [box([x, 1, 0], [x + 3, 3, 14], { r: 0.4 }), box([x, 17, 0], [x + 3, 19, 14], { r: 0.4 }), line([[x + 1.5, 19.1, 2], [x + 1.5, 19.1, 12]], { cls: "nf lo" }), box([x, 3, 4], [x + 3, 17, 5.4], { r: 0.3 })]),
-    box([96, 19, 6], [104, 26, 13], { r: 1 }), ...strokes("y", 26, 97, 8, 103, 11, 3),
-    box([-2, 0, 14], [101, 1.5, 19], { r: 0.4 }), box([-2, 18.5, 14], [101, 20, 19], { r: 0.4 }),
-    cyl([-2, 1.5, 16], 2, 17, { axis: "y", n: 16 }), cyl([101, 1.5, 16], 2, 17, { axis: "y", n: 16 }),
-    box([-2, 1.5, 14], [101, 18.5, 18], { r: 0.4 }),
-    ...[10, 30, 50, 70, 90].flatMap((x): Part[] => screw("y", 20, x, 16.5, 0.6)),
-    ...Array.from({ length: 6 }, (_, i): Part[] => { const x0 = 4 + i * 16, h = 18 + 6 + (i % 3) * 3, o = { u: i, pose: lift(3) };
-      return [
-        box([x0, 4, 18], [x0 + 10, 16, h], { r: 0.8, ...o, hi: on }),
-        trace("z", h, [[x0 + 5, 4], [x0 + 5, 16]], { cls: "nf lo", ...o }), trace("y", 16, [[x0 + 5, h - 3], [x0 + 5, h]], { cls: "nf lo", ...o }),
-        panel("x", x0 + 10, 7, 19.5, 12, 22, { cls: "nf lo", ...o }),
-      ]; }).flat(),
-  ],
-});
+/* Conveyor: a belt conveyor on braced legs carrying six taped parcels; the belt runs toward the side the pointer is on, its drums turning. */
+export const conveyor = (): Spec => {
+  const go = (v: number): Pose => ({ t: [6 * v, 0, 0] }), roll = (x: number) => (v: number): Pose => ({ axis: "y", at: [x, 0, 16], deg: (-v * 6 * 180) / (Math.PI * 2) });
+  return {
+    id: "conveyor", label: "A conveyor belt whose parcels ride along toward the side the pointer is on.",
+    act: { k: "side", c: [50, 10, 18], span: 150 },
+    parts: [
+      ...[0, 48, 96].flatMap((x): Part[] => [box([x, 1, 0], [x + 3, 3, 14], { r: 0.4 }), box([x, 17, 0], [x + 3, 19, 14], { r: 0.4 }), line([[x + 1.5, 19.1, 2], [x + 1.5, 19.1, 12]], { cls: "nf lo" }), box([x, 3, 4], [x + 3, 17, 5.4], { r: 0.3 })]),
+      box([96, 19, 6], [104, 26, 13], { r: 1 }), ...strokes("y", 26, 97, 8, 103, 11, 3),
+      box([-2, 0, 14], [101, 1.5, 19], { r: 0.4 }), box([-2, 18.5, 14], [101, 20, 19], { r: 0.4 }),
+      cyl([-2, 1.5, 16], 2, 17, { axis: "y", n: 16 }), cyl([101, 1.5, 16], 2, 17, { axis: "y", n: 16 }),
+      ...[-2, 101].flatMap((x): Part[] => [0, 60, 120].map((a): Part => { const t = (a * Math.PI) / 180; return line([[x - 1.7 * Math.cos(t), 18.55, 16 - 1.7 * Math.sin(t)], [x + 1.7 * Math.cos(t), 18.55, 16 + 1.7 * Math.sin(t)]], { cls: "nf lo", pose: roll(x) }); })),
+      box([-2, 1.5, 14], [101, 18.5, 18], { r: 0.4 }),
+      ...Array.from({ length: 12 }, (_, k): Part => trace("z", 18, [[3 + k * 8, 2.4], [3 + k * 8, 17.6]], { cls: "nf lo", pose: go })),
+      ...[10, 30, 50, 70, 90].flatMap((x): Part[] => screw("y", 20, x, 16.5, 0.6)),
+      ...Array.from({ length: 6 }, (_, i): Part[] => { const x0 = 5 + i * 15.4, h = 18 + 6 + (i % 3) * 3, o = { pose: go, hi: (v: number) => Math.abs(v) > 0.4 };
+        return [
+          box([x0, 4, 18], [x0 + 10, 16, h], { r: 0.8, ...o }),
+          trace("z", h, [[x0 + 5, 4], [x0 + 5, 16]], { cls: "nf lo", ...o }), trace("y", 16, [[x0 + 5, h - 3], [x0 + 5, h]], { cls: "nf lo", ...o }),
+          panel("x", x0 + 10, 7, 19.5, 12, 22, { cls: "nf lo", ...o }),
+        ]; }).flat(),
+    ],
+  };
+};
 
 /* Solar panels: three framed panels of cells on posts that turn together to face the pointer. */
 export const solar = (): Spec => ({
@@ -417,9 +473,9 @@ export const solar = (): Spec => ({
     face([[-2, 0, 0], [102, 0, 0], [102, 32, 0], [-2, 32, 0]], { cls: "nf lo" }),
     ...[0, 1, 2].flatMap((i): Part[] => { const c: V3 = [16 + i * 34, 16, 0], q: V3[] = [[c[0] - 13, c[1] - 9, 18.6], [c[0] + 13, c[1] - 9, 18.6], [c[0] + 13, c[1] + 9, 10.6], [c[0] - 13, c[1] + 9, 10.6]];
       return [
-        box([c[0] - 1.5, c[1] - 1.5, 0], [c[0] + 1.5, c[1] + 1.5, 13], { r: 0.4 }), box([c[0] - 3, c[1] - 3, 0], [c[0] + 3, c[1] + 3, 1], { r: 0.4 }),
+        box([c[0] - 1.5, c[1] - 1.5, 0], [c[0] + 1.5, c[1] + 1.5, 12], { r: 0.4 }), box([c[0] - 2.2, c[1] - 1.8, 11], [c[0] + 2.2, c[1] + 1.8, 13.2], { r: 0.5 }), box([c[0] - 3, c[1] - 3, 0], [c[0] + 3, c[1] + 3, 1], { r: 0.4 }),
         ...all([
-          box([c[0] - 2, c[1] - 2, 13], [c[0] + 2, c[1] + 2, 15], { r: 0.4 }), line([[c[0] - 8, c[1], 14.6], [c[0] + 8, c[1], 14.6]], { cls: "nf" }),
+          cyl([c[0] - 7, c[1], 12.6], 0.9, 14, { axis: "x", n: 12 }),
           face([[c[0] - 13, c[1] - 9, 18], [c[0] + 13, c[1] - 9, 18], [c[0] + 13, c[1] + 9, 10], [c[0] - 13, c[1] + 9, 10]]),
           face(q.map((p, k): V3 => { const d = [[1, 1], [-1, 1], [-1, -1], [1, -1]][k]; return [p[0] + d[0] * 1, p[1] + d[1] * 1, p[2] - d[1] * 0.45]; }), { cls: "nf" }),
           ...grid(q.map((p, k): V3 => { const d = [[1, 1], [-1, 1], [-1, -1], [1, -1]][k]; return [p[0] + d[0] * 1, p[1] + d[1] * 1, p[2] - d[1] * 0.45]; }), 6, 4),
