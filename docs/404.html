@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <base href="/linework/" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found: This page isn't drawn</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#f6f2ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/syne-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/onest-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="motion.css?v=1" />
+  <style>
+    .m404-in { padding-block: clamp(48px, 9vh, 120px); display: grid; gap: var(--space-md, 16px); }
+    .m404-code { font-family: var(--font-outlier, ui-monospace, monospace); color: var(--color-accent); letter-spacing: 0.1em; }
+    .m404-cv { width: 100%; height: clamp(180px, 32vh, 320px); border: 1px solid var(--color-rule); border-radius: var(--radius-card, 8px); background: var(--color-paper-2, transparent); touch-action: none; cursor: crosshair; margin-block: var(--space-md, 16px); }
+  </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html">Linework</a>
+  <nav aria-label="Pages"><ul class="tabs"><li><a href="index.html">Drawings</a></li><li><a href="use.html">Use it</a></li><li><a href="claude.html">Claude skill</a></li><li><a href="about.html">About</a></li></ul></nav>
+  <a class="btn btn--secondary" href="https://github.com/hammadashraf96/linework">GitHub</a>
+</div></header>
+<main id="main" class="m404">
+    <section class="container m404-in">
+      <p class="m404-code">404</p>
+      <h1>This page isn't drawn</h1>
+      <p class="lead">There's no drawing at this address. Turn the cube with the pointer, or head back.</p>
+      <canvas class="m404-cv" data-mode="cube" aria-label="A trace you can move with the pointer"></canvas>
+      <p><a class="btn btn--primary" href="index.html">Back to the start</a></p>
+    </section>
+  </main>
+<footer class="foot"><div class="container">
+  <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Syne, Onest and JetBrains Mono (SIL Open Font License), served from this site.</p></div>
+  <div><p>Theme after Terrazzo in <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
+</div></footer>
+  <script src="motion.js?v=1" defer></script>
+  <script src="404.js?v=1" defer></script>
+</body>
+</html>
