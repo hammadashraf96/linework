@@ -5,15 +5,15 @@
 import { box, cyl, face, line, type Part, type Pose, type V3 } from "../scene";
 
 export type Plane = "x" | "y" | "z";
-export type O = { u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number };
+export type O = { u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Plane | "-x" | "-y" | "-z" };
 const LIFT = 0.12;
 
 /** A point on a face. */
 export const pt = (pl: Plane, c: number, a: number, b: number): V3 => (pl === "x" ? [c + LIFT, a, b] : pl === "y" ? [a, c + LIFT, b] : [a, b, c + LIFT]);
 /** A closed outline through points on a face. */
-export const loop = (pl: Plane, c: number, pts: [number, number][], o: O = {}): Part => face(pts.map(([a, b]) => pt(pl, c, a, b)), { cls: "nf", ...o });
+export const loop = (pl: Plane, c: number, pts: [number, number][], o: O = {}): Part => face(pts.map(([a, b]) => pt(pl, c, a, b)), { cls: "nf", side: pl, ...o });
 /** An open line through points on a face. */
-export const trace = (pl: Plane, c: number, pts: [number, number][], o: O = {}): Part => line(pts.map(([a, b]) => pt(pl, c, a, b)), { cls: "nf", ...o });
+export const trace = (pl: Plane, c: number, pts: [number, number][], o: O = {}): Part => line(pts.map(([a, b]) => pt(pl, c, a, b)), { cls: "nf", side: pl, ...o });
 /** A rectangle on a face, from (a0, b0) to (a1, b1), optionally with rounded corners. */
 export const panel = (pl: Plane, c: number, a0: number, b0: number, a1: number, b1: number, o: O & { r?: number } = {}): Part => {
   const r = Math.min(o.r ?? 0, (a1 - a0) / 2, (b1 - b0) / 2);
