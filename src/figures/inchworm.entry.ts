@@ -1,0 +1,1 @@
+export { inchworm } from "../index";

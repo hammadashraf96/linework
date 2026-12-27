@@ -898,5 +898,365 @@
   "code": "LW-100",
   "name": "Pedal bin",
   "how": "Opens up"
+ },
+ {
+  "id": "inchworm",
+  "label": "An inchworm crawls after the pointer. Stop, and it spins a cocoon; wait, and a moth comes out and flies to the pointer.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-101",
+  "name": "Inchworm",
+  "how": "Lives there"
+ },
+ {
+  "id": "owls",
+  "label": "Five owls on a branch: their eyes follow the pointer, they blink, and when it goes they fall asleep.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-102",
+  "name": "Owls",
+  "how": "Lives there"
+ },
+ {
+  "id": "snail",
+  "label": "A snail slides after the pointer and leaves a shining trail. Move fast and it pulls into its shell.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-103",
+  "name": "Snail",
+  "how": "Lives there"
+ },
+ {
+  "id": "fish",
+  "label": "A school of fish swims after the pointer. Dash through them and they scatter.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-104",
+  "name": "Fish school",
+  "how": "Lives there"
+ },
+ {
+  "id": "cat",
+  "label": "A cat on a cushion watches the pointer; its pupils widen as it comes near and its tail swishes faster. Press, and it purrs.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-105",
+  "name": "Cat",
+  "how": "Lives there"
+ },
+ {
+  "id": "fireflies",
+  "label": "Fireflies drift over long grass. Point, and they gather round and glow brighter; leave, and they wander home.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-106",
+  "name": "Fireflies",
+  "how": "Lives there"
+ },
+ {
+  "id": "birds",
+  "label": "Four birds on a wire: come near one and it flies up; move away and it lands again.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-107",
+  "name": "Birds on a wire",
+  "how": "Lives there"
+ },
+ {
+  "id": "jellyfish",
+  "label": "A jellyfish pulses after the pointer, its tentacles trailing in the water behind it.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-108",
+  "name": "Jellyfish",
+  "how": "Lives there"
+ },
+ {
+  "id": "moles",
+  "label": "Six moles in a lawn: they peek out of the holes far from the pointer and duck down in the ones it comes near.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-109",
+  "name": "Moles",
+  "how": "Lives there"
+ },
+ {
+  "id": "spider",
+  "label": "A spider on its thread: it lets itself down toward the pointer and climbs back up when it leaves.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-110",
+  "name": "Spider",
+  "how": "Lives there"
+ },
+ {
+  "id": "scatter",
+  "label": "The letters run from the pointer and spring back into the word when it moves on.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-111",
+  "name": "Scatter",
+  "how": "Living type"
+ },
+ {
+  "id": "pull",
+  "label": "The letters lean toward the pointer and swell as it comes near, as if it pulled them.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-112",
+  "name": "Magnet word",
+  "how": "Living type"
+ },
+ {
+  "id": "waves",
+  "label": "A ripple runs out along the word from where the pointer is, and the letters ride it.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-113",
+  "name": "Ripple word",
+  "how": "Living type"
+ },
+ {
+  "id": "weight",
+  "label": "The letters nearest the pointer grow heavy; the rest stay light.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-114",
+  "name": "Weight",
+  "how": "Living type"
+ },
+ {
+  "id": "flip",
+  "label": "Five cards: each turns over as the pointer passes, from one word to another.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-115",
+  "name": "Flip cards",
+  "how": "Living type"
+ },
+ {
+  "id": "scramble",
+  "label": "The letters near the pointer scramble into noise and settle back into the word as it moves away.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-116",
+  "name": "Scramble",
+  "how": "Living type"
+ },
+ {
+  "id": "spotlight",
+  "label": "A word drawn as an outline: inside a lens round the pointer it is solid ink.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-117",
+  "name": "Spotlight",
+  "how": "Living type"
+ },
+ {
+  "id": "hanging",
+  "label": "Letters hanging on threads from a rail: brush past and they swing.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-118",
+  "name": "Hanging letters",
+  "how": "Living type"
+ },
+ {
+  "id": "stretch",
+  "label": "The letters stretch tall toward the pointer, the nearest most, standing on their baseline.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-119",
+  "name": "Stretch",
+  "how": "Living type"
+ },
+ {
+  "id": "orbit",
+  "label": "The letters leave their line and circle the pointer; when it goes they fall back into the word.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-120",
+  "name": "Orbit",
+  "how": "Living type"
+ },
+ {
+  "id": "halftone",
+  "label": "A halftone sunset: the dots part round the pointer like a hand through sand, and settle back.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-121",
+  "name": "Halftone sunset",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "ascii",
+  "label": "A field of characters: round the pointer they turn denser, and a ring of them ripples out as it moves.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-122",
+  "name": "ASCII field",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "scratch",
+  "label": "A scratch card: rub it and the silver comes off, showing the drawing underneath. Leave it, and it slowly covers over again.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-123",
+  "name": "Scratch card",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "torch",
+  "label": "A dark room: the pointer is a torch, and only what its beam falls on can be seen.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-124",
+  "name": "Torch",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "dotword",
+  "label": "A word made of dots: the pointer blows them apart, and they drift back into their letters.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-125",
+  "name": "Dot word",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "ripple",
+  "label": "A grid of dots like a pond: moving the pointer drops ripples that spread and fade.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-126",
+  "name": "Ripple pond",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "pinart",
+  "label": "A pin-art board: the pins under the pointer are pushed up into a dome, and slide back when it lifts.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-127",
+  "name": "Pin art",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "dither",
+  "label": "A sun in an ordered dither, the pointer's place setting where the sun stands and how bright the sky is.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-128",
+  "name": "Dither sun",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "bite",
+  "label": "A leaf: wherever the pointer goes over it a bite is taken; leave it alone and it grows back.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-129",
+  "name": "Leaf",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "lens",
+  "label": "Graph paper under a magnifying glass: the lines swell inside the lens wherever the pointer holds it.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-130",
+  "name": "Lens",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "web",
+  "label": "A spider's web between two twigs: the pointer pushes the threads aside and they spring back, trembling.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-131",
+  "name": "Web",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "tags",
+  "label": "Paper tags hanging on strings from a rail: brush through them and they swing and twist.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-132",
+  "name": "Tags",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "beads",
+  "label": "A bead curtain in a doorway: the strands part round the pointer and swing shut behind it.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-133",
+  "name": "Bead curtain",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "gift",
+  "label": "A wrapped present: come near and the bow unties, the lid lifts off and confetti jumps out.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-134",
+  "name": "Present",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "copier",
+  "label": "A copier: come near and the light runs under the glass, then a copy slides out with its lines on it.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-135",
+  "name": "Copier",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "bunting",
+  "label": "Bunting strung between two posts: run the pointer along it and the flags flutter and bounce.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-136",
+  "name": "Bunting",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "harp",
+  "label": "A harp of eight strings: sweep across them and each one you cross rings, shaking and lighting up.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-137",
+  "name": "Harp",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "cradle",
+  "label": "A Newton's cradle: pull an end ball out toward the pointer, move away, and it falls and knocks the far one out.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-138",
+  "name": "Newton's cradle",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "yoyo",
+  "label": "A yo-yo on its string from a finger: it runs down to the pointer's height, spinning, and climbs back when it leaves.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-139",
+  "name": "Yo-yo",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "cord",
+  "label": "A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-140",
+  "name": "Pull cord",
+  "how": "Strings and toys"
  }
 ]

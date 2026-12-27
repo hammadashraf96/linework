@@ -1,0 +1,1 @@
+export { ascii } from "../index";

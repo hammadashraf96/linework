@@ -1,5 +1,6 @@
 /**
- * Linework: a hundred original isometric line drawings that answer the pointer.
+ * Linework: a hundred original isometric line drawings that answer the pointer, and forty play drawings
+ * (creatures, living type, dot fields, strings and toys) that answer it in flat, freer ways.
  * One function per drawing: drawing(el, { theme, label, play }) draws into el and returns { update, destroy }.
  */
 import { scene } from "./scene";
@@ -9,6 +10,11 @@ import * as S3 from "./scenes/batch3";
 import * as S4 from "./scenes/batch4";
 import * as S5 from "./scenes/batch5";
 import * as S0 from "./scenes/originals";
+import { toy } from "./play/kit";
+import * as C from "./play/creatures";
+import * as T from "./play/type";
+import * as D from "./play/dots";
+import * as St from "./play/strings";
 export type { Options, Figure } from "./kit";
 
 /** A board of twelve cards: the cards near the pointer lift off it, the nearest most. */
@@ -213,3 +219,85 @@ export const periscope = /* @__PURE__ */ scene("periscope", "A periscope rising 
 export const book = /* @__PURE__ */ scene("book", "An open book whose pages turn over, one after another, as far as the pointer.", S5.book);
 /** A pedal bin whose lid flips open as the pointer nears, the pedal pressed down. */
 export const bin = /* @__PURE__ */ scene("bin", "A pedal bin whose lid flips open as the pointer nears, the pedal pressed down.", S5.bin);
+
+/* The play kinds (src/play): flat drawings that run every frame from the pointer's place, speed and stillness. */
+/** An inchworm crawls after the pointer. Stop, and it spins a cocoon; wait, and a moth comes out and flies to the pointer. */
+export const inchworm = /* @__PURE__ */ toy("inchworm", "An inchworm crawls after the pointer. Stop, and it spins a cocoon; wait, and a moth comes out and flies to the pointer.", C.inchworm);
+/** Five owls on a branch: their eyes follow the pointer, they blink, and when it goes they fall asleep. */
+export const owls = /* @__PURE__ */ toy("owls", "Five owls on a branch: their eyes follow the pointer, they blink, and when it goes they fall asleep.", C.owls);
+/** A snail slides after the pointer and leaves a shining trail. Move fast and it pulls into its shell. */
+export const snail = /* @__PURE__ */ toy("snail", "A snail slides after the pointer and leaves a shining trail. Move fast and it pulls into its shell.", C.snail);
+/** A school of fish swims after the pointer. Dash through them and they scatter. */
+export const fish = /* @__PURE__ */ toy("fish", "A school of fish swims after the pointer. Dash through them and they scatter.", C.fish);
+/** A cat on a cushion watches the pointer; its pupils widen as it comes near and its tail swishes faster. Press, and it purrs. */
+export const cat = /* @__PURE__ */ toy("cat", "A cat on a cushion watches the pointer; its pupils widen as it comes near and its tail swishes faster. Press, and it purrs.", C.cat);
+/** Fireflies drift over long grass. Point, and they gather round and glow brighter; leave, and they wander home. */
+export const fireflies = /* @__PURE__ */ toy("fireflies", "Fireflies drift over long grass. Point, and they gather round and glow brighter; leave, and they wander home.", C.fireflies);
+/** Four birds on a wire: come near one and it flies up; move away and it lands again. */
+export const birds = /* @__PURE__ */ toy("birds", "Four birds on a wire: come near one and it flies up; move away and it lands again.", C.birds);
+/** A jellyfish pulses after the pointer, its tentacles trailing in the water behind it. */
+export const jellyfish = /* @__PURE__ */ toy("jellyfish", "A jellyfish pulses after the pointer, its tentacles trailing in the water behind it.", C.jellyfish);
+/** Six moles in a lawn: they peek out of the holes far from the pointer and duck down in the ones it comes near. */
+export const moles = /* @__PURE__ */ toy("moles", "Six moles in a lawn: they peek out of the holes far from the pointer and duck down in the ones it comes near.", C.moles);
+/** A spider on its thread: it lets itself down toward the pointer and climbs back up when it leaves. */
+export const spider = /* @__PURE__ */ toy("spider", "A spider on its thread: it lets itself down toward the pointer and climbs back up when it leaves.", C.spider);
+/** The letters run from the pointer and spring back into the word when it moves on. */
+export const scatter = /* @__PURE__ */ toy("scatter", "The letters run from the pointer and spring back into the word when it moves on.", T.scatter);
+/** The letters lean toward the pointer and swell as it comes near, as if it pulled them. */
+export const pull = /* @__PURE__ */ toy("pull", "The letters lean toward the pointer and swell as it comes near, as if it pulled them.", T.pull);
+/** A ripple runs out along the word from where the pointer is, and the letters ride it. */
+export const waves = /* @__PURE__ */ toy("waves", "A ripple runs out along the word from where the pointer is, and the letters ride it.", T.waves);
+/** The letters nearest the pointer grow heavy; the rest stay light. */
+export const weight = /* @__PURE__ */ toy("weight", "The letters nearest the pointer grow heavy; the rest stay light.", T.weight);
+/** Five cards: each turns over as the pointer passes, from one word to another. */
+export const flip = /* @__PURE__ */ toy("flip", "Five cards: each turns over as the pointer passes, from one word to another.", T.flip);
+/** The letters near the pointer scramble into noise and settle back into the word as it moves away. */
+export const scramble = /* @__PURE__ */ toy("scramble", "The letters near the pointer scramble into noise and settle back into the word as it moves away.", T.scramble);
+/** A word drawn as an outline: inside a lens round the pointer it is solid ink. */
+export const spotlight = /* @__PURE__ */ toy("spotlight", "A word drawn as an outline: inside a lens round the pointer it is solid ink.", T.spotlight);
+/** Letters hanging on threads from a rail: brush past and they swing. */
+export const hanging = /* @__PURE__ */ toy("hanging", "Letters hanging on threads from a rail: brush past and they swing.", T.hanging);
+/** The letters stretch tall toward the pointer, the nearest most, standing on their baseline. */
+export const stretch = /* @__PURE__ */ toy("stretch", "The letters stretch tall toward the pointer, the nearest most, standing on their baseline.", T.stretch);
+/** The letters leave their line and circle the pointer; when it goes they fall back into the word. */
+export const orbit = /* @__PURE__ */ toy("orbit", "The letters leave their line and circle the pointer; when it goes they fall back into the word.", T.orbit);
+/** A halftone sunset: the dots part round the pointer like a hand through sand, and settle back. */
+export const halftone = /* @__PURE__ */ toy("halftone", "A halftone sunset: the dots part round the pointer like a hand through sand, and settle back.", D.halftone);
+/** A field of characters: round the pointer they turn denser, and a ring of them ripples out as it moves. */
+export const ascii = /* @__PURE__ */ toy("ascii", "A field of characters: round the pointer they turn denser, and a ring of them ripples out as it moves.", D.ascii);
+/** A scratch card: rub it and the silver comes off, showing the drawing underneath. Leave it, and it slowly covers over again. */
+export const scratch = /* @__PURE__ */ toy("scratch", "A scratch card: rub it and the silver comes off, showing the drawing underneath. Leave it, and it slowly covers over again.", D.scratch);
+/** A dark room: the pointer is a torch, and only what its beam falls on can be seen. */
+export const torch = /* @__PURE__ */ toy("torch", "A dark room: the pointer is a torch, and only what its beam falls on can be seen.", D.torch);
+/** A word made of dots: the pointer blows them apart, and they drift back into their letters. */
+export const dotword = /* @__PURE__ */ toy("dotword", "A word made of dots: the pointer blows them apart, and they drift back into their letters.", D.dotword);
+/** A grid of dots like a pond: moving the pointer drops ripples that spread and fade. */
+export const ripple = /* @__PURE__ */ toy("ripple", "A grid of dots like a pond: moving the pointer drops ripples that spread and fade.", D.ripple);
+/** A pin-art board: the pins under the pointer are pushed up into a dome, and slide back when it lifts. */
+export const pinart = /* @__PURE__ */ toy("pinart", "A pin-art board: the pins under the pointer are pushed up into a dome, and slide back when it lifts.", D.pinart);
+/** A sun in an ordered dither, the pointer's place setting where the sun stands and how bright the sky is. */
+export const dither = /* @__PURE__ */ toy("dither", "A sun in an ordered dither, the pointer's place setting where the sun stands and how bright the sky is.", D.dither);
+/** A leaf: wherever the pointer goes over it a bite is taken; leave it alone and it grows back. */
+export const bite = /* @__PURE__ */ toy("bite", "A leaf: wherever the pointer goes over it a bite is taken; leave it alone and it grows back.", D.bite);
+/** Graph paper under a magnifying glass: the lines swell inside the lens wherever the pointer holds it. */
+export const lens = /* @__PURE__ */ toy("lens", "Graph paper under a magnifying glass: the lines swell inside the lens wherever the pointer holds it.", D.lens);
+/** A spider's web between two twigs: the pointer pushes the threads aside and they spring back, trembling. */
+export const web = /* @__PURE__ */ toy("web", "A spider's web between two twigs: the pointer pushes the threads aside and they spring back, trembling.", St.web);
+/** Paper tags hanging on strings from a rail: brush through them and they swing and twist. */
+export const tags = /* @__PURE__ */ toy("tags", "Paper tags hanging on strings from a rail: brush through them and they swing and twist.", St.tags);
+/** A bead curtain in a doorway: the strands part round the pointer and swing shut behind it. */
+export const beads = /* @__PURE__ */ toy("beads", "A bead curtain in a doorway: the strands part round the pointer and swing shut behind it.", St.beads);
+/** A wrapped present: come near and the bow unties, the lid lifts off and confetti jumps out. */
+export const gift = /* @__PURE__ */ toy("gift", "A wrapped present: come near and the bow unties, the lid lifts off and confetti jumps out.", St.gift);
+/** A copier: come near and the light runs under the glass, then a copy slides out with its lines on it. */
+export const copier = /* @__PURE__ */ toy("copier", "A copier: come near and the light runs under the glass, then a copy slides out with its lines on it.", St.copier);
+/** Bunting strung between two posts: run the pointer along it and the flags flutter and bounce. */
+export const bunting = /* @__PURE__ */ toy("bunting", "Bunting strung between two posts: run the pointer along it and the flags flutter and bounce.", St.bunting);
+/** A harp of eight strings: sweep across them and each one you cross rings, shaking and lighting up. */
+export const harp = /* @__PURE__ */ toy("harp", "A harp of eight strings: sweep across them and each one you cross rings, shaking and lighting up.", St.harp);
+/** A Newton's cradle: pull an end ball out toward the pointer, move away, and it falls and knocks the far one out. */
+export const cradle = /* @__PURE__ */ toy("cradle", "A Newton's cradle: pull an end ball out toward the pointer, move away, and it falls and knocks the far one out.", St.cradle);
+/** A yo-yo on its string from a finger: it runs down to the pointer's height, spinning, and climbs back when it leaves. */
+export const yoyo = /* @__PURE__ */ toy("yoyo", "A yo-yo on its string from a finger: it runs down to the pointer's height, spinning, and climbs back when it leaves.", St.yoyo);
+/** A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off. */
+export const cord = /* @__PURE__ */ toy("cord", "A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off.", St.cord);

@@ -1,15 +1,15 @@
 ---
 name: linework
-description: Add an interactive isometric line drawing from Linework to a web page. Use when someone wants a line drawing, illustration, spot drawing or small animation on a page that reacts to the pointer, or names Linework. Covers choosing the drawing that fits the page's subject, adding it from the CDN or a copied file, theming it, play mode, and swapping drawings.
+description: Add an interactive drawing from Linework to a web page: an isometric line drawing, or a playful creature, living word, dot field or string toy. Use when someone wants a line drawing, illustration, spot drawing, cursor creature, kinetic type or small animation on a page that reacts to the pointer, or names Linework. Covers choosing the drawing that fits the page's subject, adding it from the CDN or a copied file, theming it, play mode, and swapping drawings.
 ---
 
 # Linework
 
-Linework is a set of a hundred original isometric line drawings for web pages. Each drawing answers the pointer (mouse, touch or a pen), can play on its own, rests under reduced motion, and needs no framework. Gallery and docs: https://hammadashraf96.github.io/linework/
+Linework is a set of a hundred and forty original drawings for web pages: a hundred isometric line drawings and forty play drawings. Each drawing answers the pointer (mouse, touch or a pen), can play on its own, rests under reduced motion, and needs no framework. Gallery and docs: https://hammadashraf96.github.io/linework/
 
 ## The drawings
 
-A hundred drawings, each a scene with one way of answering the pointer:
+A hundred line drawings, each a scene with one way of answering the pointer:
 
 - Opens up: opens, lifts or switches on as the pointer comes near.
 - Turns to you: turns to follow the pointer.
@@ -17,6 +17,13 @@ A hundred drawings, each a scene with one way of answering the pointer:
 - Picks one: the part under the pointer stands out.
 - Tips over: tips or slides toward the pointer's side.
 - Lifts near: the parts nearest the pointer rise.
+
+Forty play drawings, flat and freer, some in the three accent colours. They run every frame from the pointer's place, speed and stillness:
+
+- Lives there: a small animal that follows, watches or hides from the pointer (some change when it holds still: the inchworm spins a cocoon, then a moth comes out).
+- Living type: letters that run, swing or change with the pointer. The words are fixed; pick the one whose motion fits.
+- Dots and reveals: many small marks that part, change or uncover round the pointer.
+- Strings and toys: threads the pointer brushes and toys it works (pull the lamp's cord, pull out a Newton's cradle ball).
 
 | Name | What it shows and how it answers | Moves |
 |---|---|---|
@@ -120,6 +127,46 @@ A hundred drawings, each a scene with one way of answering the pointer:
 | `periscope` | A periscope rising from the water whose head turns to look at the pointer | Turns to you |
 | `book` | An open book whose pages turn over, one after another, as far as the pointer | Fills along |
 | `bin` | A pedal bin whose lid flips open as the pointer nears, the pedal pressed down | Opens up |
+| `inchworm` | An inchworm crawls after the pointer. Stop, and it spins a cocoon; wait, and a moth comes out and flies to the pointer | Lives there |
+| `owls` | Five owls on a branch: their eyes follow the pointer, they blink, and when it goes they fall asleep | Lives there |
+| `snail` | A snail slides after the pointer and leaves a shining trail. Move fast and it pulls into its shell | Lives there |
+| `fish` | A school of fish swims after the pointer. Dash through them and they scatter | Lives there |
+| `cat` | A cat on a cushion watches the pointer; its pupils widen as it comes near and its tail swishes faster. Press, and it purrs | Lives there |
+| `fireflies` | Fireflies drift over long grass. Point, and they gather round and glow brighter; leave, and they wander home | Lives there |
+| `birds` | Four birds on a wire: come near one and it flies up; move away and it lands again | Lives there |
+| `jellyfish` | A jellyfish pulses after the pointer, its tentacles trailing in the water behind it | Lives there |
+| `moles` | Six moles in a lawn: they peek out of the holes far from the pointer and duck down in the ones it comes near | Lives there |
+| `spider` | A spider on its thread: it lets itself down toward the pointer and climbs back up when it leaves | Lives there |
+| `scatter` | The letters run from the pointer and spring back into the word when it moves on | Living type |
+| `pull` | The letters lean toward the pointer and swell as it comes near, as if it pulled them | Living type |
+| `waves` | A ripple runs out along the word from where the pointer is, and the letters ride it | Living type |
+| `weight` | The letters nearest the pointer grow heavy; the rest stay light | Living type |
+| `flip` | Five cards: each turns over as the pointer passes, from one word to another | Living type |
+| `scramble` | The letters near the pointer scramble into noise and settle back into the word as it moves away | Living type |
+| `spotlight` | A word drawn as an outline: inside a lens round the pointer it is solid ink | Living type |
+| `hanging` | Letters hanging on threads from a rail: brush past and they swing | Living type |
+| `stretch` | The letters stretch tall toward the pointer, the nearest most, standing on their baseline | Living type |
+| `orbit` | The letters leave their line and circle the pointer; when it goes they fall back into the word | Living type |
+| `halftone` | A halftone sunset: the dots part round the pointer like a hand through sand, and settle back | Dots and reveals |
+| `ascii` | A field of characters: round the pointer they turn denser, and a ring of them ripples out as it moves | Dots and reveals |
+| `scratch` | A scratch card: rub it and the silver comes off, showing the drawing underneath. Leave it, and it slowly covers over again | Dots and reveals |
+| `torch` | A dark room: the pointer is a torch, and only what its beam falls on can be seen | Dots and reveals |
+| `dotword` | A word made of dots: the pointer blows them apart, and they drift back into their letters | Dots and reveals |
+| `ripple` | A grid of dots like a pond: moving the pointer drops ripples that spread and fade | Dots and reveals |
+| `pinart` | A pin-art board: the pins under the pointer are pushed up into a dome, and slide back when it lifts | Dots and reveals |
+| `dither` | A sun in an ordered dither, the pointer's place setting where the sun stands and how bright the sky is | Dots and reveals |
+| `bite` | A leaf: wherever the pointer goes over it a bite is taken; leave it alone and it grows back | Dots and reveals |
+| `lens` | Graph paper under a magnifying glass: the lines swell inside the lens wherever the pointer holds it | Dots and reveals |
+| `web` | A spider's web between two twigs: the pointer pushes the threads aside and they spring back, trembling | Strings and toys |
+| `tags` | Paper tags hanging on strings from a rail: brush through them and they swing and twist | Strings and toys |
+| `beads` | A bead curtain in a doorway: the strands part round the pointer and swing shut behind it | Strings and toys |
+| `gift` | A wrapped present: come near and the bow unties, the lid lifts off and confetti jumps out | Strings and toys |
+| `copier` | A copier: come near and the light runs under the glass, then a copy slides out with its lines on it | Strings and toys |
+| `bunting` | Bunting strung between two posts: run the pointer along it and the flags flutter and bounce | Strings and toys |
+| `harp` | A harp of eight strings: sweep across them and each one you cross rings, shaking and lighting up | Strings and toys |
+| `cradle` | A Newton's cradle: pull an end ball out toward the pointer, move away, and it falls and knocks the far one out | Strings and toys |
+| `yoyo` | A yo-yo on its string from a finger: it runs down to the pointer's height, spinning, and climbs back when it leaves | Strings and toys |
+| `cord` | A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off | Strings and toys |
 
 Pick the one whose subject matches the section it sits in: a door for sign-in, an envelope for messages, a calendar for scheduling, a printer for exports. Choose the way it moves to suit the section too: "Fills along" and "Picks one" suit steps and lists, "Opens up" suits a call to action. Use each drawing once per site. If nothing fits, say so instead of forcing one.
 
@@ -135,12 +182,12 @@ Pick the one whose subject matches the section it sits in: a door for sign-in, a
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.4.1/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.5.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing has its own file (`dist/<name>.js`, 23 to 57 KB). `dist/linework.js` has all hundred (about 410 KB, 140 KB gzipped); use it only for a gallery. To host it yourself, copy the file into the site (for example `vendor/linework-door.js`), import it from there, and keep `LICENSE` and `LICENSE-hairline` beside it.
+Each drawing has its own file (`dist/<name>.js`, 11 to 57 KB; the play drawings are the small ones). `dist/linework.js` has all hundred and forty (about 460 KB, 158 KB gzipped); use it only for a gallery. To host it yourself, copy the file into the site (for example `vendor/linework-door.js`), import it from there, and keep `LICENSE` and `LICENSE-hairline` beside it.
 
 3. Options, all optional:
 
@@ -163,6 +210,11 @@ Colours come from six custom properties on the element (or any ancestor). Set th
   --hairline-hi: var(--color-accent);    /* what the pointer lights */
   --hairline-glow: var(--color-warm);    /* lamps, beams and sand (a warm yellow by default) */
   --hairline-stroke: 1;                  /* line width in px, default 0.9 */
+  /* the play drawings only */
+  --hairline-c1: var(--color-accent);    /* first accent (tomato by default) */
+  --hairline-c2: #2f54e8;                /* second accent (cobalt) */
+  --hairline-c3: #a8d62a;                /* third accent (lime) */
+  --hairline-font: var(--font-display);  /* the face of the living type */
 }
 ```
 

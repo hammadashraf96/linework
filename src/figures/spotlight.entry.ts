@@ -1,0 +1,1 @@
+export { spotlight } from "../index";

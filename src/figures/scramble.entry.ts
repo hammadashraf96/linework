@@ -1,0 +1,1 @@
+export { scramble } from "../index";

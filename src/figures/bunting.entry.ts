@@ -1,0 +1,1 @@
+export { bunting } from "../index";
