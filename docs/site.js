@@ -2,7 +2,7 @@ import { stage } from "./swap.js?v=1";
 
 const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.4.0/dist";
 let lib = null;
-const load = () => (lib ||= import("./lib/linework.js?v=6"));
+const load = () => (lib ||= import("./lib/linework.js?v=7"));
 
 // Drawings in the drawer load when they come near the screen; inside a button they are decoration, the caption names them
 const lazy = new IntersectionObserver((entries) => {
@@ -55,7 +55,7 @@ if (bench) {
     b.type = "button"; b.className = "page" + (o.cls ? " " + o.cls : ""); b.textContent = text;
     if (o.label) b.setAttribute("aria-label", o.label);
     if (o.current) b.setAttribute("aria-current", "page");
-    if (to === null) b.disabled = true; else b.addEventListener("click", () => { page = to; render(true); });
+    if (to === null) b.disabled = true; else b.addEventListener("click", () => { page = to; render(true); pager.querySelector('[aria-current="page"]').focus(); });
     return b;
   };
   const render = (moved) => {
@@ -89,8 +89,8 @@ if (document.getElementById("code-import")) {
     const call = `${n}(document.getElementById("${n}"), { play: true, label: "Say what it means on your page." });`;
     set("code-import", {
       cdn: `<script type="module">\n  import { ${n} } from "${CDN}/${n}.js";\n  ${call}\n</script>`,
-      self: `<!-- Copy dist/${n}.js to vendor/linework-${n}.js, with LICENSE and LICENSE-hairline -->\n<script type="module">\n  import { ${n} } from "./vendor/linework-${n}.js";\n  ${call}\n</script>`,
-      late: `<script type="module">\n  const el = document.getElementById("${n}");\n  new IntersectionObserver(async ([e], io) => {\n    if (!e.isIntersecting) return;\n    io.disconnect();\n    try { (await import("${CDN}/${n}.js")).${n}(el, { play: true }); }\n    catch { el.remove(); }\n  }, { rootMargin: "200px" }).observe(el);\n</script>`,
+      self: `<!-- Copy dist/${n}.js to vendor/linework-${n}.js, with LICENSE and LICENSE-hairline from the repository root -->\n<script type="module">\n  import { ${n} } from "./vendor/linework-${n}.js";\n  ${call}\n</script>`,
+      late: `<script type="module">\n  const el = document.getElementById("${n}");\n  new IntersectionObserver(async ([e], io) => {\n    if (!e.isIntersecting) return;\n    io.disconnect();\n    try { (await import("${CDN}/${n}.js")).${n}(el, { play: true, label: "Say what it means on your page." }); }\n    catch { el.remove(); }\n  }, { rootMargin: "200px" }).observe(el);\n</script>`,
     }[src]);
     set("code-css", `#${n} {\n  --hairline-plate: var(--color-paper);  /* the colour behind the drawing */\n  --hairline-edge: var(--color-ink);     /* outlines */\n  --hairline-mid: var(--color-muted);    /* inner lines */\n  --hairline-lo: var(--color-rule);      /* faint lines */\n  --hairline-hi: var(--color-accent);    /* what the pointer lights */\n}`);
   };

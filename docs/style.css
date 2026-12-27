@@ -57,7 +57,7 @@ main { padding-block: var(--space-2xl) var(--section-gap-s); }
 .bench .lw { max-width: 640px; margin-inline: auto; }
 .bench-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-lg); padding: var(--space-md) var(--space-lg); border-top: var(--rule-bar) solid var(--color-ink); }
 .bench-foot h2 { font-size: var(--text-title); max-width: none; }
-.bench-foot p { color: var(--color-muted); max-width: 46ch; }
+.bench-foot p { color: var(--color-muted); max-width: 38ch; }
 .toggles { display: flex; gap: 0; }
 .toggle { min-height: 44px; padding: 0 var(--space-md); border: var(--rule-bar) solid var(--color-ink); background: var(--color-plate); color: var(--color-ink); font-weight: 500; cursor: pointer; }
 .toggle + .toggle { border-left: 0; }
@@ -82,9 +82,9 @@ main { padding-block: var(--space-2xl) var(--section-gap-s); }
 .field select:focus-visible { outline: var(--rule-bar) solid var(--color-accent); outline-offset: 2px; }
 .drawer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); margin: 0; padding: 0 var(--space-md) var(--space-md) 0; list-style: none; }
 .sample { display: grid; width: 100%; padding: 0; text-align: left; color: inherit; cursor: pointer; transition: box-shadow var(--dur-micro) var(--ease-out); }
-.sample:hover { box-shadow: var(--shadow-card-hover); }
+.sample:hover { box-shadow: 8px 8px 0 var(--color-ink); }
 .sample:active { box-shadow: 6px 6px 0 var(--color-ink); }
-.sample[aria-pressed="true"] { box-shadow: var(--shadow-card-hover); outline: var(--rule-bar) solid var(--color-accent); outline-offset: 4px; }
+.sample[aria-pressed="true"] { box-shadow: 8px 8px 0 var(--color-ink); outline: var(--rule-bar) solid var(--color-accent); outline-offset: 2px; }
 .sample .lw { pointer-events: none; }
 .sample-cap { display: flex; justify-content: space-between; gap: var(--space-sm); padding: var(--space-sm) var(--space-md); border-top: var(--rule-bar) solid var(--color-ink); font-weight: 500; }
 .sample-cap .code { color: var(--color-accent); }
@@ -121,7 +121,7 @@ main { padding-block: var(--space-2xl) var(--section-gap-s); }
 .prose > * + * { margin-top: var(--space-md); }
 .prose h2 { margin-top: var(--space-2xl); } .prose h2:first-child { margin-top: 0; }
 .ruled { margin: 0; padding: 0; list-style: none; border-top: var(--rule-bar) solid var(--color-ink); }
-.ruled li { padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.ruled > div { padding: var(--space-md) 0; border-bottom: var(--rule-hair) solid var(--color-rule); }
 .ruled dt { font-weight: 500; } .ruled dd { margin: var(--space-2xs) 0 0; color: var(--color-muted); }
 .card-pad { padding: var(--space-xl); }
 
@@ -132,7 +132,7 @@ main { padding-block: var(--space-2xl) var(--section-gap-s); }
 .foot .container { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: var(--gap-page); }
 .foot p + p { margin-top: var(--space-2xs); }
 
-@media (min-width: 80rem) { .drawer { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--space-xl) var(--space-md); } .sample-cap { flex-direction: column; gap: 0; } }
+@media (min-width: 80rem) { .drawer { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-xl) var(--space-lg); } .sample-cap { flex-direction: column; gap: 0; } }
 @media (max-width: 60rem) {
   .hero, .section-head, .split, .foot .container { grid-template-columns: minmax(0, 1fr); }
   :root { --gap-page: var(--space-xl); }
@@ -144,6 +144,7 @@ main { padding-block: var(--space-2xl) var(--section-gap-s); }
   .sample-cap { flex-direction: column; gap: 0; padding: var(--space-xs) var(--space-sm); font-size: var(--text-sm); }
   .tabs a { padding: 0 var(--space-sm); }
   .top .btn { display: none; }
-  .snippet pre { padding-right: var(--space-lg); }
+  .snippet pre { padding: var(--space-md); font-size: var(--text-xs); }
   .copy { position: static; display: block; margin: 0 var(--space-sm) var(--space-sm) auto; }
 }
+.tabs a[aria-current="page"] .m-tab { background: var(--color-accent-on-ink); }
