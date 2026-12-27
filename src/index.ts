@@ -27,8 +27,8 @@ export const form = /* @__PURE__ */ scene("form", "A form of six fields: every f
 export const steps = /* @__PURE__ */ scene("steps", "Seven blocks standing as a stair: every block up to the pointer rises and lights.", S0.steps);
 
 /* Drawn from scenes: parts and one behaviour each (see scene.ts). */
-/** A twin-bell alarm clock whose hands turn to point at the pointer. */
-export const clock = /* @__PURE__ */ scene("clock", "A twin-bell alarm clock whose hands turn to point at the pointer.", S1.clock);
+/** A twin-bell alarm clock whose minute hand points at the pointer, the hour hand following. */
+export const clock = /* @__PURE__ */ scene("clock", "A twin-bell alarm clock whose minute hand points at the pointer, the hour hand following.", S1.clock);
 /** A glasshouse on a brick plinth whose roof vents open one after another as the pointer moves along it. */
 export const greenhouse = /* @__PURE__ */ scene("greenhouse", "A glasshouse on a brick plinth whose roof vents open one after another as the pointer moves along it.", S1.greenhouse);
 /** A signal box lever in its notched quadrant that swings toward the side the pointer is on. */
@@ -161,8 +161,8 @@ export const pencils = /* @__PURE__ */ scene("pencils", "A pencil cup: the penci
 export const dice = /* @__PURE__ */ scene("dice", "A pair of dice that hop and turn over as the pointer nears.", S4.dice);
 /** A winners' podium: the trophy on the step under the pointer rises. */
 export const podium = /* @__PURE__ */ scene("podium", "A winners' podium: the trophy on the step under the pointer rises.", S4.podium);
-/** A thermometer whose red column rises to the height of the pointer. */
-export const thermometer = /* @__PURE__ */ scene("thermometer", "A thermometer whose red column rises to the height of the pointer.", S4.thermometer);
+/** A thermometer whose column rises to the height of the pointer. */
+export const thermometer = /* @__PURE__ */ scene("thermometer", "A thermometer whose column rises to the height of the pointer.", S4.thermometer);
 /** A lawn sprinkler that turns its spray toward the pointer. */
 export const sprinkler = /* @__PURE__ */ scene("sprinkler", "A lawn sprinkler that turns its spray toward the pointer.", S4.sprinkler);
 /** A garden swing whose seat swings toward the side the pointer is on. */

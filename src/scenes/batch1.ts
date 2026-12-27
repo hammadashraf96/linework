@@ -6,7 +6,7 @@ const clockC: V3 = [24, 10, 32];
 const hand = (len: number, w: number, y: number, deg: (v: number) => number, cls: string): Part =>
   face([[24 - 3, y, 32], [24, y, 32 + w], [24 + len, y, 32], [24, y, 32 - w]], { cls, pose: (v) => ({ axis: "y", at: clockC, deg: deg(v) }) });
 export const clock = (): Spec => ({
-  id: "clock", label: "A twin-bell alarm clock whose hands turn to point at the pointer.",
+  id: "clock", label: "A twin-bell alarm clock whose minute hand points at the pointer, the hour hand following.",
   act: { k: "aim", c: clockC }, rest: [60],
   parts: [
     box([12, 2, 2], [16, 8, 17], { r: 1 }), box([32, 2, 2], [36, 8, 17], { r: 1 }),
@@ -227,6 +227,7 @@ export const traffic = (): Spec => ({
       return [
         cyl([10, 21, z], 5.4, 0.6, { axis: "y", n: 28 }),
         cyl([10, 21.6, z], 4.6, 0.8, { axis: "y", n: 28, u: i, hi: on }),
+        disc("y", 22.45, 10, z, 4.2, { cls: "glow lit-only", n: 28, u: i, hi: on, bias: 1.5 }),
         face([...arc([10, 21, z], 6, 200, -20, "xz", 14), ...arc([10, 27, z], 6, -20, 200, "xz", 14)], { bias: 2 }),
       ]; }),
   ],
@@ -235,7 +236,7 @@ export const traffic = (): Spec => ({
 /* Archive: five archive boxes with hand holes and label frames on a shelf; the one under the pointer slides out. */
 export const archive = (): Spec => ({
   id: "archive", label: "Five archive boxes on a shelf: the one under the pointer slides out toward you.",
-  act: { k: "pick", from: [0, 20, 20], to: [100, 20, 20], n: 5 }, rest: [0, 0, 1, 0, 0],
+  act: { k: "pick", from: [0, 20, 20], to: [100, 20, 20], n: 5 },
   parts: [
     box([-5, -2, 0], [105, 36, 4], { r: 1 }),
     box([-5, -2, 4], [-2, 36, 42], { r: 0.6 }), box([102, -2, 4], [105, 36, 42], { r: 0.6 }),

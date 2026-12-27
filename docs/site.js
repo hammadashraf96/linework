@@ -2,7 +2,7 @@ import { stage } from "./swap.js?v=1";
 
 const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.4.0/dist";
 let lib = null;
-const load = () => (lib ||= import("./lib/linework.js?v=7"));
+const load = () => (lib ||= import("./lib/linework.js?v=8"));
 
 // Drawings in the drawer load when they come near the screen; inside a button they are decoration, the caption names them
 const lazy = new IntersectionObserver((entries) => {
