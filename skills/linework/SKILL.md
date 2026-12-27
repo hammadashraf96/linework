@@ -182,7 +182,7 @@ Pick the one whose subject matches the section it sits in: a door for sign-in, a
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.5.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.5.1/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
@@ -195,7 +195,7 @@ Each drawing has its own file (`dist/<name>.js`, 11 to 57 KB; the play drawings 
 - `play`: `true` walks the drawing through its answer on its own until someone points at it. Off under `prefers-reduced-motion`.
 - `theme`: `"auto"` (default) follows the page, `"light"` or `"dark"` force one.
 
-The call returns `{ update(options), destroy() }`. Call `destroy()` before removing the element or drawing another into it.
+The call returns `{ update(options), destroy() }`: `update` changes `play`, `label` or `theme` later, and `label: ""` makes the drawing decorative (hidden from screen readers). Call `destroy()` before removing the element or drawing another into it.
 
 ## Match the page
 
