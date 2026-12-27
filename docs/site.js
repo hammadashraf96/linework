@@ -1,6 +1,6 @@
 import { stage } from "./swap.js?v=1";
 
-const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.4.0/dist";
+const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.4.1/dist";
 let lib = null;
 const load = () => (lib ||= import("./lib/linework.js?v=8"));
 
