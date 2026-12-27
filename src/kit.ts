@@ -21,9 +21,16 @@ export function define(id: string, label: string, engine: Engine, stops: Tour = 
   return (el: HTMLElement, o: Options = {}): Figure => {
     const doc = el.ownerDocument;
     inject(doc);
-    const attrs: Record<string, string> = { "data-hairline": id, role: "img", "aria-label": o.label ?? label };
-    if (o.theme === "dark" || o.theme === "light") attrs["data-hairline-theme"] = o.theme;
-    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    // Attributes this drawing manages on its box; whatever the box had before comes back on destroy()
+    const KEYS = ["data-hairline", "data-hairline-theme", "role", "aria-label", "aria-hidden"];
+    const before = KEYS.map((k) => el.getAttribute(k));
+    const set = (k: string, v: string | null) => (v === null ? el.removeAttribute(k) : el.setAttribute(k, v));
+    // An empty label makes the drawing decorative: hidden from screen readers, with no role or name
+    const name = (l: string) => { set("role", l ? "img" : null); set("aria-label", l || null); set("aria-hidden", l ? null : "true"); };
+    const theme = (t?: Options["theme"]) => set("data-hairline-theme", t === "dark" || t === "light" ? t : null);
+    set("data-hairline", id);
+    name(o.label ?? label);
+    theme(o.theme);
     const svg = doc.createElementNS(NS, "svg") as SVGSVGElement;
     svg.setAttribute("viewBox", "0 0 400 320");
     svg.setAttribute("aria-hidden", "true");
@@ -35,7 +42,8 @@ export function define(id: string, label: string, engine: Engine, stops: Tour = 
       update(n) {
         if (dead) return;
         if (n.play !== undefined && n.play !== !!playing) { playing?.stop(); playing = n.play ? tour(el, stops) : null; }
-        if (n.label) el.setAttribute("aria-label", n.label);
+        if (n.label !== undefined) name(n.label);
+        if (n.theme !== undefined) theme(n.theme);
       },
       destroy() {
         if (dead) return;
@@ -43,7 +51,7 @@ export function define(id: string, label: string, engine: Engine, stops: Tour = 
         playing?.stop();
         stop();
         svg.remove();
-        for (const k in attrs) el.removeAttribute(k);
+        KEYS.forEach((k, i) => set(k, before[i]));
       },
     };
   };

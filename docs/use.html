@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use it · Linework</title>
 <meta name="description" content="Add a Linework drawing to a page: a box, one import and your colours.">
+<link rel="canonical" href="https://hammadashraf96.github.io/linework/use.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linework">
+<meta property="og:title" content="Use it · Linework">
+<meta property="og:description" content="Add a Linework drawing to a page: a box, one import and your colours.">
+<meta property="og:url" content="https://hammadashraf96.github.io/linework/use.html">
+<meta property="og:image" content="https://hammadashraf96.github.io/linework/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f7f9">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -35,9 +45,9 @@
 <section class="section split">
   <div class="prose"><h2>Options</h2><p>All three are optional. The call returns <code>update(options)</code> and <code>destroy()</code>; call <code>destroy()</code> before you remove the box or draw another drawing into it.</p></div>
   <div class="table-wrap"><table class="spec"><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
-    <tr><td class="code">label</td><td>The accessible name. Say what the drawing means on your page; the default only describes it.</td></tr>
+    <tr><td class="code">label</td><td>The accessible name. Say what the drawing means on your page; the default only describes it. <code>""</code> makes it decorative: hidden from screen readers.</td></tr>
     <tr><td class="code">play</td><td><code>true</code> walks the drawing through its answer on its own until someone points at it. It stays still for people who ask for reduced motion.</td></tr>
-    <tr><td class="code">theme</td><td><code>"auto"</code> follows the page; <code>"light"</code> or <code>"dark"</code> force one palette when you set no colours.</td></tr>
+    <tr><td class="code">theme</td><td><code>"auto"</code> follows the page; <code>"light"</code> or <code>"dark"</code> force one palette when you set no colours. All three can change later through <code>update()</code>.</td></tr>
   </tbody></table></div>
 </section>
 <p class="next"><a class="btn btn--primary" href="claude.html">Next: Claude skill</a></p>
@@ -46,7 +56,7 @@
   <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Familjen Grotesk and IBM Plex Mono (SIL Open Font License), served from this site.</p></div>
   <div><p>Layout after <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
 </div></footer>
-<script src="site.js?v=12" type="module"></script>
+<script src="site.js?v=13" type="module"></script>
   <script src="motion.js?v=2" defer></script>
 </body>
 </html>
