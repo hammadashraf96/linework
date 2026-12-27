@@ -1,0 +1,1 @@
+export { cradle } from "../index";

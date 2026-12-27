@@ -1,0 +1,1 @@
+export { dotword } from "../index";

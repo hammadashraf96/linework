@@ -1,0 +1,1 @@
+export { beads } from "../index";

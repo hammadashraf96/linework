@@ -1,0 +1,1 @@
+export { cat } from "../index";

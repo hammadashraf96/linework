@@ -1,6 +1,6 @@
 # Linework
 
-A hundred original isometric line drawings for web pages that move when you point at them. Point at the door and it swings open; point at the clock and its hands turn to you. No framework, 23 to 57 KB a drawing.
+A hundred and forty original drawings for web pages that move when you point at them. A hundred are isometric line drawings: point at the door and it swings open; point at the clock and its hands turn to you. Forty more play: creatures that follow you, words whose letters run, dot fields that part, and strings and toys you pluck and pull. No framework, 11 to 57 KB a drawing.
 
 **Gallery and docs:** https://hammadashraf96.github.io/linework/
 
@@ -106,20 +106,60 @@ A hundred original isometric line drawings for web pages that move when you poin
 | LW-98 | `periscope` | A periscope rising from the water whose head turns to look at the pointer. |
 | LW-99 | `book` | An open book whose pages turn over, one after another, as far as the pointer. |
 | LW-100 | `bin` | A pedal bin whose lid flips open as the pointer nears, the pedal pressed down. |
+| LW-101 | `inchworm` | An inchworm crawls after the pointer. Stop, and it spins a cocoon; wait, and a moth comes out and flies to the pointer. |
+| LW-102 | `owls` | Five owls on a branch: their eyes follow the pointer, they blink, and when it goes they fall asleep. |
+| LW-103 | `snail` | A snail slides after the pointer and leaves a shining trail. Move fast and it pulls into its shell. |
+| LW-104 | `fish` | A school of fish swims after the pointer. Dash through them and they scatter. |
+| LW-105 | `cat` | A cat on a cushion watches the pointer; its pupils widen as it comes near and its tail swishes faster. Press, and it purrs. |
+| LW-106 | `fireflies` | Fireflies drift over long grass. Point, and they gather round and glow brighter; leave, and they wander home. |
+| LW-107 | `birds` | Four birds on a wire: come near one and it flies up; move away and it lands again. |
+| LW-108 | `jellyfish` | A jellyfish pulses after the pointer, its tentacles trailing in the water behind it. |
+| LW-109 | `moles` | Six moles in a lawn: they peek out of the holes far from the pointer and duck down in the ones it comes near. |
+| LW-110 | `spider` | A spider on its thread: it lets itself down toward the pointer and climbs back up when it leaves. |
+| LW-111 | `scatter` | The letters run from the pointer and spring back into the word when it moves on. |
+| LW-112 | `pull` | The letters lean toward the pointer and swell as it comes near, as if it pulled them. |
+| LW-113 | `waves` | A ripple runs out along the word from where the pointer is, and the letters ride it. |
+| LW-114 | `weight` | The letters nearest the pointer grow heavy; the rest stay light. |
+| LW-115 | `flip` | Five cards: each turns over as the pointer passes, from one word to another. |
+| LW-116 | `scramble` | The letters near the pointer scramble into noise and settle back into the word as it moves away. |
+| LW-117 | `spotlight` | A word drawn as an outline: inside a lens round the pointer it is solid ink. |
+| LW-118 | `hanging` | Letters hanging on threads from a rail: brush past and they swing. |
+| LW-119 | `stretch` | The letters stretch tall toward the pointer, the nearest most, standing on their baseline. |
+| LW-120 | `orbit` | The letters leave their line and circle the pointer; when it goes they fall back into the word. |
+| LW-121 | `halftone` | A halftone sunset: the dots part round the pointer like a hand through sand, and settle back. |
+| LW-122 | `ascii` | A field of characters: round the pointer they turn denser, and a ring of them ripples out as it moves. |
+| LW-123 | `scratch` | A scratch card: rub it and the silver comes off, showing the drawing underneath. Leave it, and it slowly covers over again. |
+| LW-124 | `torch` | A dark room: the pointer is a torch, and only what its beam falls on can be seen. |
+| LW-125 | `dotword` | A word made of dots: the pointer blows them apart, and they drift back into their letters. |
+| LW-126 | `ripple` | A grid of dots like a pond: moving the pointer drops ripples that spread and fade. |
+| LW-127 | `pinart` | A pin-art board: the pins under the pointer are pushed up into a dome, and slide back when it lifts. |
+| LW-128 | `dither` | A sun in an ordered dither, the pointer's place setting where the sun stands and how bright the sky is. |
+| LW-129 | `bite` | A leaf: wherever the pointer goes over it a bite is taken; leave it alone and it grows back. |
+| LW-130 | `lens` | Graph paper under a magnifying glass: the lines swell inside the lens wherever the pointer holds it. |
+| LW-131 | `web` | A spider's web between two twigs: the pointer pushes the threads aside and they spring back, trembling. |
+| LW-132 | `tags` | Paper tags hanging on strings from a rail: brush through them and they swing and twist. |
+| LW-133 | `beads` | A bead curtain in a doorway: the strands part round the pointer and swing shut behind it. |
+| LW-134 | `gift` | A wrapped present: come near and the bow unties, the lid lifts off and confetti jumps out. |
+| LW-135 | `copier` | A copier: come near and the light runs under the glass, then a copy slides out with its lines on it. |
+| LW-136 | `bunting` | Bunting strung between two posts: run the pointer along it and the flags flutter and bounce. |
+| LW-137 | `harp` | A harp of eight strings: sweep across them and each one you cross rings, shaking and lighting up. |
+| LW-138 | `cradle` | A Newton's cradle: pull an end ball out toward the pointer, move away, and it falls and knocks the far one out. |
+| LW-139 | `yoyo` | A yo-yo on its string from a finger: it runs down to the pointer's height, spinning, and climbs back when it leaves. |
+| LW-140 | `cord` | A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off. |
 
 ## Use
 
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.4.1/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.5.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred (about 410 KB, 140 KB gzipped). Options: `label` (the accessible name), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`.
+Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and forty (about 460 KB, 158 KB gzipped). Options: `label` (the accessible name), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`.
 
-Colours come from your page through six custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width.
+Colours come from your page through six custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width. The forty play drawings also use three colours, `--hairline-c1`, `--hairline-c2` and `--hairline-c3` (tomato, cobalt and lime unless you set them), and `--hairline-font` for their letters.
 
 ## Claude skill
 
@@ -139,7 +179,7 @@ npm install
 npm run build
 ```
 
-`build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The source is `src/figures/` (the first seven, one file each), `src/scenes/` (the other ninety-three, written as parts and one behaviour each, drawn by `src/scene.ts`) and `src/kit.ts`. `catalog.json` lists every drawing.
+`build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The source is `src/figures/` (the first seven, one file each), `src/scenes/` (the other ninety-three, written as parts and one behaviour each, drawn by `src/scene.ts`) and `src/kit.ts`. The forty play drawings are in `src/play/`: `kit.ts` gives each one the pointer's place, speed and stillness every frame, with springs and Verlet ropes, and `creatures.ts`, `type.ts`, `dots.ts` and `strings.ts` hold ten each. `catalog.json` lists every drawing.
 
 The rounded parts (a teapot, a rocket, the bowl of a mixer) are meshes: each `src/meshes/<name>.sculta` is a short [Sculta](https://github.com/wrong-nebula/sculta) script, and `tools/meshes.mjs` turns it into `src/meshes/<name>.ts`, which is committed, so building needs no Sculta. Only to change a mesh:
 

@@ -1,5 +1,5 @@
 /* From Hairline (https://github.com/lucasmarkes/hairline), MIT License, Copyright (c) 2026 Lucas Marques.
-   Changed for Linework: a "glow" colour and the .glow rule, for lamps and lights, .glow.solid, an opaque glow colour (sand), .glass, a shape left unfilled, and .lit-only, a part seen only while it is lit (a beam, running water). See LICENSE-hairline. */
+   Changed for Linework: a "glow" colour and the .glow rule, for lamps and lights, .glow.solid, an opaque glow colour (sand), .glass, a shape left unfilled, and .lit-only, a part seen only while it is lit (a beam, running water); three colours (c1..c3) and the rules for the play kinds. See LICENSE-hairline. */
 /**
  * Hairline — the stylesheet, as a string, and the one function that puts it
  * in a document or a shadow root.
@@ -11,14 +11,16 @@
  * read them with the palette as the fallback.
  */
 
-const LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4", glow: "#f6c34f" };
-const DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d", glow: "#d9a336" };
-const KEYS = ["plate", "hi", "edge", "mid", "lo", "glow"] as const;
+const LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4", glow: "#f6c34f", c1: "#f2552c", c2: "#2f54e8", c3: "#a8d62a" };
+const DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d", glow: "#d9a336", c1: "#ff7553", c2: "#7088ff", c3: "#c2ec50" };
+const KEYS = ["plate", "hi", "edge", "mid", "lo", "glow", "c1", "c2", "c3"] as const;
 type Palette = Record<(typeof KEYS)[number], string>;
 
 const vars = (p: Palette) => KEYS.map((k) => `--hl-${k}:var(--hairline-${k},${p[k]});`).join("");
 const EASE = "cubic-bezier(0.5,0,0.1,1)";
 const SVG = ":where([data-hairline]>svg)";
+/* the play kinds (src/play): they also draw circles, rects and text */
+const PLAY = ":where([data-lw-play]>svg)";
 
 /** The stylesheet. `lightDark` adds the rule that follows the page's `color-scheme`, for browsers that have `light-dark()`. */
 export function css(lightDark: boolean): string {
@@ -39,6 +41,8 @@ export function css(lightDark: boolean): string {
     `:where([data-hairline]>[data-hairline-live]){position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`,
     // the drawing: plates are filled with the plate colour and painted back to front
     `${SVG} :where(path,polygon,ellipse,line){fill:var(--hl-plate);stroke:var(--hl-mid);stroke-width:var(--hl-sw);vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:stroke 260ms ${EASE}}`,
+    `${PLAY} :where(circle,rect,text,polyline){fill:var(--hl-plate);stroke:var(--hl-mid);stroke-width:var(--hl-sw);vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:stroke 260ms ${EASE}}`,
+    `${PLAY} :where(text){font-family:var(--hairline-font,ui-sans-serif,system-ui,sans-serif);font-weight:800;text-anchor:middle;dominant-baseline:central}`,
     `${SVG} :where(.nf){fill:none}`,
     `${SVG} :where(.fo){stroke:none}`,
     `${SVG} :where(.sil){stroke:var(--hl-edge)}`,
@@ -57,6 +61,10 @@ export function css(lightDark: boolean): string {
     `${SVG} :where(.dot.m){fill:var(--hl-edge)}`,
     `${SVG} :where(.dot.off){fill:var(--hl-lo)}`,
     `${SVG} :where(.ghost path){fill:none;stroke:var(--hl-mid)}`,
+    // colour, for the play kinds' freer style: k = fill, s = stroke, ink = solid ink
+    `${SVG} :where(.k1){fill:var(--hl-c1)}`, `${SVG} :where(.k2){fill:var(--hl-c2)}`, `${SVG} :where(.k3){fill:var(--hl-c3)}`,
+    `${SVG} :where(.s1){stroke:var(--hl-c1)}`, `${SVG} :where(.s2){stroke:var(--hl-c2)}`, `${SVG} :where(.s3){stroke:var(--hl-c3)}`,
+    `${SVG} :where(.ink){fill:var(--hl-hi);stroke:none}`, `${SVG} :where(.paper){fill:var(--hl-plate);stroke:none}`,
   ].join("");
 }
 

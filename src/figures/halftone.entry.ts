@@ -1,0 +1,1 @@
+export { halftone } from "../index";
