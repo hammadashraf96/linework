@@ -46,25 +46,7 @@
     requestAnimationFrame(() => requestAnimationFrame(() => h1.classList.add("m-go")));
   }
 
-  // Things come in as they scroll into view, a few at a time
-  const pick = "main :is(h2, h3, p, li, figure, table, pre, blockquote, dl, form, img, canvas, [class*='card'], [class*='tile'])";
-  const seen = new Set();
-  const els = [...document.querySelectorAll(pick)].filter((el) => {
-    if (el.closest("nav, header, h1, [data-no-motion], .m-kin")) return false;
-    for (let p = el.parentElement; p; p = p.parentElement) if (seen.has(p)) return false;
-    seen.add(el); return true;
-  });
-  let batch = 0, frame = 0;
-  const io = new IntersectionObserver((es) => {
-    const now = performance.now();
-    if (now - frame > 80) batch = 0;
-    frame = now;
-    es.forEach((e) => { if (!e.isIntersecting) return; e.target.style.setProperty("--d", Math.min(batch++ * 45, 360) + "ms"); e.target.classList.add("m-on"); io.unobserve(e.target); });
-  }, { rootMargin: "0px 0px -6% 0px" });
-  els.forEach((el) => { el.classList.add("m-rv"); io.observe(el); });
-  // never leave anything hidden: whatever has not come in after a while shows
-  setTimeout(() => els.forEach((el) => { if (el.getClientRects().length) el.classList.add("m-on"); }), 6000);
-  addEventListener("beforeprint", () => els.forEach((el) => el.classList.add("m-on")));
+  // No scroll fade-ins on this site: the drawings are the motion
 
   // How far down the page you are, on long pages only
   const bar = document.createElement("div"); bar.className = "m-bar"; bar.setAttribute("aria-hidden", "true");

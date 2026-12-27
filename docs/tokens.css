@@ -9,14 +9,14 @@
   --color-error: oklch(52% 0.19 27); --color-success: oklch(50% 0.12 150);
   --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
   --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
-  --color-paper: oklch(96% 0.009 82); --color-paper-2: oklch(92% 0.012 82); --color-paper-3: oklch(87.5% 0.014 80);
-  --color-plate: oklch(99.5% 0.003 82);
-  --color-ink: oklch(16% 0.006 60); --color-ink-2: oklch(27% 0.006 60); --color-muted: oklch(46% 0.01 60);
-  --color-rule: oklch(81% 0.012 80);
-  --color-accent: oklch(53% 0.15 38); --color-accent-soft: oklch(91% 0.035 45); --color-accent-ink: oklch(99.5% 0.003 82); --color-focus: oklch(50% 0.16 38);
-  --font-display: "Syne", ui-sans-serif, sans-serif; --font-body: "Onest", ui-sans-serif, sans-serif;
-  --font-outlier: "JetBrains Mono", ui-monospace, monospace;
+  --color-paper: oklch(97.6% 0.005 240); --color-paper-2: oklch(94.2% 0.008 240); --color-paper-3: oklch(89% 0.011 242);
+  --color-plate: var(--color-paper);
+  --color-ink: oklch(20% 0.025 258); --color-ink-2: oklch(31% 0.025 258); --color-muted: oklch(47% 0.018 252);
+  --color-rule: oklch(20% 0.025 258 / 0.14);
+  --color-accent: oklch(57% 0.2 33); --color-accent-text: oklch(52% 0.19 33); --color-accent-soft: oklch(93% 0.04 40); --color-accent-ink: oklch(99% 0.004 40); --color-focus: oklch(52% 0.19 33);
+  --font-display: "Familjen Grotesk", ui-sans-serif, sans-serif; --font-body: "Familjen Grotesk", ui-sans-serif, sans-serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace;
   --radius-card: 0; --radius-pill: 0; --rule-hair: 1px; --rule-bar: 2px;
-  --shadow-card: 14px 14px 0 var(--color-paper-3); --shadow-card-hover: 14px 14px 0 var(--color-ink);
-  --tracking-display: -0.025em; --display-weight: 700;
+  
+  --tracking-display: -0.035em; --display-weight: 700;
 }

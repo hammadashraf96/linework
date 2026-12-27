@@ -33,6 +33,7 @@ if (bench) {
     const pick = document.querySelector(`[data-pick="${n}"]`), title = pick.dataset.name, what = pick.dataset.what;
     document.getElementById("bench-name").textContent = title;
     document.getElementById("bench-what").textContent = what;
+    document.getElementById("bench-code").textContent = pick.querySelector(".code")?.textContent || "";
     load().then((m) => show(n, (div) => (current = m[n](div, { play: playing, label: `${title}. ${what}` }))), () => box.remove());
   };
   document.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => {
