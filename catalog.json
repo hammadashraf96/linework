@@ -64,7 +64,7 @@
  },
  {
   "id": "clock",
-  "label": "A twin-bell alarm clock whose hands turn to point at the pointer.",
+  "label": "A twin-bell alarm clock whose minute hand points at the pointer, the hour hand following.",
   "kind": "aim",
   "file": 1,
   "code": "LW-08",
@@ -667,7 +667,7 @@
  },
  {
   "id": "thermometer",
-  "label": "A thermometer whose red column rises to the height of the pointer.",
+  "label": "A thermometer whose column rises to the height of the pointer.",
   "kind": "sweep",
   "file": 4,
   "code": "LW-75",

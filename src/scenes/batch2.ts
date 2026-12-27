@@ -131,7 +131,7 @@ export const stove = (): Spec => ({
 });
 
 /* Washer: a front-loading washing machine whose round door swings open as the pointer nears, and the drum inside spins. */
-const wdoor = hinge("z", [7, 40, 0], 100), spin = hinge("y", [22, 40.25, 24], 540);
+const wdoor = hinge("z", [8, 40, 0], 100), spin = hinge("y", [22, 40.25, 24], 540);
 export const washer = (): Spec => ({
   id: "washer", label: "A washing machine whose round door swings open as the pointer nears, and the drum spins.",
   act: { k: "near", c: [20, 40, 30] },
@@ -157,7 +157,7 @@ export const washer = (): Spec => ({
 });
 
 /* Mailbox: a rural mailbox on a post: as the pointer nears, the flag goes up and the door drops open. */
-const flag = (v: number): Pose => ({ axis: "y", at: [22, 19, 40], deg: -90 + 90 * v });
+const flag = (v: number): Pose => ({ axis: "y", at: [22, 19, 40], deg: -90 * v });
 export const mailbox = (): Spec => ({
   id: "mailbox", label: "A mailbox on a post: as the pointer nears, the flag goes up and the door drops open.",
   act: { k: "near", c: [20, 10, 40] },
@@ -253,6 +253,8 @@ export const teapot = (): Spec => ({
   act: { k: "side", c: [20, 15, 20] },
   parts: with_([
     mesh(TP.body, { at: [20, 15, 0] }), mesh(TP.lid, { at: [20, 15, 0] }), mesh(TP.spout, { at: [20, 15, 0] }), mesh(TP.handle, { at: [20, 15, 0] }),
+    // the lid seat, the belly band and the foot, round the near side
+    ...([[20.6, 9.85, "nf"], [10.6, 16.25, "nf lo"], [1.2, 9.65, "nf lo"]] as [number, number, string][]).map(([z, r, cls]): Part => line(arc([20, 15, z], r, -48, 138, "xy", 18), { cls, bias: 1 })),
   ], { pose: pour, hi: (v) => Math.abs(v) > 0.6 }),
 });
 
@@ -334,7 +336,7 @@ export const pans = (): Spec => ({
 /* Spices: a rack of six shaker jars behind a rail; the one under the pointer tilts out toward you. */
 export const spices = (): Spec => ({
   id: "spices", label: "A spice rack of six shaker jars: the one under the pointer tilts out toward you.",
-  act: { k: "pick", from: [2, 10, 14], to: [86, 10, 14], n: 6 }, rest: [0, 0, 1, 0, 0, 0],
+  act: { k: "pick", from: [2, 10, 14], to: [86, 10, 14], n: 6 },
   parts: [
     box([0, 0, 0], [88, 4, 36], { r: 1 }), ...screw("y", 4, 6, 31, 0.8), ...screw("y", 4, 82, 31, 0.8),
     box([0, 4, 3], [3, 22, 24], { r: 0.6 }), box([85, 4, 3], [88, 22, 24], { r: 0.6 }),
@@ -400,13 +402,13 @@ export const desklamp = (): Spec => {
     parts: [
       cyl([20, 20, 0], 13, 2.4, { n: 44 }), cyl([20, 20, 2.4], 10, 2.4, { n: 40 }), cyl([20, 20, 4.8], 4, 2.4, { n: 20, ...o }),
       cyl([20, 20, 7.2], 2.6, 2, { axis: "y", n: 16, ...o }),
-      ...rods([20, 19.5, 8], [32, 19.5, 40], 1.1), spring([22, 0, 10], [30, 0, 30], 22.4),
+      ...rods([20, 19.5, 8], [32, 19.5, 40], 1.1), spring([22, 0, 10], [30, 0, 30], 21.6),
       cyl([32, 18, 40], 2.2, 4, { axis: "y", n: 16, ...o }),
-      ...rods([32, 19.5, 40], [52, 19.5, 30], 1.1), spring([36, 0, 38], [48, 0, 33], 16.6),
+      ...rods([32, 19.5, 40], [52, 19.5, 30], 1.1), spring([36, 0, 38], [48, 0, 33], 17.4),
       cyl([52, 18.5, 30], 1.6, 3, { axis: "y", n: 12, ...o }),
       cyl([54, 20, 14], 9, 12, { n: 36, ...o }), cyl([54, 20, 26], 6, 2.4, { n: 30, ...o }), cyl([54, 20, 28.4], 3.6, 1.6, { n: 20, ...o }),
       box([55, 18.8, 30], [57, 21.2, 32], { r: 0.4, ...o }),
-      face(Array.from({ length: 28 }, (_, k): V3 => { const t = (k / 28) * Math.PI * 2; return [56 + 17 * Math.cos(t), 20 + 12 * Math.sin(t), 0.05]; }), { cls: "glow", bias: -200, ...o, hi: () => true }),
+      face(Array.from({ length: 28 }, (_, k): V3 => { const t = (k / 28) * Math.PI * 2; return [54 + 15 * Math.cos(t), 20 + 11 * Math.sin(t), 0.05]; }), { cls: "glow", bias: -200, ...o, hi: () => true }),
       disc("z", 14.4, 54, 20, 4.2, { cls: "glow", ...o, hi: () => true, side: "-z" }),
       line([[45, 20, 14], [39, 20, 0]], { cls: "nf lo", ...o }), line([[63, 20, 14], [73, 20, 0]], { cls: "nf lo", ...o }),
       line([[20, 32, 1], [4, 34, 0.2], [-6, 30, 0.2]], { cls: "nf lo" }),
@@ -419,7 +421,7 @@ const spines = [10, 7, 9, 6, 11, 8, 7, 10, 6, 9];
 const bookX: number[] = []; spines.reduce((x, w) => (bookX.push(x), x + w + 0.6), 4);
 export const bookshelf = (): Spec => ({
   id: "bookshelf", label: "A shelf of ten books between bookends: the one under the pointer tips out toward you.",
-  act: { k: "pick", from: [4, 20, 20], to: [94, 20, 20], n: 10 }, rest: [0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+  act: { k: "pick", from: [4, 20, 20], to: [94, 20, 20], n: 10 },
   parts: [
     box([0, 0, -2], [100, 24, 3], { r: 0.8 }), box([0, 0, 3], [100, 3, 50], { r: 0.5 }),
     box([0, 3, 3], [2, 24, 50], { r: 0.5 }), box([98, 3, 3], [100, 24, 50], { r: 0.5 }),

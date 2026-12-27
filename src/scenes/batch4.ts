@@ -171,9 +171,9 @@ export const camera = (): Spec => ({
       disc("x", 46, 20, 46, 4.4, { cls: "nf lo", n: 24 }),
       cyl([8, 20, 47], 1.4, 0.6, { axis: "y", n: 10 }),
       box([4.6, 16, 47], [8, 24, 52], { r: 1 }), panel("x", 4.6, 17, 48, 23, 51, { cls: "nf lo", side: "-x" }),
-      face([[92, -6, 31], [92, 46, 31], [92, 46, 61], [92, -6, 61]], { cls: "glow", bias: -1 }),
-      line([[46.2, 20, 46], [92, -6, 31]], { cls: "nf lo" }), line([[46.2, 20, 46], [92, 46, 31]], { cls: "nf lo" }), line([[46.2, 20, 46], [92, 46, 61]], { cls: "nf lo" }), line([[46.2, 20, 46], [92, -6, 61]], { cls: "nf lo" }),
-      line([[92, -6, 31], [92, 46, 31], [92, 46, 61], [92, -6, 61], [92, -6, 31]], { cls: "nf lo" }),
+      face([[66, 6, 35], [66, 34, 35], [66, 34, 57], [66, 6, 57]], { cls: "glow", bias: -1 }),
+      line([[46.2, 20, 46], [66, 6, 35]], { cls: "nf lo" }), line([[46.2, 20, 46], [66, 34, 35]], { cls: "nf lo" }), line([[46.2, 20, 46], [66, 34, 57]], { cls: "nf lo" }), line([[46.2, 20, 46], [66, 6, 57]], { cls: "nf lo" }),
+      line([[66, 6, 35], [66, 34, 35], [66, 34, 57], [66, 6, 57], [66, 6, 35]], { cls: "nf lo" }),
     ], { pose: turnZ([20, 20, 0]) }),
   ],
 });
@@ -194,9 +194,9 @@ export const streetlights = (): Spec => ({
         box([x - 0.6, 11, 54.4], [x + 0.6, 20, 55.6], { r: 0.3 }),
         box([x - 3.4, 18, 50], [x + 3.4, 26, 54.4], { r: 1.4 }),
         box([x - 2.6, 18.8, 48.6], [x + 2.6, 25.2, 50], { r: 1, u: i, hi: on }),
-        disc("z", 48.55, x, 22, 2.2, { cls: "glow", side: "-z", u: i, hi: on }),
-        face([[x - 2.6, 19, 48.5], [x + 2.6, 19, 48.5], [x + 2.6, 25, 48.5], [x + 11, 34, -0.8], [x - 11, 34, -0.8], [x - 2.6, 25, 48.5]], { cls: "glow", u: i, hi: on, bias: -2 }),
-        face(Array.from({ length: 24 }, (_, k): V3 => { const t = (k / 24) * Math.PI * 2; return [x + 13 * Math.cos(t), 24 + 9 * Math.sin(t), -0.85]; }), { cls: "glow", u: i, hi: on, bias: -300 }),
+        disc("z", 48.55, x, 22, 2.2, { cls: "glow lit-only", side: "-z", u: i, hi: on }),
+        face([[x - 2.2, 22, 48.5], [x + 2.2, 22, 48.5], [x + 13, 24, -0.8], [x - 13, 24, -0.8]], { cls: "glow lit-only beam", u: i, hi: on, bias: -2 }),
+        face(Array.from({ length: 24 }, (_, k): V3 => { const t = (k / 24) * Math.PI * 2; return [x + 13 * Math.cos(t), 24 + 9 * Math.sin(t), -0.85]; }), { cls: "glow lit-only", u: i, hi: on, bias: -300 }),
       ]; }).flat(),
   ],
 });
@@ -321,7 +321,7 @@ export const dice = (): Spec => ({
 const numerals: Record<number, [number, number][][]> = { 1: [[[-0.6, 0.6], [0, 1], [0, -1]]], 2: [[[-0.8, 0.6], [0, 1], [0.8, 0.5], [-0.8, -1], [0.8, -1]]], 3: [[[-0.8, 1], [0.8, 1], [0, 0], [0.8, -0.5], [0, -1], [-0.8, -0.8]]] };
 export const podium = (): Spec => ({
   id: "podium", label: "A winners' podium: the trophy on the step under the pointer rises.",
-  act: { k: "pick", from: [0, 10, 30], to: [72, 10, 30], n: 3 }, rest: [0, 1, 0],
+  act: { k: "pick", from: [0, 10, 30], to: [72, 10, 30], n: 3 },
   parts: [[0, 16, 2], [24, 28, 1], [48, 10, 3]].flatMap(([x, h, n], i): Part[] => { const o = { u: i, pose: lift(8) }, cx = x + 12;
     return [
       box([x, 0, 0], [x + 24, 22, h], { r: 0.5 }), trace("y", 22, [[x + 1, h - 2], [x + 23, h - 2]], { cls: "nf lo" }),
@@ -335,15 +335,15 @@ export const podium = (): Spec => ({
 
 /* Thermometer: a wall thermometer on an arched plaque with a scale; its column rises to the pointer's height. */
 export const thermometer = (): Spec => ({
-  id: "thermometer", label: "A thermometer whose red column rises to the height of the pointer.",
+  id: "thermometer", label: "A thermometer whose column rises to the height of the pointer.",
   act: { k: "sweep", from: [10, 8, 12], to: [10, 8, 74], n: 10 },
   parts: [
     face([[0, 6, 0], [20, 6, 0], [20, 6, 74], ...arc([10, 6, 74], 10, 0, 180, "xz", 14).slice(1), [0, 6, 74]].map((p): V3 => [p[0], 6, p[2]]), { bias: 1 }),
     box([0, 0, 0], [20, 6, 74], { r: 0.6 }), cyl([10, 0, 74], 10, 6, { axis: "y", n: 32 }),
     disc("y", 6, 10, 78, 1.4, { cls: "nf lo", n: 10 }),
-    mesh(TH.glass, { at: [10, 7.4, 10], crease: 60, bias: 2 }),
+    mesh(TH.glass, { at: [10, 7.4, 10], cls: "glass", crease: 60, bias: 2 }),
     disc("y", 10.8, 10, 10, 2.6, { cls: "nf hi", n: 18, bias: 3 }),
-    ...Array.from({ length: 10 }, (_, i): Part => box([9.4, 8.2, 13 + i * 6], [10.6, 8.9, 19 + i * 6], { r: 0.3, u: i, hi: on, bias: 3 })),
+    ...Array.from({ length: 10 }, (_, i): Part => box([8.8, 8.2, 13 + i * 6], [11.2, 9.4, 19 + i * 6], { r: 0.3, u: i, hi: on, bias: 3 })),
     ...Array.from({ length: 21 }, (_, i): Part => trace("y", 6, [[13.4, 17 + i * 3], [i % 2 ? 14.8 : 16.4, 17 + i * 3]], { cls: "nf lo" })),
     ...Array.from({ length: 21 }, (_, i): Part => trace("y", 6, [[6.6, 17 + i * 3], [i % 2 ? 5.2 : 3.6, 17 + i * 3]], { cls: "nf lo" })),
     ...[0, 1, 2, 3, 4, 5].map((i): Part => trace("y", 6, [[17.2, 16 + i * 12], [18.4, 18 + i * 12]], { cls: "nf lo" })),
@@ -368,7 +368,7 @@ export const sprinkler = (): Spec => ({
     ...all([
       cyl([30, 30, 12], 2.6, 2, { n: 16 }),
       box([16, 29.2, 12.6], [44, 30.8, 13.8], { r: 0.5 }), cyl([44, 30, 12.4], 1.2, 2.4, { n: 10 }), cyl([16, 30, 12.4], 1.2, 2.4, { n: 10 }),
-      ...spray(44.5, 1, 30, [-20, -10, 0, 10, 20], "nf"), ...spray(15.5, -1, 18, [-12, 0, 12], "nf lo"),
+      ...spray(44.5, 1, 22, [-20, -10, 0, 10, 20], "nf"), ...spray(15.5, -1, 18, [-12, 0, 12], "nf lo"),
     ], { pose: turnZ([30, 30, 0]) }),
   ],
 });
@@ -401,8 +401,8 @@ export const car = (): Spec => ({
   id: "car", label: "A little car that drives along the road toward the side the pointer is on.",
   act: { k: "side", c: [40, 14, 10] },
   parts: [
-    face([[-30, -6, 0], [110, -6, 0], [110, 34, 0], [-30, 34, 0]], { cls: "nf lo" }),
-    line([[-30, 32, 0], [110, 32, 0]], { cls: "nf" }),
+    face([[-14, -6, 0], [94, -6, 0], [94, 34, 0], [-14, 34, 0]], { cls: "nf lo" }),
+    line([[-14, 32, 0], [94, 32, 0]], { cls: "nf" }),
     ...[0, 1, 2, 3, 4].map((i): Part => face([[-24 + i * 28, 13.5, 0.1], [-12 + i * 28, 13.5, 0.1], [-12 + i * 28, 14.5, 0.1], [-24 + i * 28, 14.5, 0.1]], { cls: "nf lo" })),
     ...all([
       mesh(CR.body, { crease: 34 }),
@@ -415,7 +415,7 @@ export const car = (): Spec => ({
       line([[47.8, 3.2, 14.6], [40.8, 3.2, 22.8], [41, 24.8, 22.8], [48, 24.8, 14.6]], { cls: "nf lo" }),
       panel("x", 63, 5.5, 8, 10.5, 10.6, { r: 0.8, cls: "glow" }), panel("x", 63, 17.5, 8, 22.5, 10.6, { r: 0.8, cls: "glow" }), panel("x", 63, 12, 5.4, 16, 8.4, { cls: "nf lo" }),
       box([62, 3.4, 3], [64, 24.6, 5], { r: 0.8 }), box([17, 3.4, 3], [19, 24.6, 5], { r: 0.8 }),
-    ], { pose: (v) => ({ t: [30 * v, 0, 0] }), hi: (v) => Math.abs(v) > 0.6 }),
+    ], { pose: (v) => ({ t: [26 * v, 0, 0] }), hi: (v) => Math.abs(v) > 0.6 }),
   ],
 });
 

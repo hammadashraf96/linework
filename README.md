@@ -13,7 +13,7 @@ A hundred original isometric line drawings for web pages that move when you poin
 | LW-05 | `door` | A door in its frame: it swings open as the pointer nears, and light falls on the floor. |
 | LW-06 | `form` | A form of six fields: every field above the pointer is filled in and ticked, and Submit lights when all are done. |
 | LW-07 | `steps` | Seven blocks standing as a stair: every block up to the pointer rises and lights. |
-| LW-08 | `clock` | A twin-bell alarm clock whose hands turn to point at the pointer. |
+| LW-08 | `clock` | A twin-bell alarm clock whose minute hand points at the pointer, the hour hand following. |
 | LW-09 | `greenhouse` | A glasshouse on a brick plinth whose roof vents open one after another as the pointer moves along it. |
 | LW-10 | `lever` | A signal box lever in its notched quadrant that swings toward the side the pointer is on. |
 | LW-11 | `ladder` | A ladder leaning on a wall whose rungs light from the bottom up as the pointer climbs. |
@@ -80,7 +80,7 @@ A hundred original isometric line drawings for web pages that move when you poin
 | LW-72 | `pencils` | A pencil cup: the pencil under the pointer rises out of it. |
 | LW-73 | `dice` | A pair of dice that hop and turn over as the pointer nears. |
 | LW-74 | `podium` | A winners' podium: the trophy on the step under the pointer rises. |
-| LW-75 | `thermometer` | A thermometer whose red column rises to the height of the pointer. |
+| LW-75 | `thermometer` | A thermometer whose column rises to the height of the pointer. |
 | LW-76 | `sprinkler` | A lawn sprinkler that turns its spray toward the pointer. |
 | LW-77 | `swing` | A garden swing whose seat swings toward the side the pointer is on. |
 | LW-78 | `car` | A little car that drives along the road toward the side the pointer is on. |

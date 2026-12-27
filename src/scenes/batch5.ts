@@ -187,8 +187,8 @@ export const chest = (): Spec => {
       ...[4, 45].flatMap((x): Part[] => [box([x, 31.6, 0], [x + 3, 32.6, 22], { r: 0.3 }), ...[3, 11, 19].flatMap((z): Part[] => screw("y", 32.6, x + 1.5, z, 0.4))]),
       ...[2, 27].map((y): Part => box([51.6, y, 0], [52.6, y + 3, 22], { r: 0.3 })),
       box([52.6, 13, 13], [53.4, 19, 14], { r: 0.3 }), line([[53.6, 13.5, 13.5], [55, 14.5, 9], [55, 17.5, 9], [53.6, 18.5, 13.5]], { cls: "nf" }),
-      cyl([26, 16, 18], 18, 3, { n: 36 }),
-      ...[[12, 10, 21], [22, 16, 22.5], [34, 12, 22], [40, 20, 21], [16, 22, 22], [28, 8, 21.2], [30, 22, 23], [20, 10, 23.4]].map(([x, y, z]): Part => cyl([x, y, z], 3.4, 1, { n: 18 })),
+      box([2.5, 2.5, 0], [49.5, 29.5, 19], { r: 0.4 }),
+      ...[[8, 7, 19], [15, 6, 19], [22, 7, 19], [30, 6, 19], [37, 7, 19], [44, 7, 19], [7, 14, 19], [43, 14, 19], [8, 22, 19], [14, 26, 19], [21, 25, 19], [31, 26, 19], [38, 25, 19], [44, 22, 19], [14, 12, 20.2], [21, 11, 20.2], [29, 11, 20.2], [37, 12, 20.2], [13, 19, 20.2], [38, 19, 20.2], [19, 21, 20.2], [33, 21, 20.2], [20, 15, 21.4], [27, 14, 21.4], [33, 16, 21.4], [23, 23, 21.4], [30, 24, 21.4]].map(([x, y, z]): Part => cyl([x, y, z], 2.6, 1.1, { n: 16 })),
       face([[26, 18, 24.4], [29, 20, 26], [27, 22, 28], [24, 20, 26]], { cls: "nf hi" }),
       box([22, 31.5, 15], [30, 33.5, 23], { r: 0.6 }), disc("y", 33.5, 26, 18, 1, { cls: "nf lo", n: 8 }),
       ...all([
@@ -275,10 +275,10 @@ export const laundry = (): Spec => {
 const stoolAt: V3[] = [[57, 34, 0], [11, 34, 0], [34, 57, 0], [34, 11, 0]];
 export const stools = (): Spec => ({
   id: "stools", label: "Four bar stools round a bar table: the ones near the pointer spin up on their screws.",
-  act: { k: "field", at: stoolAt, R: 30 },
+  act: { k: "field", at: stoolAt, R: 42 },
   parts: [
     mesh(SL.table, { at: [34, 34, 0], crease: 40 }),
-    ...stoolAt.flatMap((c, i): Part[] => { const o = { u: i, pose: (v: number): Pose => ({ axis: "z", at: c, deg: 200 * v, t: [0, 0, 7 * v], zlo: 15 }) };
+    ...stoolAt.flatMap((c, i): Part[] => { const o = { u: i, pose: (v: number): Pose => ({ axis: "z", at: c, deg: 200 * v, t: [0, 0, 12 * v], zlo: 15 }) };
       return [
         mesh(SL.base, { at: c, crease: 40 }),
         mesh(SL.seat, { at: [c[0], c[1], 15], crease: 40, ...o, hi: on }),
@@ -291,10 +291,10 @@ export const stools = (): Spec => ({
 const coneAt: V3[] = [[8, 8, 0], [30, 12, 0], [52, 8, 0], [18, 30, 0], [42, 32, 0]];
 export const cones = (): Spec => ({
   id: "cones", label: "A cluster of traffic cones: the ones near the pointer hop up and light.",
-  act: { k: "field", at: coneAt, R: 26 },
+  act: { k: "field", at: coneAt, R: 36 },
   parts: coneAt.flatMap((c, i): Part[] => { const o = { u: i, pose: lift(10) };
     return [
-      box([c[0] - 7.5, c[1] - 7.5, 0], [c[0] + 7.5, c[1] + 7.5, 1.6], { r: 2, ...o }), box([c[0] - 6.5, c[1] - 6.5, 1.6], [c[0] + 6.5, c[1] + 6.5, 2.4], { r: 1.6, ...o }),
+      box([c[0] - 7.5, c[1] - 7.5, 0], [c[0] + 7.5, c[1] + 7.5, 1.6], { r: 2, ...o, hi: on }), box([c[0] - 6.5, c[1] - 6.5, 1.6], [c[0] + 6.5, c[1] + 6.5, 2.4], { r: 1.6, ...o, hi: on }),
       mesh(CN.cone, { at: [c[0], c[1], 2.4], crease: 50, ...o, hi: on }),
       // the collars' edges, round the near side
       ...[[11.4, 3.9], [14, 3.38], [17.4, 2.7], [20, 2.18]].map(([z, r]): Part => line(arc([c[0], c[1], 2.4 + z], r, -48, 138, "xy", 14), { cls: "nf", ...o, bias: 1 })),
@@ -461,7 +461,7 @@ export const hammock = (): Spec => {
     id: "hammock", label: "A hammock between two posts that sways toward the side the pointer is on.",
     act: { k: "side", c: [40, 10, 30] },
     parts: [
-      face([[-10, -6, 0], [94, -6, 0], [94, 26, 0], [-10, 26, 0]], { cls: "nf lo" }),
+      face([[-7, -6, 0], [91, -6, 0], [91, 26, 0], [-7, 26, 0]], { cls: "nf lo" }),
       ...Array.from({ length: 10 }, (_, i): Part => { const x = -6 + ((i * 37) % 96), y = -2 + ((i * 13) % 26); return line([[x, y, 0], [x + 0.6, y, 1.6]], { cls: "nf lo" }); }),
       ...[-2, 82].flatMap((x): Part[] => [box([x - 2, 8, 0], [x + 2, 12, 54], { r: 0.6 }), cyl([x, 10, 54], 2.4, 1.4, { n: 14 })]),
       ...all([

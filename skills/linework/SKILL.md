@@ -27,7 +27,7 @@ A hundred drawings, each a scene with one way of answering the pointer:
 | `door` | A door in its frame: it swings open as the pointer nears, and light falls on the floor | Opens up |
 | `form` | A form of six fields: every field above the pointer is filled in and ticked, and Submit lights when all are done | Fills along |
 | `steps` | Seven blocks standing as a stair: every block up to the pointer rises and lights | Fills along |
-| `clock` | A twin-bell alarm clock whose hands turn to point at the pointer | Turns to you |
+| `clock` | A twin-bell alarm clock whose minute hand points at the pointer, the hour hand following | Turns to you |
 | `greenhouse` | A glasshouse on a brick plinth whose roof vents open one after another as the pointer moves along it | Fills along |
 | `lever` | A signal box lever in its notched quadrant that swings toward the side the pointer is on | Tips over |
 | `ladder` | A ladder leaning on a wall whose rungs light from the bottom up as the pointer climbs | Fills along |
@@ -94,7 +94,7 @@ A hundred drawings, each a scene with one way of answering the pointer:
 | `pencils` | A pencil cup: the pencil under the pointer rises out of it | Picks one |
 | `dice` | A pair of dice that hop and turn over as the pointer nears | Opens up |
 | `podium` | A winners' podium: the trophy on the step under the pointer rises | Picks one |
-| `thermometer` | A thermometer whose red column rises to the height of the pointer | Fills along |
+| `thermometer` | A thermometer whose column rises to the height of the pointer | Fills along |
 | `sprinkler` | A lawn sprinkler that turns its spray toward the pointer | Turns to you |
 | `swing` | A garden swing whose seat swings toward the side the pointer is on | Tips over |
 | `car` | A little car that drives along the road toward the side the pointer is on | Tips over |
