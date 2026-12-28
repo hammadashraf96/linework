@@ -65,7 +65,7 @@ export const COLOURS: Record<string, Paint> = {
   printer: { m: ["#e6e8ea", IRON, "#9aa0a6", PAPER] },
   stapler: { m: [RED, STEEL, STEEL, "#1f2226"] },
   microscope: { m: ["#f0f0ee", DARK, STEEL, DARK] },
-  tubes: { m: [OAK, "#dfe7e3", STEEL, OAK], cyc: ["#d8352a", "#2f8fd8", "#4caf50", "#f2c230", "#8e44ad", "#f07a1c"] },
+  tubes: { m: [OAK, "#dfe7e3", STEEL, OAK] },
   battery: { m: ["#1f2226", "#c9832e", STEEL, "#3bb54a"] },
   speaker: { m: ["#6b4a32", "#1f2226", STEEL, DARK] },
   metronome: { m: [WAL, BRASS, BRASS, WAL] },
