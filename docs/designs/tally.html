@@ -35,14 +35,14 @@ h1 { font-size: clamp(44px, 6.6vw, 88px); line-height: 1.02; letter-spacing: -.0
 .app { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; margin-top: 48px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); overflow: hidden; text-align: left; box-shadow: 0 30px 80px -50px rgb(20 30 60 / .45); }
 .inv { padding: 28px; border-right: 1px solid var(--line); }
 .inv .top { display: flex; justify-content: space-between; align-items: start; gap: 12px; }
-.inv h3 { font-size: 15px; font-weight: 600; } .inv .to { color: var(--ink2); font-size: 14px; }
+.inv-id { font-size: 15px; font-weight: 600; } .inv .to { color: var(--ink2); font-size: 14px; }
 .status { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: color-mix(in oklab, var(--warn) 15%, transparent); color: var(--warn); transition: background-color .3s, color .3s; }
 .status.paid { background: color-mix(in oklab, var(--good) 16%, transparent); color: var(--good); }
 .inv table { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 14px; }
 .inv td { padding: 10px 0; border-bottom: 1px solid var(--line); } .inv td:last-child { text-align: right; }
 .inv tfoot td { border: 0; font-weight: 600; font-size: 18px; padding-top: 16px; }
 .chase { padding: 28px; background: var(--bg2); display: grid; gap: 14px; align-content: start; }
-.chase h3 { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ink2); }
+.chase-h { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--ink2); }
 .step { display: grid; grid-template-columns: 22px 1fr auto; gap: 12px; align-items: start; padding: 12px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); font-size: 14px; text-align: left; width: 100%; }
 .step i { width: 10px; height: 10px; border-radius: 50%; margin: 6px; background: var(--line); }
 .step.done i { background: var(--good); } .step small { color: var(--ink2); }
@@ -90,11 +90,11 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 17px; }
     <p class="risk">Clients pay in 9 days on average · free for your first 3 clients · no card</p>
     <div class="app" id="how">
       <div class="inv">
-        <div class="top"><div><h3 class="mono">INV-0042</h3><p class="to">To Halden Studio · due 3 March</p></div><span class="status" id="status">Overdue 2 days</span></div>
+        <div class="top"><div><p class="mono inv-id">INV-0042</p><p class="to">To Halden Studio · due 3 March</p></div><span class="status" id="status">Overdue 2 days</span></div>
         <table><tbody><tr><td>Brand identity, round 2</td><td class="mono">£1,800.00</td></tr><tr><td>Type licence (passed on)</td><td class="mono">£240.00</td></tr><tr><td>Print files</td><td class="mono">£160.00</td></tr></tbody><tfoot><tr><td>Total</td><td class="mono">£2,200.00</td></tr></tfoot></table>
       </div>
       <div class="chase" aria-live="polite">
-        <h3>What Tally sends</h3>
+        <p class="chase-h">What Tally sends</p>
         <div class="step done"><i></i><span>Invoice sent<br><small>with a pay-by-card link</small></span><small class="mono">24 Feb</small></div>
         <div class="step done"><i></i><span>Friendly nudge<br><small>“Just in case it got buried”</small></span><small class="mono">4 Mar</small></div>
         <button class="step" type="button" aria-pressed="false" id="firm"><i></i><span>Firmer note<br><small>Tap to send it and see what happens</small></span><small class="mono">7 Mar</small></button>
