@@ -208,6 +208,10 @@ Keep what makes them work: counts instead of adjectives, the visitor's real doub
 
 The kit also gives each page a few small motions by attribute: `data-reveal` (children rise in), `data-count` (a number counts up), `data-lit` (a paragraph lights word by word as you scroll), `data-lift` (letters rise near the pointer), `data-par` (first-screen parallax), `data-jelly` (a button that wobbles), `<span class="stretch"><i></i><input type="range"></span>` (a slider that stretches with your speed) and `header class="float"` (a nav that turns into a pill). All of them stop under reduced motion.
 
+## Effects and resources
+
+For one interaction rather than a whole page, start from an effect in `docs/effects/` (live at https://hammadashraf96.github.io/linework/effects.html): 29 standalone files, no library, grouped as Pointer (spotlight, magnetic, cursor label, lens, reveal), Cards (tilt and glare, focus, glowing border, stack), Text (words that arrive, scramble, flipping word, split-flap, wobble), Buttons (jelly, states, moving border, hold to confirm), Scroll (tracing beam, sticky steps, lit words, kinetic rows), Backgrounds (ripple grid, aurora, dot field) and Details (sliding tab pill, copy feedback, floating label, shortcut hints). Copy the file's style and script into the page and keep its reduced-motion rule. For references, fonts, colour and motion tools, point to https://hammadashraf96.github.io/linework/resources.html.
+
 ## Add one
 
 1. A box for it. The drawing fills the element's width at a 5:4 ratio, so give it a width, not a height:
@@ -220,7 +224,7 @@ The kit also gives each page a few small motions by attribute: `data-reveal` (ch
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.8.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.9.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
@@ -233,7 +237,7 @@ Each drawing has its own file (`dist/<name>.js`, 11 to 58 KB; the play drawings 
 - `play`: `true` walks the drawing through its answer on its own until someone points at it. Off under `prefers-reduced-motion`.
 - `theme`: `"auto"` (default) follows the page, `"light"` or `"dark"` force one.
 
-The call returns `{ update(options), destroy() }`: `update` changes `play`, `label` or `theme` later, and `label: ""` makes the drawing decorative (hidden from screen readers). Call `destroy()` before removing the element or drawing another into it.
+The call returns `{ update(options), destroy() }`: `update` changes `play`, `label`, `theme` or `color` later (`color: true` paints the line drawings with shaded materials and a light that follows the pointer; use it when the page is colourful, keep line for quiet pages), and `label: ""` makes the drawing decorative (hidden from screen readers). Call `destroy()` before removing the element or drawing another into it.
 
 ## Match the page
 

@@ -191,7 +191,7 @@ export function cutMesh(v: V3[], f: number[], h: number, keep: 1 | -1, flip: boo
 }
 
 /** The outline and the sharp creases of a mesh at a pose, as path data, with every hidden stretch left out; and its fill. */
-function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3) => Vec2): { fill: string; line: string; crease: string } {
+function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3) => Vec2, L?: V3): { fill: string; line: string; crease: string; shade?: Map<number, string> } {
   let A = adjOf(p), f = p.f;
   const z0 = p.above ?? -1e9;
   let w = p.v.map((q) => { const r = place(q, ps); return r[2] < z0 ? ([r[0], r[1], z0] as V3) : r; });
@@ -202,7 +202,7 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
     w = m.v; f = m.f; A = { ...adjFrom(w, f, p.crease), flip: A.flip };
   }
   const nT = f.length / 3, s = w.map(PV), dz = w.map(depth);
-  const front: boolean[] = new Array(nT);
+  const front: boolean[] = new Array(nT), shade = L ? new Map<number, string>() : undefined;
   let fill = "";
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const q of s) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
@@ -214,6 +214,12 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
     front[t] = A.flip ? ar < 0 : ar > 0;
     if (!front[t]) continue;
     fill += poly([a, b, c]);
+    if (shade) {
+      const A3 = w[f[3 * t]], B3 = w[f[3 * t + 1]], C3 = w[f[3 * t + 2]], u: V3 = [B3[0] - A3[0], B3[1] - A3[1], B3[2] - A3[2]], v: V3 = [C3[0] - A3[0], C3[1] - A3[1], C3[2] - A3[2]];
+      let nn: V3 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...nn) || 1; nn = [nn[0] / l, nn[1] / l, nn[2] / l];
+      if (dot(nn, VIEW) < 0) nn = [-nn[0], -nn[1], -nn[2]];
+      const k = tone(nn, L!); shade.set(k, (shade.get(k) ?? "") + poly([a, b, c]));
+    }
     const cx0 = cell(Math.min(a[0], b[0], c[0]), Math.min(a[1], b[1], c[1])), cx1 = cell(Math.max(a[0], b[0], c[0]), Math.max(a[1], b[1], c[1]));
     const i0 = cx0 % G, j0 = Math.floor(cx0 / G), i1 = cx1 % G, j1 = Math.floor(cx1 / G);
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) grid[i + G * j].push(t);
@@ -246,8 +252,55 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
     if (run.length > 1) out += open(run);
     if (outl) line += out; else crease += out;
   }
-  return { fill, line, crease };
+  return { fill, line, crease, shade };
 }
+
+/* Colour (opt in with { color: true } or data-lw-color): every seen face of a part is filled with the part's material and shaded
+   by a light the pointer carries, and the drawing casts a soft shadow on the ground. Materials come from one of eight palettes,
+   picked by the drawing's id; --lw-m1..--lw-m4 on the box override them (m1 the biggest parts, m2 the middle ones, m3 small
+   fittings, m4 flat panels). */
+const PAL = [
+  ["#6f8f74", "#c9a26f", "#aab2bb", "#efe7d6"], ["#b65a43", "#eadfca", "#5d6875", "#d4ad55"],
+  ["#34527d", "#e8e3d9", "#b3b9c1", "#de7546"], ["#dba844", "#7a5640", "#474b52", "#f1ebdf"],
+  ["#3f8088", "#e7d8bb", "#b9bec6", "#e46f55"], ["#c96f4a", "#7d8450", "#a9a39a", "#f0e9dc"],
+  ["#3d5fc4", "#f0d77c", "#585c66", "#f4f2ee"], ["#d98c8c", "#3f6b52", "#9aa0a8", "#f2ead9"],
+];
+type Face = { pts: V3[]; n: V3 };
+const turnN = (n: V3, ps: Pose | null): V3 => {
+  const q = ps?.pre && ps.pre.deg ? rot(n, ps.pre.axis, ps.pre.deg, [0, 0, 0]) : n;
+  return ps?.deg && ps.axis ? rot(q, ps.axis, ps.deg, [0, 0, 0]) : q;
+};
+/** The faces of a part at a pose, each with its outward normal, cut the same way as its outline (see geom). */
+function facesOf(p: Part, ps: Pose | null): Face[] {
+  const out: Face[] = [], z = ps?.zlo ?? p.above ?? -1e9, z1 = ps?.zhi ?? 1e9, y0 = ps?.ylo ?? -1e9;
+  const c = (q: V3): V3 => [q[0], Math.max(q[1], y0), Math.min(Math.max(q[2], z), z1)];
+  const add = (pts: V3[], n: V3) => out.push({ pts: pts.map((q) => c(place(q, ps))), n: turnN(n, ps) });
+  if (p.k === "box") {
+    const [x0, ya, za] = p.a, [x1, yb, zb] = p.b, ring = rrect(x0, ya, x1, yb, p.r ?? 1.5);
+    for (let i = 0; i < ring.length; i++) {
+      const a = ring[i], b = ring[(i + 1) % ring.length], nu = a.nu + b.nu, nv = a.nv + b.nv, l = Math.hypot(nu, nv) || 1;
+      if (Math.hypot(b.u - a.u, b.v - a.v) > 1e-6) add([[a.u, a.v, za], [b.u, b.v, za], [b.u, b.v, zb], [a.u, a.v, zb]], [nu / l, nv / l, 0]);
+    }
+    add(ring.map((q): V3 => [q.u, q.v, zb]), [0, 0, 1]); add(ring.map((q): V3 => [q.u, q.v, za]), [0, 0, -1]);
+  } else if (p.k === "cyl") {
+    const ax = p.axis ?? "z", n = smooth(p.n ?? 40, p.r), lo = circle(p.c, p.r, ax, 0, n), hi = circle(p.c, p.r, ax, p.h, n);
+    const k = ax === "z" ? 2 : ax === "x" ? 0 : 1, A: V3 = [0, 0, 0]; A[k] = p.h >= 0 ? 1 : -1;
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n, d: V3 = [(lo[i][0] + lo[j][0]) / 2 - p.c[0], (lo[i][1] + lo[j][1]) / 2 - p.c[1], (lo[i][2] + lo[j][2]) / 2 - p.c[2]];
+      d[k] = 0; const l = Math.hypot(...d) || 1;
+      add([lo[i], lo[j], hi[j], hi[i]], [d[0] / l, d[1] / l, d[2] / l]);
+    }
+    add(hi, A); add(lo, [-A[0], -A[1], -A[2]]);
+  } else if (p.k === "face") {
+    const q = p.pts; let nx = 0, ny = 0, nz = 0; // Newell's normal
+    for (let i = 0; i < q.length; i++) { const a = q[i], b = q[(i + 1) % q.length]; nx += (a[1] - b[1]) * (a[2] + b[2]); ny += (a[2] - b[2]) * (a[0] + b[0]); nz += (a[0] - b[0]) * (a[1] + b[1]); }
+    const l = Math.hypot(nx, ny, nz) || 1; add(q, [nx / l, ny / l, nz / l]);
+  }
+  return out;
+}
+/** How light a face is, as a step from -13 (deep shade) to 13 (catching the light). */
+const tone = (n: V3, L: V3) => { const d = dot(n, L); return clamp(Math.round((0.5 + 0.5 * Math.max(0, d) + 0.12 * n[2] - 0.06 * Math.max(0, -d) - 0.78) / 0.032), -13, 13); };
+const paint = (k: number) => (k === 0 ? "var(--m)" : k > 0 ? `color-mix(in oklab,var(--m),#fff ${k * 3.8}%)` : `color-mix(in oklab,var(--m),#0b0d12 ${-k * 4.3}%)`);
 
 /** A drawing from a spec, built when first drawn: draw(el, { theme, label, play }). */
 export function scene(id: string, label: string, make: () => Spec) {
@@ -272,39 +325,88 @@ export function scene(id: string, label: string, make: () => Spec) {
     fit(C, pts, 200, 162);
     const P = proj(C), PV = (q: V3): Vec2 => P(q[0], q[1], q[2]);
 
+    const colour = stage.hasAttribute("data-lw-color");
+    const pal = PAL[[...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % PAL.length];
+    // the biggest solid at rest sets the scale for which material a part gets
+    const vol = (p: Part) => { const w: Box6 = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const q of geom(p, poseOf(p, rest)).sil) for (let k = 0; k < 3; k++) { w[k] = Math.min(w[k], q[k]); w[k + 3] = Math.max(w[k + 3], q[k]); }
+      return Math.max(0.5, w[3] - w[0]) * Math.max(0.5, w[4] - w[1]) * Math.max(0.5, w[5] - w[2]); };
+    const vmax = Math.max(1, ...s.parts.filter((p) => p.k === "box" || p.k === "cyl" || p.k === "mesh").map(vol));
+    const matOf = (p: Part) => {
+      if (p.k === "line" || /\b(nf|glass|glow)\b/.test(p.cls ?? "")) return 0;
+      if (p.k === "face") return 4;
+      const v = vol(p) / vmax; return v >= 0.25 ? 1 : v >= 0.03 ? 2 : 3;
+    };
+    let shadow: SVGPathElement | null = null, z0 = 0;
+    if (colour) {
+      const f = mk("filter", { id: "lw-sh-" + id, x: "-20%", y: "-20%", width: "140%", height: "140%" }, mk("defs", {}, svg));
+      mk("feGaussianBlur", { stdDeviation: 5 }, f);
+      shadow = mk("path", { class: "fo lw-shadow", filter: `url(#lw-sh-${id})` }, mk("g", {}, svg));
+      z0 = Math.min(...s.parts.flatMap((p) => geom(p, poseOf(p, rest)).sil.map((q) => q[2])));
+    }
     const els = s.parts.map((p) => {
-      const g = mk("g", {}, svg);
+      const g = mk("g", {}, svg), m = colour ? matOf(p) : 0, base = m ? `var(--lw-m${m},${pal[m - 1]})` : "";
+      if (m) g.style.setProperty("--m", base);
       if (p.k === "mesh") {
         const lo = /\blo\b/.test(p.cls ?? ""), main = mk("path", { class: "fo" + (p.cls ? " " + p.cls.replace(/\b(lo|sil|nf)\b/g, "").trim() : "") }, g);
         const cr = mk("path", { class: "nf lo" }, g), ed = mk("path", { class: lo ? "nf lo" : "nf sil" }, g);
-        return { p, g, main, ed, cr, base: p.cls ?? "", lit: false };
+        return { p, g, main, ed, cr, base: p.cls ?? "", lit: false, m, mat: base, sh: new Map<number, SVGPathElement>() };
       }
       const solid = p.k === "box" || p.k === "cyl";
       const main = mk("path", { class: p.cls ?? (p.k === "line" ? "nf" : "sil") }, g);
       const faint = /\blo\b/.test(p.cls ?? "");
       const ed = solid ? mk("path", { class: faint ? "nf lo" : "nf" }, g) : null;
       const cr = solid ? mk("path", { class: "nf lo" }, g) : null;
-      return { p, g, main, ed, cr, base: p.cls ?? (p.k === "line" ? "nf" : "sil"), lit: false };
+      return { p, g, main, ed, cr, base: p.cls ?? (p.k === "line" ? "nf" : "sil"), lit: false, m, mat: base, sh: new Map<number, SVGPathElement>() };
     });
+    for (const e of els) if (e.m) e.main.style.fill = "none"; // the shaded faces fill the part; its outline stays on top
+    /** Writes a part's faces, by tone, into its shade paths (made as needed, just under its outline). */
+    const shadeTo = (e: (typeof els)[number], by: Map<number, string>) => {
+      for (const [k, d] of by) {
+        let el = e.sh.get(k);
+        if (!el) { el = mk("path", { class: "fo" }); el.style.fill = el.style.stroke = paint(k); el.style.strokeWidth = "0.6"; e.g.insertBefore(el, e.main); e.sh.set(k, el); }
+        el.setAttribute("d", d);
+      }
+      for (const [k, el] of e.sh) if (!by.has(k)) el.setAttribute("d", "");
+    };
+    // the light: a point on screen the pointer carries, springing back to the top left when it leaves
+    const LREST: Vec2 = [70, 20], lx = spring(LREST[0], { eps: 0.5 }), ly = spring(LREST[1], { eps: 0.5 });
     let order = "";
     type Box6 = [number, number, number, number, number, number];
     const E = 0.05;
     /** a is wholly behind b: on the far side along x or y, or under it. */
     const behind = (a: Box6, b: Box6) => a[3] <= b[0] + E || a[4] <= b[1] + E || a[5] <= b[2] + E;
+    const lightAt = (): V3 => {
+      const [cx, cy] = unproj(C, 200, 162, z0), [wx, wy] = unproj(C, lx.x, ly.x, z0), az = Math.atan2(wy - cy, wx - cx);
+      const el = 1.3 - 0.32 * clamp(Math.hypot(lx.x - 200, ly.x - 162) / 220, 0, 1);
+      const L: V3 = [Math.cos(el) * Math.cos(az) + 0.3 * VIEW[0], Math.cos(el) * Math.sin(az) + 0.3 * VIEW[1], Math.sin(el) + 0.3 * VIEW[2]], l = Math.hypot(...L);
+      return [L[0] / l, L[1] / l, L[2] / l];
+    };
     const draw = () => {
-      const vals = sp.map((x) => x.x), n = els.length;
+      const vals = sp.map((x) => x.x), n = els.length, L = colour ? lightAt() : null, cast: Vec2[] = [];
       const wb: Box6[] = [], sb: number[][] = [], dep: number[] = [], sl: V3[][] = [], nm: (V3 | null)[] = [], p0: V3[] = [];
       els.forEach((e, i) => {
         const ps = poseOf(e.p, vals), g = geom(e.p, ps);
         const sc = g.sil.map(PV);
-        if (e.p.k === "mesh") { const m = meshPaths(e.p, ps, PV); e.main.setAttribute("d", m.fill); e.ed!.setAttribute("d", m.line); e.cr!.setAttribute("d", m.crease); }
+        if (e.p.k === "mesh") { const m = meshPaths(e.p, ps, PV, e.m ? L! : undefined); e.main.setAttribute("d", m.fill); e.ed!.setAttribute("d", m.line); e.cr!.setAttribute("d", m.crease); if (m.shade) shadeTo(e, m.shade); }
         else {
         e.main.setAttribute("d", g.solid ? poly(hull(sc)) : g.closed ? poly(sc) : open(sc));
         if (e.ed) e.ed.setAttribute("d", g.edges.map((l) => open(l.map(PV))).join(""));
+        if (e.m) {
+          const by = new Map<number, string>();
+          for (const f of facesOf(e.p, ps)) {
+            let nn = f.n; const sees = dot(nn, VIEW);
+            if (e.p.k === "face") { if (sees < 0) nn = [-nn[0], -nn[1], -nn[2]]; } else if (sees <= 0.01) continue;
+            const k = tone(nn, L!); by.set(k, (by.get(k) ?? "") + poly(f.pts.map(PV)));
+          }
+          shadeTo(e, by);
         }
+        }
+        // the shadow: every solid's outline, thrown down along the light onto the floor
+        if (L && e.m && e.p.k !== "face") for (const q of g.sil) { const t = (q[2] - z0) / L[2]; cast.push(PV([q[0] - L[0] * t, q[1] - L[1] * t, z0])); }
         if (e.cr) e.cr.setAttribute("d", g.crease && g.crease.length > 1 ? open(g.crease.map(PV)) : "");
         const lit = e.p.hi ? e.p.hi(sp[e.p.u ?? 0]?.t ?? 0) : false;
         // a faint line that lights loses its faintness, or the lit colour would not show
+        if (lit !== e.lit && e.m) e.g.style.setProperty("--m", lit ? `color-mix(in oklab,var(--hl-c1) 62%,${e.mat})` : e.mat);
         if (lit !== e.lit) { e.lit = lit; if (e.p.k !== "mesh" || /\bglow\b/.test(e.base)) e.main.classList.toggle("hi", lit); if (!(e.p.k === "mesh" && /\bglow\b/.test(e.base))) e.ed?.classList.toggle("hi", lit); if (/\blo\b/.test(e.base)) { e.main.classList.toggle("lo", !lit); if (e.p.k === "mesh") e.ed?.classList.toggle("lo", !lit); } }
         sl[i] = g.sil; nm[i] = null;
         if (e.p.side) {
@@ -321,6 +423,7 @@ export function scene(id: string, label: string, make: () => Spec) {
         sb[i] = [x0, y0, x1, y1];
         dep[i] = depth(mean(g.sil)) + (e.p.bias ?? 0);
       });
+      if (shadow) shadow.setAttribute("d", cast.length > 2 ? poly(hull(cast)) : "");
       // a part is drawn after every part it overlaps on screen that is wholly behind it; ties go by depth
       const after: number[][] = Array.from({ length: n }, () => []), need = new Array(n).fill(0);
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
@@ -348,11 +451,12 @@ export function scene(id: string, label: string, make: () => Spec) {
       if (key !== order) { order = key; for (const i of idx) svg.appendChild(els[i].g); }
     };
 
-    const loop = register(stage, (dt) => { let m = false; for (const x of sp) m = stepS(x, dt) || m; draw(); return m; });
+    const loop = register(stage, (dt) => { let m = false; for (const x of sp) m = stepS(x, dt) || m; if (colour) { m = stepS(lx, dt) || m; m = stepS(ly, dt) || m; } draw(); return m; });
     bag.add(loop.unregister);
     const A = s.act;
     const aimUnwrap = (deg: number) => { const cur = sp[0].t; let d = deg - cur; d = ((d + 540) % 360) - 180; return cur + d; };
     const move = (q: Vec2) => {
+      lx.t = q[0]; ly.t = q[1];
       if (A.k === "field") {
         const [wx, wy] = unproj(C, q[0], q[1], A.z ?? 0), R = A.R ?? 30;
         A.at.forEach((p, i) => { sp[i].t = clamp(1 - Math.hypot(p[0] - wx, p[1] - wy) / R, 0, 1) ** 1.3; });
@@ -372,12 +476,12 @@ export function scene(id: string, label: string, make: () => Spec) {
       }
       loop.wake();
     };
-    bag.add(pointer(stage, { move, leave: () => { sp.forEach((x, i) => { x.t = s.act.k === "aim" ? x.t : rest[i]; }); loop.wake(); } }));
+    bag.add(pointer(stage, { move, leave: () => { lx.t = LREST[0]; ly.t = LREST[1]; sp.forEach((x, i) => { x.t = s.act.k === "aim" ? x.t : rest[i]; }); loop.wake(); } }));
     draw();
     bag.add(() => svg.replaceChildren());
     return bag.dispose;
   };
-  return define(id, label, engine);
+  return define(id, label, Object.assign(engine, { paints: true }));
 }
 
 /* Helpers for writing parts */

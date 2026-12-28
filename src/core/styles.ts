@@ -11,9 +11,9 @@
  * read them with the palette as the fallback.
  */
 
-const LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4", glow: "#f6c34f", c1: "#f2552c", c2: "#2f54e8", c3: "#a8d62a" };
-const DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d", glow: "#d9a336", c1: "#ff7553", c2: "#7088ff", c3: "#c2ec50" };
-const KEYS = ["plate", "hi", "edge", "mid", "lo", "glow", "c1", "c2", "c3"] as const;
+const LIGHT = { plate: "#ffffff", hi: "#232327", edge: "#a4a4ac", mid: "#c3c3c9", lo: "#e0e0e4", glow: "#f6c34f", c1: "#f2552c", c2: "#2f54e8", c3: "#a8d62a", ink: "#12141a" };
+const DARK = { plate: "#08090a", hi: "#d0d6e0", edge: "#5b5d64", mid: "#3e3e44", lo: "#29292d", glow: "#d9a336", c1: "#ff7553", c2: "#7088ff", c3: "#c2ec50", ink: "#eceef4" };
+const KEYS = ["plate", "hi", "edge", "mid", "lo", "glow", "c1", "c2", "c3", "ink"] as const;
 type Palette = Record<(typeof KEYS)[number], string>;
 
 const vars = (p: Palette) => KEYS.map((k) => `--hl-${k}:var(--hairline-${k},${p[k]});`).join("");
@@ -21,6 +21,7 @@ const EASE = "cubic-bezier(0.5,0,0.1,1)";
 const SVG = ":where([data-hairline]>svg)";
 /* the play kinds (src/play): they also draw circles, rects and text */
 const PLAY = ":where([data-lw-play]>svg)";
+const CLR = ":where([data-lw-color]>svg)";
 
 /** The stylesheet. `lightDark` adds the rule that follows the page's `color-scheme`, for browsers that have `light-dark()`. */
 export function css(lightDark: boolean): string {
@@ -65,6 +66,9 @@ export function css(lightDark: boolean): string {
     `${SVG} :where(.k1){fill:var(--hl-c1)}`, `${SVG} :where(.k2){fill:var(--hl-c2)}`, `${SVG} :where(.k3){fill:var(--hl-c3)}`,
     `${SVG} :where(.s1){stroke:var(--hl-c1)}`, `${SVG} :where(.s2){stroke:var(--hl-c2)}`, `${SVG} :where(.s3){stroke:var(--hl-c3)}`,
     `${SVG} :where(.ink){fill:var(--hl-hi);stroke:none}`, `${SVG} :where(.paper){fill:var(--hl-plate);stroke:none}`,
+    // colour mode: lines are a translucent ink over the paint, and the floor takes a soft shadow
+    `${CLR} :where(path,polygon,ellipse,line){stroke:color-mix(in srgb,var(--hl-ink) 50%,transparent)}`, `${CLR} :where(.sil){stroke:color-mix(in srgb,var(--hl-ink) 78%,transparent)}`, `${CLR} :where(.lo){stroke:color-mix(in srgb,var(--hl-ink) 26%,transparent)}`,
+    `${CLR} :where(.hi){stroke:var(--hl-hi)}`, `${CLR} :where(.fo){stroke:none}`, `${CLR} :where(.lw-shadow){fill:#0b0d12;opacity:var(--lw-shadow,.2);stroke:none}`,
   ].join("");
 }
 

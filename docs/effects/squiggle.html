@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand-drawn wobble · Linework effects</title><link rel="icon" href="data:,">
+<!-- Hand-drawn wobble: On hover, the word wobbles as if it were drawn again by hand, frame after frame. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+h1{font-size:56px;margin:0;font-weight:800;cursor:default;color:#1c1d22}
+h1:hover,h1:focus{filter:url(#wob)}h1:focus{outline:none}
+</style></head><body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="wob"><feTurbulence id="tb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></svg><h1 tabindex="0">Sketchy</h1>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tb = document.getElementById('tb'); let s = 1;
+if (!still) setInterval(() => tb.setAttribute('seed', (s = (s % 5) + 1)), 110); // a new seed ten times a second: the boil of a hand-drawn line
+</script>
+</body></html>

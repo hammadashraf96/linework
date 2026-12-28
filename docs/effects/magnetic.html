@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnetic button · Linework effects</title><link rel="icon" href="data:,">
+<!-- Magnetic button: The button leans toward the pointer as it nears, and springs back. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.mag{padding:16px 30px;border:0;border-radius:999px;background:#1c1d22;color:#fff;font-weight:600;cursor:pointer;transition:transform .45s cubic-bezier(.2,.9,.3,1.5)}
+.mag span{display:inline-block;transition:transform .45s cubic-bezier(.2,.9,.3,1.5)}
+.mag:focus-visible{outline:2px solid #4b63ff;outline-offset:4px}
+</style></head><body>
+<button class="mag" type="button"><span>Start a project</span></button>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const b = document.querySelector('.mag'), label = b.firstElementChild, R = 120;
+if (!still) addEventListener('pointermove', (e) => {
+  const r = b.getBoundingClientRect(), dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2), near = Math.hypot(dx, dy) < R;
+  b.style.transform = near ? `translate(${dx * 0.3}px, ${dy * 0.3}px)` : '';
+  label.style.transform = near ? `translate(${dx * 0.12}px, ${dy * 0.12}px)` : ''; // the label moves a little further: depth
+});
+</script>
+</body></html>

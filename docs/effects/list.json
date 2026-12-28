@@ -1,0 +1,176 @@
+[
+ {
+  "id": "spotlight",
+  "name": "Spotlight card",
+  "cat": "Pointer",
+  "what": "A soft light follows the pointer across a dark card."
+ },
+ {
+  "id": "magnetic",
+  "name": "Magnetic button",
+  "cat": "Pointer",
+  "what": "The button leans toward the pointer as it nears, and springs back."
+ },
+ {
+  "id": "cursor-label",
+  "name": "Cursor label",
+  "cat": "Pointer",
+  "what": "A label trails the pointer over an area and says what a click will do."
+ },
+ {
+  "id": "lens",
+  "name": "Magnifying lens",
+  "cat": "Pointer",
+  "what": "A round lens shows the picture under the pointer at twice the size."
+ },
+ {
+  "id": "reveal",
+  "name": "Pointer reveal",
+  "cat": "Pointer",
+  "what": "A sketch, and under it the finished picture: the pointer wipes a window into it."
+ },
+ {
+  "id": "tilt",
+  "name": "Tilt and glare",
+  "cat": "Cards",
+  "what": "The card turns toward the pointer in 3D, and a glare slides across it."
+ },
+ {
+  "id": "focus-cards",
+  "name": "Focus cards",
+  "cat": "Cards",
+  "what": "The card you point at stays sharp; the rest soften and step back."
+ },
+ {
+  "id": "glow-border",
+  "name": "Border that glows near you",
+  "cat": "Cards",
+  "what": "The card's edge lights where the pointer is closest, even from outside it."
+ },
+ {
+  "id": "card-stack",
+  "name": "Card stack",
+  "cat": "Cards",
+  "what": "Click the top card and it slides to the back of the pile."
+ },
+ {
+  "id": "text-generate",
+  "name": "Words that arrive",
+  "cat": "Text",
+  "what": "A sentence comes in word by word, each one sharpening out of a blur."
+ },
+ {
+  "id": "scramble",
+  "name": "Scramble to text",
+  "cat": "Text",
+  "what": "On hover or focus, the letters shuffle through symbols and settle into the word."
+ },
+ {
+  "id": "flip-words",
+  "name": "Flipping word",
+  "cat": "Text",
+  "what": "One word in the sentence turns over to the next, and the line makes room."
+ },
+ {
+  "id": "split-flap",
+  "name": "Split-flap board",
+  "cat": "Text",
+  "what": "Station-board letters flip one by one to the next word."
+ },
+ {
+  "id": "squiggle",
+  "name": "Hand-drawn wobble",
+  "cat": "Text",
+  "what": "On hover, the word wobbles as if it were drawn again by hand, frame after frame."
+ },
+ {
+  "id": "jelly",
+  "name": "Jelly button",
+  "cat": "Buttons",
+  "what": "Pressed, the button squashes and wobbles back like jelly."
+ },
+ {
+  "id": "stateful",
+  "name": "Button with states",
+  "cat": "Buttons",
+  "what": "Click and the button says what is happening: sending, then sent, then ready again."
+ },
+ {
+  "id": "moving-border",
+  "name": "Light around the border",
+  "cat": "Buttons",
+  "what": "A point of light runs round and round the button's edge."
+ },
+ {
+  "id": "hold",
+  "name": "Hold to confirm",
+  "cat": "Buttons",
+  "what": "A risky action asks for a long press: it fills while held and only fires when full."
+ },
+ {
+  "id": "tracing-beam",
+  "name": "Tracing beam",
+  "cat": "Scroll",
+  "what": "A line down the margin fills as you read, with a bright tip at your place."
+ },
+ {
+  "id": "sticky-steps",
+  "name": "Sticky steps",
+  "cat": "Scroll",
+  "what": "A picture stays put while the steps scroll past it, and changes with each one."
+ },
+ {
+  "id": "scroll-lit",
+  "name": "Words lit by scrolling",
+  "cat": "Scroll",
+  "what": "A paragraph lights up word by word as it scrolls through the middle of the screen."
+ },
+ {
+  "id": "kinetic-rows",
+  "name": "Rows that race the scroll",
+  "cat": "Scroll",
+  "what": "Two lines of type slide in opposite ways, faster the faster you scroll."
+ },
+ {
+  "id": "ripple-grid",
+  "name": "Ripple grid",
+  "cat": "Backgrounds",
+  "what": "Click any square and a ripple runs out from it across the grid."
+ },
+ {
+  "id": "aurora",
+  "name": "Aurora",
+  "cat": "Backgrounds",
+  "what": "Soft colour drifts behind a headline, with a little film grain on top."
+ },
+ {
+  "id": "dot-field",
+  "name": "Dot field",
+  "cat": "Backgrounds",
+  "what": "A field of dots parts around the pointer and drifts back when it leaves."
+ },
+ {
+  "id": "sliding-tabs",
+  "name": "Tabs with a sliding pill",
+  "cat": "Details",
+  "what": "One pill slides under the tab you pick, so you see where you came from."
+ },
+ {
+  "id": "copy",
+  "name": "Copy that says so",
+  "cat": "Details",
+  "what": "The copy button turns into a tick and says Copied, then turns back."
+ },
+ {
+  "id": "floating-label",
+  "name": "Label that moves out of the way",
+  "cat": "Details",
+  "what": "The label sits in the field, then rises to the edge when you type, so it never disappears."
+ },
+ {
+  "id": "shortcut-hints",
+  "name": "Hold for shortcuts",
+  "cat": "Details",
+  "what": "Hold Alt (or press and hold a button) and every button shows its keyboard shortcut."
+ }
+]

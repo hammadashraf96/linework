@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Words lit by scrolling · Linework effects</title><link rel="icon" href="data:,">
+<!-- Words lit by scrolling: A paragraph lights up word by word as it scrolls through the middle of the screen. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+body{display:block;padding:45vh 24px;place-items:initial}
+p{max-width:24ch;margin:0 auto;font-size:30px;line-height:1.25;font-weight:700}
+p span{color:#cfccc2;transition:color .2s}p span.on{color:#1c1d22}
+</style></head><body>
+<p id="lit">We fix the small things nobody else will, so the big things work the first time you try them.</p>
+<script>
+const p = document.getElementById('lit');
+p.innerHTML = p.textContent.split(' ').map((w) => `<span>${w}</span>`).join(' ');
+const words = [...p.children];
+const set = () => { const r = p.getBoundingClientRect(), k = (innerHeight * 0.65 - r.top) / r.height; words.forEach((w, i) => w.classList.toggle('on', i / words.length < k)); };
+addEventListener('scroll', set, { passive: true }); set();
+</script>
+</body></html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light around the border · Linework effects</title><link rel="icon" href="data:,">
+<!-- Light around the border: A point of light runs round and round the button's edge. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+body{background:#0f1014;color:#e8e9ee}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.m{position:relative;padding:15px 28px;border:0;border-radius:12px;background:#15161b;color:#fff;font-weight:600;cursor:pointer;isolation:isolate}
+.m::before{content:"";position:absolute;inset:-2px;border-radius:14px;z-index:-1;background:conic-gradient(from var(--a),transparent 70%,#7c8cff 85%,#ff7ab6 92%,transparent);animation:spin 3s linear infinite}
+.m::after{content:"";position:absolute;inset:0;border-radius:12px;background:#15161b;z-index:-1}
+@keyframes spin{to{--a:360deg}}@media (prefers-reduced-motion:reduce){.m::before{animation:none;background:#3a3d48}}
+</style></head><body>
+<button class="m" type="button">Get early access</button>
+
+</body></html>
