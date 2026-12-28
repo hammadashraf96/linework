@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rings that fill · Linework effects</title><link rel="icon" href="data:,">
+<!-- Rings that fill: Three progress rings fill to the day's numbers; point at one and the others fade so you can read it. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--fill:1200ms}
+.w{display:grid;justify-items:center;gap:10px}.dial{position:relative;width:180px;height:180px}svg{width:180px;height:180px;transform:rotate(-90deg)}circle{fill:none;stroke-width:16;stroke-linecap:round}
+.bg{stroke:#e6e4dd}.r{transition:stroke-dashoffset var(--fill) cubic-bezier(.3,1.1,.4,1),opacity .2s;cursor:pointer}svg:hover .r:not(:hover){opacity:.25}
+.lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.lbl b{display:block;font-size:26px}.lbl span{font-size:12px;color:#6b6e78}
+button{padding:8px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;cursor:pointer}@media (prefers-reduced-motion:reduce){.r{transition:none}}
+</style></head><body>
+<div class="w"><div class="dial"><svg viewBox="0 0 200 200" role="img" aria-label="Today's rings"><circle class="bg" cx="100" cy="100" r="84"/><circle class="bg" cx="100" cy="100" r="64"/><circle class="bg" cx="100" cy="100" r="44"/><circle class="r" cx="100" cy="100" r="84" stroke="#e5484d" data-n="Move"/><circle class="r" cx="100" cy="100" r="64" stroke="#8ccf3f" data-n="Exercise"/><circle class="r" cx="100" cy="100" r="44" stroke="#33b5e5" data-n="Stand"/></svg><div class="lbl" aria-live="polite"><b id="v">72%</b><span id="n">Move</span></div></div><button type="button">Next day</button></div>
+<script>
+const rings = [...document.querySelectorAll('.r')], v = document.getElementById('v'), n = document.getElementById('n'); let vals = [0.72, 0.45, 0.9];
+const draw = () => { rings.forEach((r, i) => { const c = 2 * Math.PI * r.r.baseVal.value; r.style.strokeDasharray = c; r.style.strokeDashoffset = c * (1 - vals[i]); }); show(0); };
+const show = (i) => { v.textContent = Math.round(vals[i] * 100) + '%'; n.textContent = rings[i].dataset.n; };
+rings.forEach((r, i) => { r.style.strokeDasharray = r.style.strokeDashoffset = 2 * Math.PI * r.r.baseVal.value; r.addEventListener('pointerenter', () => show(i)); });
+document.querySelector('button').addEventListener('click', () => { vals = vals.map(() => 0.15 + Math.random() * 0.85); draw(); });
+requestAnimationFrame(() => requestAnimationFrame(draw));
+</script>
+</body></html>

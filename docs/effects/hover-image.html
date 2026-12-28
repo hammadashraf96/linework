@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>List with a picture that follows · Linework effects</title><link rel="icon" href="data:,">
+<!-- List with a picture that follows: Point at a row and its picture appears beside the pointer, trailing it and leaning into the move. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--lag:0.15;--turn:8deg}
+ul{list-style:none;margin:0;padding:0;width:min(420px,88vw)}li a{display:flex;justify-content:space-between;padding:16px 4px;border-bottom:1px solid #dedbd2;color:inherit;text-decoration:none;font-size:20px;font-weight:600}
+li a span{color:#8a8d96;font-weight:400;font-size:14px;align-self:center}li a:hover,li a:focus-visible{color:#5a4bd6}
+.pic{position:fixed;left:0;top:0;width:170px;height:120px;border-radius:12px;pointer-events:none;opacity:0;scale:.85;transition:opacity .2s,scale .25s;display:grid;place-items:end start;padding:10px;color:#fff;font:600 12px ui-monospace,Menlo,monospace;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.pic.on{opacity:1;scale:1}@media (hover:none){.pic{display:none}}
+</style></head><body>
+<ul><li><a href="#" data-c="linear-gradient(135deg,#ff8a5b,#c8362c)">Desert lodge<span>Arizona</span></a></li><li><a href="#" data-c="linear-gradient(135deg,#5fb2ff,#2b4fbf)">Harbor house<span>Maine</span></a></li><li><a href="#" data-c="linear-gradient(135deg,#7fd38a,#2f7a4b)">Forest cabin<span>Oregon</span></a></li><li><a href="#" data-c="linear-gradient(135deg,#ffd45e,#d18a12)">Prairie barn<span>Kansas</span></a></li></ul><div class="pic" aria-hidden="true"></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const pic = document.querySelector('.pic'); let px = 0, py = 0, x = 0, y = 0, on = false;
+document.querySelectorAll('li a').forEach((a) => { a.addEventListener('pointerenter', () => { pic.style.background = a.dataset.c; pic.textContent = a.firstChild.textContent; pic.classList.add('on'); on = true; });
+  a.addEventListener('pointerleave', () => { pic.classList.remove('on'); on = false; }); a.addEventListener('click', (e) => e.preventDefault()); });
+addEventListener('pointermove', (e) => { px = e.clientX + 24; py = e.clientY - 60; if (!on) { x = px; y = py; } });
+(function step() { const k = tv('--lag'), dx = (px - x) * k; x += dx; y += (py - y) * k;
+  const lean = Math.max(-1, Math.min(1, dx / 20)) * tv('--turn'); pic.style.transform = `translate(${x}px,${y}px) rotate(${lean}deg)`; requestAnimationFrame(step); })();
+</script>
+</body></html>

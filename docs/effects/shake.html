@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field that shakes no · Linework effects</title><link rel="icon" href="data:,">
+<!-- Field that shakes no: A wrong code shakes the field side to side, like a head saying no, and says what went wrong. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--shake:8px;--no:#c8362c}
+form{display:grid;gap:8px;width:min(280px,84vw)}label{font-weight:600;font-size:14px}input{padding:12px 14px;border-radius:10px;border:1.5px solid #d6d3ca;font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.3em;background:#fff}
+input.no{border-color:var(--no);animation:no .42s cubic-bezier(.36,.07,.19,.97)}input.ok{border-color:#2f8f5b}
+@keyframes no{20%,60%{transform:translateX(calc(var(--shake)*-1))}40%,80%{transform:translateX(var(--shake))}}
+#m{margin:0;font-size:13px;color:#6b6e78;min-height:1.4em}#m.no{color:var(--no)}#m.ok{color:#2f8f5b}button{padding:10px;border-radius:10px;border:0;background:#1c1d22;color:#fff;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){input.no{animation:none}}
+</style></head><body>
+<form novalidate><label for="c">Enter the 4-digit code</label><input id="c" inputmode="numeric" maxlength="4" autocomplete="one-time-code" aria-describedby="m"><p id="m" aria-live="polite">Hint: it's 2468</p><button>Check</button></form>
+<script>
+const f = document.querySelector('form'), i = f.querySelector('input'), m = document.getElementById('m');
+f.addEventListener('submit', (e) => { e.preventDefault(); const ok = i.value === '2468'; i.classList.remove('no', 'ok'); void i.offsetWidth; i.classList.add(ok ? 'ok' : 'no'); i.setAttribute('aria-invalid', !ok);
+  m.className = ok ? 'ok' : 'no'; m.textContent = ok ? 'Code accepted' : i.value.length < 4 ? 'The code has 4 digits' : "That code didn't match. Try again."; if (!ok) i.select(); });
+</script>
+</body></html>

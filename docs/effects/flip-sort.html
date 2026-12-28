@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rows that glide when sorted · Linework effects</title><link rel="icon" href="data:,">
+<!-- Rows that glide when sorted: Sort the list and each row slides to its new place instead of jumping there. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--glide:0.45s}
+.w{width:min(360px,88vw)}.bar{display:flex;gap:6px;margin-bottom:10px}.bar button{padding:7px 12px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;cursor:pointer;font-size:13px}
+.bar button[aria-pressed=true]{background:#1c1d22;color:#fff;border-color:#1c1d22}ol{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;padding:8px 14px;margin-bottom:5px;background:#fff;border:1px solid #e2dfd6;border-radius:10px;font-weight:600}li span{color:#6b6e78;font-weight:400;font-variant-numeric:tabular-nums}
+</style></head><body>
+<div class="w"><div class="bar" role="group" aria-label="Sort by"><button type="button" data-k="pop" aria-pressed="true">Largest</button><button type="button" data-k="name" aria-pressed="false">A to Z</button><button type="button" data-k="small" aria-pressed="false">Smallest</button></div><ol aria-live="polite"><li data-p="8804190">New York<span>8,804,190</span></li><li data-p="3898747">Los Angeles<span>3,898,747</span></li><li data-p="2746388">Chicago<span>2,746,388</span></li><li data-p="2304580">Houston<span>2,304,580</span></li><li data-p="1608139">Phoenix<span>1,608,139</span></li></ol></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ol = document.querySelector('ol'), btns = document.querySelectorAll('.bar button');
+const by = { pop: (a, b) => b.dataset.p - a.dataset.p, small: (a, b) => a.dataset.p - b.dataset.p, name: (a, b) => a.firstChild.textContent.localeCompare(b.firstChild.textContent) };
+btns.forEach((b) => b.addEventListener('click', () => { btns.forEach((x) => x.setAttribute('aria-pressed', x === b));
+  const rows = [...ol.children], first = new Map(rows.map((r) => [r, r.getBoundingClientRect().top])); // First
+  rows.sort(by[b.dataset.k]).forEach((r) => ol.append(r)); // Last
+  if (still) return; rows.forEach((r) => { const d = first.get(r) - r.getBoundingClientRect().top; if (d) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: tv('--glide') * 1000, easing: 'cubic-bezier(.3,1.2,.4,1)' }); }); })); // Invert, Play
+</script>
+</body></html>
