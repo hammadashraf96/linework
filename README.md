@@ -169,7 +169,7 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.6.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.7.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
@@ -177,6 +177,25 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and fifty-five (about 490 KB, 167 KB gzipped). Options: `label` (the accessible name; `""` makes the drawing decorative, hidden from screen readers), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`: `update` changes any of the three, and `destroy` puts the box's own attributes back.
 
 Colours come from your page through six custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width. The fifty-five play drawings also use three colours, `--hairline-c1`, `--hairline-c2` and `--hairline-c3` (tomato, cobalt and lime unless you set them), and `--hairline-font` for their letters.
+
+## Designs
+
+Twelve website designs built around the drawings, on the [Designs](https://hammadashraf96.github.io/linework/designs.html) page: six whole sites and six sections, each one HTML file for a made-up business in three themes. Colours are custom properties at the top of each file, fonts are free (SIL Open Font License), and `docs/designs/kit.js` loads the drawings and adds the theme bar (`?theme=` picks one, `?bare` hides the bar).
+
+| File | Kind | For | What is in it |
+|---|---|---|---|
+| `docs/designs/fernhouse.html` | Website | Plant nursery by post | garden hero, counts, steps, three boxes, quote, questions |
+| `docs/designs/northbound.html` | Website | Cabin stays | booking bar that prices nights, cabin cards, facts, questions |
+| `docs/designs/gatefold.html` | Website | Record shop and gig room | poster type, ticket to tear, filterable gig list, giant wordmark |
+| `docs/designs/tally.html` | Website | Invoicing app | product shown as working UI, billing switch, questions |
+| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero, menu with basket, class timetable, hours |
+| `docs/designs/two-coats.html` | Website | House painters | self-painting hero, wall colours, quote calculator |
+| `docs/designs/relay.html` | Hero | Developer tool launch | install command, terminal that runs a deploy, bell |
+| `docs/designs/hopper.html` | Pricing | Task app | monthly/yearly, team-size slider, three plans, frog |
+| `docs/designs/keyway.html` | Questions | Locksmith | the real doubt first, search and topics, door |
+| `docs/designs/workbench.html` | Feature grid | Tool library | bento of six tiles with drawings and one number |
+| `docs/designs/clearpane.html` | Proof | Window cleaners | fogged window, rating bars, filterable reviews |
+| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | email call to action, lava lamp, footer columns, wordmark |
 
 ## Claude skill
 

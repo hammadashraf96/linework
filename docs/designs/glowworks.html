@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-name="Glowworks" data-theme="lava" data-themes="lava:#ff5a36,violet:#b48cff,cream:#2c2420">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Glowworks: a closing section and footer (a Linework design)</title>
+<meta name="description" content="A Linework closing call to action and footer for a made-up lamp shop, with a lava lamp and a giant wordmark.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="kit.css">
+<style>
+@font-face { font-family: Bodoni; src: url(https://cdn.jsdelivr.net/fontsource/fonts/bodoni-moda@latest/latin-700-italic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: Bodoni; src: url(https://cdn.jsdelivr.net/fontsource/fonts/bodoni-moda@latest/latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root { --bg: #1a0f0c; --bg2: #26150f; --ink: #fbe9df; --ink2: #c4a597; --line: #3b241b; --acc: #ff5a36; --on-acc: #1a0f0c; --c2: #ffb23e; --c3: #3a1f8f; color-scheme: dark; }
+[data-theme="violet"] { --bg: #120d1f; --bg2: #1c1530; --ink: #efe8ff; --ink2: #aea3cc; --line: #2e2547; --acc: #b48cff; --on-acc: #120d1f; --c2: #ff7ac6; --c3: #2d1b69; }
+[data-theme="cream"] { --bg: #f4ead9; --bg2: #ecdfc8; --ink: #2c2420; --ink2: #6e6157; --line: #d8c8ad; --acc: #2c2420; --on-acc: #f4ead9; --c2: #e0613b; --c3: #e8b13d; color-scheme: light; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Jost, system-ui, sans-serif; transition: background-color .5s, color .5s; }
+.lw-ink { --hairline-plate: var(--bg2); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg); --hairline-c1: var(--acc); --hairline-c2: var(--c3); --hairline-c3: var(--c2); --hairline-glow: var(--c2); }
+.wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
+.cta { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding-block: 88px 72px; }
+.kick { font-weight: 500; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
+h1 { font: italic 700 clamp(56px, 8.4vw, 128px)/.95 Bodoni, Didot, serif; letter-spacing: -.02em; margin-top: 16px; }
+h1 span { font-style: normal; color: var(--acc); }
+.lead { color: var(--ink2); font-size: 19px; max-width: 40ch; margin-top: 22px; }
+form { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px; }
+form label { flex: 1 1 260px; }
+input[type="email"] { width: 100%; min-height: 54px; padding: 0 18px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg2); font-size: 17px; outline: none; }
+input[type="email"]:focus { border-color: var(--acc); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 26px; border-radius: 99px; background: var(--acc); color: var(--on-acc); border: 0; font-weight: 500; font-size: 16px; white-space: nowrap; transition: transform .15s, filter .2s; }
+.btn:hover { filter: brightness(1.08); } .btn:active { transform: scale(.97); }
+.fine { width: 100%; font-size: 13px; color: var(--ink2); }
+.msg { width: 100%; font-weight: 500; color: var(--acc); min-height: 1.6em; }
+.lamp { max-width: 380px; justify-self: center; width: 100%; border-radius: 200px 200px 28px 28px; overflow: hidden; background: var(--bg2); }
+footer { border-top: 1px solid var(--line); padding-top: 48px; }
+.cols { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
+.cols h2 { font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); margin-bottom: 14px; }
+.cols ul { display: grid; gap: 4px; } .cols a { text-decoration: none; display: inline-block; padding: 6px 0; } .cols a:hover { color: var(--acc); }
+.cols p { color: var(--ink2); max-width: 30ch; }
+.open { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; }
+.open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4cd07d; }
+.word { font: italic 700 clamp(60px, 15.5vw, 250px)/.85 Bodoni, Didot, serif; letter-spacing: -.035em; margin-top: 56px; white-space: nowrap; color: var(--acc); text-align: center; overflow: hidden; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 22px; font-size: 13px; color: var(--ink2); border-top: 1px solid var(--line); margin-top: 8px; }
+@media (max-width: 860px) { .cta { grid-template-columns: 1fr; padding-top: 48px; } .lamp { max-width: 280px; grid-row: 1; } .cols { grid-template-columns: 1fr 1fr; } .cols > div:first-child { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="cta">
+    <div>
+      <p class="kick">Glowworks lamp shop</p>
+      <h1>Warm light, <span>slow</span> wax.</h1>
+      <p class="lead">One email a month: the lamps we restored, the ones coming in, and first pick before they go in the window.</p>
+      <form id="f" novalidate>
+        <label><span class="vh">Email address</span><input type="email" id="e" placeholder="you@example.com" autocomplete="email" required></label>
+        <button class="btn" type="submit">Get first pick</button>
+        <p class="msg" id="m" aria-live="polite"></p>
+        <p class="fine">One email a month. Leave with one click. We never share it.</p>
+      </form>
+    </div>
+    <div class="lamp lw-ink" data-lw="lava" data-play data-label="A lava lamp. Wax rises and falls; it warms and quickens near the pointer."></div>
+  </section>
+</main>
+<footer class="wrap">
+  <div class="cols">
+    <div><h2>Glowworks</h2><p>Lamps from the sixties to now, rewired, tested and guaranteed for two years.</p><span class="open">Open Thu–Sun, 11–6</span></div>
+    <div><h2>Shop</h2><ul><li><a href="#f">Lava lamps</a></li><li><a href="#f">Desk lamps</a></li><li><a href="#f">Shades</a></li><li><a href="#f">Bulbs</a></li></ul></div>
+    <div><h2>Help</h2><ul><li><a href="#f">Repairs</a></li><li><a href="#f">Delivery</a></li><li><a href="#f">Returns</a></li></ul></div>
+    <div><h2>Visit</h2><ul><li><a href="#f">4 Canal Street</a></li><li><a href="#f">Instagram</a></li><li><a href="#f">hello@glowworks.example</a></li></ul></div>
+  </div>
+  <p class="word" aria-hidden="true">Glowworks</p>
+  <div class="legal"><span>A made-up shop: a Linework design, MIT</span><span>Prices include VAT</span></div>
+</footer>
+<script>
+// A friendly check on the email, without a server
+document.getElementById("f").addEventListener("submit", (ev) => {
+  ev.preventDefault(); const e = document.getElementById("e"), m = document.getElementById("m");
+  m.textContent = e.checkValidity() && e.value ? "You're on the list. The next email goes out on the first Thursday." : "That email doesn't look complete. Check for the @ and the part after it.";
+});
+</script>
+<script type="module" src="kit.js"></script>
+</body>
+</html>

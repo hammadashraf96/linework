@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-name="Workbench" data-theme="shop" data-themes="shop:#ff6b1a,blueprint:#9cc7ff,birch:#1f6f5c">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workbench: a feature grid (a Linework design)</title>
+<meta name="description" content="A Linework feature grid for a made-up tool library: six tiles, each with a drawing that answers the pointer.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="kit.css">
+<style>
+@font-face { font-family: Familjen; src: url(../fonts/familjen-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Familjen; src: url(../fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: Plex; src: url(../fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root { --bg: #18191b; --tile: #222326; --tile2: #2b2c30; --ink: #f1efe9; --ink2: #a3a19b; --line: #34353a; --acc: #ff6b1a; --on-acc: #18191b; color-scheme: dark; }
+[data-theme="blueprint"] { --bg: #0f2a52; --tile: #133465; --tile2: #173d75; --ink: #eaf2ff; --ink2: #a9c1e6; --line: #2a5290; --acc: #9cc7ff; --on-acc: #0f2a52; }
+[data-theme="birch"] { --bg: #f3f0e8; --tile: #fffdf8; --tile2: #ece7da; --ink: #1c1d1a; --ink2: #5f5f56; --line: #ddd6c6; --acc: #1f6f5c; --on-acc: #fff; color-scheme: light; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 Familjen, system-ui, sans-serif; transition: background-color .4s, color .4s; }
+.mono { font-family: Plex, ui-monospace, monospace; font-weight: 500; font-size: 13px; letter-spacing: .02em; font-variant-numeric: tabular-nums slashed-zero; }
+.lw-ink { --hairline-plate: var(--tile); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--tile2); --hairline-glow: var(--acc); }
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; padding-block: 72px 96px; }
+.head { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: end; margin-bottom: 36px; }
+.head .mono { color: var(--acc); }
+h1 { font-weight: 700; font-size: clamp(42px, 5.4vw, 74px); line-height: 1; letter-spacing: -.035em; margin-top: 12px; }
+.head p:last-child { color: var(--ink2); font-size: 18px; max-width: 42ch; }
+.bento { display: grid; grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(150px, auto); gap: 12px; }
+.t { background: var(--tile); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; position: relative; transition: border-color .25s; }
+.t:hover { border-color: var(--acc); }
+.t > div:last-child { padding: 20px 22px 22px; margin-top: auto; }
+.t h2 { font-weight: 700; font-size: 22px; letter-spacing: -.02em; line-height: 1.15; }
+.t p { color: var(--ink2); font-size: 15px; margin-top: 6px; max-width: 40ch; }
+.t .mono { position: absolute; top: 14px; left: 16px; z-index: 1; color: var(--ink2); }
+.t--a { grid-column: span 4; grid-row: span 2; } .t--a [data-lw] { flex: 1; } .t--a h2 { font-size: 32px; }
+.t--b { grid-column: span 2; grid-row: span 2; }
+.t--c, .t--d { grid-column: span 3; }
+.t--c, .t--d { flex-direction: row; align-items: stretch; } .t--c [data-lw], .t--d [data-lw] { width: 44%; flex: none; } .t--c > div:last-child, .t--d > div:last-child { margin-top: 0; align-self: center; }
+.t--e, .t--f { grid-column: span 3; }
+.stat { background: var(--acc); color: var(--on-acc); border-color: var(--acc); padding: 24px; justify-content: space-between; }
+.stat b { font-weight: 700; font-size: clamp(64px, 8vw, 112px); line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.stat p { color: inherit; opacity: 1; font-size: 17px; }
+.stat .mono { position: static; color: inherit; }
+.t--f { flex-direction: row; } .t--f [data-lw] { width: 44%; flex: none; } .t--f > div:last-child { align-self: center; margin-top: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 24px; padding: 18px 22px; border: 1px dashed var(--line); border-radius: 18px; }
+.btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: var(--acc); color: var(--on-acc); font-weight: 700; text-decoration: none; white-space: nowrap; }
+@media (max-width: 900px) {
+  .head { grid-template-columns: 1fr; } .bento { grid-template-columns: 1fr 1fr; }
+  .t--a, .t--b, .t--c, .t--d, .t--e, .t--f { grid-column: span 2; grid-row: auto; }
+  .t--b { grid-column: span 1; } .stat { grid-column: span 1; }
+  .t--c, .t--d, .t--f { flex-direction: column; } .t--c [data-lw], .t--d [data-lw], .t--f [data-lw] { width: 100%; }
+  .t--c > div:last-child, .t--d > div:last-child, .t--f > div:last-child { align-self: stretch; }
+}
+@media (max-width: 520px) { .t--b, .stat { grid-column: span 2; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="top">
+  <div class="head"><div><p class="mono">WORKBENCH · TOOL LIBRARY</p><h1>Borrow the tool. Skip the shed full of them.</h1></div><p>A library of 1,400 tools on one street corner. Members borrow for a week, and someone behind the counter shows you how to use it.</p></div>
+  <div class="bento">
+    <article class="t t--a"><span class="mono">01 · BORROW</span><div class="lw-ink" data-lw="toolbox" data-play data-label="A toolbox that opens as the pointer nears."></div><div><h2>Anything from a drill to a tile cutter, for a week</h2><p>Reserve online, collect on the way home. Every tool is checked, cleaned and charged before it goes out.</p></div></article>
+    <article class="t t--b"><span class="mono">02 · LEARN</span><div class="lw-ink" data-lw="vise" data-label=""></div><div><h2>Ten minutes of how-to with every tool</h2><p>Someone shows you, at the counter, on scrap wood.</p></div></article>
+    <article class="t t--c"><span class="mono">03</span><div class="lw-ink" data-lw="magnet" data-label=""></div><div><h2>Bits and blades included</h2><p>The right ones, sharp. Pay only for what you wear out.</p></div></article>
+    <article class="t t--d"><span class="mono">04</span><div class="lw-ink" data-lw="hourglass" data-label=""></div><div><h2>Late? We text first</h2><p>A day's grace, then 50p a day. Nobody is banned for a slow job.</p></div></article>
+    <article class="t t--e stat"><span class="mono">05 · SAVED</span><b>£612</b><p>The average a member saved last year, against buying the same tools new.</p></article>
+    <article class="t t--f"><span class="mono">06 · FIX</span><div class="lw-ink" data-lw="lever" data-label=""></div><div><h2>Repair café on Sundays</h2><p>Bring a broken lamp, toaster or chair. Fix it with us, free.</p></div></article>
+  </div>
+  <div class="row"><span>Membership is £40 a year, or £15 if you're on benefits.</span><a class="btn" href="#top">Join the library</a></div>
+</main>
+<script type="module" src="kit.js"></script>
+</body>
+</html>

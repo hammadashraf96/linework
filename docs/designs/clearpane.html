@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en" data-name="Clearpane" data-theme="glass" data-themes="glass:#1a6fd1,sunset:#e2552f,slate:#8fd3ff">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Clearpane: a proof section (a Linework design)</title>
+<meta name="description" content="A Linework proof section for made-up window cleaners: a fogged window you wipe, ratings and reviews.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="kit.css">
+<style>
+@font-face { font-family: Gloock; src: url(https://cdn.jsdelivr.net/fontsource/fonts/gloock@latest/latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
+:root { --bg: #f2f6fa; --card: #fff; --ink: #0f1c2b; --ink2: #4e5d6e; --line: #d8e1ea; --acc: #1a62bd; --on-acc: #fff; --star: #e3a008; --fog: #dfe8f1; color-scheme: light; }
+[data-theme="sunset"] { --bg: #fbf1ea; --card: #fffaf6; --ink: #2a150d; --ink2: #6e5245; --line: #ecd8ca; --acc: #c2461f; --on-acc: #fff; --star: #c2461f; --fog: #f3e2d6; }
+[data-theme="slate"] { --bg: #12171d; --card: #1a2129; --ink: #eef3f8; --ink2: #9fadbb; --line: #2b3542; --acc: #8fd3ff; --on-acc: #12171d; --star: #ffd166; --fog: #232c37; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Jost, system-ui, sans-serif; transition: background-color .4s, color .4s; }
+.lw-ink { --hairline-plate: var(--card); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--fog); --hairline-c1: var(--star); --hairline-c2: var(--acc); --hairline-c3: var(--fog); }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; padding-block: 72px 96px; }
+.kick { font-weight: 500; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
+h1 { font: 400 clamp(40px, 5vw, 66px)/1.05 Gloock, Georgia, serif; letter-spacing: -.02em; margin-top: 12px; max-width: 18ch; }
+.top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 40px; }
+.window { border-radius: 22px; background: var(--card); border: 1px solid var(--line); padding: 14px; }
+.window p { font-size: 14px; color: var(--ink2); padding: 10px 6px 0; }
+.score { border-radius: 22px; background: var(--card); border: 1px solid var(--line); padding: 28px; display: grid; gap: 18px; align-content: start; }
+.big { display: flex; align-items: baseline; gap: 14px; }
+.big b { font: 400 92px/1 Gloock, Georgia, serif; font-variant-numeric: tabular-nums; }
+.stars { color: var(--star); letter-spacing: 3px; font-size: 22px; } .big small { display: block; color: var(--ink2); font-size: 15px; }
+.bars { display: grid; gap: 8px; font-size: 14px; }
+.bars div { display: grid; grid-template-columns: 30px 1fr 44px; gap: 10px; align-items: center; }
+.bars i { height: 8px; border-radius: 99px; background: var(--fog); overflow: hidden; } .bars i::before { content: ""; display: block; height: 100%; width: var(--w); background: var(--acc); border-radius: inherit; }
+.bars span:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink2); }
+.counts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+.counts b { display: block; font: 400 32px/1 Gloock, Georgia, serif; } .counts span { font-size: 13px; color: var(--ink2); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 40px 0 16px; }
+.filters button { min-height: 42px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-weight: 500; font-size: 15px; }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.rev { border-radius: 18px; background: var(--card); border: 1px solid var(--line); padding: 24px; display: grid; gap: 14px; align-content: start; }
+.rev[hidden] { display: none; }
+.rev blockquote { font: 400 21px/1.35 Gloock, Georgia, serif; hanging-punctuation: first; }
+.rev footer { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink2); margin-top: auto; }
+.rev footer i { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 500; background: var(--fog); color: var(--ink); }
+.rev footer b { display: block; color: var(--ink); font-weight: 500; }
+.rev .tag { justify-self: start; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 99px; background: var(--fog); }
+.src { margin-top: 18px; font-size: 13px; color: var(--ink2); }
+@media (max-width: 900px) { .top, .reviews { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main class="wrap" id="top">
+  <p class="kick">Clearpane window cleaning · what people say</p>
+  <h1>Don't take our word for it. Wipe the glass.</h1>
+  <div class="top">
+    <figure class="window"><div class="lw-ink" data-lw="fog" data-play data-label="A fogged window. Wipe the pointer across it to see the street; it fogs back over."></div><p>This is what a window looks like after three months. It looks like the clear part after we've been.</p></figure>
+    <div class="score">
+      <div class="big"><b>4.9</b><div><span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span><small>from 2,318 reviews</small></div></div>
+      <div class="bars" aria-label="Reviews by stars">
+        <div><span>5 ★</span><i style="--w:92%"></i><span>92%</span></div>
+        <div><span>4 ★</span><i style="--w:6%"></i><span>6%</span></div>
+        <div><span>3 ★</span><i style="--w:1%"></i><span>1%</span></div>
+        <div><span>1–2</span><i style="--w:1%"></i><span>1%</span></div>
+      </div>
+      <div class="counts"><div><b>11,400</b><span>homes on a round</span></div><div><b>6 wks</b><span>between visits</span></div><div><b>£0</b><span>if it rains in 48 h</span></div></div>
+    </div>
+  </div>
+  <div class="filters" role="group" aria-label="Show reviews about"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="homes">Homes</button><button type="button" aria-pressed="false" data-f="shops">Shops</button><button type="button" aria-pressed="false" data-f="gutters">Gutters</button></div>
+  <div class="reviews">
+    <article class="rev" data-k="homes"><span class="tag">Home · every 6 weeks</span><blockquote>“They came back the next day, free, because it rained an hour after. I didn't even ask.”</blockquote><footer><i>AM</i><span><b>Anna M.</b>Headingley, 2 years</span></footer></article>
+    <article class="rev" data-k="shops"><span class="tag">Shop front · weekly</span><blockquote>“Before we open, every Monday. Never once had to chase them.”</blockquote><footer><i>JO</i><span><b>Jide O.</b>Bakery on Otley Road</span></footer></article>
+    <article class="rev" data-k="gutters"><span class="tag">Gutters · once a year</span><blockquote>“They sent photos of the gutters before and after. That's how I knew what I was paying for.”</blockquote><footer><i>RK</i><span><b>Ruth K.</b>Roundhay, 4 years</span></footer></article>
+    <article class="rev" data-k="homes" hidden><span class="tag">Home · every 8 weeks</span><blockquote>“The frames get cleaned too, not just the glass. Small thing, big difference.”</blockquote><footer><i>TS</i><span><b>Tom S.</b>Chapel Allerton</span></footer></article>
+  </div>
+  <p class="src">These are made-up reviews for a made-up firm, to show the layout.</p>
+</main>
+<script>
+// Filter the reviews; "All" shows the first three
+const fs = [...document.querySelectorAll("[data-f]")], rs = [...document.querySelectorAll(".rev")];
+fs.forEach((b) => b.addEventListener("click", () => { fs.forEach((x) => x.setAttribute("aria-pressed", x === b)); const f = b.dataset.f; rs.forEach((r, i) => (r.hidden = f === "all" ? i > 2 : r.dataset.k !== f)); }));
+</script>
+<script type="module" src="kit.js"></script>
+</body>
+</html>
