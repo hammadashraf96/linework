@@ -364,10 +364,10 @@ export const cake = (): Spec => ({
     line(arc([24, 24, 17], 21.12, -60, 120, "xy", 24), { cls: "nf lo" }),
     ...Array.from({ length: 16 }, (_, k): Part => { const t = ((k * 22.5) * Math.PI) / 180; return disc("z", 28, 24 + 18.6 * Math.cos(t), 24 + 18.6 * Math.sin(t), 1, { cls: "nf lo", n: 8 }); }),
     ...candleAt.slice().sort((a, b) => a[0] + a[1] - (b[0] + b[1])).flatMap((c, i): Part[] => [
-      cyl(c, 1.1, 9, { n: 12 }),
+      cyl(c, 1.1, 9, { n: 12, paint: ["#f3f0e8", "#7fb7e0", "#f2a6b8", "#f6d46b"][i % 4] }),
       line([[c[0] + 0.78, c[1] + 0.78, c[2] + 1], [c[0] + 0.78, c[1] + 0.78, c[2] + 3]], { cls: "nf lo" }), line([[c[0] + 0.78, c[1] + 0.78, c[2] + 5], [c[0] + 0.78, c[1] + 0.78, c[2] + 7]], { cls: "nf lo" }),
       line([[c[0], c[1], c[2] + 9], [c[0], c[1], c[2] + 10.4]], { cls: "nf" }),
-      face([[c[0], c[1], c[2] + 10], [c[0] + 1.5, c[1], c[2] + 12.4], [c[0], c[1], c[2] + 16], [c[0] - 1.5, c[1], c[2] + 12.4]], { u: i, hi: on, cls: "nf lo" }),
+      face([[c[0], c[1], c[2] + 10], [c[0] + 1.5, c[1], c[2] + 12.4], [c[0], c[1], c[2] + 16], [c[0] - 1.5, c[1], c[2] + 12.4]], { u: i, hi: on, cls: "glow lit-only", glow: "#ffb02e" }), // the flame is there only once the candle is lit
     ]),
   ],
 });

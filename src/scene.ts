@@ -421,7 +421,8 @@ export function scene(id: string, label: string, make: () => Spec) {
           for (const f of facesOf(e.p, ps)) {
             let nn = f.n; const sees = dot(nn, VIEW);
             if (e.p.k === "face") { if (sees < 0) nn = [-nn[0], -nn[1], -nn[2]]; } else if (sees <= 0.01) continue;
-            const k = tone(nn, L!); by.set(k, (by.get(k) ?? "") + poly(f.pts.map(PV)));
+            const k = e.p.k === "face" ? Math.max(-7, tone(nn, L!)) : tone(nn, L!); // a sheet (paper, a panel) never goes as dark as a solid
+            by.set(k, (by.get(k) ?? "") + poly(f.pts.map(PV)));
           }
           shadeTo(e, by);
         }
@@ -431,7 +432,7 @@ export function scene(id: string, label: string, make: () => Spec) {
         if (e.cr) e.cr.setAttribute("d", g.crease && g.crease.length > 1 ? open(g.crease.map(PV)) : "");
         const lit = e.p.hi ? e.p.hi(sp[e.p.u ?? 0]?.t ?? 0) : false;
         // a faint line that lights loses its faintness, or the lit colour would not show
-        if (lit !== e.lit && e.m) e.g.style.setProperty("--m", lit ? (e.p.lamp ? e.p.paint! : `color-mix(in oklab,var(--hl-c1) 14%,color-mix(in oklab,${e.mat},#fff 24%))`) : e.mat);
+        if (lit !== e.lit && e.m) e.g.style.setProperty("--m", lit ? (e.p.lamp ? e.p.paint! : e.p.paint ? `color-mix(in oklab,${e.mat},#fff 24%)` : `color-mix(in oklab,var(--hl-c1) 14%,color-mix(in oklab,${e.mat},#fff 24%))`) : e.mat);
         if (lit !== e.lit) { e.lit = lit; if (e.p.k !== "mesh" || /\bglow\b/.test(e.base)) e.main.classList.toggle("hi", lit); if (!(e.p.k === "mesh" && /\bglow\b/.test(e.base))) e.ed?.classList.toggle("hi", lit); if (/\blo\b/.test(e.base)) { e.main.classList.toggle("lo", !lit); if (e.p.k === "mesh") e.ed?.classList.toggle("lo", !lit); } }
         sl[i] = g.sil; nm[i] = null;
         if (e.p.side) {
