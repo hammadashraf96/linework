@@ -49,6 +49,24 @@ TUNES = {
  "flip-sort": [("--glide", "Glide", 0.1, 1.2, 0.05, 0.45, "s")],
  "shake": [("--shake", "Shake", 2, 20, 1, 8, "px"), ("--no", "Wrong", 0, 0, 0, "#c8362c", "color")],
  "rings": [("--fill", "Fill", 300, 3000, 100, 1200, "ms")],
+ "magnet-letters": [("--push", "Push", 0, 60, 2, 34, "px"), ("--reach", "Reach", 40, 220, 10, 110, "px")],
+ "plus-fan": [("--spread", "Spread", 60, 100, 2, 84, "px"), ("--fill", "Color", 0, 0, 0, "#5a3fd1", "color")],
+ "confetti": [("--bits", "Pieces", 20, 200, 10, 90, ""), ("--power", "Throw", 4, 18, 1, 11, "")],
+ "swipe-deck": [("--lean", "Lean", 0, 30, 1, 14, "")],
+ "page-peel": [("--follow", "Follow", 0.05, 1, 0.05, 0.25, ""), ("--under", "Underneath", 0, 0, 0, "#2f6b4b", "color")],
+ "dot-globe": [("--turn", "Turn at rest", 0, 20, 1, 4, ""), ("--pin", "Cities", 0, 0, 0, "#ff8a4c", "color")],
+ "skeleton": [("--wait", "Loads in", 300, 4000, 100, 1500, "ms"), ("--swap", "Swap", 0.1, 1.5, 0.05, 0.5, "s")],
+ "shape-pill": [("--morph", "Morph", 0.15, 1.2, 0.05, 0.5, "s")],
+ "stops": [("--pull", "Pull", 0, 1, 0.05, 0.4, ""), ("--fill", "Color", 0, 0, 0, "#2b5fc4", "color")],
+ "key-sounds": [("--pitch", "Pitch", 600, 5000, 100, 2200, ""), ("--loud", "Volume", 0, 1, 0.05, 0.5, "")],
+ "thinking-light": [("--lap", "One lap", 0.8, 6, 0.2, 2.2, "s"), ("--l1", "Light", 0, 0, 0, "#5b6cff", "color"), ("--l2", "Tip", 0, 0, 0, "#ff7a59", "color")],
+ "thinking-steps": [("--step", "Each step", 300, 3000, 100, 1100, "ms"), ("--done", "Done", 0, 0, 0, "#2f8f5b", "color")],
+ "stream": [("--pace", "Pace", 30, 400, 10, 110, "ms"), ("--soft", "Settle", 0, 1500, 50, 500, "ms"), ("--ink", "Fresh ink", 0, 0, 0, "#5b6cff", "color")],
+ "attach": [("--gap", "Gap between files", 40, 500, 10, 140, "ms"), ("--drop", "Drop from", 0, 90, 5, 40, "px")],
+ "scrub-chart": [("--follow", "Follow", 0.05, 1, 0.05, 0.3, ""), ("--line", "Line", 0, 0, 0, "#2f8f5b", "color")],
+ "heatmap": [("--wave", "Wave", 0, 80, 5, 25, "ms"), ("--swell", "Swell", 1, 2, 0.05, 1.45, ""), ("--ink", "Color", 0, 0, 0, "#b5451f", "color")],
+ "money-flow": [("--run", "Fill in", 200, 3000, 100, 1100, "ms"), ("--dim", "Fade the rest", 0, 0.38, 0.02, 0.08, "")],
+ "uptime": [("--rise", "Rise", 1, 1.6, 0.05, 1.45, ""), ("--wide", "Width", 1, 14, 1, 6, "")],
 }
 TV = "const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live"
 
@@ -594,6 +612,295 @@ const show = (i) => { v.textContent = Math.round(vals[i] * 100) + '%'; n.textCon
 rings.forEach((r, i) => { r.style.strokeDasharray = r.style.strokeDashoffset = 2 * Math.PI * r.r.baseVal.value; r.addEventListener('pointerenter', () => show(i)); });
 document.querySelector('button').addEventListener('click', () => { vals = vals.map(() => 0.15 + Math.random() * 0.85); draw(); });
 requestAnimationFrame(() => requestAnimationFrame(draw));""")
+
+# ---------- v0.12: AI chat, data and more, written from scratch ----------
+CHIP = "button{padding:9px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;font-weight:600;font-size:14px;cursor:pointer}"
+
+fx("magnet-letters", "Letters that shy away", "Text", "Each letter slides and turns away from the pointer, and drifts home when it leaves.", """
+h1{margin:0;font-size:clamp(36px,13vw,60px);letter-spacing:-.03em;white-space:nowrap;cursor:default;padding:40px 16px;touch-action:none}
+h1 span{display:inline-block;transition:transform .7s cubic-bezier(.2,1.6,.4,1)}h1.on span{transition:transform .12s ease-out}""",
+"""<h1>Stand back</h1>""",
+STILL + """
+const h = document.querySelector('h1'); h.setAttribute('aria-label', 'Stand back'); h.innerHTML = [...'Stand back'].map((c) => `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+const ls = [...h.children]; let home = [];
+const measure = () => { ls.forEach((l) => (l.style.transform = '')); home = ls.map((l) => [l.offsetLeft + l.offsetWidth / 2, l.offsetTop + l.offsetHeight / 2]); };
+h.style.position = 'relative'; addEventListener('resize', measure); measure();
+h.addEventListener('pointermove', (e) => { if (still) return; h.classList.add('on'); const r = h.getBoundingClientRect(), reach = tv('--reach'), push = tv('--push');
+  ls.forEach((l, i) => { const dx = home[i][0] - (e.clientX - r.left), dy = home[i][1] - (e.clientY - r.top), d = Math.hypot(dx, dy) || 1, k = Math.max(0, 1 - d / reach) ** 1.5;
+    l.style.transform = k ? `translate(${(dx / d) * push * k}px,${(dy / d) * push * k}px) rotate(${(dx / d) * 24 * k}deg)` : ''; }); });
+const home_ = () => { h.classList.remove('on'); ls.forEach((l) => (l.style.transform = '')); };
+h.addEventListener('pointerleave', home_); h.addEventListener('pointerup', (e) => e.pointerType !== 'mouse' && home_());""")
+
+fx("plus-fan", "Plus that splits into drops", "Buttons", "The plus button pulls apart like a drop of liquid into three choices.", """
+.f{position:relative;width:230px;height:200px}.goo{position:absolute;inset:0;filter:url(#goo)}
+.goo i,.f button{position:absolute;left:87px;bottom:14px;width:56px;height:56px;border-radius:50%;transition:transform .55s cubic-bezier(.3,1.35,.4,1)}
+.goo i{background:var(--fill)}.f button{border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center;font-size:20px}
+.f .o{opacity:0;visibility:hidden;transition:transform .55s cubic-bezier(.3,1.35,.4,1),opacity .2s,visibility .2s}.open .o{opacity:1;visibility:visible}
+.open .n1{transform:translate(calc(var(--spread)*-.87),calc(var(--spread)*-.6))}.open .n2{transform:translateY(calc(var(--spread)*-1.15))}.open .n3{transform:translate(calc(var(--spread)*.87),calc(var(--spread)*-.6))}
+.plus svg{transition:transform .4s}.open .plus svg{transform:rotate(45deg)}svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.f button:focus-visible{outline:2px solid #1c1d22;outline-offset:3px}@media (prefers-reduced-motion:reduce){.goo i,.f button,.f .o,.plus svg{transition:none}}""",
+"""<div class="f"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 22 -9"/></filter></svg>
+<div class="goo" aria-hidden="true"><i class="n1"></i><i class="n2"></i><i class="n3"></i><i></i></div>
+<button type="button" class="o n1" aria-label="Add a photo"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 16 5-5 4 4 3-3 6 6"/></svg></button><button type="button" class="o n2" aria-label="Add a note"><svg viewBox="0 0 24 24"><path d="M5 4h14v11l-5 5H5zM9 9h6M9 13h4"/></svg></button><button type="button" class="o n3" aria-label="Add a link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg></button>
+<button type="button" class="plus" aria-label="Add" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></svg></button></div>""",
+"""const f = document.querySelector('.f'), plus = f.querySelector('.plus');
+const open = (on) => { f.classList.toggle('open', on); plus.setAttribute('aria-expanded', on); };
+plus.addEventListener('click', () => open(!f.classList.contains('open')));
+f.querySelectorAll('.o').forEach((o) => o.addEventListener('click', () => { open(false); plus.focus(); }));
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && f.classList.contains('open')) { open(false); plus.focus(); } });""")
+
+fx("confetti", "Paper confetti", "Buttons", "The button throws paper that tumbles, slows in the air and falls off the page.", """
+body{overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+button{padding:15px 28px;border:0;border-radius:12px;background:#1c1d22;color:#fff;font-weight:600;cursor:pointer;transition:transform .15s}button:active{transform:scale(.95)}""",
+"""<button type="button">Mark as paid</button><canvas aria-hidden="true"></canvas><p id="m" aria-live="polite" style="position:absolute;left:-9999px"></p>""",
+STILL + """
+const b = document.querySelector('button'), c = document.querySelector('canvas'), g = c.getContext('2d'), inks = ['#e5484d', '#f4a81d', '#3f9d63', '#3f7fbf', '#c2508a']; let bits = [], run = false;
+const size = () => { const d = devicePixelRatio; c.width = innerWidth * d; c.height = innerHeight * d; g.setTransform(d, 0, 0, d, 0, 0); }; addEventListener('resize', size); size();
+const step = () => { g.clearRect(0, 0, innerWidth, innerHeight);
+  bits = bits.filter((p) => p.y < innerHeight + 20);
+  for (const p of bits) { p.vx *= 0.97; p.vy = p.vy * 0.97 + 0.22; p.x += p.vx + Math.sin(p.t) * 0.8; p.y += p.vy; p.t += p.w; // air drag, then a flutter
+    g.save(); g.translate(p.x, p.y); g.rotate(p.t); g.scale(1, Math.cos(p.t * 1.7)); g.fillStyle = p.ink; g.fillRect(-p.s, -p.s / 2, p.s * 2, p.s); g.restore(); }
+  if (bits.length) requestAnimationFrame(step); else run = false; };
+b.addEventListener('click', () => { document.getElementById('m').textContent = 'Invoice paid'; b.textContent = 'Paid'; setTimeout(() => (b.textContent = 'Mark as paid'), 1800); if (still) return;
+  const r = b.getBoundingClientRect(), pow = tv('--power');
+  for (let i = 0; i < tv('--bits'); i++) { const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.9, v = pow * (0.45 + Math.random() * 0.75); bits.push({ x: r.left + r.width * Math.random(), y: r.top, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: Math.random() * 6, w: 0.08 + Math.random() * 0.14, s: 3 + Math.random() * 3, ink: inks[i % 5] }); }
+  if (!run) { run = true; requestAnimationFrame(step); } });""")
+
+fx("swipe-deck", "Deck you swipe through", "Cards", "Throw the top card left or right; it leans as you drag, and the next one steps up.", """
+.deck{position:relative;width:190px;height:180px;margin:14px auto 14px}.c{position:absolute;inset:0;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:end;color:#fff;cursor:grab;touch-action:pan-y;user-select:none;box-shadow:0 12px 26px -16px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.2,1.1,.3,1)}
+.c b{font-size:20px}.c small{font-size:13px}.c em{position:absolute;top:14px;right:14px;font-style:normal;font-weight:700;font-size:13px;padding:3px 9px;border-radius:999px;background:#fff;color:#1c1d22;opacity:0}
+.bar{display:flex;gap:8px;justify-content:center}""" + CHIP,
+"""<div><div class="deck" role="group" aria-label="Weekend ideas"></div><div class="bar"><button type="button" data-d="-1">Skip</button><button type="button" data-d="1">Save</button></div><p id="m" aria-live="polite" style="position:absolute;left:-9999px"></p></div>""",
+"""const deck = document.querySelector('.deck'), m = document.getElementById('m');
+[['Ferry to Bainbridge', 'Seattle, 35 min', '#2b5f8f'], ['Red rock hike', 'Sedona, 3 miles', '#a8452c'], ['Night market', 'Queens, till midnight', '#5b3f8f'], ['Kayak the bayou', 'Houston, 2 hours', '#2f6b4b']].forEach(([t, s, bg]) => { const c = document.createElement('div'); c.className = 'c'; c.style.background = bg; c.innerHTML = `<em></em><b>${t}</b><small>${s}</small>`; deck.append(c); });
+const cards = () => [...deck.children].reverse(); // the last child is on top
+const lay = () => cards().forEach((c, i) => { c.style.transform = `translateY(${i * -13}px) scale(${1 - i * 0.05})`; c.style.opacity = i > 2 ? 0 : 1; c.inert = i > 0; });
+let busy = false; const send = (dir) => { if (busy) return; busy = true; const c = deck.lastElementChild; m.textContent = `${dir > 0 ? 'Saved' : 'Skipped'}: ${c.querySelector('b').textContent}`; tag(c, dir);
+  c.style.transform = `translate(${dir * 420}px,30px) rotate(${dir * tv('--lean') * 1.5}deg)`; c.style.opacity = 0;
+  setTimeout(() => { c.style.transition = 'none'; tag(c, 0); deck.prepend(c); lay(); void c.offsetWidth; c.style.transition = ''; busy = false; }, 260); };
+const tag = (c, k) => { const e = c.querySelector('em'); if (k) e.textContent = k > 0 ? 'Save' : 'Skip'; e.style.opacity = Math.min(1, Math.abs(k)); };
+let x0 = null, x = 0, held;
+deck.addEventListener('pointerdown', (e) => { if (busy) return; held = deck.lastElementChild; x0 = e.clientX; x = 0; held.setPointerCapture(e.pointerId); held.style.transition = 'none'; });
+deck.addEventListener('pointermove', (e) => { if (x0 === null) return; x = e.clientX - x0; held.style.transform = `translate(${x}px,${Math.abs(x) * 0.06}px) rotate(${(x / 200) * tv('--lean')}deg)`; tag(held, x / 70); });
+const up = () => { if (x0 === null) return; x0 = null; held.style.transition = ''; if (Math.abs(x) > 70) send(Math.sign(x)); else { tag(held, 0); lay(); } };
+deck.addEventListener('pointerup', up); deck.addEventListener('pointercancel', up);
+document.querySelectorAll('[data-d]').forEach((b) => b.addEventListener('click', () => send(+b.dataset.d))); lay();""")
+
+fx("page-peel", "Page you can peel", "Cards", "Pull the bottom corner and the sheet folds over along a true crease, showing what is underneath.", """
+.p{position:relative;width:200px;height:240px;touch-action:none;user-select:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.16))}
+.under,.top{position:absolute;inset:0;padding:20px;border-radius:3px}.under{background:var(--under);color:#fff;display:flex;flex-direction:column;justify-content:end;text-align:right}.top{background:#fff}
+.top b,.under b{display:block;font-size:22px;line-height:1.15}.top p,.under p{margin:8px 0 0;font-size:13px}.top p{color:#6b6e78}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.grip{position:absolute;right:-6px;bottom:-6px;width:64px;height:64px;border:0;background:none;cursor:grab}.grip:active{cursor:grabbing}""",
+"""<div class="p"><div class="under"><b>You found the discount</b><p>PEEL20 takes 20% off</p></div><div class="top"><b>Spring catalog</b><p>Forty seeds, six tools and one very good hat.</p></div><svg viewBox="0 0 200 240" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b9b5a8"/><stop offset=".22" stop-color="#f3f1ea"/><stop offset="1" stop-color="#dedace"/></linearGradient></defs><polygon fill="url(#g)"/></svg><button type="button" class="grip" aria-label="Peel the page" aria-pressed="false"></button></div>""",
+STILL + """
+const W = 200, H = 240, box = document.querySelector('.p'), sheet = box.querySelector('.top'), flap = box.querySelector('polygon'), grad = document.getElementById('g'), grip = box.querySelector('.grip'), rect = [[0, 0], [W, 0], [W, H], [0, H]];
+let P = [W, H], goal = [W, H], drag = false, moved = false, raf = 0;
+const draw = () => { const nx = W - P[0], ny = H - P[1], L = Math.hypot(nx, ny); if (L < 1) { sheet.style.clipPath = ''; flap.setAttribute('points', ''); return; }
+  const n = [nx / L, ny / L], mid = [(W + P[0]) / 2, (H + P[1]) / 2], side = (q) => (q[0] - mid[0]) * n[0] + (q[1] - mid[1]) * n[1]; // the crease is halfway between the corner and the pointer
+  const keep = [], cut = []; rect.forEach((a, i) => { const b = rect[(i + 1) % 4], sa = side(a), sb = side(b); (sa <= 0 ? keep : cut).push(a); if (sa <= 0 !== sb <= 0) { const t = sa / (sa - sb), x = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; keep.push(x); cut.push(x); } });
+  sheet.style.clipPath = `polygon(${keep.map((q) => `${q[0]}px ${q[1]}px`).join(',')})`;
+  flap.setAttribute('points', cut.map((q) => { const d = 2 * side(q); return `${q[0] - d * n[0]},${q[1] - d * n[1]}`; }).join(' ')); // the cut piece, mirrored in the crease
+  grad.setAttribute('x1', mid[0]); grad.setAttribute('y1', mid[1]); grad.setAttribute('x2', P[0]); grad.setAttribute('y2', P[1]); };
+const hold = (x, y) => { for (const [cx, cy, r] of [[0, H, W], [W, 0, H]]) { const d = Math.hypot(x - cx, y - cy); if (d > r) { x = cx + ((x - cx) * r) / d; y = cy + ((y - cy) * r) / d; } } return [x, y]; }; // paper doesn't stretch
+const run = () => { const k = still ? 1 : tv('--follow'); P = [P[0] + (goal[0] - P[0]) * k, P[1] + (goal[1] - P[1]) * k]; draw(); raf = drag || Math.hypot(goal[0] - P[0], goal[1] - P[1]) > 0.4 ? requestAnimationFrame(run) : 0; if (!raf) { P = goal; draw(); } };
+const to = (x, y) => { goal = hold(x, y); if (!raf) raf = requestAnimationFrame(run); }, rest = () => to(W - 26, H - 22);
+grip.addEventListener('pointerdown', (e) => { drag = true; moved = false; grip.setPointerCapture(e.pointerId); });
+grip.addEventListener('pointermove', (e) => { if (!drag) return; moved = true; const r = box.getBoundingClientRect(); to(e.clientX - r.left, e.clientY - r.top); });
+const up = () => { if (!drag) return; drag = false; if (moved) rest(); }; grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+grip.addEventListener('click', () => { if (moved) { moved = false; return; } const on = grip.getAttribute('aria-pressed') !== 'true'; grip.setAttribute('aria-pressed', on); on ? to(20, 90) : rest(); });
+rest();""")
+
+fx("dot-globe", "Globe you can spin", "Backgrounds", "A globe made of dots turns on its own; throw it with the pointer and it coasts to a stop.", """
+canvas{width:min(270px,80vw);aspect-ratio:1;cursor:grab;touch-action:pan-y;border-radius:50%}canvas:active{cursor:grabbing}""",
+"""<canvas role="img" aria-label="A spinning globe of dots with six cities marked"></canvas>""",
+STILL + """
+const c = document.querySelector('canvas'), g = c.getContext('2d'), S = 270, d = devicePixelRatio; c.width = c.height = S * d; g.scale(d, d);
+const N = 900, dots = Array.from({ length: N }, (_, i) => { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r, y, Math.sin(a) * r]; }); // a sunflower spiral spaces them evenly
+const cities = [['New York', 40.7, -74], ['Rio', -22.9, -43.2], ['London', 51.5, 0], ['Lagos', 6.5, 3.4], ['Tokyo', 35.7, 139.7], ['Sydney', -33.9, 151.2]].map(([n, la, lo]) => { la *= Math.PI / 180; lo *= Math.PI / 180; return [n, [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]]; });
+let spin = 1.2, tip = 0.35, v = 0, last = null, seen = true;
+const turn = ([x, y, z]) => { const X = x * Math.cos(spin) + z * Math.sin(spin), Z = z * Math.cos(spin) - x * Math.sin(spin); return [X, y * Math.cos(tip) - Z * Math.sin(tip), Z * Math.cos(tip) + y * Math.sin(tip)]; };
+const R = 118, step = () => { const base = still ? 0 : tv('--turn') / 1000; if (last === null) { v += (base - v) * 0.03; spin += v; }
+  g.clearRect(0, 0, S, S); for (const p of dots) { const [x, y, z] = turn(p); g.globalAlpha = z > 0 ? 0.35 + z * 0.65 : 0.1; g.fillStyle = '#9aa3c7'; g.beginPath(); g.arc(S / 2 + x * R, S / 2 - y * R, z > 0 ? 0.8 + z * 0.7 : 0.7, 0, 7); g.fill(); }
+  g.font = '600 11px ui-sans-serif,system-ui,sans-serif'; const pin = getComputedStyle(document.documentElement).getPropertyValue('--pin');
+  for (const [n, p] of cities) { const [x, y, z] = turn(p); if (z < 0.05) continue; g.globalAlpha = Math.min(1, z * 2.5); g.fillStyle = pin; g.beginPath(); g.arc(S / 2 + x * R, S / 2 - y * R, 3.6, 0, 7); g.fill(); if (z > 0.45) { g.fillStyle = '#fff'; g.textAlign = x > 0.1 ? 'right' : 'left'; g.fillText(n, S / 2 + x * R + (x > 0.1 ? -8 : 8), S / 2 - y * R + 4); } }
+  g.globalAlpha = 1; requestAnimationFrame(step); };
+c.addEventListener('pointerdown', (e) => { last = [e.clientX, e.clientY]; v = 0; c.setPointerCapture(e.pointerId); });
+c.addEventListener('pointermove', (e) => { if (!last) return; v = (e.clientX - last[0]) / R; spin += v; tip = Math.max(-1, Math.min(1, tip + (e.clientY - last[1]) / R)); last = [e.clientX, e.clientY]; });
+const up = () => (last = null); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); step();""", dark=True)
+
+fx("skeleton", "Placeholder that comes into focus", "Details", "Gray shapes hold the place of a card, then blur away as the real thing sharpens over them.", """
+.k{position:relative;width:min(300px,84vw);height:150px;border-radius:14px;background:#fff;border:1px solid #e2dfd6;overflow:hidden;margin-bottom:14px}
+.k>div{position:absolute;inset:0;padding:18px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-content:center;transition:opacity var(--swap),filter var(--swap),transform var(--swap)}
+.real{opacity:0;filter:blur(10px);transform:scale(.98)}.in .real{opacity:1;filter:none;transform:none}.in .ghost{opacity:0;filter:blur(10px)}
+.pic{grid-row:span 2;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffb45e,#d9534f)}.real b{align-self:end}.real span{color:#6b6e78;font-size:14px}.real p{grid-column:1/-1;margin:10px 0 0;font-size:14px}
+.ghost i{background:#e9e6de;border-radius:6px;height:12px;animation:b 1.3s ease-in-out infinite alternate}.ghost i:first-child{grid-row:span 2;width:52px;height:52px;border-radius:50%}.ghost i:nth-child(2){width:55%;align-self:end;margin-bottom:4px}.ghost i:nth-child(3){width:35%;margin-top:4px}.ghost i:nth-child(4){grid-column:1/-1;margin-top:14px}
+@keyframes b{to{opacity:.45}}.b{text-align:center}@media (prefers-reduced-motion:reduce){.ghost i{animation:none}.k>div{transition:none}}""" + CHIP,
+"""<div><div class="k" aria-busy="true"><div class="ghost" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="real"><span class="pic"></span><b>Maya Torres</b><span>Tucson, Arizona</span><p>Landed. The desert smells like rain.</p></div></div><div class="b"><button type="button">Load again</button></div></div>""",
+"""const k = document.querySelector('.k'); let t;
+const load = () => { clearTimeout(t); k.classList.remove('in'); k.setAttribute('aria-busy', true); t = setTimeout(() => { k.classList.add('in'); k.setAttribute('aria-busy', false); }, tv('--wait')); };
+document.querySelector('button').addEventListener('click', load); load();""")
+
+fx("shape-pill", "Pill that changes shape", "Details", "One dark pill grows, shrinks and refills itself for each thing it has to tell you.", """
+.stage{height:130px;display:grid;place-items:center}.pill{position:relative;background:#0f1014;color:#fff;overflow:hidden;width:120px;height:36px;border-radius:18px;transition:width var(--morph) cubic-bezier(.3,1.3,.4,1),height var(--morph) cubic-bezier(.3,1.3,.4,1),border-radius var(--morph)}
+.pill[data-s=timer]{width:210px;height:44px;border-radius:22px}.pill[data-s=ride]{width:300px;height:104px;border-radius:28px}
+.v{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;font-size:14px;font-weight:600;opacity:0;filter:blur(6px);transform:scale(.9);transition:opacity .2s,filter .2s,transform .2s;visibility:hidden}
+.v.on{opacity:1;filter:none;transform:none;visibility:visible;transition:opacity .3s .14s,filter .3s .14s,transform .3s .14s}
+.dot{width:8px;height:8px;border-radius:50%;background:#4fd08a}.amber{color:#ffb84d;font-variant-numeric:tabular-nums}.ride{display:grid;grid-template-columns:1fr;align-content:center;padding:0 20px;gap:10px}.ride p{display:flex;justify-content:space-between;margin:0}.ride small{color:#b3b6c0;font-weight:400;font-size:13px}
+.road{height:5px;border-radius:3px;background:#2d2f36}.road i{display:block;height:100%;width:64%;border-radius:3px;background:#4fd08a}
+.bar{display:flex;gap:8px;justify-content:center}.bar button[aria-pressed=true]{background:#1c1d22;color:#fff}@media (prefers-reduced-motion:reduce){.pill,.v,.v.on{transition:none}}""" + CHIP,
+"""<div><div class="stage"><div class="pill" data-s="idle" aria-live="polite"><div class="v on" data-v="idle"><span>Online</span><i class="dot"></i></div><div class="v" data-v="timer"><span>Pasta</span><span class="amber" id="t">7:42</span></div><div class="v ride" data-v="ride"><p><span>Blue Civic, 4 min away</span></p><div class="road"><i></i></div><p><small>Plate 8KLM204</small><small>Pickup on Main St</small></p></div></div></div>
+<div class="bar" role="group" aria-label="Show"><button type="button" data-s="idle" aria-pressed="true">Idle</button><button type="button" data-s="timer" aria-pressed="false">Timer</button><button type="button" data-s="ride" aria-pressed="false">Ride</button></div></div>""",
+"""const pill = document.querySelector('.pill'), bs = document.querySelectorAll('.bar button');
+bs.forEach((b) => b.addEventListener('click', () => { pill.dataset.s = b.dataset.s; bs.forEach((x) => x.setAttribute('aria-pressed', x === b));
+  pill.querySelectorAll('.v').forEach((v) => v.classList.toggle('on', v.dataset.v === b.dataset.s)); }));""")
+
+fx("stops", "Slider with stops", "Details", "The handle is drawn to each stop as it gets close, and settles on the nearest when you let go.", """
+.w{width:min(300px,82vw)}.w p{display:flex;justify-content:space-between;margin:0 0 18px;font-weight:600}.w output{color:var(--fill)}
+.t{position:relative;height:28px;touch-action:none;cursor:pointer;outline-offset:8px;border-radius:8px}.t::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:#dcd9d0}
+.r{position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:var(--fill)}.t u{position:absolute;top:9px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#dcd9d0;transition:background .2s}.t u.on{background:var(--fill)}
+.h{position:absolute;top:1px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;border:2px solid var(--fill);box-shadow:0 3px 8px -3px rgba(0,0,0,.35)}
+.go .h{transition:left .4s cubic-bezier(.3,1.7,.4,1)}.go .r{transition:width .4s cubic-bezier(.3,1.3,.4,1)}.l{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:#6b6e78}""",
+"""<div class="w"><p><span id="n">Storage</span><output>50 GB</output></p><div class="t" role="slider" tabindex="0" aria-labelledby="n" aria-valuemin="0" aria-valuemax="4"><div class="r"></div><div class="h"></div></div><div class="l" aria-hidden="true"><span>5 GB</span><span>2 TB</span></div></div>""",
+"""const t = document.querySelector('.t'), r = t.querySelector('.r'), h = t.querySelector('.h'), out = document.querySelector('output'), names = ['5 GB', '50 GB', '200 GB', '1 TB', '2 TB'], n = names.length - 1; let v = 1, drag = false;
+const dots = names.map((_, i) => { const u = document.createElement('u'); u.style.left = (i / n) * 100 + '%'; t.insertBefore(u, h); return u; });
+const draw = (x) => { h.style.left = r.style.width = (x / n) * 100 + '%'; const k = Math.round(x); dots.forEach((u, i) => u.classList.toggle('on', i <= x + 0.01)); out.textContent = names[k]; t.setAttribute('aria-valuenow', k); t.setAttribute('aria-valuetext', names[k]); };
+const at = (e) => { const b = t.getBoundingClientRect(); v = Math.max(0, Math.min(n, ((e.clientX - b.left) / b.width) * n)); const k = Math.round(v), d = v - k, p = 1 + tv('--pull') * 4; draw(k + Math.sign(d) * 0.5 * (Math.abs(d) * 2) ** p); }; // the curve is flat near a stop, steep between two
+const settle = (k) => { v = Math.max(0, Math.min(n, k)); t.classList.add('go'); draw(v); };
+t.addEventListener('pointerdown', (e) => { drag = true; t.classList.remove('go'); t.setPointerCapture(e.pointerId); at(e); }); t.addEventListener('pointermove', (e) => drag && at(e));
+const up = () => { if (drag) { drag = false; settle(Math.round(v)); } }; t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+t.addEventListener('keydown', (e) => { const k = { ArrowRight: v + 1, ArrowUp: v + 1, ArrowLeft: v - 1, ArrowDown: v - 1, Home: 0, End: n }[e.key]; if (k !== undefined) { e.preventDefault(); settle(k); } }); draw(v);""")
+
+fx("key-sounds", "Keys that click", "Details", "Four keys that sink and sound like a keyboard; the clicks are made in code, with no audio file.", """
+.ks{display:flex;gap:10px;justify-content:center;margin-bottom:22px}kbd{all:unset}.key{width:62px;height:62px;border:0;border-radius:12px;background:#fff;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 1px 0 #fff inset,0 6px 0 #cfcbbf,0 10px 16px -6px rgba(0,0,0,.35);transition:transform .06s,box-shadow .06s;touch-action:manipulation}
+.key.on{transform:translateY(5px);box-shadow:0 1px 0 #fff inset,0 1px 0 #cfcbbf,0 2px 4px -2px rgba(0,0,0,.35)}.key.hot{background:#e5562b;color:#1c0d06;box-shadow:0 6px 0 #a83814,0 10px 16px -6px rgba(0,0,0,.35)}.key.hot.on{box-shadow:0 1px 0 #a83814}
+.b{text-align:center}p{text-align:center;color:#6b6e78;font-size:13px;margin:0 0 12px}""" + CHIP.replace("button{", ".b button{"),
+"""<div><div class="ks"><button type="button" class="key">A</button><button type="button" class="key">S</button><button type="button" class="key">D</button><button type="button" class="key hot" aria-label="Enter">↵</button></div><p>Press them, or type A, S, D and Enter</p><div class="b"><button type="button" id="mute" aria-pressed="true">Sound on</button></div></div>""",
+"""const keys = [...document.querySelectorAll('.key')], mute = document.getElementById('mute'); let ac, on = true;
+const click = (deep, up) => { if (!on) return; ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime, len = 0.05, buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 6; // a burst of noise that dies at once is a click
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buf; f.type = 'bandpass'; f.frequency.value = tv('--pitch') * (deep ? 0.55 : 1) * (up ? 1.5 : 1); f.Q.value = 1.4; g.gain.value = tv('--loud') * (up ? 0.4 : 1); s.connect(f).connect(g).connect(ac.destination); s.start(t); };
+const press = (k, down) => { if (k.classList.contains('on') === down) return; k.classList.toggle('on', down); click(k.classList.contains('hot'), !down); };
+keys.forEach((k) => { k.addEventListener('pointerdown', () => press(k, true)); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) k.addEventListener(ev, () => press(k, false)); });
+const of = (e) => (document.activeElement === mute ? null : keys[{ a: 0, s: 1, d: 2, enter: 3 }[e.key.toLowerCase()]]);
+addEventListener('keydown', (e) => { const k = of(e); if (k && !e.repeat && !e.metaKey && !e.ctrlKey) press(k, true); }); addEventListener('keyup', () => keys.forEach((k) => press(k, false)));
+mute.addEventListener('click', () => { on = !on; mute.setAttribute('aria-pressed', on); mute.textContent = on ? 'Sound on' : 'Sound off'; });""")
+
+# ---------- AI chat ----------
+fx("thinking-light", "Light round the prompt", "AI chat", "While the answer is on its way, a band of light circles the box you typed in.", """
+@property --a{syntax:"<angle>";inherits:true;initial-value:0deg}
+form{position:relative;width:min(340px,88vw);border-radius:18px;background:#fff;border:1px solid #dcd9d0;padding:14px}
+form::before,form::after{content:"";position:absolute;inset:-2px;border-radius:20px;padding:2px;background:conic-gradient(from var(--a),transparent 0 45%,var(--l1) 70%,var(--l2) 88%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s;pointer-events:none}
+form::after{filter:blur(9px);inset:-5px;padding:6px;border-radius:23px}.busy::before,.busy::after{opacity:1;animation:go var(--lap) linear infinite}@keyframes go{to{--a:360deg}}
+textarea{width:100%;height:52px;border:0;resize:none;font:inherit;color:inherit;background:none;outline:none}form:focus-within{border-color:#8a8d96}
+.r{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6b6e78}.r button{padding:8px 16px;border:0;border-radius:999px;background:#1c1d22;color:#fff;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.busy::before,.busy::after{animation:none;background:var(--l1)}}""",
+"""<form><textarea aria-label="Ask anything">Plan three days in Santa Fe</textarea><div class="r"><span aria-live="polite">Ready</span><button>Ask</button></div></form>""",
+"""const f = document.querySelector('form'), s = f.querySelector('span'), b = f.querySelector('button'); let t;
+const set = (busy, text) => { clearTimeout(t); f.classList.toggle('busy', busy); s.textContent = text; b.textContent = busy ? 'Stop' : 'Ask'; };
+f.addEventListener('submit', (e) => { e.preventDefault(); if (f.classList.contains('busy')) return set(false, 'Stopped'); set(true, 'Working on it'); t = setTimeout(() => set(false, 'Done'), 5000); });""")
+
+fx("thinking-steps", "Steps that show the work", "AI chat", "Each step appears as it starts and gets its tick when done; then the list folds into one line.", """
+.t{width:min(320px,86vw);height:230px}#again{margin-top:12px;padding:8px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;font-weight:600;font-size:14px;cursor:pointer}.t>button:first-child{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;font-weight:600;cursor:pointer}.t>button:first-child::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .25s}.t>button:first-child[aria-expanded=true]::after{transform:translateY(-2px) rotate(45deg)}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.3,1,.4,1)}.fold.open{grid-template-rows:1fr}ol{list-style:none;margin:0;padding:0;overflow:hidden;min-height:0}
+li{position:relative;padding:7px 0 7px 28px;font-size:14px;animation:in .4s cubic-bezier(.2,.9,.3,1)}@keyframes in{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}li small{display:block;color:#6b6e78;font-size:13px}
+li::before{content:"";position:absolute;left:9px;top:28px;bottom:-9px;width:1px;background:#d6d3ca}li:last-child::before{display:none}
+li svg{position:absolute;left:0;top:8px;width:19px;height:19px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ring{stroke:#a9acb5;stroke-dasharray:14 40;transform-origin:center;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.ok{stroke:var(--done);stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .3s}.d .ok{stroke-dashoffset:0}.d .ring{animation:none;stroke:var(--done);stroke-dasharray:none;opacity:.3}
+@media (prefers-reduced-motion:reduce){li,.ring{animation:none}.fold,.ok{transition:none}}""",
+"""<div class="t"><button type="button" aria-expanded="true" aria-controls="l">Thinking</button><div class="fold open"><ol id="l"></ol></div><button type="button" id="again" style="display:none">Ask again</button></div>""",
+"""const head = document.querySelector('.t>button'), fold = document.querySelector('.fold'), ol = document.querySelector('ol'), steps = [['Read the question', 'A roof, two estimates'], ['Compare the estimates', '$9,400 and $12,150'], ['Check the warranties', '10 years and 25 years'], ['Write the answer', '']]; let run = 0;
+const open = (on) => { fold.classList.toggle('open', on); head.setAttribute('aria-expanded', on); ol.inert = !on; };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const play = async () => { const me = ++run, t0 = performance.now(); ol.innerHTML = ''; head.textContent = 'Thinking'; open(true);
+  for (const [a, b] of steps) { const li = document.createElement('li'); li.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="9"/><path class="ok" d="m8 12.5 3 3 5.5-6"/></svg>${a}`; ol.append(li); await wait(tv('--step') * (0.7 + Math.random() * 0.6)); if (me !== run) return; li.classList.add('d'); if (b) li.insertAdjacentHTML('beforeend', `<small>${b}</small>`); await wait(180); if (me !== run) return; }
+  head.textContent = `Thought for ${Math.max(1, Math.round((performance.now() - t0) / 1000))} seconds`; await wait(900); if (me !== run) return; open(false); again.style.display = ''; };
+const again = document.getElementById('again'); again.addEventListener('click', () => { again.style.display = 'none'; play(); });
+head.addEventListener('click', () => open(!fold.classList.contains('open'))); play();""")
+
+fx("stream", "Answer that streams in", "AI chat", "Words arrive a few at a time and settle out of a haze, with a dot that marks where the writing is.", """
+.a{width:min(330px,86vw);height:176px;margin:0 0 14px;font-size:17px;line-height:1.5}.a span{animation:in var(--soft) ease-out both}@keyframes in{from{opacity:0;filter:blur(5px);color:var(--ink)}}
+.a.on::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin-left:6px;animation:p .7s ease-in-out infinite alternate}@keyframes p{to{transform:scale(.55)}}
+@media (prefers-reduced-motion:reduce){.a span,.a.on::after{animation:none}}""" + CHIP,
+"""<div><p class="a"></p><button type="button">Stop</button><p id="full" aria-live="polite" style="position:absolute;left:-9999px"></p></div>""",
+"""const a = document.querySelector('.a'), b = document.querySelector('button'), full = document.getElementById('full'), text = 'Take the second estimate. It costs $2,750 more, but the warranty runs 25 years instead of 10, and it includes the new flashing the first one leaves out. Ask them to put the start date in writing.'; let t, i = 0;
+const words = text.split(' '), end = (said) => { clearTimeout(t); t = 0; a.classList.remove('on'); b.textContent = 'Write it again'; full.textContent = said; }; a.setAttribute('aria-hidden', true);
+const next = () => { for (let n = 1 + Math.floor(Math.random() * 3); n-- && i < words.length; i++) { const s = document.createElement('span'); s.textContent = words[i]; a.append(s, ' '); } // models send uneven bites, so do we
+  if (i < words.length) t = setTimeout(next, tv('--pace') * (0.6 + Math.random() * 0.9)); else end(text); };
+const start = () => { i = 0; a.textContent = ''; full.textContent = ''; a.classList.add('on'); b.textContent = 'Stop'; next(); };
+b.addEventListener('click', () => (t ? end(words.slice(0, i).join(' ')) : start())); start();""")
+
+fx("attach", "Files that land in the prompt", "AI chat", "Added files drop in one after another, a little crooked, and the box makes room for them.", """
+.x{width:min(340px,88vw);background:#fff;border:1px solid #dcd9d0;border-radius:18px;padding:12px}.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.3,1.2,.4,1)}.fold.open{grid-template-rows:1fr}.row{display:flex;gap:8px;overflow:hidden;min-height:0}
+.f{position:relative;flex:1 1 0;min-width:0;height:92px;margin:8px 0 12px;padding:10px;border-radius:12px;background:var(--c);display:flex;flex-direction:column;justify-content:end;font-size:12px;font-weight:600;animation:land .55s cubic-bezier(.3,1.5,.4,1) both}.f span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes land{from{opacity:0;transform:translateY(calc(var(--drop)*-1)) rotate(var(--r)) scale(1.1)}}.f.out{transition:opacity .18s,transform .18s;opacity:0;transform:scale(.85)}
+.f button{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;border-radius:50%;background:none;font-size:16px;line-height:1;cursor:pointer}.f button:hover{background:rgb(0 0 0/.1)}
+.b{display:flex;justify-content:space-between;align-items:center;color:#6b6e78}.b button{padding:8px 14px;border:1px solid #d6d3ca;border-radius:999px;background:#fff;color:#1c1d22;font-weight:600;font-size:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.f{animation:none}.fold{transition:none}}""",
+"""<div class="x"><div class="fold"><div class="row"></div></div><div class="b"><span aria-live="polite">Ask about your files</span><button type="button">Add files</button></div></div>""",
+"""const fold = document.querySelector('.fold'), row = fold.firstElementChild, say = document.querySelector('.b span'), add = document.querySelector('.b button'), files = [['lease.pdf', '#ffd9cf', -7], ['kitchen.jpg', '#cfe6d6', 5], ['budget.csv', '#d5def7', -4]];
+const count = () => { const n = row.querySelectorAll('.f:not(.out)').length; fold.classList.toggle('open', n > 0); say.textContent = n ? `${n} file${n > 1 ? 's' : ''} attached` : 'Ask about your files'; add.disabled = false; };
+add.addEventListener('click', () => { add.disabled = true; row.innerHTML = ''; fold.classList.add('open');
+  files.forEach(([n, c, r], i) => setTimeout(() => { const f = document.createElement('div'); f.className = 'f'; f.style.cssText = `--c:${c};--r:${r}deg`; f.innerHTML = `<button type="button" aria-label="Remove ${n}">×</button><span>${n}</span>`; row.append(f);
+    f.firstChild.addEventListener('click', () => { f.classList.add('out'); add.focus(); count(); setTimeout(() => f.remove(), row.querySelector('.f:not(.out)') ? 180 : 400); }); if (i === files.length - 1) count(); }, i * tv('--gap'))); });""")
+
+# ---------- Data ----------
+fx("scrub-chart", "Chart that updates its headline", "Data", "Move along the line and the big number, the date and the dot all follow you; leave and it returns to today.", """
+.c{width:min(340px,88vw)}.c small{color:#6b6e78;font-size:13px}.c b{display:block;font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+svg{display:block;width:100%;height:150px;overflow:visible;touch-action:pan-y;cursor:crosshair;outline-offset:6px;margin-top:8px}.ln{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.ar{fill:url(#f)}.v{stroke:#a9acb5;stroke-dasharray:3 4}.d{fill:#fff;stroke:var(--line);stroke-width:3}""",
+"""<div class="c"><small id="d"></small><b id="n"></b><svg viewBox="0 0 340 150" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Day" aria-valuemin="0" aria-valuemax="29"><defs><linearGradient id="f" x2="0" y2="1"><stop stop-color="var(--line)" stop-opacity=".28"/><stop offset="1" stop-color="var(--line)" stop-opacity="0"/></linearGradient></defs><path class="ar"/><path class="ln" vector-effect="non-scaling-stroke"/><line class="v" y1="0" y2="150" vector-effect="non-scaling-stroke"/><circle class="d" r="6"/></svg></div>""",
+STILL + """
+const svg = document.querySelector('svg'), dEl = document.getElementById('d'), nEl = document.getElementById('n'), dot = svg.querySelector('.d'), v = svg.querySelector('.v');
+const data = Array.from({ length: 30 }, (_, i) => Math.round(2100 + i * 62 + Math.sin(i * 0.9) * 340 + Math.sin(i * 0.37 + 1) * 420)), lo = Math.min(...data) - 200, hi = Math.max(...data) + 100;
+const X = (i) => (i / 29) * 340, Y = (n) => 150 - ((n - lo) / (hi - lo)) * 150, pts = data.map((n, i) => `${X(i)},${Y(n)}`).join('L');
+svg.querySelector('.ln').setAttribute('d', 'M' + pts); svg.querySelector('.ar').setAttribute('d', `M${pts}L340,150L0,150Z`);
+let at = 29, x = 29, n = data[29], raf = 0;
+const paint = () => { const k = still ? 1 : tv('--follow'); x += (at - x) * k; if (Math.abs(at - x) < 0.01) x = at; const a = Math.floor(x), f = x - a; n = data[a] + ((data[a + 1] ?? data[a]) - data[a]) * f; // the dot stays on the line between two days
+  const px = X(x); dot.setAttribute('cx', px); dot.setAttribute('cy', Y(n)); v.setAttribute('x1', px); v.setAttribute('x2', px); nEl.textContent = '$' + Math.round(n).toLocaleString('en-US'); raf = x === at ? 0 : requestAnimationFrame(paint); };
+const go = (i) => { at = Math.max(0, Math.min(29, i)); dEl.textContent = at === 29 ? 'Sales today, Nov 30' : `Sales on Nov ${at + 1}`; svg.setAttribute('aria-valuenow', at); svg.setAttribute('aria-valuetext', `Nov ${at + 1}, $${data[at].toLocaleString('en-US')}`); if (!raf) raf = requestAnimationFrame(paint); };
+const move = (e) => { const r = svg.getBoundingClientRect(); go(Math.round(((e.clientX - r.left) / r.width) * 29)); };
+svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', () => go(29));
+svg.addEventListener('keydown', (e) => { const i = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, Home: 0, End: 29 }[e.key]; if (i !== undefined) { e.preventDefault(); go(i); } }); go(29);""")
+
+fx("heatmap", "Year of squares", "Data", "Half a year of activity fills in as a wave; point at a day to read it, and its neighbors swell.", """
+.h{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;width:max-content;touch-action:none}.h i{width:10px;height:10px;border-radius:2.5px;background:color-mix(in oklab,var(--ink) calc(var(--l)*25%),#e4e1d8);transition:transform .25s cubic-bezier(.3,1.5,.4,1);animation:in .4s both;animation-delay:calc((var(--x) + var(--y)) * var(--wave))}
+@keyframes in{from{opacity:0;transform:scale(0)}}p{margin:0 0 12px;font-weight:600;font-variant-numeric:tabular-nums}.k{display:flex;gap:4px;align-items:center;justify-content:end;margin-top:12px;font-size:12px;color:#6b6e78}.k i{width:10px;height:10px;border-radius:2.5px;background:color-mix(in oklab,var(--ink) calc(var(--l)*25%),#e4e1d8)}
+@media (prefers-reduced-motion:reduce){.h i{animation:none;transition:none}}""",
+"""<div><p aria-live="polite"></p><div class="h" role="img"></div><div class="k" aria-hidden="true">Less <i style="--l:0"></i><i style="--l:1"></i><i style="--l:2"></i><i style="--l:3"></i><i style="--l:4"></i> More</div></div>""",
+"""const h = document.querySelector('.h'), p = document.querySelector('p'), W = 24, start = new Date(2026, 5, 7); let total = 0;
+const days = Array.from({ length: W * 7 }, (_, i) => { const x = Math.floor(i / 7), y = i % 7, r = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, n = Math.floor(r * (y === 0 || y === 6 ? 3 : 10) * (0.6 + 0.5 * Math.sin(x * 0.5))); total += n; const el = document.createElement('i'); el.style.cssText = `--x:${x};--y:${y};--l:${n ? Math.min(4, 1 + Math.floor(n / 2.5)) : 0}`; h.append(el); return { el, x, y, n, d: new Date(2026, 5, 7 + i) }; });
+const rest = () => { p.textContent = `${total} lessons since June`; days.forEach((d) => (d.el.style.transform = '')); }; h.setAttribute('aria-label', `${total} lessons over 24 weeks`);
+const read = (e) => { const r = h.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / 13), y = Math.floor((e.clientY - r.top) / 13), c = days[x * 7 + y]; if (!c || y < 0 || y > 6 || x < 0) return;
+  p.textContent = `${c.n || 'No'} lesson${c.n === 1 ? '' : 's'} on ${c.d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}`;
+  days.forEach((d) => { const k = Math.max(0, 1 - Math.hypot(d.x - x, d.y - y) / 2.2); d.el.style.transform = k ? `scale(${1 + k * (tv('--swell') - 1)})` : ''; }); };
+h.addEventListener('pointermove', read); h.addEventListener('pointerdown', read); h.addEventListener('pointerleave', rest); days.forEach((d) => d.el.addEventListener('animationend', () => (d.el.style.animation = 'none'))); rest();""")
+
+fx("money-flow", "Where the money goes", "Data", "Ribbons carry income to where it is spent; point at one end and only its ribbons stay lit.", """
+svg{width:min(360px,92vw);height:auto;overflow:visible}.r{fill:none;opacity:.38;transition:opacity .25s;stroke-dasharray:1;stroke-dashoffset:1;animation:run var(--run) cubic-bezier(.5,0,.2,1) forwards}@keyframes run{to{stroke-dashoffset:0}}
+.n{cursor:pointer;outline:none}.n:focus-visible rect:first-child{stroke:#1c1d22;stroke-width:2}.n .hit{fill:transparent}text{font-size:12px;font-weight:600;fill:#1c1d22}.a{font-weight:400;fill:#5f626c}
+svg.on .r{opacity:var(--dim)}svg.on .r.lit{opacity:.75}@media (prefers-reduced-motion:reduce){.r{animation:none;stroke-dashoffset:0}}""",
+"""<svg viewBox="0 0 360 250" role="group" aria-label="Monthly money, from income to spending"></svg>""",
+"""const svg = document.querySelector('svg'), NS = 'http://www.w3.org/2000/svg', el = (n, a, to = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); to.append(e); return e; };
+const from = [['Salary', '#3f7fbf'], ['Freelance', '#d9822b']], to = [['Rent', '#6b6e78'], ['Food', '#6b6e78'], ['Travel', '#6b6e78'], ['Savings', '#6b6e78']], flow = [[0, 0, 1800], [0, 1, 650], [0, 2, 250], [0, 3, 900], [1, 1, 150], [1, 2, 450], [1, 3, 400]]; // [from, to, dollars a month]
+const PX = 0.04, GAP = 14, sum = (side, i) => flow.reduce((s, f) => s + (f[side] === i ? f[2] : 0), 0), place = (list, side) => { const h = list.map((_, i) => sum(side, i) * PX), all = h.reduce((a, b) => a + b) + GAP * (list.length - 1); let y = (250 - all) / 2; return h.map((k) => { const at = y; y += k + GAP; return { y: at, h: k, used: 0 }; }); };
+const A = place(from, 0), B = place(to, 1), ribs = flow.map(([a, b, d]) => { const w = d * PX, y1 = A[a].y + A[a].used + w / 2, y2 = B[b].y + B[b].used + w / 2; A[a].used += w; B[b].used += w; const p = el('path', { class: 'r', d: `M82,${y1}C170,${y1} 180,${y2} 268,${y2}`, stroke: from[a][1], 'stroke-width': w, pathLength: 1 }); return { p, a, b }; });
+const node = (list, pos, side) => list.forEach(([name, c], i) => { const money = '$' + sum(side, i).toLocaleString('en-US'), g = el('g', { class: 'n', tabindex: 0, role: 'img', 'aria-label': `${name}, ${money}` }), x = side ? 268 : 74, q = pos[i];
+  el('rect', { x, y: q.y, width: 8, height: q.h, rx: 2, fill: c }, g); const cy = q.y + q.h / 2, tx = side ? 284 : 66, anc = side ? 'start' : 'end'; el('text', { x: tx, y: cy - 1, 'text-anchor': anc }, g).textContent = name; el('text', { x: tx, y: cy + 13, 'text-anchor': anc, class: 'a' }, g).textContent = money; el('rect', { class: 'hit', x: side ? 262 : 0, y: q.y - 6, width: 98, height: Math.max(q.h + 12, 28) }, g);
+  const lit = (on) => { svg.classList.toggle('on', on); ribs.forEach((r) => r.p.classList.toggle('lit', on && (side ? r.b : r.a) === i)); }; for (const [ev, on] of [['pointerenter', true], ['pointerleave', false], ['focus', true], ['blur', false]]) g.addEventListener(ev, () => lit(on)); });
+node(from, A, 0); node(to, B, 1);""")
+
+fx("uptime", "Uptime bars that rise", "Data", "Sixty days as thin bars: they rise like a wave under the pointer, and the bad days say what happened.", """
+.u{width:min(340px,88vw)}.top{display:flex;justify-content:space-between;font-weight:600;margin-bottom:26px}.top span:last-child{color:#23764a}
+.b{display:flex;gap:2px;align-items:end;height:44px;touch-action:pan-y;cursor:crosshair;outline-offset:6px}.b i{flex:1;height:34px;border-radius:2px;background:var(--c);transform-origin:bottom;transition:transform .3s cubic-bezier(.3,1.5,.4,1)}.b.on i{transition-duration:.1s}
+.say{margin:14px 0 0;font-size:14px;color:#5f626c;min-height:1.5em}""",
+"""<div class="u"><div class="top"><span>Checkout</span><span>99.8% up</span></div><div class="b" role="slider" tabindex="0" aria-label="Day" aria-valuemin="1" aria-valuemax="60"></div><p class="say">Last 60 days</p></div>""",
+"""const b = document.querySelector('.b'), say = document.querySelector('.say'), bad = { 17: ['#e0a100', 'Slow for 40 minutes'], 41: ['#d1382e', 'Down for 2 h 10 min'], 42: ['#e0a100', 'Slow for 25 minutes'] }; let at = 59;
+const bars = Array.from({ length: 60 }, (_, i) => { const e = document.createElement('i'); e.style.setProperty('--c', bad[i]?.[0] ?? '#3f9d63'); b.append(e); return e; });
+const text = (i) => { const d = new Date(2026, 11, 27 - (59 - i)).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); return `${d}: ${bad[i]?.[1] ?? 'No problems'}`; };
+const go = (x) => { at = Math.max(0, Math.min(59, Math.round(x))); const w = tv('--wide'); b.classList.add('on'); bars.forEach((e, i) => { const k = Math.max(0, 1 - Math.abs(i - x) / w); e.style.transform = `scaleY(${1 + (tv('--rise') - 1) * k * k * (3 - 2 * k)})`; }); say.textContent = text(at); b.setAttribute('aria-valuenow', at + 1); b.setAttribute('aria-valuetext', text(at)); };
+const rest = () => { b.classList.remove('on'); bars.forEach((e) => (e.style.transform = '')); say.textContent = 'Last 60 days'; };
+const move = (e) => { const r = b.getBoundingClientRect(); go(((e.clientX - r.left) / r.width) * 60 - 0.5); };
+b.addEventListener('pointermove', move); b.addEventListener('pointerdown', move); b.addEventListener('pointerleave', rest); b.addEventListener('blur', rest);
+b.addEventListener('keydown', (e) => { const i = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, Home: 0, End: 59 }[e.key]; if (i !== undefined) { e.preventDefault(); go(i); } }); b.setAttribute('aria-valuenow', 60); b.setAttribute('aria-valuetext', text(59));""")
 
 # Rebuild the Effects page's filter chips, grid and counts from FX, so the page never drifts from the files.
 import re, html as H

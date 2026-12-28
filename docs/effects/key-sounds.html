@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keys that click · Linework effects</title><link rel="icon" href="data:,">
+<!-- Keys that click: Four keys that sink and sound like a keyboard; the clicks are made in code, with no audio file. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--pitch:2200;--loud:0.5}
+.ks{display:flex;gap:10px;justify-content:center;margin-bottom:22px}kbd{all:unset}.key{width:62px;height:62px;border:0;border-radius:12px;background:#fff;font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 1px 0 #fff inset,0 6px 0 #cfcbbf,0 10px 16px -6px rgba(0,0,0,.35);transition:transform .06s,box-shadow .06s;touch-action:manipulation}
+.key.on{transform:translateY(5px);box-shadow:0 1px 0 #fff inset,0 1px 0 #cfcbbf,0 2px 4px -2px rgba(0,0,0,.35)}.key.hot{background:#e5562b;color:#1c0d06;box-shadow:0 6px 0 #a83814,0 10px 16px -6px rgba(0,0,0,.35)}.key.hot.on{box-shadow:0 1px 0 #a83814}
+.b{text-align:center}p{text-align:center;color:#6b6e78;font-size:13px;margin:0 0 12px}.b button{padding:9px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+</style></head><body>
+<div><div class="ks"><button type="button" class="key">A</button><button type="button" class="key">S</button><button type="button" class="key">D</button><button type="button" class="key hot" aria-label="Enter">↵</button></div><p>Press them, or type A, S, D and Enter</p><div class="b"><button type="button" id="mute" aria-pressed="true">Sound on</button></div></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const keys = [...document.querySelectorAll('.key')], mute = document.getElementById('mute'); let ac, on = true;
+const click = (deep, up) => { if (!on) return; ac ??= new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); const t = ac.currentTime, len = 0.05, buf = ac.createBuffer(1, ac.sampleRate * len, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 6; // a burst of noise that dies at once is a click
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = buf; f.type = 'bandpass'; f.frequency.value = tv('--pitch') * (deep ? 0.55 : 1) * (up ? 1.5 : 1); f.Q.value = 1.4; g.gain.value = tv('--loud') * (up ? 0.4 : 1); s.connect(f).connect(g).connect(ac.destination); s.start(t); };
+const press = (k, down) => { if (k.classList.contains('on') === down) return; k.classList.toggle('on', down); click(k.classList.contains('hot'), !down); };
+keys.forEach((k) => { k.addEventListener('pointerdown', () => press(k, true)); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) k.addEventListener(ev, () => press(k, false)); });
+const of = (e) => (document.activeElement === mute ? null : keys[{ a: 0, s: 1, d: 2, enter: 3 }[e.key.toLowerCase()]]);
+addEventListener('keydown', (e) => { const k = of(e); if (k && !e.repeat && !e.metaKey && !e.ctrlKey) press(k, true); }); addEventListener('keyup', () => keys.forEach((k) => press(k, false)));
+mute.addEventListener('click', () => { on = !on; mute.setAttribute('aria-pressed', on); mute.textContent = on ? 'Sound on' : 'Sound off'; });
+</script>
+</body></html>

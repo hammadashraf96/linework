@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page you can peel · Linework effects</title><link rel="icon" href="data:,">
+<!-- Page you can peel: Pull the bottom corner and the sheet folds over along a true crease, showing what is underneath. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--follow:0.25;--under:#2f6b4b}
+.p{position:relative;width:200px;height:240px;touch-action:none;user-select:none;filter:drop-shadow(0 10px 14px rgba(0,0,0,.16))}
+.under,.top{position:absolute;inset:0;padding:20px;border-radius:3px}.under{background:var(--under);color:#fff;display:flex;flex-direction:column;justify-content:end;text-align:right}.top{background:#fff}
+.top b,.under b{display:block;font-size:22px;line-height:1.15}.top p,.under p{margin:8px 0 0;font-size:13px}.top p{color:#6b6e78}
+svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}.grip{position:absolute;right:-6px;bottom:-6px;width:64px;height:64px;border:0;background:none;cursor:grab}.grip:active{cursor:grabbing}
+</style></head><body>
+<div class="p"><div class="under"><b>You found the discount</b><p>PEEL20 takes 20% off</p></div><div class="top"><b>Spring catalog</b><p>Forty seeds, six tools and one very good hat.</p></div><svg viewBox="0 0 200 240" aria-hidden="true"><defs><linearGradient id="g" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#b9b5a8"/><stop offset=".22" stop-color="#f3f1ea"/><stop offset="1" stop-color="#dedace"/></linearGradient></defs><polygon fill="url(#g)"/></svg><button type="button" class="grip" aria-label="Peel the page" aria-pressed="false"></button></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W = 200, H = 240, box = document.querySelector('.p'), sheet = box.querySelector('.top'), flap = box.querySelector('polygon'), grad = document.getElementById('g'), grip = box.querySelector('.grip'), rect = [[0, 0], [W, 0], [W, H], [0, H]];
+let P = [W, H], goal = [W, H], drag = false, moved = false, raf = 0;
+const draw = () => { const nx = W - P[0], ny = H - P[1], L = Math.hypot(nx, ny); if (L < 1) { sheet.style.clipPath = ''; flap.setAttribute('points', ''); return; }
+  const n = [nx / L, ny / L], mid = [(W + P[0]) / 2, (H + P[1]) / 2], side = (q) => (q[0] - mid[0]) * n[0] + (q[1] - mid[1]) * n[1]; // the crease is halfway between the corner and the pointer
+  const keep = [], cut = []; rect.forEach((a, i) => { const b = rect[(i + 1) % 4], sa = side(a), sb = side(b); (sa <= 0 ? keep : cut).push(a); if (sa <= 0 !== sb <= 0) { const t = sa / (sa - sb), x = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; keep.push(x); cut.push(x); } });
+  sheet.style.clipPath = `polygon(${keep.map((q) => `${q[0]}px ${q[1]}px`).join(',')})`;
+  flap.setAttribute('points', cut.map((q) => { const d = 2 * side(q); return `${q[0] - d * n[0]},${q[1] - d * n[1]}`; }).join(' ')); // the cut piece, mirrored in the crease
+  grad.setAttribute('x1', mid[0]); grad.setAttribute('y1', mid[1]); grad.setAttribute('x2', P[0]); grad.setAttribute('y2', P[1]); };
+const hold = (x, y) => { for (const [cx, cy, r] of [[0, H, W], [W, 0, H]]) { const d = Math.hypot(x - cx, y - cy); if (d > r) { x = cx + ((x - cx) * r) / d; y = cy + ((y - cy) * r) / d; } } return [x, y]; }; // paper doesn't stretch
+const run = () => { const k = still ? 1 : tv('--follow'); P = [P[0] + (goal[0] - P[0]) * k, P[1] + (goal[1] - P[1]) * k]; draw(); raf = drag || Math.hypot(goal[0] - P[0], goal[1] - P[1]) > 0.4 ? requestAnimationFrame(run) : 0; if (!raf) { P = goal; draw(); } };
+const to = (x, y) => { goal = hold(x, y); if (!raf) raf = requestAnimationFrame(run); }, rest = () => to(W - 26, H - 22);
+grip.addEventListener('pointerdown', (e) => { drag = true; moved = false; grip.setPointerCapture(e.pointerId); });
+grip.addEventListener('pointermove', (e) => { if (!drag) return; moved = true; const r = box.getBoundingClientRect(); to(e.clientX - r.left, e.clientY - r.top); });
+const up = () => { if (!drag) return; drag = false; if (moved) rest(); }; grip.addEventListener('pointerup', up); grip.addEventListener('pointercancel', up);
+grip.addEventListener('click', () => { if (moved) { moved = false; return; } const on = grip.getAttribute('aria-pressed') !== 'true'; grip.setAttribute('aria-pressed', on); on ? to(20, 90) : rest(); });
+rest();
+</script>
+</body></html>

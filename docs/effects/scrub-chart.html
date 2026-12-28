@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chart that updates its headline · Linework effects</title><link rel="icon" href="data:,">
+<!-- Chart that updates its headline: Move along the line and the big number, the date and the dot all follow you; leave and it returns to today. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--follow:0.3;--line:#2f8f5b}
+.c{width:min(340px,88vw)}.c small{color:#6b6e78;font-size:13px}.c b{display:block;font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+svg{display:block;width:100%;height:150px;overflow:visible;touch-action:pan-y;cursor:crosshair;outline-offset:6px;margin-top:8px}.ln{fill:none;stroke:var(--line);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.ar{fill:url(#f)}.v{stroke:#a9acb5;stroke-dasharray:3 4}.d{fill:#fff;stroke:var(--line);stroke-width:3}
+</style></head><body>
+<div class="c"><small id="d"></small><b id="n"></b><svg viewBox="0 0 340 150" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Day" aria-valuemin="0" aria-valuemax="29"><defs><linearGradient id="f" x2="0" y2="1"><stop stop-color="var(--line)" stop-opacity=".28"/><stop offset="1" stop-color="var(--line)" stop-opacity="0"/></linearGradient></defs><path class="ar"/><path class="ln" vector-effect="non-scaling-stroke"/><line class="v" y1="0" y2="150" vector-effect="non-scaling-stroke"/><circle class="d" r="6"/></svg></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = document.querySelector('svg'), dEl = document.getElementById('d'), nEl = document.getElementById('n'), dot = svg.querySelector('.d'), v = svg.querySelector('.v');
+const data = Array.from({ length: 30 }, (_, i) => Math.round(2100 + i * 62 + Math.sin(i * 0.9) * 340 + Math.sin(i * 0.37 + 1) * 420)), lo = Math.min(...data) - 200, hi = Math.max(...data) + 100;
+const X = (i) => (i / 29) * 340, Y = (n) => 150 - ((n - lo) / (hi - lo)) * 150, pts = data.map((n, i) => `${X(i)},${Y(n)}`).join('L');
+svg.querySelector('.ln').setAttribute('d', 'M' + pts); svg.querySelector('.ar').setAttribute('d', `M${pts}L340,150L0,150Z`);
+let at = 29, x = 29, n = data[29], raf = 0;
+const paint = () => { const k = still ? 1 : tv('--follow'); x += (at - x) * k; if (Math.abs(at - x) < 0.01) x = at; const a = Math.floor(x), f = x - a; n = data[a] + ((data[a + 1] ?? data[a]) - data[a]) * f; // the dot stays on the line between two days
+  const px = X(x); dot.setAttribute('cx', px); dot.setAttribute('cy', Y(n)); v.setAttribute('x1', px); v.setAttribute('x2', px); nEl.textContent = '$' + Math.round(n).toLocaleString('en-US'); raf = x === at ? 0 : requestAnimationFrame(paint); };
+const go = (i) => { at = Math.max(0, Math.min(29, i)); dEl.textContent = at === 29 ? 'Sales today, Nov 30' : `Sales on Nov ${at + 1}`; svg.setAttribute('aria-valuenow', at); svg.setAttribute('aria-valuetext', `Nov ${at + 1}, $${data[at].toLocaleString('en-US')}`); if (!raf) raf = requestAnimationFrame(paint); };
+const move = (e) => { const r = svg.getBoundingClientRect(); go(Math.round(((e.clientX - r.left) / r.width) * 29)); };
+svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', () => go(29));
+svg.addEventListener('keydown', (e) => { const i = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, Home: 0, End: 29 }[e.key]; if (i !== undefined) { e.preventDefault(); go(i); } }); go(29);
+</script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Globe you can spin · Linework effects</title><link rel="icon" href="data:,">
+<!-- Globe you can spin: A globe made of dots turns on its own; throw it with the pointer and it coasts to a stop. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+body{background:#0f1014;color:#e8e9ee}
+:root{--turn:4;--pin:#ff8a4c}
+canvas{width:min(270px,80vw);aspect-ratio:1;cursor:grab;touch-action:pan-y;border-radius:50%}canvas:active{cursor:grabbing}
+</style></head><body>
+<canvas role="img" aria-label="A spinning globe of dots with six cities marked"></canvas>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c = document.querySelector('canvas'), g = c.getContext('2d'), S = 270, d = devicePixelRatio; c.width = c.height = S * d; g.scale(d, d);
+const N = 900, dots = Array.from({ length: N }, (_, i) => { const y = 1 - (2 * (i + 0.5)) / N, r = Math.sqrt(1 - y * y), a = i * 2.39996; return [Math.cos(a) * r, y, Math.sin(a) * r]; }); // a sunflower spiral spaces them evenly
+const cities = [['New York', 40.7, -74], ['Rio', -22.9, -43.2], ['London', 51.5, 0], ['Lagos', 6.5, 3.4], ['Tokyo', 35.7, 139.7], ['Sydney', -33.9, 151.2]].map(([n, la, lo]) => { la *= Math.PI / 180; lo *= Math.PI / 180; return [n, [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]]; });
+let spin = 1.2, tip = 0.35, v = 0, last = null, seen = true;
+const turn = ([x, y, z]) => { const X = x * Math.cos(spin) + z * Math.sin(spin), Z = z * Math.cos(spin) - x * Math.sin(spin); return [X, y * Math.cos(tip) - Z * Math.sin(tip), Z * Math.cos(tip) + y * Math.sin(tip)]; };
+const R = 118, step = () => { const base = still ? 0 : tv('--turn') / 1000; if (last === null) { v += (base - v) * 0.03; spin += v; }
+  g.clearRect(0, 0, S, S); for (const p of dots) { const [x, y, z] = turn(p); g.globalAlpha = z > 0 ? 0.35 + z * 0.65 : 0.1; g.fillStyle = '#9aa3c7'; g.beginPath(); g.arc(S / 2 + x * R, S / 2 - y * R, z > 0 ? 0.8 + z * 0.7 : 0.7, 0, 7); g.fill(); }
+  g.font = '600 11px ui-sans-serif,system-ui,sans-serif'; const pin = getComputedStyle(document.documentElement).getPropertyValue('--pin');
+  for (const [n, p] of cities) { const [x, y, z] = turn(p); if (z < 0.05) continue; g.globalAlpha = Math.min(1, z * 2.5); g.fillStyle = pin; g.beginPath(); g.arc(S / 2 + x * R, S / 2 - y * R, 3.6, 0, 7); g.fill(); if (z > 0.45) { g.fillStyle = '#fff'; g.textAlign = x > 0.1 ? 'right' : 'left'; g.fillText(n, S / 2 + x * R + (x > 0.1 ? -8 : 8), S / 2 - y * R + 4); } }
+  g.globalAlpha = 1; requestAnimationFrame(step); };
+c.addEventListener('pointerdown', (e) => { last = [e.clientX, e.clientY]; v = 0; c.setPointerCapture(e.pointerId); });
+c.addEventListener('pointermove', (e) => { if (!last) return; v = (e.clientX - last[0]) / R; spin += v; tip = Math.max(-1, Math.min(1, tip + (e.clientY - last[1]) / R)); last = [e.clientX, e.clientY]; });
+const up = () => (last = null); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); step();
+</script>
+</body></html>

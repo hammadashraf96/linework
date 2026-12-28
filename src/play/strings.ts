@@ -344,11 +344,11 @@ export const tear: Make = ({ g, P }) => {
     if (fall === 0 && slide >= 1 && P.on && Math.abs(P.x - X) < 22) t = Math.max(t, clamp((P.y - T) / H, 0, 1));
     if (fall === 0 && t > 0.96) { fall = 1; fy = 0; fv = 0; }
     let ang = t * 7, ox = X, oy = T;
-    if (fall) { fall += dt; fv += 900 * dt; fy += fv * dt; ang = 7 + fall * 80; if (rm || fy > 320) { fall = 0; t = 0; slide = 0; } }
+    if (fall) { fall += dt; fv += 900 * dt; fy += fv * dt; ang = 7 + (fall - 1) * 45; /* fall counts from 1 */ if (rm || fy > 320) { fall = 0; t = 0; slide = 0; } }
     else if (slide < 1) slide = rm ? 1 : Math.min(1, slide + dt * 1.6);
-    const sx = fall ? ox + fy * 0.25 : ox + (1 - ss(slide)) * 140;
-    S.setAttribute("transform", `translate(${r2(sx)} ${r2(oy + fy)}) rotate(${r2(ang)} 0 ${fall ? 0 : H})`);
-    S.setAttribute("opacity", fall ? String(r2(Math.max(0, 1 - fy / 300))) : String(r2(ss(slide))));
+    const sx = fall ? ox + fy * 0.12 : ox + (1 - ss(slide)) * 140;
+    S.setAttribute("transform", `translate(${r2(sx)} ${r2(oy + fy)}) rotate(${r2(ang)} 0 ${H})`);
+    S.setAttribute("opacity", fall ? String(r2(Math.max(0, 1 - fy / 130))) : String(r2(ss(slide))));
     // the torn length shows as a ragged edge on the ticket
     let d = "";
     const n = Math.floor(t * 14);

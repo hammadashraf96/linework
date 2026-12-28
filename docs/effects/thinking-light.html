@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Light round the prompt · Linework effects</title><link rel="icon" href="data:,">
+<!-- Light round the prompt: While the answer is on its way, a band of light circles the box you typed in. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--lap:2.2s;--l1:#5b6cff;--l2:#ff7a59}
+@property --a{syntax:"<angle>";inherits:true;initial-value:0deg}
+form{position:relative;width:min(340px,88vw);border-radius:18px;background:#fff;border:1px solid #dcd9d0;padding:14px}
+form::before,form::after{content:"";position:absolute;inset:-2px;border-radius:20px;padding:2px;background:conic-gradient(from var(--a),transparent 0 45%,var(--l1) 70%,var(--l2) 88%,transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .4s;pointer-events:none}
+form::after{filter:blur(9px);inset:-5px;padding:6px;border-radius:23px}.busy::before,.busy::after{opacity:1;animation:go var(--lap) linear infinite}@keyframes go{to{--a:360deg}}
+textarea{width:100%;height:52px;border:0;resize:none;font:inherit;color:inherit;background:none;outline:none}form:focus-within{border-color:#8a8d96}
+.r{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#6b6e78}.r button{padding:8px 16px;border:0;border-radius:999px;background:#1c1d22;color:#fff;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.busy::before,.busy::after{animation:none;background:var(--l1)}}
+</style></head><body>
+<form><textarea aria-label="Ask anything">Plan three days in Santa Fe</textarea><div class="r"><span aria-live="polite">Ready</span><button>Ask</button></div></form>
+<script>
+const f = document.querySelector('form'), s = f.querySelector('span'), b = f.querySelector('button'); let t;
+const set = (busy, text) => { clearTimeout(t); f.classList.toggle('busy', busy); s.textContent = text; b.textContent = busy ? 'Stop' : 'Ask'; };
+f.addEventListener('submit', (e) => { e.preventDefault(); if (f.classList.contains('busy')) return set(false, 'Stopped'); set(true, 'Working on it'); t = setTimeout(() => set(false, 'Done'), 5000); });
+</script>
+</body></html>

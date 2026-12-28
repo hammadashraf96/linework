@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Placeholder that comes into focus · Linework effects</title><link rel="icon" href="data:,">
+<!-- Placeholder that comes into focus: Gray shapes hold the place of a card, then blur away as the real thing sharpens over them. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--wait:1500ms;--swap:0.5s}
+.k{position:relative;width:min(300px,84vw);height:150px;border-radius:14px;background:#fff;border:1px solid #e2dfd6;overflow:hidden;margin-bottom:14px}
+.k>div{position:absolute;inset:0;padding:18px;display:grid;grid-template-columns:52px 1fr;gap:4px 14px;align-content:center;transition:opacity var(--swap),filter var(--swap),transform var(--swap)}
+.real{opacity:0;filter:blur(10px);transform:scale(.98)}.in .real{opacity:1;filter:none;transform:none}.in .ghost{opacity:0;filter:blur(10px)}
+.pic{grid-row:span 2;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#ffb45e,#d9534f)}.real b{align-self:end}.real span{color:#6b6e78;font-size:14px}.real p{grid-column:1/-1;margin:10px 0 0;font-size:14px}
+.ghost i{background:#e9e6de;border-radius:6px;height:12px;animation:b 1.3s ease-in-out infinite alternate}.ghost i:first-child{grid-row:span 2;width:52px;height:52px;border-radius:50%}.ghost i:nth-child(2){width:55%;align-self:end;margin-bottom:4px}.ghost i:nth-child(3){width:35%;margin-top:4px}.ghost i:nth-child(4){grid-column:1/-1;margin-top:14px}
+@keyframes b{to{opacity:.45}}.b{text-align:center}@media (prefers-reduced-motion:reduce){.ghost i{animation:none}.k>div{transition:none}}button{padding:9px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+</style></head><body>
+<div><div class="k" aria-busy="true"><div class="ghost" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div class="real"><span class="pic"></span><b>Maya Torres</b><span>Tucson, Arizona</span><p>Landed. The desert smells like rain.</p></div></div><div class="b"><button type="button">Load again</button></div></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const k = document.querySelector('.k'); let t;
+const load = () => { clearTimeout(t); k.classList.remove('in'); k.setAttribute('aria-busy', true); t = setTimeout(() => { k.classList.add('in'); k.setAttribute('aria-busy', false); }, tv('--wait')); };
+document.querySelector('button').addEventListener('click', load); load();
+</script>
+</body></html>
