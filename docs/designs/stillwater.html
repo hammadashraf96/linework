@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stillwater: a tea house by the pond (a Linework design)</title>
-<meta name="description" content="A Linework website design for a made-up tea house: the hero is a koi pond you can stir, built in layers, and each tea turns the page its colour.">
+<meta name="description" content="A Linework website design for a made-up tea house: the hero is a koi pond you can stir, built in layers, and each tea turns the page its color.">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="kit.css?v=2">
 <style>
@@ -40,7 +40,7 @@ h1 span { color: #f6c98a; }
 section { padding-block: 104px; }
 h2 { font: 400 clamp(38px, 4.8vw, 62px)/1.06 Newsreader, Georgia, serif; letter-spacing: -.02em; }
 .lit { font: 400 clamp(26px, 3.2vw, 40px)/1.3 Newsreader, Georgia, serif; max-width: 30ch; }
-/* Teas: each one brings its own colour world */
+/* Teas: each one brings its own color world */
 .teas { --ta: var(--acc); --tb: color-mix(in oklab, var(--ta) 16%, var(--bg)); background: var(--tb); transition: background-color .6s; position: relative; overflow: hidden; }
 .teas .two { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
 .stage { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
@@ -93,7 +93,7 @@ footer { padding-block: 40px; text-align: center; color: var(--ink2); font-size:
     <div class="wrap two">
       <div class="stage"><span class="giant" id="giant" aria-hidden="true">Sencha</span><div class="lw-ink" data-lw="teapot" data-play data-label="A teapot."></div></div>
       <div>
-        <h2>Pick a tea. The room takes its colour.</h2>
+        <h2>Pick a tea. The room takes its color.</h2>
         <ul id="teaList">
           <li><button type="button" class="tea" aria-pressed="true" data-name="Sencha" data-ta="#4c7a2c" style="--c:#7aa64a"><i></i><span><b>Sencha, Shizuoka</b><small>Grassy and sweet, steeped cooler than you expect.</small></span><span class="p">$10</span></button></li>
           <li><button type="button" class="tea" aria-pressed="false" data-name="Oolong" data-ta="#8a4b1c" style="--c:#b0703a"><i></i><span><b>Roasted oolong, Wuyi</b><small>Charcoal and dark honey. Steeps five times.</small></span><span class="p">$12</span></button></li>
@@ -177,7 +177,7 @@ const frame = (ms) => { if (vis) draw(ms); requestAnimationFrame(frame); };
 // Under reduced motion the pond is drawn once, still, and redrawn only when something changes
 if (still) { for (let i = 0; i < 200; i++) fish.forEach(swim); draw(0); ["themechange", "resize", "click"].forEach((ev) => addEventListener(ev, () => requestAnimationFrame(() => draw(0)))); } else requestAnimationFrame(frame);
 
-// Teas: the section, the giant word and the teapot take each tea's colour
+// Teas: the section, the giant word and the teapot take each tea's color
 const teas = document.querySelector(".teas"), giant = document.getElementById("giant"), list = [...document.querySelectorAll(".tea")];
 list.forEach((b) => b.addEventListener("click", () => { list.forEach((y) => y.setAttribute("aria-pressed", y === b)); teas.style.setProperty("--ta", b.dataset.ta); giant.textContent = b.dataset.name; }));
 list[0].click();

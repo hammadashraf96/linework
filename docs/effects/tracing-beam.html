@@ -6,11 +6,12 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--beam:#7c8cff;--tip:#ff7ab6}
 body{display:block;padding:24px 22px 60vh;place-items:initial}
 .wrap{position:relative;max-width:420px;margin:0 auto;padding-left:34px}
 .rail{position:absolute;left:8px;top:6px;bottom:0;width:2px;background:#e3e0d6;border-radius:2px}
-.fill{position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:linear-gradient(#7c8cff,#ff7ab6);border-radius:2px}
-.fill::after{content:"";position:absolute;bottom:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:#ff7ab6;box-shadow:0 0 0 4px rgb(255 122 182/.25)}
+.fill{position:absolute;left:0;top:0;width:100%;height:var(--p,0%);background:linear-gradient(var(--beam),var(--tip));border-radius:2px}
+.fill::after{content:"";position:absolute;bottom:-5px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--tip);box-shadow:0 0 0 4px color-mix(in srgb,var(--tip) 25%,transparent)}
 h2{margin:0 0 4px;font-size:18px}p{margin:0 0 28px;color:#555863}
 </style></head><body>
 <div class="wrap"><div class="rail"><div class="fill"></div></div>

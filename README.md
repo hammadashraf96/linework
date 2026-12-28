@@ -169,22 +169,22 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.9.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.10.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and fifty-five (about 490 KB, 167 KB gzipped). Options: `label` (the accessible name; `""` makes the drawing decorative, hidden from screen readers), `play` (moves on its own until pointed at; still under reduced motion) `theme` (`"auto"`, `"light"` or `"dark"`) and `color` (`true` paints the hundred line drawings: each part gets a shaded material, a light follows the pointer and the drawing casts a soft shadow; the play drawings are coloured already). The call returns `{ update(options), destroy() }`: `update` changes any of the four, and `destroy` puts the box's own attributes back.
+Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and fifty-five (about 490 KB, 167 KB gzipped). Options: `label` (the accessible name; `""` makes the drawing decorative, hidden from screen readers), `play` (moves on its own until pointed at; still under reduced motion) `theme` (`"auto"`, `"light"` or `"dark"`) and `color` (`true` paints the hundred line drawings: each part gets a shaded material, a light follows the pointer and the drawing casts a soft shadow; the play drawings are colored already). The call returns `{ update(options), destroy() }`: `update` changes any of the four, and `destroy` puts the box's own attributes back.
 
-Colours come from your page through six custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width. The fifty-five play drawings also use three colours, `--hairline-c1`, `--hairline-c2` and `--hairline-c3` (tomato, cobalt and lime unless you set them), and `--hairline-font` for their letters. In colour, `--lw-m1` to `--lw-m4` set the materials (big parts, middle parts, small fittings, flat panels; each drawing has its own unless you set them), `--hairline-ink` the line colour over the paint and `--lw-shadow` the shadow's strength.
+Colors come from your page through six custom properties: `--hairline-plate` (the color behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width. The fifty-five play drawings also use three colors, `--hairline-c1`, `--hairline-c2` and `--hairline-c3` (tomato, cobalt and lime unless you set them), and `--hairline-font` for their letters. In color, `--lw-m1` to `--lw-m4` set the materials (big parts, middle parts, small fittings, flat panels; each drawing has its own real colors, kept in `src/colours.ts`, unless you set them), `--hairline-ink` the line color over the paint and `--lw-shadow` the shadow's strength.
 
 ## Effects and resources
 
-[Effects](https://hammadashraf96.github.io/linework/effects.html): 29 copy-paste interactions in plain HTML, CSS and JavaScript, one file each in `docs/effects/` (pointer lights, tilt cards, scrambled and flipping text, jelly and hold-to-confirm buttons, scroll beams, ripple grids, small details like a sliding tab pill). `tools/effects.py` writes them; edit the effects there. [Resources](https://hammadashraf96.github.io/linework/resources.html): 39 places worth a visit (inspiration, component libraries, drawings and icons, type, colour, motion, learning), each with what it is good for and what it costs.
+[Effects](https://hammadashraf96.github.io/linework/effects.html): 29 copy-paste interactions in plain HTML, CSS and JavaScript, one file each in `docs/effects/` (pointer lights, tilt cards, scrambled and flipping text, jelly and hold-to-confirm buttons, scroll beams, ripple grids, small details like a sliding tab pill). `tools/effects.py` writes them; edit the effects there. [Resources](https://hammadashraf96.github.io/linework/resources.html): 39 places worth a visit (inspiration, component libraries, drawings and icons, type, color, motion, learning), each with what it is good for and what it costs.
 
 ## Designs
 
-Twelve website designs that move with the pointer and the scroll, on the [Designs](https://hammadashraf96.github.io/linework/designs.html) page: six whole sites and six sections, each one HTML file for a made-up business in three themes. Colours are custom properties at the top of each file, fonts are free (SIL Open Font License), and `docs/designs/kit.js` loads the drawings and adds the theme bar (`?theme=` picks one, `?bare` hides the bar).
+Twelve website designs that move with the pointer and the scroll, on the [Designs](https://hammadashraf96.github.io/linework/designs.html) page: six whole sites and six sections, each one HTML file for a made-up business in three themes. Colors are custom properties at the top of each file, fonts are free (SIL Open Font License), and `docs/designs/kit.js` loads the drawings and adds the theme bar (`?theme=` picks one, `?bare` hides the bar).
 
 The kit also gives each page a few small motions by attribute: `data-reveal` (children rise in), `data-count` (a number counts up), `data-lit` (a paragraph lights word by word as you scroll), `data-lift` (letters rise near the pointer), `data-par` (first-screen parallax), `data-jelly` (a button that wobbles), `<span class="stretch"><i></i><input type="range"></span>` (a slider that stretches with your speed) and `header class="float"` (a nav that turns into a pill). All of them stop under reduced motion.
 
@@ -194,18 +194,18 @@ The kit also gives each page a few small motions by attribute: `data-reveal` (ch
 | `docs/designs/northbound.html` | Website | Cabin stays | snow over the page that settles on the headline, parallax ridges, booking bar that prices nights, floating nav pill |
 | `docs/designs/gatefold.html` | Website | Record shop and gig room | a record to grab and scratch, giant 33⅓ behind it, rows that race with the scroll, filterable gigs, ticket to tear |
 | `docs/designs/tally.html` | Website | Invoicing app | scroll-driven invoice that chases itself, dashboard with gauge, counters, reordering list, year in pixels |
-| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero shown layer by layer, teas that recolour the room, scroll-lit paragraph, timetable |
-| `docs/designs/two-coats.html` | Website | House painters | the pointer is a roller and the hero is the wall (two coats), wall colours, quote calculator |
+| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero shown layer by layer, teas that recolor the room, scroll-lit paragraph, timetable |
+| `docs/designs/two-coats.html` | Website | House painters | the pointer is a roller and the hero is the wall (two coats), wall colors, quote calculator |
 | `docs/designs/relay.html` | Hero | Developer tool launch | named cursors that build the page, terminal that runs a deploy, pull-request diff |
 | `docs/designs/hopper.html` | Pricing | Task app | a frog that hops to the plan you point at, stretchy team-size slider, jelly buttons, prices that roll |
 | `docs/designs/keyway.html` | Questions | Locksmith | a key to turn a quarter turn, letters that lift, the real doubt first, search and topics |
 | `docs/designs/workbench.html` | Feature grid | Tool library | pick a job and tools drop onto a 3D stack with a receipt, tiles that lean to the pointer |
 | `docs/designs/clearpane.html` | Proof | Window cleaners | a fogged window onto a code-drawn street to wipe, rating bars that sweep in, filterable reviews |
-| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | metaball lava that follows the pointer, a wordmark filled with lava, OKLCH colours, email call to action |
+| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | metaball lava that follows the pointer, a wordmark filled with lava, OKLCH colors, email call to action |
 
 ## Claude skill
 
-`skills/linework/SKILL.md` teaches Claude Code to pick the right drawing for a page, add it, colour it from the page and check that it moves. Install it as a plugin:
+`skills/linework/SKILL.md` teaches Claude Code to pick the right drawing for a page, add it, color it from the page and check that it moves. Install it as a plugin:
 
 ```
 /plugin marketplace add hammadashraf96/linework
@@ -221,7 +221,7 @@ npm install
 npm run build
 ```
 
-`build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The hundred line drawings are scenes in `src/scenes/` (`originals.ts` holds the first seven, `batch1.ts` to `batch5.ts` the rest), each written as parts and one behaviour and drawn by `src/scene.ts`; `src/kit.ts` mounts them. `src/figures/` holds one small entry file per drawing, so that each gets its own file in `dist/`. The fifty-five play drawings are in `src/play/`: `kit.ts` gives each one the pointer's place, speed and stillness every frame, with springs and Verlet ropes, and `creatures.ts`, `type.ts`, `dots.ts` and `strings.ts` hold ten each. `catalog.json` lists every drawing.
+`build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The hundred line drawings are scenes in `src/scenes/` (`originals.ts` holds the first seven, `batch1.ts` to `batch5.ts` the rest), each written as parts and one behavior and drawn by `src/scene.ts`; `src/kit.ts` mounts them. `src/figures/` holds one small entry file per drawing, so that each gets its own file in `dist/`. The fifty-five play drawings are in `src/play/`: `kit.ts` gives each one the pointer's place, speed and stillness every frame, with springs and Verlet ropes, and `creatures.ts`, `type.ts`, `dots.ts` and `strings.ts` hold ten each. `catalog.json` lists every drawing.
 
 The rounded parts (a teapot, a rocket, the bowl of a mixer) are meshes: each `src/meshes/<name>.sculta` is a short [Sculta](https://github.com/wrong-nebula/sculta) script, and `tools/meshes.mjs` turns it into `src/meshes/<name>.ts`, which is committed, so building needs no Sculta. Only to change a mesh:
 
@@ -233,6 +233,6 @@ A scene places a mesh with `mesh(M.part, { at, s, rz, rx, crease })` and poses i
 
 ## Credits and license
 
-MIT, see `LICENSE`. The drawings are original. The meshes are made with Sculta (GPL-3.0), used only as a tool: none of it is in this repository or in `dist/`, only the shapes it made. The engine under them is the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT): its four files are in `src/core/` with their license in `LICENSE-hairline`: `iso.ts`, `motion.ts` and `stage.ts` unchanged, and `styles.ts` adapted for Linework (glow, glass, lit-only parts and the play drawings' colours). Every file in `dist/` starts with a line crediting Linework and Hairline.
+MIT, see `LICENSE`. The drawings are original. The meshes are made with Sculta (GPL-3.0), used only as a tool: none of it is in this repository or in `dist/`, only the shapes it made. The engine under them is the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT): its four files are in `src/core/` with their license in `LICENSE-hairline`: `iso.ts`, `motion.ts` and `stage.ts` unchanged, and `styles.ts` adapted for Linework (glow, glass, lit-only parts and the play drawings' colors). Every file in `dist/` starts with a line crediting Linework and Hairline.
 
 The site is built with [Hallmark](https://github.com/Nutlope/hallmark) (Terrazzo theme, MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT); its code snippets take their structure from [Snippet](https://21st.dev/@aadixc0de/components/snippet) on 21st.dev. Fonts: Syne, Onest and JetBrains Mono (SIL Open Font License).

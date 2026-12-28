@@ -226,8 +226,8 @@ export const traffic = (): Spec => ({
     ...[0, 1, 2].flatMap((i): Part[] => { const z = 70 - i * 15;
       return [
         cyl([10, 21, z], 5.4, 0.6, { axis: "y", n: 28 }),
-        cyl([10, 21.6, z], 4.6, 0.8, { axis: "y", n: 28, u: i, hi: on }),
-        disc("y", 22.45, 10, z, 4.2, { cls: "glow lit-only", n: 28, u: i, hi: on, bias: 1.5 }),
+        cyl([10, 21.6, z], 4.6, 0.8, { axis: "y", n: 28, u: i, hi: on, lamp: true, paint: ["#e5372b", "#f4a81d", "#2fb35a"][i] }),
+        disc("y", 22.45, 10, z, 4.2, { cls: "glow lit-only", n: 28, u: i, hi: on, bias: 1.5, glow: ["#ff4a2e", "#ffb81f", "#3ee07a"][i] }),
         face([...arc([10, 21, z], 6, 200, -20, "xz", 14), ...arc([10, 27, z], 6, -20, 200, "xz", 14)], { bias: 2 }),
       ]; }),
   ],

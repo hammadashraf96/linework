@@ -12,7 +12,7 @@
 @font-face { font-family: Bodoni; src: url(https://cdn.jsdelivr.net/fontsource/fonts/bodoni-moda@latest/latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-/* Colours in OKLCH: the dark layers step up only in lightness (L), so they stay one family */
+/* Colors in OKLCH: the dark layers step up only in lightness (L), so they stay one family */
 :root { --bg: oklch(16% .03 40); --bg2: oklch(20% .04 40); --ink: oklch(95% .02 55); --ink2: oklch(76% .045 45); --line: oklch(30% .05 40); --acc: oklch(68% .2 35); --on-acc: oklch(16% .03 40); --c2: oklch(82% .16 72); --c3: oklch(34% .17 285); color-scheme: dark; }
 [data-theme="violet"] { --bg: oklch(15% .04 295); --bg2: oklch(20% .05 295); --ink: oklch(94% .03 300); --ink2: oklch(74% .06 295); --line: oklch(30% .07 295); --acc: oklch(72% .16 300); --on-acc: oklch(15% .04 295); --c2: oklch(75% .17 350); --c3: oklch(30% .14 285); }
 [data-theme="cream"] { --bg: oklch(94% .025 85); --bg2: oklch(90% .035 85); --ink: oklch(26% .02 50); --ink2: oklch(48% .03 55); --line: oklch(84% .04 85); --acc: oklch(26% .02 50); --on-acc: oklch(94% .025 85); --c2: oklch(62% .17 38); --c3: oklch(80% .14 80); color-scheme: light; }
@@ -89,7 +89,7 @@ function lava(cv, { n, word, side, floor = 0 }) {
   const size = () => { W = host.clientWidth; H = host.clientHeight; w = Math.ceil(W / R); h = Math.ceil(H / R); cv.width = w; cv.height = h; img = x.createImageData(w, h);
     if (word) { const m = document.createElement("canvas"); m.width = w; m.height = h; const mx = m.getContext("2d"); mx.font = `italic 700 ${h * 1.02}px Bodoni, Didot, serif`; mx.textAlign = "center"; mx.textBaseline = "alphabetic";
       let fs = h * 1.02; while (mx.measureText("Glowworks").width > w * .98 && fs > 10) { fs *= .96; mx.font = `italic 700 ${fs}px Bodoni, Didot, serif`; } mx.fillText("Glowworks", w / 2, h * .82); mask = mx.getImageData(0, 0, w, h).data; } };
-  const colours = () => (C = { a: rgb("--acc"), b: rgb("--c2"), bg: rgb("--bg"), line: rgb("--line") });
+  const colors = () => (C = { a: rgb("--acc"), b: rgb("--c2"), bg: rgb("--bg"), line: rgb("--line") });
   const blobs = Array.from({ length: n }, (_, i) => ({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, r: .032 + (i % 4) * .014, heat: Math.random() }));
   host.addEventListener("pointermove", (e) => { const b = host.getBoundingClientRect(); ptr.x = (e.clientX - b.left) / b.width; ptr.y = (e.clientY - b.top) / b.height; ptr.on = 1; });
   host.addEventListener("pointerleave", () => (ptr.on = 0));
@@ -109,8 +109,8 @@ function lava(cv, { n, word, side, floor = 0 }) {
     x.putImageData(img, 0, 0); };
   let vis = true; new IntersectionObserver(([e]) => (vis = e.isIntersecting)).observe(host);
   const loop = () => { requestAnimationFrame(loop); if (vis) { step(); draw(); } };
-  size(); colours(); if (side) blobs.forEach((b) => (b.x = side + (Math.random() - .5) * .3));
-  addEventListener("resize", () => { size(); draw(); }); addEventListener("themechange", () => { colours(); draw(); });
+  size(); colors(); if (side) blobs.forEach((b) => (b.x = side + (Math.random() - .5) * .3));
+  addEventListener("resize", () => { size(); draw(); }); addEventListener("themechange", () => { colors(); draw(); });
   document.fonts.ready.then(() => { size(); draw(); });
   if (still) { for (let i = 0; i < 400; i++) step(); draw(); host.addEventListener("pointermove", () => draw()); } else loop();
 }

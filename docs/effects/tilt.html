@@ -6,6 +6,7 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--tilt:18deg}
 .scene{perspective:900px}
 .card{height:min(240px,82vh);aspect-ratio:5/7;border-radius:18px;padding:22px;color:#fff;background:linear-gradient(150deg,#ff8a5b,#c2366e 55%,#4b2c8c);position:relative;overflow:hidden;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 60px -20px rgb(60 20 80/.5)}
 .card::after{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--x,50%) var(--y,50%),rgb(255 255 255/.35),transparent 45%);mix-blend-mode:overlay;opacity:0;transition:opacity .3s}
@@ -13,11 +14,12 @@ button{font:inherit;color:inherit}
 </style></head><body>
 <div class="scene"><div class="card"><b>Gold member</b><small>No. 0042 · since 2024</small></div></div>
 <script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const card = document.querySelector('.card');
 if (!still) {
   card.addEventListener('pointermove', (e) => { const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    card.style.transition = 'transform .08s'; card.style.transform = `rotateY(${(x - 0.5) * 18}deg) rotateX(${(0.5 - y) * 18}deg)`;
+    card.style.transition = 'transform .08s'; card.style.transform = `rotateY(${(x - 0.5) * tv('--tilt')}deg) rotateX(${(0.5 - y) * tv('--tilt')}deg)`;
     card.style.setProperty('--x', x * 100 + '%'); card.style.setProperty('--y', y * 100 + '%'); });
   card.addEventListener('pointerleave', () => { card.style.transition = ''; card.style.transform = ''; });
 }

@@ -6,9 +6,10 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--zoom:2;--lens:130px}
 .pic{position:relative;width:min(380px,88vw);aspect-ratio:4/3;border-radius:14px;overflow:hidden;cursor:crosshair;touch-action:none}
 .pic svg{display:block;width:100%;height:100%}
-.lens{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff,0 10px 30px rgb(0 0 0/.3);pointer-events:none;opacity:0;transition:opacity .2s}
+.lens{position:absolute;width:var(--lens);height:var(--lens);margin:calc(var(--lens)/-2) 0 0 calc(var(--lens)/-2);border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff,0 10px 30px rgb(0 0 0/.3);pointer-events:none;opacity:0;transition:opacity .2s}
 .lens svg{position:absolute;transform-origin:0 0}
 .pic:hover .lens,.pic.on .lens{opacity:1}
 </style></head><body>
@@ -19,12 +20,13 @@ button{font:inherit;color:inherit}
 <text x="170" y="134" font-size="11" text-anchor="middle" fill="#2c4a2b" font-family="system-ui">Park</text><text x="292" y="134" font-size="9" text-anchor="middle" fill="#5a2c1f" font-family="system-ui">Mill</text>
 <circle cx="292" cy="215" r="6" fill="#e2553b"/><text x="292" y="236" font-size="8" text-anchor="middle" font-family="system-ui">You are here</text></svg><div class="lens"></div></div>
 <script>
-const pic = document.querySelector('.pic'), lens = pic.querySelector('.lens'), Z = 2;
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const pic = document.querySelector('.pic'), lens = pic.querySelector('.lens');
 const big = pic.querySelector('svg').cloneNode(true); lens.append(big);
-const move = (e) => { const r = pic.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+const move = (e) => { const r = pic.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, Z = tv('--zoom'), h = tv('--lens') / 2;
   big.style.width = r.width * Z + 'px'; big.style.height = r.height * Z + 'px';
   lens.style.left = x + 'px'; lens.style.top = y + 'px';
-  big.style.transform = `translate(${65 - x * Z}px, ${65 - y * Z}px)`; };
+  big.style.transform = `translate(${h - x * Z}px, ${h - y * Z}px)`; };
 pic.addEventListener('pointermove', move);
 pic.addEventListener('pointerdown', (e) => { pic.classList.add('on'); move(e); });
 pic.addEventListener('pointerup', () => pic.classList.remove('on'));

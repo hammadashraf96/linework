@@ -6,10 +6,11 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--blur:3px;--dim:0.6}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,112px));gap:10px}
 .c{aspect-ratio:1;border-radius:12px;display:flex;align-items:flex-end;padding:12px;color:#fff;font-weight:600;transition:filter .3s,opacity .3s,transform .3s;outline:none}
 .c:nth-child(1){background:#3f8088}.c:nth-child(2){background:#c96f4a}.c:nth-child(3){background:#6f8f74}.c:nth-child(4){background:#34527d}
-.grid:hover .c:not(:hover),.grid:focus-within .c:not(:focus){filter:blur(3px) saturate(.6);opacity:.6;transform:scale(.97)}
+.grid:hover .c:not(:hover),.grid:focus-within .c:not(:focus){filter:blur(var(--blur)) saturate(.6);opacity:var(--dim);transform:scale(.97)}
 .c:focus-visible{box-shadow:0 0 0 3px #1c1d22}@media (prefers-reduced-motion:reduce){.c{transition:none}}
 </style></head><body>
 <div class="grid"><a class="c" href="#" tabindex="0">Lisbon</a><a class="c" href="#">Kyoto</a><a class="c" href="#">Oaxaca</a><a class="c" href="#">Bergen</a></div>

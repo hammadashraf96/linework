@@ -7,6 +7,7 @@
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 body{background:#0f1014;color:#e8e9ee}
+:root{--flip:45ms}
 .board{display:flex;gap:4px;padding:14px;background:#141519;border-radius:10px;cursor:pointer}
 .f{width:34px;height:48px;border-radius:4px;background:linear-gradient(#26282e 50%,#1e2025 50%);color:#f1e6c6;font:700 28px/48px ui-monospace,Menlo,monospace;text-align:center;position:relative}
 .f::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#0b0c0f}
@@ -15,11 +16,12 @@ p{text-align:center;color:#8a8d96;font-size:13px;margin:10px 0 0}@media (prefers
 </style></head><body>
 <div><div class="board" role="button" tabindex="0" aria-label="Next destination"></div><p>Click the board</p></div>
 <script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const board = document.querySelector('.board'), N = 8, AZ = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ', words = ['BOSTON', 'DENVER', 'PORTLAND', 'ATLANTA', 'CHICAGO'];
 let wi = 0; const cells = Array.from({ length: N }, () => { const d = document.createElement('div'); d.className = 'f'; d.textContent = ' '; board.append(d); return d; });
 const show = (word) => { board.setAttribute('aria-label', word); word = word.padEnd(N);
   cells.forEach((c, i) => { const to = AZ.indexOf(word[i]); let at = AZ.indexOf(c.textContent);
-    const tick = () => { if (at === to) return; at = (at + 1) % AZ.length; c.textContent = AZ[at]; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); setTimeout(tick, 45 + i * 4); };
+    const tick = () => { if (at === to) return; at = (at + 1) % AZ.length; c.textContent = AZ[at]; c.classList.remove('go'); void c.offsetWidth; c.classList.add('go'); setTimeout(tick, tv('--flip') + i * 4); };
     setTimeout(tick, i * 60); }); };
 const next = () => show(words[(wi = (wi + 1) % words.length)]);
 board.addEventListener('click', next); board.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } });

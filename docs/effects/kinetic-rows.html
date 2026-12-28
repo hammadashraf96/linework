@@ -6,6 +6,7 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--speed:0.9;--drift:0.4}
 html{overflow-x:clip}body{display:block;height:400vh;overflow-x:hidden;place-items:initial}
 .rows{position:sticky;top:calc(50vh - 62px)}
 .row{white-space:nowrap;font-size:56px;font-weight:800;line-height:1.1;will-change:transform}
@@ -13,9 +14,10 @@ html{overflow-x:clip}body{display:block;height:400vh;overflow-x:hidden;place-ite
 </style></head><body>
 <div class="rows"><div class="row">Records · Gigs · Coffee · Records · Gigs · Coffee · Records · Gigs · Coffee ·</div><div class="row">Open late · Open late · Open late · Open late · Open late · Open late ·</div></div><p style="position:fixed;bottom:12px;width:100%;text-align:center;color:#8a8d96;font-size:13px;margin:0">Scroll here: the faster you go, the faster they run</p>
 <script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rows = document.querySelectorAll('.row'); let x = 0, v = 0, last = scrollY;
-(function tick() { const d = scrollY - last; last = scrollY; v += (d - v) * 0.15; x += 0.4 + Math.abs(v) * 0.9;
+(function tick() { const d = scrollY - last; last = scrollY; v += (d - v) * 0.15; x += tv('--drift') + Math.abs(v) * tv('--speed');
   const w = rows[0].scrollWidth / 3;
   if (!still) { rows[0].style.transform = `translateX(${-(x % w)}px)`; rows[1].style.transform = `translateX(${(x % w) - w}px)`; }
   requestAnimationFrame(tick); })();

@@ -3,174 +3,664 @@
   "id": "spotlight",
   "name": "Spotlight card",
   "cat": "Pointer",
-  "what": "A soft light follows the pointer across a dark card."
+  "what": "A soft light follows the pointer across a dark card.",
+  "tune": [
+   {
+    "v": "--size",
+    "label": "Light size",
+    "min": 120,
+    "max": 480,
+    "step": 10,
+    "value": 260,
+    "unit": "px"
+   },
+   {
+    "v": "--light",
+    "label": "Light",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#7c8cff",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "magnetic",
   "name": "Magnetic button",
   "cat": "Pointer",
-  "what": "The button leans toward the pointer as it nears, and springs back."
+  "what": "The button leans toward the pointer as it nears, and springs back.",
+  "tune": [
+   {
+    "v": "--pull",
+    "label": "Pull",
+    "min": 0,
+    "max": 0.8,
+    "step": 0.05,
+    "value": 0.3,
+    "unit": ""
+   },
+   {
+    "v": "--reach",
+    "label": "Reach",
+    "min": 40,
+    "max": 260,
+    "step": 10,
+    "value": 120,
+    "unit": "px"
+   }
+  ]
  },
  {
   "id": "cursor-label",
   "name": "Cursor label",
   "cat": "Pointer",
-  "what": "A label trails the pointer over an area and says what a click will do."
+  "what": "A label trails the pointer over an area and says what a click will do.",
+  "tune": [
+   {
+    "v": "--lag",
+    "label": "Follow",
+    "min": 0.05,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.2,
+    "unit": ""
+   },
+   {
+    "v": "--tag",
+    "label": "Label",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#173022",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "lens",
   "name": "Magnifying lens",
   "cat": "Pointer",
-  "what": "A round lens shows the picture under the pointer at twice the size."
+  "what": "A round lens shows the picture under the pointer at twice the size.",
+  "tune": [
+   {
+    "v": "--zoom",
+    "label": "Zoom",
+    "min": 1.5,
+    "max": 4,
+    "step": 0.25,
+    "value": 2,
+    "unit": ""
+   },
+   {
+    "v": "--lens",
+    "label": "Lens size",
+    "min": 70,
+    "max": 200,
+    "step": 10,
+    "value": 130,
+    "unit": "px"
+   }
+  ]
  },
  {
   "id": "reveal",
   "name": "Pointer reveal",
   "cat": "Pointer",
-  "what": "A sketch, and under it the finished picture: the pointer wipes a window into it."
+  "what": "A sketch, and under it the finished picture: the pointer wipes a window into it.",
+  "tune": [
+   {
+    "v": "--radius",
+    "label": "Window",
+    "min": 30,
+    "max": 160,
+    "step": 5,
+    "value": 80,
+    "unit": "px"
+   }
+  ]
  },
  {
   "id": "tilt",
   "name": "Tilt and glare",
   "cat": "Cards",
-  "what": "The card turns toward the pointer in 3D, and a glare slides across it."
+  "what": "The card turns toward the pointer in 3D, and a glare slides across it.",
+  "tune": [
+   {
+    "v": "--tilt",
+    "label": "Tilt",
+    "min": 0,
+    "max": 40,
+    "step": 1,
+    "value": 18,
+    "unit": "deg"
+   }
+  ]
  },
  {
   "id": "focus-cards",
   "name": "Focus cards",
   "cat": "Cards",
-  "what": "The card you point at stays sharp; the rest soften and step back."
+  "what": "The card you point at stays sharp; the rest soften and step back.",
+  "tune": [
+   {
+    "v": "--blur",
+    "label": "Blur the rest",
+    "min": 0,
+    "max": 10,
+    "step": 0.5,
+    "value": 3,
+    "unit": "px"
+   },
+   {
+    "v": "--dim",
+    "label": "Fade the rest",
+    "min": 0.2,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.6,
+    "unit": ""
+   }
+  ]
  },
  {
   "id": "glow-border",
   "name": "Border that glows near you",
   "cat": "Cards",
-  "what": "The card's edge lights where the pointer is closest, even from outside it."
+  "what": "The card's edge lights where the pointer is closest, even from outside it.",
+  "tune": [
+   {
+    "v": "--reach",
+    "label": "Reach",
+    "min": 80,
+    "max": 480,
+    "step": 10,
+    "value": 220,
+    "unit": "px"
+   },
+   {
+    "v": "--glow",
+    "label": "Glow",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#8fa2ff",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "card-stack",
   "name": "Card stack",
   "cat": "Cards",
-  "what": "Click the top card and it slides to the back of the pile."
+  "what": "Click the top card and it slides to the back of the pile.",
+  "tune": [
+   {
+    "v": "--step",
+    "label": "Step",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "value": 12,
+    "unit": "px"
+   }
+  ]
  },
  {
   "id": "text-generate",
   "name": "Words that arrive",
   "cat": "Text",
-  "what": "A sentence comes in word by word, each one sharpening out of a blur."
+  "what": "A sentence comes in word by word, each one sharpening out of a blur.",
+  "tune": [
+   {
+    "v": "--stagger",
+    "label": "Gap between words",
+    "min": 20,
+    "max": 300,
+    "step": 10,
+    "value": 70,
+    "unit": "ms"
+   },
+   {
+    "v": "--blur",
+    "label": "Blur",
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "value": 8,
+    "unit": "px"
+   }
+  ]
  },
  {
   "id": "scramble",
   "name": "Scramble to text",
   "cat": "Text",
-  "what": "On hover or focus, the letters shuffle through symbols and settle into the word."
+  "what": "On hover or focus, the letters shuffle through symbols and settle into the word.",
+  "tune": [
+   {
+    "v": "--tick",
+    "label": "Speed per letter",
+    "min": 15,
+    "max": 150,
+    "step": 5,
+    "value": 45,
+    "unit": "ms"
+   }
+  ]
  },
  {
   "id": "flip-words",
   "name": "Flipping word",
   "cat": "Text",
-  "what": "One word in the sentence turns over to the next, and the line makes room."
+  "what": "One word in the sentence turns over to the next, and the line makes room.",
+  "tune": [
+   {
+    "v": "--every",
+    "label": "Every",
+    "min": 800,
+    "max": 5000,
+    "step": 100,
+    "value": 2200,
+    "unit": "ms"
+   },
+   {
+    "v": "--word",
+    "label": "Word",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#c2366e",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "split-flap",
   "name": "Split-flap board",
   "cat": "Text",
-  "what": "Station-board letters flip one by one to the next word."
+  "what": "Station-board letters flip one by one to the next word.",
+  "tune": [
+   {
+    "v": "--flip",
+    "label": "Flip speed",
+    "min": 15,
+    "max": 150,
+    "step": 5,
+    "value": 45,
+    "unit": "ms"
+   }
+  ]
  },
  {
   "id": "squiggle",
   "name": "Hand-drawn wobble",
   "cat": "Text",
-  "what": "On hover, the word wobbles as if it were drawn again by hand, frame after frame."
+  "what": "On hover, the word wobbles as if it were drawn again by hand, frame after frame.",
+  "tune": [
+   {
+    "v": "--wobble",
+    "label": "Wobble",
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "value": 6,
+    "unit": ""
+   }
+  ]
  },
  {
   "id": "jelly",
   "name": "Jelly button",
   "cat": "Buttons",
-  "what": "Pressed, the button squashes and wobbles back like jelly."
+  "what": "Pressed, the button squashes and wobbles back like jelly.",
+  "tune": [
+   {
+    "v": "--squash",
+    "label": "Squash",
+    "min": 1,
+    "max": 1.4,
+    "step": 0.02,
+    "value": 1.18,
+    "unit": ""
+   },
+   {
+    "v": "--fill",
+    "label": "Color",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#ffcf3a",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "stateful",
   "name": "Button with states",
   "cat": "Buttons",
-  "what": "Click and the button says what is happening: sending, then sent, then ready again."
+  "what": "Click and the button says what is happening: sending, then sent, then ready again.",
+  "tune": [
+   {
+    "v": "--wait",
+    "label": "Busy for",
+    "min": 300,
+    "max": 4000,
+    "step": 100,
+    "value": 1400,
+    "unit": "ms"
+   },
+   {
+    "v": "--done",
+    "label": "Done",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#2f8f5b",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "moving-border",
   "name": "Light around the border",
   "cat": "Buttons",
-  "what": "A point of light runs round and round the button's edge."
+  "what": "A point of light runs round and round the button's edge.",
+  "tune": [
+   {
+    "v": "--lap",
+    "label": "One lap",
+    "min": 0.5,
+    "max": 10,
+    "step": 0.5,
+    "value": 3,
+    "unit": "s"
+   },
+   {
+    "v": "--light",
+    "label": "Light",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#7c8cff",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "hold",
   "name": "Hold to confirm",
   "cat": "Buttons",
-  "what": "A risky action asks for a long press: it fills while held and only fires when full."
+  "what": "A risky action asks for a long press: it fills while held and only fires when full.",
+  "tune": [
+   {
+    "v": "--hold",
+    "label": "Hold for",
+    "min": 300,
+    "max": 3000,
+    "step": 100,
+    "value": 1000,
+    "unit": "ms"
+   },
+   {
+    "v": "--danger",
+    "label": "Color",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#c8362c",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "tracing-beam",
   "name": "Tracing beam",
   "cat": "Scroll",
-  "what": "A line down the margin fills as you read, with a bright tip at your place."
+  "what": "A line down the margin fills as you read, with a bright tip at your place.",
+  "tune": [
+   {
+    "v": "--beam",
+    "label": "Beam",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#7c8cff",
+    "unit": "color"
+   },
+   {
+    "v": "--tip",
+    "label": "Tip",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#ff7ab6",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "sticky-steps",
   "name": "Sticky steps",
   "cat": "Scroll",
-  "what": "A picture stays put while the steps scroll past it, and changes with each one."
+  "what": "A picture stays put while the steps scroll past it, and changes with each one.",
+  "tune": [
+   {
+    "v": "--off",
+    "label": "Other steps",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.35,
+    "unit": ""
+   }
+  ]
  },
  {
   "id": "scroll-lit",
   "name": "Words lit by scrolling",
   "cat": "Scroll",
-  "what": "A paragraph lights up word by word as it scrolls through the middle of the screen."
+  "what": "A paragraph lights up word by word as it scrolls through the middle of the screen.",
+  "tune": [
+   {
+    "v": "--dim",
+    "label": "Unlit",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#cfccc2",
+    "unit": "color"
+   },
+   {
+    "v": "--lit",
+    "label": "Lit",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#1c1d22",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "kinetic-rows",
   "name": "Rows that race the scroll",
   "cat": "Scroll",
-  "what": "Two lines of type slide in opposite ways, faster the faster you scroll."
+  "what": "Two lines of type slide in opposite ways, faster the faster you scroll.",
+  "tune": [
+   {
+    "v": "--speed",
+    "label": "Speed",
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "value": 0.9,
+    "unit": ""
+   },
+   {
+    "v": "--drift",
+    "label": "Drift at rest",
+    "min": 0,
+    "max": 2,
+    "step": 0.1,
+    "value": 0.4,
+    "unit": ""
+   }
+  ]
  },
  {
   "id": "ripple-grid",
   "name": "Ripple grid",
   "cat": "Backgrounds",
-  "what": "Click any square and a ripple runs out from it across the grid."
+  "what": "Click any square and a ripple runs out from it across the grid.",
+  "tune": [
+   {
+    "v": "--wave",
+    "label": "Wave speed",
+    "min": 10,
+    "max": 150,
+    "step": 5,
+    "value": 45,
+    "unit": "ms"
+   },
+   {
+    "v": "--on",
+    "label": "Color",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#7c8cff",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "aurora",
   "name": "Aurora",
   "cat": "Backgrounds",
-  "what": "Soft colour drifts behind a headline, with a little film grain on top."
+  "what": "Soft color drifts behind a headline, with a little film grain on top.",
+  "tune": [
+   {
+    "v": "--drift",
+    "label": "Drift",
+    "min": 4,
+    "max": 40,
+    "step": 1,
+    "value": 14,
+    "unit": "s"
+   },
+   {
+    "v": "--a1",
+    "label": "First",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#5b6cff",
+    "unit": "color"
+   },
+   {
+    "v": "--a2",
+    "label": "Second",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#ff5fa2",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "dot-field",
   "name": "Dot field",
   "cat": "Backgrounds",
-  "what": "A field of dots parts around the pointer and drifts back when it leaves."
+  "what": "A field of dots parts around the pointer and drifts back when it leaves.",
+  "tune": [
+   {
+    "v": "--push",
+    "label": "Reach",
+    "min": 20,
+    "max": 160,
+    "step": 5,
+    "value": 70,
+    "unit": ""
+   },
+   {
+    "v": "--gap",
+    "label": "Spacing",
+    "min": 8,
+    "max": 32,
+    "step": 1,
+    "value": 16,
+    "unit": ""
+   }
+  ]
  },
  {
   "id": "sliding-tabs",
   "name": "Tabs with a sliding pill",
   "cat": "Details",
-  "what": "One pill slides under the tab you pick, so you see where you came from."
+  "what": "One pill slides under the tab you pick, so you see where you came from.",
+  "tune": [
+   {
+    "v": "--slide",
+    "label": "Slide",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.35,
+    "unit": "s"
+   }
+  ]
  },
  {
   "id": "copy",
   "name": "Copy that says so",
   "cat": "Details",
-  "what": "The copy button turns into a tick and says Copied, then turns back."
+  "what": "The copy button turns into a tick and says Copied, then turns back.",
+  "tune": [
+   {
+    "v": "--ok",
+    "label": "Copied",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#2f8f5b",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "floating-label",
   "name": "Label that moves out of the way",
   "cat": "Details",
-  "what": "The label sits in the field, then rises to the edge when you type, so it never disappears."
+  "what": "The label sits in the field, then rises to the edge when you type, so it never disappears.",
+  "tune": [
+   {
+    "v": "--focus",
+    "label": "Focus",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#4b63ff",
+    "unit": "color"
+   }
+  ]
  },
  {
   "id": "shortcut-hints",
   "name": "Hold for shortcuts",
   "cat": "Details",
-  "what": "Hold Alt (or press and hold a button) and every button shows its keyboard shortcut."
+  "what": "Hold Alt (or press and hold a button) and every button shows its keyboard shortcut.",
+  "tune": [
+   {
+    "v": "--press",
+    "label": "Press and hold for",
+    "min": 150,
+    "max": 1200,
+    "step": 50,
+    "value": 450,
+    "unit": "ms"
+   }
+  ]
  }
 ]

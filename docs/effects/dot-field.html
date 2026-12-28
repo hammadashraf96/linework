@@ -7,20 +7,22 @@
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
 body{background:#0f1014;color:#e8e9ee}
+:root{--push:70;--gap:16}
 canvas{width:min(420px,90vw);aspect-ratio:16/10;border-radius:16px;background:#111216;touch-action:none}
 </style></head><body>
 <canvas aria-label="A field of dots that moves away from the pointer" role="img"></canvas>
 <script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = document.querySelector('canvas'), x = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
 let W, H, dots = [], px = -1e4, py = -1e4;
 const size = () => { W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); dots = [];
-  for (let y = 12; y < H; y += 16) for (let X = 12; X < W; X += 16) dots.push({ hx: X, hy: y, x: X, y, vx: 0, vy: 0 }); };
+  const G = tv('--gap'); for (let y = 12; y < H; y += G) for (let X = 12; X < W; X += G) dots.push({ hx: X, hy: y, x: X, y, vx: 0, vy: 0 }); };
 size(); addEventListener('resize', size);
 cv.addEventListener('pointermove', (e) => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; });
 cv.addEventListener('pointerleave', () => { px = py = -1e4; });
 (function tick() { x.clearRect(0, 0, W, H);
-  for (const d of dots) { const dx = d.x - px, dy = d.y - py, r = Math.hypot(dx, dy), push = r < 70 && !still ? (70 - r) / 70 : 0;
+  for (const d of dots) { const dx = d.x - px, dy = d.y - py, r = Math.hypot(dx, dy), P = tv('--push'), push = r < P && !still ? (P - r) / P : 0;
     d.vx += (d.hx - d.x) * 0.08 + (dx / (r || 1)) * push * 3; d.vy += (d.hy - d.y) * 0.08 + (dy / (r || 1)) * push * 3; d.vx *= 0.78; d.vy *= 0.78; d.x += d.vx; d.y += d.vy;
     const lit = Math.min(1, Math.hypot(d.x - d.hx, d.y - d.hy) / 14); x.fillStyle = `rgb(${120 + lit * 135},${130 + lit * 20},${255 - lit * 60})`;
     x.beginPath(); x.arc(d.x, d.y, 1.6 + lit, 0, 7); x.fill(); }

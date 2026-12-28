@@ -6,18 +6,20 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--every:2200ms;--word:#c2366e}
 h1{font-size:clamp(26px,5vw,40px);margin:0;font-weight:700}
-.w{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.2em;transition:width .4s cubic-bezier(.2,.8,.2,1);color:#c2366e}
+.w{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.2em;transition:width .4s cubic-bezier(.2,.8,.2,1);color:var(--word)}
 .w span{grid-area:1/1;transform:translateY(100%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;white-space:nowrap}
 .w span.on{transform:none;opacity:1}.w span.out{transform:translateY(-100%);opacity:0}
 @media (prefers-reduced-motion:reduce){.w,.w span{transition:none}}
 </style></head><body>
 <h1>Build something <span class="w" aria-live="polite"><span class="on">faster</span><span>calmer</span><span>yours</span><span>that lasts</span></span></h1>
 <script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const w = document.querySelector('.w'), words = [...w.children]; let i = 0;
 const size = () => { w.style.width = words[i].offsetWidth + 'px'; }; size();
-setInterval(() => { const a = words[i]; i = (i + 1) % words.length; const b = words[i];
+(function next() { setTimeout(() => { const a = words[i]; i = (i + 1) % words.length; const b = words[i];
   a.classList.replace('on', 'out'); b.classList.remove('out'); b.classList.add('on'); size();
-  setTimeout(() => a.classList.remove('out'), 450); }, 2200);
+  setTimeout(() => a.classList.remove('out'), 450); next(); }, tv('--every')); })();
 </script>
 </body></html>
