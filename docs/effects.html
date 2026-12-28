@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Effects · Linework</title>
+<meta name="description" content="29 copy-paste interaction effects in plain HTML, CSS and JavaScript: pointer lights, tilt cards, scrambled text, jelly buttons, scroll beams. Free, MIT, no library.">
+<link rel="canonical" href="https://hammadashraf96.github.io/linework/effects.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linework">
+<meta property="og:title" content="Effects · Linework">
+<meta property="og:description" content="29 copy-paste interaction effects in plain HTML, CSS and JavaScript: pointer lights, tilt cards, scrambled text, jelly buttons, scroll beams. Free, MIT, no library.">
+<meta property="og:url" content="https://hammadashraf96.github.io/linework/effects.html">
+<meta property="og:image" content="https://hammadashraf96.github.io/linework/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f7f9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="motion.css?v=1" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html">Linework</a>
+  <nav aria-label="Pages"><ul class="tabs"><li><a href="index.html">Drawings</a></li><li><a href="designs.html">Designs</a></li><li><a href="effects.html" aria-current="page">Effects</a></li><li><a href="resources.html">Resources</a></li><li><a href="use.html">Use it</a></li><li><a href="claude.html">Claude skill</a></li><li><a href="about.html">About</a></li></ul></nav>
+  <a class="btn btn--secondary" href="https://github.com/hammadashraf96/linework">GitHub</a>
+</div></header>
+<main id="main" class="container">
+<section class="designs-hero">
+  <h1>Effects</h1>
+  <p class="lead" style="margin-top:var(--space-lg)">Small pieces of interaction you can lift into any page: lights that follow the pointer, words that arrive, buttons that wobble, rows that race the scroll. Each one is a single HTML file with no library, and what you copy is exactly what runs here.</p>
+  <p class="design-counts"><span><b>29</b> effects</span><span><b>7</b> kinds</span><span><b>0</b> dependencies</span><span>Free, MIT</span></p>
+</section>
+<section class="section" aria-label="The effects">
+  <div class="fx-tools"><label class="fx-find"><span class="visually-hidden">Find an effect</span><input id="fx-find" type="search" placeholder="Find: glow, scroll, button…" autocomplete="off"></label>
+  <div class="chips" role="group" aria-label="Show"><button type="button" class="chip" aria-pressed="true" data-fc="all">All <span class="count">29</span></button><button type="button" class="chip" aria-pressed="false" data-fc="Pointer">Pointer <span class="count">5</span></button><button type="button" class="chip" aria-pressed="false" data-fc="Cards">Cards <span class="count">4</span></button><button type="button" class="chip" aria-pressed="false" data-fc="Text">Text <span class="count">5</span></button><button type="button" class="chip" aria-pressed="false" data-fc="Buttons">Buttons <span class="count">4</span></button><button type="button" class="chip" aria-pressed="false" data-fc="Scroll">Scroll <span class="count">4</span></button><button type="button" class="chip" aria-pressed="false" data-fc="Backgrounds">Backgrounds <span class="count">3</span></button><button type="button" class="chip" aria-pressed="false" data-fc="Details">Details <span class="count">4</span></button></div></div>
+  <p class="shown" id="fx-shown" aria-live="polite"></p>
+  <ul class="design-grid fx-grid" id="fx"><li data-c="Pointer" data-t="spotlight card a soft light follows the pointer across a dark card. pointer"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/spotlight.html" title="Spotlight card, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Spotlight card</h2><span class="code">Pointer</span></div>
+  <p class="design-what">A soft light follows the pointer across a dark card.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="spotlight">Copy code</button><a class="link" href="effects/spotlight.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/spotlight.html">Source</a></div>
+</article></li><li data-c="Pointer" data-t="magnetic button the button leans toward the pointer as it nears, and springs back. pointer"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/magnetic.html" title="Magnetic button, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Magnetic button</h2><span class="code">Pointer</span></div>
+  <p class="design-what">The button leans toward the pointer as it nears, and springs back.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="magnetic">Copy code</button><a class="link" href="effects/magnetic.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/magnetic.html">Source</a></div>
+</article></li><li data-c="Pointer" data-t="cursor label a label trails the pointer over an area and says what a click will do. pointer"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/cursor-label.html" title="Cursor label, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Cursor label</h2><span class="code">Pointer</span></div>
+  <p class="design-what">A label trails the pointer over an area and says what a click will do.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="cursor-label">Copy code</button><a class="link" href="effects/cursor-label.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/cursor-label.html">Source</a></div>
+</article></li><li data-c="Pointer" data-t="magnifying lens a round lens shows the picture under the pointer at twice the size. pointer"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/lens.html" title="Magnifying lens, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Magnifying lens</h2><span class="code">Pointer</span></div>
+  <p class="design-what">A round lens shows the picture under the pointer at twice the size.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="lens">Copy code</button><a class="link" href="effects/lens.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/lens.html">Source</a></div>
+</article></li><li data-c="Pointer" data-t="pointer reveal a sketch, and under it the finished picture: the pointer wipes a window into it. pointer"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/reveal.html" title="Pointer reveal, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Pointer reveal</h2><span class="code">Pointer</span></div>
+  <p class="design-what">A sketch, and under it the finished picture: the pointer wipes a window into it.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="reveal">Copy code</button><a class="link" href="effects/reveal.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/reveal.html">Source</a></div>
+</article></li><li data-c="Cards" data-t="tilt and glare the card turns toward the pointer in 3d, and a glare slides across it. cards"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/tilt.html" title="Tilt and glare, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Tilt and glare</h2><span class="code">Cards</span></div>
+  <p class="design-what">The card turns toward the pointer in 3D, and a glare slides across it.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="tilt">Copy code</button><a class="link" href="effects/tilt.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/tilt.html">Source</a></div>
+</article></li><li data-c="Cards" data-t="focus cards the card you point at stays sharp; the rest soften and step back. cards"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/focus-cards.html" title="Focus cards, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Focus cards</h2><span class="code">Cards</span></div>
+  <p class="design-what">The card you point at stays sharp; the rest soften and step back.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="focus-cards">Copy code</button><a class="link" href="effects/focus-cards.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/focus-cards.html">Source</a></div>
+</article></li><li data-c="Cards" data-t="border that glows near you the card&#x27;s edge lights where the pointer is closest, even from outside it. cards"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/glow-border.html" title="Border that glows near you, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Border that glows near you</h2><span class="code">Cards</span></div>
+  <p class="design-what">The card&#x27;s edge lights where the pointer is closest, even from outside it.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="glow-border">Copy code</button><a class="link" href="effects/glow-border.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/glow-border.html">Source</a></div>
+</article></li><li data-c="Cards" data-t="card stack click the top card and it slides to the back of the pile. cards"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/card-stack.html" title="Card stack, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Card stack</h2><span class="code">Cards</span></div>
+  <p class="design-what">Click the top card and it slides to the back of the pile.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="card-stack">Copy code</button><a class="link" href="effects/card-stack.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/card-stack.html">Source</a></div>
+</article></li><li data-c="Text" data-t="words that arrive a sentence comes in word by word, each one sharpening out of a blur. text"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/text-generate.html" title="Words that arrive, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Words that arrive</h2><span class="code">Text</span></div>
+  <p class="design-what">A sentence comes in word by word, each one sharpening out of a blur.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="text-generate">Copy code</button><a class="link" href="effects/text-generate.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/text-generate.html">Source</a></div>
+</article></li><li data-c="Text" data-t="scramble to text on hover or focus, the letters shuffle through symbols and settle into the word. text"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/scramble.html" title="Scramble to text, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Scramble to text</h2><span class="code">Text</span></div>
+  <p class="design-what">On hover or focus, the letters shuffle through symbols and settle into the word.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="scramble">Copy code</button><a class="link" href="effects/scramble.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/scramble.html">Source</a></div>
+</article></li><li data-c="Text" data-t="flipping word one word in the sentence turns over to the next, and the line makes room. text"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/flip-words.html" title="Flipping word, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Flipping word</h2><span class="code">Text</span></div>
+  <p class="design-what">One word in the sentence turns over to the next, and the line makes room.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="flip-words">Copy code</button><a class="link" href="effects/flip-words.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/flip-words.html">Source</a></div>
+</article></li><li data-c="Text" data-t="split-flap board station-board letters flip one by one to the next word. text"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/split-flap.html" title="Split-flap board, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Split-flap board</h2><span class="code">Text</span></div>
+  <p class="design-what">Station-board letters flip one by one to the next word.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="split-flap">Copy code</button><a class="link" href="effects/split-flap.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/split-flap.html">Source</a></div>
+</article></li><li data-c="Text" data-t="hand-drawn wobble on hover, the word wobbles as if it were drawn again by hand, frame after frame. text"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/squiggle.html" title="Hand-drawn wobble, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Hand-drawn wobble</h2><span class="code">Text</span></div>
+  <p class="design-what">On hover, the word wobbles as if it were drawn again by hand, frame after frame.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="squiggle">Copy code</button><a class="link" href="effects/squiggle.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/squiggle.html">Source</a></div>
+</article></li><li data-c="Buttons" data-t="jelly button pressed, the button squashes and wobbles back like jelly. buttons"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/jelly.html" title="Jelly button, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Jelly button</h2><span class="code">Buttons</span></div>
+  <p class="design-what">Pressed, the button squashes and wobbles back like jelly.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="jelly">Copy code</button><a class="link" href="effects/jelly.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/jelly.html">Source</a></div>
+</article></li><li data-c="Buttons" data-t="button with states click and the button says what is happening: sending, then sent, then ready again. buttons"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/stateful.html" title="Button with states, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Button with states</h2><span class="code">Buttons</span></div>
+  <p class="design-what">Click and the button says what is happening: sending, then sent, then ready again.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="stateful">Copy code</button><a class="link" href="effects/stateful.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/stateful.html">Source</a></div>
+</article></li><li data-c="Buttons" data-t="light around the border a point of light runs round and round the button&#x27;s edge. buttons"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/moving-border.html" title="Light around the border, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Light around the border</h2><span class="code">Buttons</span></div>
+  <p class="design-what">A point of light runs round and round the button&#x27;s edge.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="moving-border">Copy code</button><a class="link" href="effects/moving-border.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/moving-border.html">Source</a></div>
+</article></li><li data-c="Buttons" data-t="hold to confirm a risky action asks for a long press: it fills while held and only fires when full. buttons"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/hold.html" title="Hold to confirm, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Hold to confirm</h2><span class="code">Buttons</span></div>
+  <p class="design-what">A risky action asks for a long press: it fills while held and only fires when full.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="hold">Copy code</button><a class="link" href="effects/hold.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/hold.html">Source</a></div>
+</article></li><li data-c="Scroll" data-t="tracing beam a line down the margin fills as you read, with a bright tip at your place. scroll"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/tracing-beam.html" title="Tracing beam, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Tracing beam</h2><span class="code">Scroll</span></div>
+  <p class="design-what">A line down the margin fills as you read, with a bright tip at your place.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="tracing-beam">Copy code</button><a class="link" href="effects/tracing-beam.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/tracing-beam.html">Source</a></div>
+</article></li><li data-c="Scroll" data-t="sticky steps a picture stays put while the steps scroll past it, and changes with each one. scroll"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/sticky-steps.html" title="Sticky steps, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Sticky steps</h2><span class="code">Scroll</span></div>
+  <p class="design-what">A picture stays put while the steps scroll past it, and changes with each one.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="sticky-steps">Copy code</button><a class="link" href="effects/sticky-steps.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/sticky-steps.html">Source</a></div>
+</article></li><li data-c="Scroll" data-t="words lit by scrolling a paragraph lights up word by word as it scrolls through the middle of the screen. scroll"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/scroll-lit.html" title="Words lit by scrolling, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Words lit by scrolling</h2><span class="code">Scroll</span></div>
+  <p class="design-what">A paragraph lights up word by word as it scrolls through the middle of the screen.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="scroll-lit">Copy code</button><a class="link" href="effects/scroll-lit.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/scroll-lit.html">Source</a></div>
+</article></li><li data-c="Scroll" data-t="rows that race the scroll two lines of type slide in opposite ways, faster the faster you scroll. scroll"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/kinetic-rows.html" title="Rows that race the scroll, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Rows that race the scroll</h2><span class="code">Scroll</span></div>
+  <p class="design-what">Two lines of type slide in opposite ways, faster the faster you scroll.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="kinetic-rows">Copy code</button><a class="link" href="effects/kinetic-rows.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/kinetic-rows.html">Source</a></div>
+</article></li><li data-c="Backgrounds" data-t="ripple grid click any square and a ripple runs out from it across the grid. backgrounds"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/ripple-grid.html" title="Ripple grid, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Ripple grid</h2><span class="code">Backgrounds</span></div>
+  <p class="design-what">Click any square and a ripple runs out from it across the grid.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="ripple-grid">Copy code</button><a class="link" href="effects/ripple-grid.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/ripple-grid.html">Source</a></div>
+</article></li><li data-c="Backgrounds" data-t="aurora soft colour drifts behind a headline, with a little film grain on top. backgrounds"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/aurora.html" title="Aurora, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Aurora</h2><span class="code">Backgrounds</span></div>
+  <p class="design-what">Soft colour drifts behind a headline, with a little film grain on top.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="aurora">Copy code</button><a class="link" href="effects/aurora.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/aurora.html">Source</a></div>
+</article></li><li data-c="Backgrounds" data-t="dot field a field of dots parts around the pointer and drifts back when it leaves. backgrounds"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/dot-field.html" title="Dot field, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Dot field</h2><span class="code">Backgrounds</span></div>
+  <p class="design-what">A field of dots parts around the pointer and drifts back when it leaves.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="dot-field">Copy code</button><a class="link" href="effects/dot-field.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/dot-field.html">Source</a></div>
+</article></li><li data-c="Details" data-t="tabs with a sliding pill one pill slides under the tab you pick, so you see where you came from. details"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/sliding-tabs.html" title="Tabs with a sliding pill, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Tabs with a sliding pill</h2><span class="code">Details</span></div>
+  <p class="design-what">One pill slides under the tab you pick, so you see where you came from.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="sliding-tabs">Copy code</button><a class="link" href="effects/sliding-tabs.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/sliding-tabs.html">Source</a></div>
+</article></li><li data-c="Details" data-t="copy that says so the copy button turns into a tick and says copied, then turns back. details"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/copy.html" title="Copy that says so, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Copy that says so</h2><span class="code">Details</span></div>
+  <p class="design-what">The copy button turns into a tick and says Copied, then turns back.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="copy">Copy code</button><a class="link" href="effects/copy.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/copy.html">Source</a></div>
+</article></li><li data-c="Details" data-t="label that moves out of the way the label sits in the field, then rises to the edge when you type, so it never disappears. details"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/floating-label.html" title="Label that moves out of the way, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Label that moves out of the way</h2><span class="code">Details</span></div>
+  <p class="design-what">The label sits in the field, then rises to the edge when you type, so it never disappears.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="floating-label">Copy code</button><a class="link" href="effects/floating-label.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/floating-label.html">Source</a></div>
+</article></li><li data-c="Details" data-t="hold for shortcuts hold alt (or press and hold a button) and every button shows its keyboard shortcut. details"><article class="fx">
+  <div class="fx-frame"><iframe data-src="effects/shortcut-hints.html" title="Hold for shortcuts, live" loading="lazy"></iframe></div>
+  <div class="design-cap"><h2>Hold for shortcuts</h2><span class="code">Details</span></div>
+  <p class="design-what">Hold Alt (or press and hold a button) and every button shows its keyboard shortcut.</p>
+  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="shortcut-hints">Copy code</button><a class="link" href="effects/shortcut-hints.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/shortcut-hints.html">Source</a></div>
+</article></li></ul>
+</section>
+<section class="section split">
+  <div class="prose"><h2>How to use one</h2><p>Press <b>Copy code</b> and paste the file into a page, or open it and save it. The styles sit in one <code>&lt;style&gt;</code> and the behaviour in one <code>&lt;script&gt;</code>, so you can move the parts into your own files. Colours and timings are plain numbers at the top of each rule.</p></div>
+  <div class="prose"><h2>What they all do</h2><p>Each works with a mouse, a finger and a keyboard, and each one calms down for people who ask their device for less motion: the effect then shows its finished state.</p></div>
+  <div class="prose"><h2>Where they come from</h2><p>Written for Linework from scratch. The ideas follow what good libraries and galleries show; see <a href="resources.html">Resources</a> for the places worth a visit.</p></div>
+</section>
+<p class="next"><a class="btn btn--primary" href="resources.html">Next: Resources</a></p>
+</main>
+<footer class="foot"><div class="container">
+  <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Familjen Grotesk and IBM Plex Mono (SIL Open Font License), served from this site.</p></div>
+  <div><p>Layout after <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
+</div></footer>
+<script>
+// Live effects load near the screen and unload far from it; filter by kind and by words; copy fetches the file itself
+const items = [...document.querySelectorAll("#fx > li")], find = document.getElementById("fx-find"), shown = document.getElementById("fx-shown");
+let kind = "all";
+const io = new IntersectionObserver((es) => es.forEach((e) => { const f = e.target; if (e.isIntersecting) { if (!f.src.includes("effects/")) f.src = f.dataset.src; } else if (f.src.includes("effects/")) f.src = "about:blank"; }), { rootMargin: "400px 0px" });
+document.querySelectorAll(".fx-frame iframe").forEach((f) => io.observe(f));
+const render = () => { const q = find.value.trim().toLowerCase(); let n = 0;
+  items.forEach((li) => { const ok = (kind === "all" || li.dataset.c === kind) && (!q || q.split(/\s+/).every((w) => li.dataset.t.includes(w))); li.hidden = !ok; n += ok; });
+  shown.textContent = n ? `Showing ${n} of ${items.length}` : `Nothing matches “${find.value.trim()}”. Try glow, text or scroll.`; };
+const chips = [...document.querySelectorAll("[data-fc]")];
+chips.forEach((b) => b.addEventListener("click", () => { chips.forEach((x) => x.setAttribute("aria-pressed", x === b)); kind = b.dataset.fc; render(); }));
+find.addEventListener("input", render); render();
+document.querySelectorAll(".fx-copy").forEach((b) => b.addEventListener("click", async () => {
+  try { await navigator.clipboard.writeText(await (await fetch(`effects/${b.dataset.id}.html`)).text()); b.textContent = "Copied"; }
+  catch { b.textContent = "Open it instead"; }
+  setTimeout(() => (b.textContent = "Copy code"), 1600); }));
+</script>
+  <script src="motion.js?v=2" defer></script>
+</body>
+</html>

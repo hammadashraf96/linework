@@ -77,16 +77,16 @@ details.first { border: 1px solid var(--acc); border-radius: 16px; padding: 0 20
       </svg>
       <p id="lockmsg" aria-live="polite">Drag the key a quarter turn.</p>
     </div>
-    <div class="call"><span class="live">Locked out right now?</span><a href="#top">0113 496 0000</a><p>Answered day and night. Usually at your door in 40 minutes.</p></div>
+    <div class="call"><span class="live">Locked out right now?</span><a href="#top">(555) 014-0000</a><p>Answered day and night. Usually at your door in 40 minutes.</p></div>
   </aside>
   <div>
     <label class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="vh">Search the questions</span><input id="q" type="search" placeholder="Search: price, lock, insurance…" autocomplete="off"></label>
     <div class="cats" role="group" aria-label="Topic"><button type="button" aria-pressed="true" data-c="all">All</button><button type="button" aria-pressed="false" data-c="price">Price</button><button type="button" aria-pressed="false" data-c="locks">Locks</button><button type="button" aria-pressed="false" data-c="safety">Safety</button></div>
     <div class="qs" id="qs">
-      <details class="first" open data-c="price"><summary><span><span class="tag">Asked most</span><b>How do I know you won't overcharge me at 2 am?</b><small>Price</small></span></summary><p>You get the full price on the phone, before we set off: £89 to open the door at any hour, plus the lock only if it has to be replaced. If the job turns out cheaper, you pay less. It never goes up once we are there.</p></details>
+      <details class="first" open data-c="price"><summary><span><span class="tag">Asked most</span><b>How do I know you won't overcharge me at 2 am?</b><small>Price</small></span></summary><p>You get the full price on the phone, before we set off: $89 to open the door at any hour, plus the lock only if it has to be replaced. If the job turns out cheaper, you pay less. It never goes up once we are there.</p></details>
       <details data-c="locks"><summary><span><b>Will you have to drill the lock?</b><small>Locks</small></span></summary><p>Nine times in ten, no. We pick or bypass it and the lock still works afterwards. If it has to be drilled, we tell you first and fit a new one from the van.</p></details>
       <details data-c="safety"><summary><span><b>How do you know it's really my house?</b><small>Safety</small></span></summary><p>We ask for something with your name and the address once the door is open: a letter, a bill or your ID. No proof, and we close it again and call the police. It protects you too.</p></details>
-      <details data-c="locks"><summary><span><b>Which lock does my insurer want?</b><small>Locks</small></span></summary><p>Most UK insurers ask for a five-lever mortice to BS3621 on wooden doors, and an anti-snap cylinder on uPVC doors. We check yours on the visit and give you a note for your insurer.</p></details>
+      <details data-c="locks"><summary><span><b>Which lock does my insurer want?</b><small>Locks</small></span></summary><p>Most US insurers ask for a Grade 1 deadbolt with a one-inch throw on every outside door, and a reinforced strike plate. We check yours on the visit and give you a note for your insurer.</p></details>
       <details data-c="price"><summary><span><b>Do you charge for the call-out if you can't open it?</b><small>Price</small></span></summary><p>No. If we can't get you in, you pay nothing.</p></details>
       <details data-c="safety"><summary><span><b>Are your locksmiths checked?</b><small>Safety</small></span></summary><p>Every one has an enhanced DBS check, carries ID with a photo, and arrives in a marked van. You can ask for their name when you call.</p></details>
     </div>
@@ -117,7 +117,7 @@ plug.addEventListener("keydown", (e) => { if (["ArrowRight", "ArrowUp"].includes
 // a spring takes the key back to locked if it was not turned far enough
 function back() { if (still) { set(0); return; } let v = 0; const go = () => { v = (v - a * .08) * .75; set(a + v); if (a > .5 || Math.abs(v) > .1) requestAnimationFrame(go); else set(0); }; requestAnimationFrame(go); }
 function unlock() { set(90); open = true; say(); }
-const say = () => { plug.setAttribute("aria-valuetext", open ? "Open" : "Locked"); msg.innerHTML = open ? "<b>Open.</b> Ours comes with a fixed price: £89 at any hour, said on the phone." : "Drag the key a quarter turn."; };
+const say = () => { plug.setAttribute("aria-valuetext", open ? "Open" : "Locked"); msg.innerHTML = open ? "<b>Open.</b> Ours comes with a fixed price: $89 at any hour, said on the phone." : "Drag the key a quarter turn."; };
 </script>
 </body>
 </html>

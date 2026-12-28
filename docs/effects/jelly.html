@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jelly button · Linework effects</title><link rel="icon" href="data:,">
+<!-- Jelly button: Pressed, the button squashes and wobbles back like jelly. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.j{padding:16px 32px;border:0;border-radius:16px;background:#ffcf3a;color:#1c1d22;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #c99a12}
+.j:active{transform:translateY(2px);box-shadow:0 2px 0 #c99a12}
+.j.go{animation:jelly .6s}
+@keyframes jelly{0%{transform:scale(1,1)}25%{transform:scale(1.18,.82)}45%{transform:scale(.88,1.12)}65%{transform:scale(1.06,.95)}82%{transform:scale(.98,1.02)}100%{transform:scale(1,1)}}
+@media (prefers-reduced-motion:reduce){.j.go{animation:none}}
+</style></head><body>
+<button class="j" type="button">Squish me</button>
+<script>
+const j = document.querySelector('.j');
+j.addEventListener('click', () => { j.classList.remove('go'); void j.offsetWidth; j.classList.add('go'); });
+</script>
+</body></html>

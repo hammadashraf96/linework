@@ -10,8 +10,8 @@ export { mk, solid, put, register, pointer, disposer, type Solid } from "./core/
 export { LAP, type Tour };
 
 export type Els = { stage: HTMLElement; svg: SVGSVGElement };
-export type Engine = (els: Els) => () => void;
-export type Options = { theme?: "auto" | "light" | "dark"; label?: string; play?: boolean };
+export type Engine = ((els: Els) => () => void) & { paints?: boolean };
+export type Options = { theme?: "auto" | "light" | "dark"; label?: string; play?: boolean; color?: boolean };
 export type Figure = { update(o: Options): void; destroy(): void };
 
 const NS = "http://www.w3.org/2000/svg";
@@ -22,7 +22,7 @@ export function define(id: string, label: string, engine: Engine, stops: Tour = 
     const doc = el.ownerDocument;
     inject(doc);
     // Attributes this drawing manages on its box; whatever the box had before comes back on destroy()
-    const KEYS = ["data-hairline", "data-hairline-theme", "role", "aria-label", "aria-hidden"];
+    const KEYS = ["data-hairline", "data-hairline-theme", "data-lw-color", "role", "aria-label", "aria-hidden"];
     const before = KEYS.map((k) => el.getAttribute(k));
     const set = (k: string, v: string | null) => (v === null ? el.removeAttribute(k) : el.setAttribute(k, v));
     // An empty label makes the drawing decorative: hidden from screen readers, with no role or name
@@ -31,12 +31,14 @@ export function define(id: string, label: string, engine: Engine, stops: Tour = 
     set("data-hairline", id);
     name(o.label ?? label);
     theme(o.theme);
+    // colour: painted, shaded materials and a light that follows the pointer (scene drawings; the play kinds are coloured already)
+    if (engine.paints && o.color !== undefined) set("data-lw-color", o.color ? "" : null);
     const svg = doc.createElementNS(NS, "svg") as SVGSVGElement;
     svg.setAttribute("viewBox", "0 0 400 320");
     svg.setAttribute("aria-hidden", "true");
     el.appendChild(svg);
     let playing = o.play ? tour(el, stops) : null; // the tour ticks before the engine, as in Hairline
-    const stop = engine({ stage: el, svg });
+    let stop = engine({ stage: el, svg });
     let dead = false;
     return {
       update(n) {
@@ -44,6 +46,7 @@ export function define(id: string, label: string, engine: Engine, stops: Tour = 
         if (n.play !== undefined && n.play !== !!playing) { playing?.stop(); playing = n.play ? tour(el, stops) : null; }
         if (n.label !== undefined) name(n.label);
         if (n.theme !== undefined) theme(n.theme);
+        if (engine.paints && n.color !== undefined && n.color !== el.hasAttribute("data-lw-color")) { set("data-lw-color", n.color ? "" : null); stop(); svg.replaceChildren(); stop = engine({ stage: el, svg }); }
       },
       destroy() {
         if (dead) return;

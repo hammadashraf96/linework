@@ -19,14 +19,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="container">
   <a class="brand" href="index.html">Linework</a>
-  <nav aria-label="Pages"><ul class="tabs"><li><a href="index.html">Drawings</a></li><li><a href="designs.html">Designs</a></li><li><a href="use.html" aria-current="page">Use it</a></li><li><a href="claude.html">Claude skill</a></li><li><a href="about.html">About</a></li></ul></nav>
+  <nav aria-label="Pages"><ul class="tabs"><li><a href="index.html">Drawings</a></li><li><a href="designs.html">Designs</a></li><li><a href="effects.html">Effects</a></li><li><a href="resources.html">Resources</a></li><li><a href="use.html" aria-current="page">Use it</a></li><li><a href="claude.html">Claude skill</a></li><li><a href="about.html">About</a></li></ul></nav>
   <a class="btn btn--secondary" href="https://github.com/hammadashraf96/linework">GitHub</a>
 </div></header>
 <main id="main" class="container">
@@ -43,11 +43,12 @@
   <li><div><h2>Match your page</h2><p>Five colours, set from your own tokens on the box or anything around it. The plate must be the colour behind the drawing.</p><div class="snippet"><pre><code id="code-css"></code></pre><button type="button" class="copy">Copy</button></div></div></li>
 </ol></section>
 <section class="section split">
-  <div class="prose"><h2>Options</h2><p>All three are optional. The call returns <code>update(options)</code> and <code>destroy()</code>; call <code>destroy()</code> before you remove the box or draw another drawing into it.</p></div>
+  <div class="prose"><h2>Options</h2><p>All four are optional. The call returns <code>update(options)</code> and <code>destroy()</code>; call <code>destroy()</code> before you remove the box or draw another drawing into it.</p></div>
   <div class="table-wrap"><table class="spec"><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
     <tr><td class="code">label</td><td>The accessible name. Say what the drawing means on your page; the default only describes it. <code>""</code> makes it decorative: hidden from screen readers.</td></tr>
     <tr><td class="code">play</td><td><code>true</code> walks the drawing through its answer on its own until someone points at it. It stays still for people who ask for reduced motion.</td></tr>
-    <tr><td class="code">theme</td><td><code>"auto"</code> follows the page; <code>"light"</code> or <code>"dark"</code> force one palette when you set no colours. All three can change later through <code>update()</code>.</td></tr>
+    <tr><td class="code">theme</td><td><code>"auto"</code> follows the page; <code>"light"</code> or <code>"dark"</code> force one palette when you set no colours.</td></tr>
+    <tr><td class="code">color</td><td><code>true</code> paints the hundred line drawings: every part gets a shaded material, a light follows the pointer and the drawing casts a soft shadow on the floor. Set <code>--lw-m1</code> to <code>--lw-m4</code> on the box to choose the materials (big parts, middle parts, small fittings, flat panels). All four options can change later through <code>update()</code>.</td></tr>
   </tbody></table></div>
 </section>
 <p class="next"><a class="btn btn--primary" href="claude.html">Next: Claude skill</a></p>
@@ -56,7 +57,7 @@
   <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Familjen Grotesk and IBM Plex Mono (SIL Open Font License), served from this site.</p></div>
   <div><p>Layout after <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
 </div></footer>
-<script src="site.js?v=16" type="module"></script>
+<script src="site.js?v=18" type="module"></script>
   <script src="motion.js?v=2" defer></script>
 </body>
 </html>

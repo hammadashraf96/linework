@@ -1,14 +1,17 @@
 import { stage } from "./swap.js?v=1";
 
-const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.8.0/dist";
+const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.9.0/dist";
 let lib = null;
-const load = () => (lib ||= import("./lib/linework.js?v=11"));
+const load = () => (lib ||= import("./lib/linework.js?v=12"));
+// Colour (shaded materials and a light that follows the pointer) or plain line; the choice is kept between visits
+let colour = localStorage.getItem("lw-line") !== "1";
+const figs = new Set();
 
 // Drawings in the drawer load when they come near the screen; inside a button they are decoration, the caption names them
 const lazy = new IntersectionObserver((entries) => {
   for (const e of entries) if (e.isIntersecting) {
     lazy.unobserve(e.target);
-    load().then((m) => { m[e.target.dataset.lw](e.target, { label: e.target.dataset.label }); e.target.setAttribute("aria-hidden", "true"); }, () => e.target.remove());
+    load().then((m) => { figs.add(m[e.target.dataset.lw](e.target, { label: e.target.dataset.label, color: colour })); e.target.setAttribute("aria-hidden", "true"); }, () => e.target.remove());
   }
 }, { rootMargin: "200px" });
 document.querySelectorAll("[data-lw]").forEach((el) => lazy.observe(el));
@@ -34,13 +37,19 @@ if (bench) {
     document.getElementById("bench-name").textContent = title;
     document.getElementById("bench-what").textContent = what;
     document.getElementById("bench-code").textContent = pick.querySelector(".code")?.textContent || "";
-    load().then((m) => show(n, (div) => (current = m[n](div, { play: playing, label: `${title}. ${what}` }))), () => box.remove());
+    load().then((m) => show(n, (div) => (current = m[n](div, { play: playing, color: colour, label: `${title}. ${what}` }))), () => box.remove());
   };
   document.querySelectorAll("[data-pick]").forEach((b) => b.addEventListener("click", () => {
     document.querySelectorAll("[data-pick]").forEach((x) => x.setAttribute("aria-pressed", x === b));
     put(b.dataset.pick);
     if (matchMedia("(max-width: 60rem)").matches) bench.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
   }));
+  const paintBtn = document.getElementById("paint");
+  paintBtn?.setAttribute("aria-pressed", colour);
+  paintBtn?.addEventListener("click", () => {
+    colour = !colour; localStorage.setItem("lw-line", colour ? "0" : "1"); paintBtn.setAttribute("aria-pressed", colour);
+    current?.update({ color: colour }); figs.forEach((f) => f.update({ color: colour }));
+  });
   playBtn.addEventListener("click", () => { playing = !playing; playBtn.setAttribute("aria-pressed", playing); current?.update({ play: playing }); });
   // Colour sets: two calm colours and one loud one, tried on the drawing on the bench
   const INKS = {
@@ -52,6 +61,8 @@ if (bench) {
   choose(".swatch", "ink", (k) => {
     const c = INKS[k];
     ["--hairline-c1", "--hairline-c2", "--hairline-c3", "--hairline-hi"].forEach((v, i) => (c ? box.style.setProperty(v, c[i % 3]) : box.style.removeProperty(v)));
+    // in colour, the set also paints the materials: the big parts, the middle ones, the panels
+    ["--lw-m1", "--lw-m2", "--lw-m4"].forEach((v, i) => (c ? box.style.setProperty(v, c[[1, 0, 2][i]]) : box.style.removeProperty(v)));
   });
   darkBtn.addEventListener("click", () => { const on = !bench.classList.contains("on-ink"); bench.classList.toggle("on-ink", on); darkBtn.setAttribute("aria-pressed", on); });
   put(name);

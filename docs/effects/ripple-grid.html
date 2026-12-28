@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ripple grid · Linework effects</title><link rel="icon" href="data:,">
+<!-- Ripple grid: Click any square and a ripple runs out from it across the grid. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.g{display:grid;grid-template-columns:repeat(12,22px);gap:3px;cursor:pointer}
+.g i{aspect-ratio:1;border-radius:4px;background:#e3e0d6;transition:background .5s}
+.g i.on{background:#7c8cff;transition:background .05s}
+</style></head><body>
+<div class="g" role="img" aria-label="A grid of squares; click to send a ripple"></div>
+<script>
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const g = document.querySelector('.g'), C = 12, R = 9, cells = [];
+for (let i = 0; i < C * R; i++) { const c = document.createElement('i'); g.append(c); cells.push(c); }
+g.addEventListener('click', (e) => { const k = cells.indexOf(e.target); if (k < 0) return; const x0 = k % C, y0 = (k / C) | 0;
+  cells.forEach((c, i) => { const d = Math.hypot((i % C) - x0, ((i / C) | 0) - y0);
+    setTimeout(() => { c.classList.add('on'); setTimeout(() => c.classList.remove('on'), 120); }, still ? 0 : d * 45); }); });
+</script>
+</body></html>

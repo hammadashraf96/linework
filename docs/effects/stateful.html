@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button with states · Linework effects</title><link rel="icon" href="data:,">
+<!-- Button with states: Click and the button says what is happening: sending, then sent, then ready again. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.s{display:inline-flex;align-items:center;gap:10px;min-width:150px;justify-content:center;padding:14px 22px;border:0;border-radius:10px;background:#1c1d22;color:#fff;font-weight:600;cursor:pointer;transition:background .3s}
+.s[data-state="done"]{background:#2f8f5b}.s:disabled{cursor:default}
+.spin{width:16px;height:16px;border-radius:50%;border:2px solid rgb(255 255 255/.35);border-top-color:#fff;animation:r .7s linear infinite;display:none}
+.s[data-state="busy"] .spin{display:block}@keyframes r{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.spin{animation-duration:2s}}
+</style></head><body>
+<button class="s" type="button" data-state="idle"><i class="spin" aria-hidden="true"></i><span aria-live="polite">Send invoice</span></button>
+<script>
+const b = document.querySelector('.s'), label = b.querySelector('span');
+const to = (state, text) => { b.dataset.state = state; label.textContent = text; b.disabled = state !== 'idle'; };
+b.addEventListener('click', () => { to('busy', 'Sending…'); setTimeout(() => to('done', 'Sent ✓'), 1400); setTimeout(() => to('idle', 'Send invoice'), 3200); });
+</script>
+</body></html>

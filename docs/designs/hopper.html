@@ -72,11 +72,11 @@ h1 { font-weight: 800; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.02; l
   </div>
   <div class="plans">
     <div class="hop" aria-hidden="true"><svg viewBox="0 0 84 64"><path class="tongue" d="M42 40 L42 40" stroke="#e85a7a" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="42" cy="44" rx="34" ry="20" fill="var(--frog)"/><ellipse cx="42" cy="50" rx="22" ry="11" fill="var(--belly)"/><circle cx="26" cy="22" r="12" fill="var(--frog)"/><circle cx="58" cy="22" r="12" fill="var(--frog)"/><circle cx="26" cy="22" r="8" fill="#fff"/><circle cx="58" cy="22" r="8" fill="#fff"/><circle class="eye" cx="26" cy="22" r="4" fill="#111"/><circle class="eye" cx="58" cy="22" r="4" fill="#111"/><path d="M28 40 Q42 47 56 40" stroke="#14301a" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="60" rx="12" ry="5" fill="var(--frog)"/><ellipse cx="70" cy="60" rx="12" ry="5" fill="var(--frog)"/></svg></div>
-    <article class="plan"><h2>Tadpole</h2><p class="amt">£0</p><p class="muted">For one person and their lists.</p><ul><li>Unlimited tasks</li><li>3 projects</li><li>7 days of history</li></ul><a class="btn btn--line" href="#top" data-jelly>Start free</a><p class="tiny">Free forever. No card.</p></article>
-    <article class="plan plan--pick"><h2>Team <span class="badge">Most teams</span></h2><p class="amt" data-base="6"><span>£48</span><small> a month</small></p><p class="muted" data-each="6">£6 a person, billed yearly</p><ul><li>Unlimited projects</li><li>A year of history</li><li>Guests free</li><li>Slack and email in</li></ul><a class="btn" href="#top" data-jelly>Try Team free for 14 days</a><p class="tiny">14-day refund · cancel anytime</p></article>
-    <article class="plan"><h2>Pond</h2><p class="amt" data-base="11"><span>£88</span><small> a month</small></p><p class="muted" data-each="11">£11 a person, billed yearly</p><ul><li>Everything in Team</li><li>All history, forever</li><li>Sign-in with your company</li><li>A named person to call</li></ul><a class="btn btn--line" href="#top" data-jelly>Talk to us</a><p class="tiny">Invoice and purchase orders</p></article>
+    <article class="plan"><h2>Tadpole</h2><p class="amt">$0</p><p class="muted">For one person and their lists.</p><ul><li>Unlimited tasks</li><li>3 projects</li><li>7 days of history</li></ul><a class="btn btn--line" href="#top" data-jelly>Start free</a><p class="tiny">Free forever. No card.</p></article>
+    <article class="plan plan--pick"><h2>Team <span class="badge">Most teams</span></h2><p class="amt" data-base="6"><span>$48</span><small> a month</small></p><p class="muted" data-each="6">$6 a person, billed yearly</p><ul><li>Unlimited projects</li><li>A year of history</li><li>Guests free</li><li>Slack and email in</li></ul><a class="btn" href="#top" data-jelly>Try Team free for 14 days</a><p class="tiny">14-day refund · cancel anytime</p></article>
+    <article class="plan"><h2>Pond</h2><p class="amt" data-base="11"><span>$88</span><small> a month</small></p><p class="muted" data-each="11">$11 a person, billed yearly</p><ul><li>Everything in Team</li><li>All history, forever</li><li>Sign-in with your company</li><li>A named person to call</li></ul><a class="btn btn--line" href="#top" data-jelly>Talk to us</a><p class="tiny">Invoice and purchase orders</p></article>
   </div>
-  <p class="trust"><span><b>2,900</b> teams</span><span><b>4.7</b> on 1,100 reviews</span><span>Prices in GBP, VAT added at checkout</span></p>
+  <p class="trust"><span><b>2,900</b> teams</span><span><b>4.7</b> on 1,100 reviews</span><span>Prices in USD, sales tax added at checkout</span></p>
 </main>
 <script type="module">
 import { still } from "./kit.js?v=2";
@@ -85,11 +85,11 @@ const seats = document.getElementById("seats"); let yearly = true;
 const sum = () => {
   const n = +seats.value; document.getElementById("sn").textContent = n + (n === 1 ? " person" : " people");
   document.querySelectorAll("[data-base]").forEach((el) => { const each = +el.dataset.base * (yearly ? 1 : 1.25); roll(el.querySelector("span"), Math.round(each * n)); });
-  document.querySelectorAll("[data-each]").forEach((el) => { const each = +el.dataset.each * (yearly ? 1 : 1.25); el.textContent = `£${each % 1 ? each.toFixed(2) : each} a person, billed ${yearly ? "yearly" : "monthly"}`; });
+  document.querySelectorAll("[data-each]").forEach((el) => { const each = +el.dataset.each * (yearly ? 1 : 1.25); el.textContent = `$${each % 1 ? each.toFixed(2) : each} a person, billed ${yearly ? "yearly" : "monthly"}`; });
 };
 // prices roll to their new value instead of jumping
-function roll(el, to) { const from = +el.textContent.replace(/\D/g, "") || 0; if (still || from === to) { el.textContent = "£" + to; return; } cancelAnimationFrame(el._r); const t0 = performance.now();
-  const go = (t) => { const k = Math.min(1, (t - t0) / 260), e = 1 - Math.pow(1 - k, 3); el.textContent = "£" + Math.round(from + (to - from) * e); if (k < 1) el._r = requestAnimationFrame(go); }; el._r = requestAnimationFrame(go); }
+function roll(el, to) { const from = +el.textContent.replace(/\D/g, "") || 0; if (still || from === to) { el.textContent = "$" + to; return; } cancelAnimationFrame(el._r); const t0 = performance.now();
+  const go = (t) => { const k = Math.min(1, (t - t0) / 260), e = 1 - Math.pow(1 - k, 3); el.textContent = "$" + Math.round(from + (to - from) * e); if (k < 1) el._r = requestAnimationFrame(go); }; el._r = requestAnimationFrame(go); }
 seats.addEventListener("input", sum);
 const ys = [...document.querySelectorAll("[data-y]")];
 ys.forEach((b) => b.addEventListener("click", () => { ys.forEach((x) => x.setAttribute("aria-pressed", x === b)); yearly = b.dataset.y === "1"; sum(); }));

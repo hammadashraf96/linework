@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magnifying lens · Linework effects</title><link rel="icon" href="data:,">
+<!-- Magnifying lens: A round lens shows the picture under the pointer at twice the size. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.pic{position:relative;width:min(380px,88vw);aspect-ratio:4/3;border-radius:14px;overflow:hidden;cursor:crosshair;touch-action:none}
+.pic svg{display:block;width:100%;height:100%}
+.lens{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px #fff,0 10px 30px rgb(0 0 0/.3);pointer-events:none;opacity:0;transition:opacity .2s}
+.lens svg{position:absolute;transform-origin:0 0}
+.pic:hover .lens,.pic.on .lens{opacity:1}
+</style></head><body>
+<div class="pic" aria-label="A street map; move to magnify"><svg viewBox="0 0 400 300" aria-hidden="true">
+<rect width="400" height="300" fill="#ece6d6"/><path d="M0 70H400M0 190H400M90 0V300M250 0V300M330 0V300" stroke="#fff" stroke-width="14"/>
+<path d="M0 70H400M0 190H400M90 0V300M250 0V300M330 0V300" stroke="#e0cf9e" stroke-width="2" stroke-dasharray="6 6"/>
+<circle cx="170" cy="130" r="38" fill="#9cc49a"/><rect x="270" y="90" width="44" height="80" rx="4" fill="#d9a38f"/><rect x="110" y="210" width="120" height="70" rx="4" fill="#c7b9e0"/>
+<text x="170" y="134" font-size="11" text-anchor="middle" fill="#2c4a2b" font-family="system-ui">Park</text><text x="292" y="134" font-size="9" text-anchor="middle" fill="#5a2c1f" font-family="system-ui">Mill</text>
+<circle cx="292" cy="215" r="6" fill="#e2553b"/><text x="292" y="236" font-size="8" text-anchor="middle" font-family="system-ui">You are here</text></svg><div class="lens"></div></div>
+<script>
+const pic = document.querySelector('.pic'), lens = pic.querySelector('.lens'), Z = 2;
+const big = pic.querySelector('svg').cloneNode(true); lens.append(big);
+const move = (e) => { const r = pic.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+  big.style.width = r.width * Z + 'px'; big.style.height = r.height * Z + 'px';
+  lens.style.left = x + 'px'; lens.style.top = y + 'px';
+  big.style.transform = `translate(${65 - x * Z}px, ${65 - y * Z}px)`; };
+pic.addEventListener('pointermove', move);
+pic.addEventListener('pointerdown', (e) => { pic.classList.add('on'); move(e); });
+pic.addEventListener('pointerup', () => pic.classList.remove('on'));
+</script>
+</body></html>

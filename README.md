@@ -169,14 +169,18 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.8.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.9.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and fifty-five (about 490 KB, 167 KB gzipped). Options: `label` (the accessible name; `""` makes the drawing decorative, hidden from screen readers), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`: `update` changes any of the three, and `destroy` puts the box's own attributes back.
+Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and fifty-five (about 490 KB, 167 KB gzipped). Options: `label` (the accessible name; `""` makes the drawing decorative, hidden from screen readers), `play` (moves on its own until pointed at; still under reduced motion) `theme` (`"auto"`, `"light"` or `"dark"`) and `color` (`true` paints the hundred line drawings: each part gets a shaded material, a light follows the pointer and the drawing casts a soft shadow; the play drawings are coloured already). The call returns `{ update(options), destroy() }`: `update` changes any of the four, and `destroy` puts the box's own attributes back.
 
-Colours come from your page through six custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width. The fifty-five play drawings also use three colours, `--hairline-c1`, `--hairline-c2` and `--hairline-c3` (tomato, cobalt and lime unless you set them), and `--hairline-font` for their letters.
+Colours come from your page through six custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width. The fifty-five play drawings also use three colours, `--hairline-c1`, `--hairline-c2` and `--hairline-c3` (tomato, cobalt and lime unless you set them), and `--hairline-font` for their letters. In colour, `--lw-m1` to `--lw-m4` set the materials (big parts, middle parts, small fittings, flat panels; each drawing has its own unless you set them), `--hairline-ink` the line colour over the paint and `--lw-shadow` the shadow's strength.
+
+## Effects and resources
+
+[Effects](https://hammadashraf96.github.io/linework/effects.html): 29 copy-paste interactions in plain HTML, CSS and JavaScript, one file each in `docs/effects/` (pointer lights, tilt cards, scrambled and flipping text, jelly and hold-to-confirm buttons, scroll beams, ripple grids, small details like a sliding tab pill). `tools/effects.py` writes them; edit the effects there. [Resources](https://hammadashraf96.github.io/linework/resources.html): 39 places worth a visit (inspiration, component libraries, drawings and icons, type, colour, motion, learning), each with what it is good for and what it costs.
 
 ## Designs
 

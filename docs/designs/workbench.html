@@ -84,17 +84,17 @@ h1 { font-weight: 700; font-size: clamp(42px, 5.4vw, 74px); line-height: 1; lett
     <article class="t t--b"><span class="mono">02 · LEARN</span><div class="lw-ink" data-lw="vise" data-label=""></div><div><h2>Ten minutes of how-to with every tool</h2><p>Someone shows you, at the counter, on scrap wood.</p></div></article>
     <article class="t t--c"><span class="mono">03</span><div class="lw-ink" data-lw="magnet" data-label=""></div><div><h2>Bits and blades included</h2><p>The right ones, sharp. Pay only for what you wear out.</p></div></article>
     <article class="t t--d"><span class="mono">04</span><div class="lw-ink" data-lw="hourglass" data-label=""></div><div><h2>Late? We text first</h2><p>A day's grace, then 50p a day. Nobody is banned for a slow job.</p></div></article>
-    <article class="t t--e stat"><span class="mono">05 · SAVED</span><b data-count="612" data-pre="£">£612</b><p>The average a member saved last year, against buying the same tools new.</p></article>
+    <article class="t t--e stat"><span class="mono">05 · SAVED</span><b data-count="612" data-pre="$">$612</b><p>The average a member saved last year, against buying the same tools new.</p></article>
     <article class="t t--f"><span class="mono">06 · FIX</span><div class="lw-ink" data-lw="lever" data-label=""></div><div><h2>Repair café on Sundays</h2><p>Bring a broken lamp, toaster or chair. Fix it with us, free.</p></div></article>
     <article class="t kit">
       <div><span class="mono">07 · YOUR KIT</span><h2>What's the job?</h2>
         <div class="jobs" role="group" aria-label="Job"></div>
         <div class="tools" role="group" aria-label="Tools in the kit"></div></div>
       <div class="stack" aria-hidden="true"><div class="base"></div></div>
-      <div class="receipt"><ul id="lines"></ul><p class="sum"><span>Buy new</span><span id="new">£0</span></p><p class="sum"><span>Borrow, members</span><b>£0</b></p><p class="note" id="note" aria-live="polite"></p></div>
+      <div class="receipt"><ul id="lines"></ul><p class="sum"><span>Buy new</span><span id="new">$0</span></p><p class="sum"><span>Borrow, members</span><b>$0</b></p><p class="note" id="note" aria-live="polite"></p></div>
     </article>
   </div>
-  <div class="row"><span>Membership is £40 a year, or £15 if you're on benefits.</span><a class="btn" href="#top">Join the library</a></div>
+  <div class="row"><span>Membership is $40 a year, or $15 if you're on SNAP.</span><a class="btn" href="#top">Join the library</a></div>
 </main>
 <script type="module">
 import { still } from "./kit.js?v=2";
@@ -103,7 +103,7 @@ if (!still && matchMedia("(pointer: fine)").matches) document.querySelectorAll("
   t.addEventListener("pointermove", (e) => { const r = t.getBoundingClientRect(), k = t.classList.contains("kit") ? 1.5 : 5; t.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * k + "deg"); t.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * k + "deg"); });
   t.addEventListener("pointerleave", () => { t.style.setProperty("--rx", "0deg"); t.style.setProperty("--ry", "0deg"); }); });
 
-// The kit. Prices are what each tool costs new, roughly, in the UK.
+// The kit. Prices are what each tool costs new, roughly, in the US.
 const JOBS = { "Put up shelves": [["Drill", 89], ["Spirit level", 18], ["Stud finder", 24], ["Bits and plugs", 12]],
   "Tile a splashback": [["Tile cutter", 65], ["Notched trowel", 14], ["Grout float", 9], ["Spacers", 4]],
   "Tame the garden": [["Hedge trimmer", 79], ["Loppers", 28], ["Wheelbarrow", 55]],
@@ -122,9 +122,9 @@ function draw() { const list = JOBS[job].filter(([n]) => on.has(n));
   for (const [n, b] of have) if (!on.has(n)) b.remove();
   list.forEach(([n], i) => { let b = have.get(n); if (!b || !b.isConnected) { b = document.createElement("div"); b.className = "blk drop"; b.dataset.n = n; b.textContent = n; b.style.setProperty("--c", COLS[JOBS[job].findIndex(([m]) => m === n) % COLS.length]); base.append(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove("drop"))); }
     b.style.setProperty("--z", i * 31 + "px"); b.style.zIndex = i; });
-  lines.innerHTML = list.map(([n, p]) => `<li><span>${n}</span><span>£${p}</span></li>`).join("");
-  const total = list.reduce((a, [, p]) => a + p, 0); document.getElementById("new").textContent = "£" + total;
-  document.getElementById("note").textContent = list.length ? `${list.length} tool${list.length > 1 ? "s" : ""} for a week. Membership is £40 a year.` : "Pick a tool to start a kit."; }
+  lines.innerHTML = list.map(([n, p]) => `<li><span>${n}</span><span>$${p}</span></li>`).join("");
+  const total = list.reduce((a, [, p]) => a + p, 0); document.getElementById("new").textContent = "$" + total;
+  document.getElementById("note").textContent = list.length ? `${list.length} tool${list.length > 1 ? "s" : ""} for a week. Membership is $40 a year.` : "Pick a tool to start a kit."; }
 pick(job);
 </script>
 </body>

@@ -104,14 +104,14 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 20px; }
       <label>Guests<select><option>2 adults</option><option>2 adults, 1 child</option><option>4 adults</option></select></label>
       <button class="btn" type="submit" data-jelly>See what's free</button>
     </form>
-    <p class="nights" aria-live="polite"><b id="n">3 nights</b> · from <b id="cost">£570</b> for the cabin, linen and wood included · free cancellation up to 14 days</p>
+    <p class="nights" aria-live="polite"><b id="n">3 nights</b> · from <b id="cost">$570</b> for the cabin, linen and wood included · free cancellation up to 14 days</p>
 
     <section id="cabins">
       <h2 class="display">Each one out of sight of the others</h2>
       <div class="cabins" data-reveal>
-        <article class="cab" style="--i:0"><div class="lw-ink" data-lw="stove" data-label=""></div><div><h3>Stove</h3><p>The oldest. One room, a sleeping loft, and the best stove of the three.</p><div class="meta"><span>Sleeps 2</span><span>Dogs welcome</span></div><div class="row"><b>£190<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
-        <article class="cab" style="--i:1"><div class="lw-ink" data-lw="telescope" data-label=""></div><div><h3>Lookout</h3><p>On the ridge, with a glass roof over the bed and a telescope we will show you how to use.</p><div class="meta"><span>Sleeps 2</span><span>Sauna</span></div><div class="row"><b>£240<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
-        <article class="cab cab--winter" style="--i:2"><span class="season">Winter: skates by the door</span><div class="lw-ink" data-lw="sailboat" data-label=""></div><div><h3>Shore</h3><p>On the water: a rowing boat in summer, and in winter the lake is yours to skate on.</p><div class="meta"><span>Sleeps 4</span><span>Boat</span></div><div class="row"><b>£280<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
+        <article class="cab" style="--i:0"><div class="lw-ink" data-lw="stove" data-label=""></div><div><h3>Stove</h3><p>The oldest. One room, a sleeping loft, and the best stove of the three.</p><div class="meta"><span>Sleeps 2</span><span>Dogs welcome</span></div><div class="row"><b>$190<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
+        <article class="cab" style="--i:1"><div class="lw-ink" data-lw="telescope" data-label=""></div><div><h3>Lookout</h3><p>On the ridge, with a glass roof over the bed and a telescope we will show you how to use.</p><div class="meta"><span>Sleeps 2</span><span>Sauna</span></div><div class="row"><b>$240<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
+        <article class="cab cab--winter" style="--i:2"><span class="season">Winter: skates by the door</span><div class="lw-ink" data-lw="sailboat" data-label=""></div><div><h3>Shore</h3><p>On the water: a rowing boat in summer, and in winter the lake is yours to skate on.</p><div class="meta"><span>Sleeps 4</span><span>Boat</span></div><div class="row"><b>$280<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
       </div>
       <div class="facts"><div><b data-count="41" data-suf=" km">41 km</b><span>to the nearest shop</span></div><div><b>0</b><span>bars of signal</span></div><div><b data-count="18" data-pre="−" data-suf="°">−18°</b><span>coldest night last winter</span></div><div><b data-count="1206">1,206</b><span>stays, 4.9 on average</span></div></div>
     </section>
@@ -142,7 +142,7 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 20px; }
 import { still } from "./kit.js?v=2";
 // Nights and price follow the dates
 const inp = document.getElementById("in"), out = document.getElementById("out");
-const sum = () => { const n = Math.max(1, Math.round((new Date(out.value) - new Date(inp.value)) / 864e5)) || 1; document.getElementById("n").textContent = n + (n === 1 ? " night" : " nights"); document.getElementById("cost").textContent = "£" + (190 * n).toLocaleString("en-GB"); };
+const sum = () => { const n = Math.max(1, Math.round((new Date(out.value) - new Date(inp.value)) / 864e5)) || 1; document.getElementById("n").textContent = n + (n === 1 ? " night" : " nights"); document.getElementById("cost").textContent = "$" + (190 * n).toLocaleString("en-GB"); };
 inp.addEventListener("change", sum); out.addEventListener("change", sum);
 
 // The ridges also lean a little with the pointer

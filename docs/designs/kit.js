@@ -41,7 +41,7 @@ if (!q.has("bare")) {
 const seen = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); seen.unobserve(e.target); } }), { threshold: 0.15 });
 document.querySelectorAll("[data-reveal]").forEach((el) => (still ? el.classList.add("in") : seen.observe(el)));
 
-// Count up: <b data-count="4812" data-pre="£" data-suf="%">; counts once, from 0, when seen
+// Count up: <b data-count="4812" data-pre="$" data-suf="%">; counts once, from 0, when seen
 const fmt = (el, v) => (el.dataset.pre || "") + Math.round(v).toLocaleString("en-GB") + (el.dataset.suf || "");
 const counter = new IntersectionObserver((es) => es.forEach((e) => {
   if (!e.isIntersecting) return; counter.unobserve(e.target);

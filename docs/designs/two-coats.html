@@ -87,7 +87,7 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 26px; }
     <div class="hero wrap">
       <div>
         <h1 class="d">Painted <mark>properly</mark>, the first time.</h1>
-        <p class="lead">Two coats, clean edges, and the furniture back where it was. Rooms, stairs, front doors and the outside of the house, in Leeds and around it.</p>
+        <p class="lead">Two coats, clean edges, and the furniture back where it was. Rooms, stairs, front doors and the outside of the house, in Denver and around it.</p>
         <div class="acts"><a class="btn" href="#quote">Price my room</a><a class="btn btn--plain" href="#work">See what we do</a></div>
         <p class="done"><i aria-hidden="true"></i><span id="done" aria-live="polite">Paint the wall: 0% has two coats</span><button type="button" id="strip">Strip it</button></p>
       </div>
@@ -122,7 +122,7 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 26px; }
         <div class="row"><span><b>Ceilings too?</b><small>Most people say yes</small></span><div class="seg" role="group" aria-label="Ceilings"><button type="button" aria-pressed="true" data-ceil="1">Yes</button><button type="button" aria-pressed="false" data-ceil="0">No</button></div></div>
         <div class="row"><span><b>Paint</b><small>We buy it at trade price</small></span><div class="seg" role="group" aria-label="Paint"><button type="button" aria-pressed="true" data-paint="0">Ours</button><button type="button" aria-pressed="false" data-paint="1">Designer</button></div></div>
       </form>
-      <div class="total"><div><p>About</p><p class="amt" id="amt" aria-live="polite">£980</p><p>for 2 rooms, ceilings included<small>We confirm the price after a 15-minute visit. It never goes up after that.</small></p></div><a class="btn" href="#top">Book the visit</a></div>
+      <div class="total"><div><p>About</p><p class="amt" id="amt" aria-live="polite">$980</p><p>for 2 rooms, ceilings included<small>We confirm the price after a 15-minute visit. It never goes up after that.</small></p></div><a class="btn" href="#top">Book the visit</a></div>
     </div>
   </section>
 
@@ -135,7 +135,7 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 26px; }
     </div>
   </section>
 </div>
-<footer class="wrap"><a class="brand" href="#top"><i></i>Two Coats</a><span>Leeds and 20 miles around</span><span>A made-up firm: a Linework design, MIT</span></footer>
+<footer class="wrap"><a class="brand" href="#top"><i></i>Two Coats</a><span>Denver and 20 miles around</span><span>A made-up firm: a Linework design, MIT</span></footer>
 <script type="module">
 import { still } from "./kit.js?v=2";
 // Wall colour chips recolour the painting's wall; the quote follows the choices
@@ -145,7 +145,7 @@ chips.forEach((b) => b.addEventListener("click", () => { chips.forEach((x) => x.
 let rooms = 2, ceil = 1, paint = 0;
 const sum = () => {
   document.getElementById("rooms").textContent = rooms;
-  document.getElementById("amt").textContent = "£" + Math.round(rooms * (390 + ceil * 100) * (paint ? 1.25 : 1) / 10) * 10;
+  document.getElementById("amt").textContent = "$" + Math.round(rooms * (390 + ceil * 100) * (paint ? 1.25 : 1) / 10) * 10;
   document.querySelector(".total p:last-child").firstChild.textContent = `for ${rooms} room${rooms > 1 ? "s" : ""}, ceilings ${ceil ? "included" : "not included"}`;
 };
 document.querySelectorAll("[data-d]").forEach((b) => b.addEventListener("click", () => { rooms = Math.min(12, Math.max(1, rooms + +b.dataset.d)); sum(); }));

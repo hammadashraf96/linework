@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flipping word · Linework effects</title><link rel="icon" href="data:,">
+<!-- Flipping word: One word in the sentence turns over to the next, and the line makes room. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+h1{font-size:clamp(26px,5vw,40px);margin:0;font-weight:700}
+.w{display:inline-grid;vertical-align:bottom;overflow:hidden;height:1.2em;transition:width .4s cubic-bezier(.2,.8,.2,1);color:#c2366e}
+.w span{grid-area:1/1;transform:translateY(100%);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s;white-space:nowrap}
+.w span.on{transform:none;opacity:1}.w span.out{transform:translateY(-100%);opacity:0}
+@media (prefers-reduced-motion:reduce){.w,.w span{transition:none}}
+</style></head><body>
+<h1>Build something <span class="w" aria-live="polite"><span class="on">faster</span><span>calmer</span><span>yours</span><span>that lasts</span></span></h1>
+<script>
+const w = document.querySelector('.w'), words = [...w.children]; let i = 0;
+const size = () => { w.style.width = words[i].offsetWidth + 'px'; }; size();
+setInterval(() => { const a = words[i]; i = (i + 1) % words.length; const b = words[i];
+  a.classList.replace('on', 'out'); b.classList.remove('out'); b.classList.add('on'); size();
+  setTimeout(() => a.classList.remove('out'), 450); }, 2200);
+</script>
+</body></html>
