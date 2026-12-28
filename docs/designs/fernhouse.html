@@ -174,7 +174,7 @@ import { still } from "./kit.js?v=2";
 const top = document.querySelector(".top"), cv = top.querySelector("canvas"), x = cv.getContext("2d");
 const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 let C, W, H, dpr, ropes = [];
-const colours = () => (C = { rope: css("--ink2"), pot: css("--pop"), leaf: css("--acc"), rim: css("--bg2") });
+const colors = () => (C = { rope: css("--ink2"), pot: css("--pop"), leaf: css("--acc"), rim: css("--bg2") });
 const make = () => { const phone = W < 860, spec = phone ? [[.66, 120], [.8, 165], [.93, 110]] : [[.58, 250], [.7, 380], [.8, 200], [.9, 320]];
   ropes = spec.map(([fx, len], k) => { const n = 12, ax = fx * W, pts = Array.from({ length: n }, (_, i) => ({ x: ax, y: i * len / (n - 1), px: ax, py: i * len / (n - 1) })); return { pts, seg: len / (n - 1), ax, k, size: phone ? 26 : 34 + (k % 2) * 10 }; }); };
 const size = () => { dpr = Math.min(2, devicePixelRatio); W = top.clientWidth; H = top.clientHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); make(); };
@@ -201,8 +201,8 @@ const pot = (r) => { const p = r.pts, e = p[p.length - 1], f = p[p.length - 2], 
 const draw = () => { x.clearRect(0, 0, W, H); x.strokeStyle = C.rope; x.lineWidth = 1.5;
   for (const r of ropes) { const p = r.pts; x.beginPath(); x.moveTo(p[0].x, p[0].y); for (let i = 1; i < p.length - 1; i++) x.quadraticCurveTo(p[i].x, p[i].y, (p[i].x + p[i + 1].x) / 2, (p[i].y + p[i + 1].y) / 2); x.lineTo(p[p.length - 1].x, p[p.length - 1].y); x.stroke(); pot(r); } };
 let vis = true; new IntersectionObserver(([e]) => (vis = e.isIntersecting)).observe(top);
-colours(); size(); for (let i = 0; i < 60; i++) step(); draw();
-addEventListener("resize", () => { size(); draw(); }); addEventListener("themechange", () => { colours(); draw(); });
+colors(); size(); for (let i = 0; i < 60; i++) step(); draw();
+addEventListener("resize", () => { size(); draw(); }); addEventListener("themechange", () => { colors(); draw(); });
 if (still) top.addEventListener("pointermove", () => { step(); draw(); }); else { const loop = () => { requestAnimationFrame(loop); if (vis) { step(); draw(); } }; loop(); }
 
 // The vine: drawn once down the page's left margin, revealed by how far you have read

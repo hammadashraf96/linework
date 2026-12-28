@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=14">
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
@@ -154,10 +154,10 @@
   <div class="design-cap"><h2>Ripple grid</h2><span class="code">Backgrounds</span></div>
   <p class="design-what">Click any square and a ripple runs out from it across the grid.</p>
   <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="ripple-grid">Copy code</button><a class="link" href="effects/ripple-grid.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/ripple-grid.html">Source</a></div>
-</article></li><li data-c="Backgrounds" data-t="aurora soft colour drifts behind a headline, with a little film grain on top. backgrounds"><article class="fx">
+</article></li><li data-c="Backgrounds" data-t="aurora soft color drifts behind a headline, with a little film grain on top. backgrounds"><article class="fx">
   <div class="fx-frame"><iframe data-src="effects/aurora.html" title="Aurora, live" loading="lazy"></iframe></div>
   <div class="design-cap"><h2>Aurora</h2><span class="code">Backgrounds</span></div>
-  <p class="design-what">Soft colour drifts behind a headline, with a little film grain on top.</p>
+  <p class="design-what">Soft color drifts behind a headline, with a little film grain on top.</p>
   <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="aurora">Copy code</button><a class="link" href="effects/aurora.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/aurora.html">Source</a></div>
 </article></li><li data-c="Backgrounds" data-t="dot field a field of dots parts around the pointer and drifts back when it leaves. backgrounds"><article class="fx">
   <div class="fx-frame"><iframe data-src="effects/dot-field.html" title="Dot field, live" loading="lazy"></iframe></div>
@@ -187,7 +187,7 @@
 </article></li></ul>
 </section>
 <section class="section split">
-  <div class="prose"><h2>How to use one</h2><p>Press <b>Copy code</b> and paste the file into a page, or open it and save it. The styles sit in one <code>&lt;style&gt;</code> and the behaviour in one <code>&lt;script&gt;</code>, so you can move the parts into your own files. Colours and timings are plain numbers at the top of each rule.</p></div>
+  <div class="prose"><h2>How to use one</h2><p>Press <b>Copy code</b> and paste the file into a page, or open it and save it. The styles sit in one <code>&lt;style&gt;</code> and the behavior in one <code>&lt;script&gt;</code>, so you can move the parts into your own files. Colors and timings are plain numbers at the top of each rule.</p></div>
   <div class="prose"><h2>What they all do</h2><p>Each works with a mouse, a finger and a keyboard, and each one calms down for people who ask their device for less motion: the effect then shows its finished state.</p></div>
   <div class="prose"><h2>Where they come from</h2><p>Written for Linework from scratch. The ideas follow what good libraries and galleries show; see <a href="resources.html">Resources</a> for the places worth a visit.</p></div>
 </section>
@@ -213,6 +213,31 @@ document.querySelectorAll(".fx-copy").forEach((b) => b.addEventListener("click",
   try { await navigator.clipboard.writeText(await (await fetch(`effects/${b.dataset.id}.html`)).text()); b.textContent = "Copied"; }
   catch { b.textContent = "Open it instead"; }
   setTimeout(() => (b.textContent = "Copy code"), 1600); }));
+// Tune: each knob is a custom property in the effect's :root; the live demo and the copied file both take your values
+const tuned = {}, rootOf = (id) => ":root{" + Object.entries(tuned[id]).map(([k, v]) => `${k}:${v}`).join(";") + "}";
+const apply = (f, id) => { try { const r = f.contentDocument?.documentElement; if (r && tuned[id]) for (const [k, v] of Object.entries(tuned[id])) r.style.setProperty(k, v); } catch {} };
+fetch("effects/list.json").then((r) => r.json()).then((list) => list.forEach((fx) => {
+  if (!fx.tune?.length) return;
+  const li = document.querySelector(`.fx-copy[data-id="${fx.id}"]`)?.closest("li"), f = li?.querySelector("iframe"); if (!li) return;
+  tuned[fx.id] = Object.fromEntries(fx.tune.map((t) => [t.v, t.unit === "color" ? t.value : t.value + t.unit]));
+  const d = document.createElement("details"); d.className = "fx-tune"; d.innerHTML = "<summary>Tune it</summary>";
+  const box = document.createElement("div"); box.className = "fx-knobs"; d.append(box);
+  fx.tune.forEach((t, i) => { const id = `k-${fx.id}-${i}`, row = document.createElement("label"); row.htmlFor = id; row.className = "fx-knob";
+    const inp = document.createElement("input"); inp.id = id;
+    if (t.unit === "color") { inp.type = "color"; inp.value = t.value; } else { Object.assign(inp, { type: "range", min: t.min, max: t.max, step: t.step, value: t.value }); }
+    const out = document.createElement("output"); out.className = "code"; out.textContent = t.unit === "color" ? t.value : t.value + t.unit;
+    inp.addEventListener("input", () => { const v = t.unit === "color" ? inp.value : inp.value + t.unit; tuned[fx.id][t.v] = v; out.textContent = v; apply(f, fx.id); });
+    row.append(t.label, inp, out); box.append(row); });
+  const reset = document.createElement("button"); reset.type = "button"; reset.className = "btn"; reset.textContent = "Reset";
+  reset.addEventListener("click", () => { box.querySelectorAll("input").forEach((inp, i) => { const t = fx.tune[i]; inp.value = t.value; inp.dispatchEvent(new Event("input")); }); });
+  box.append(reset); li.querySelector(".fx-foot").after(d);
+  f.addEventListener("load", () => apply(f, fx.id));
+  const b = li.querySelector(".fx-copy"), copy = b.cloneNode(true); b.replaceWith(copy);
+  copy.addEventListener("click", async () => {
+    try { const src = await (await fetch(`effects/${fx.id}.html`)).text(); await navigator.clipboard.writeText(src.replace(/:root\{[^}]*\}/, rootOf(fx.id))); copy.textContent = "Copied"; }
+    catch { copy.textContent = "Open it instead"; }
+    setTimeout(() => (copy.textContent = "Copy code"), 1600); });
+}));
 </script>
   <script src="motion.js?v=2" defer></script>
 </body>

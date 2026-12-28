@@ -6,6 +6,7 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--press:450ms}
 .bar{display:flex;gap:8px;padding:8px;border-radius:12px;background:#fff;border:1px solid #e3e0d6}
 .bar button{position:relative;border:0;background:#f1efe8;border-radius:8px;padding:9px 14px;cursor:pointer;font-weight:600}
 .bar kbd{position:absolute;top:-10px;right:-6px;padding:1px 6px;border-radius:5px;background:#1c1d22;color:#fff;font:600 11px ui-monospace,Menlo,monospace;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
@@ -13,13 +14,14 @@ button{font:inherit;color:inherit}
 </style></head><body>
 <div><div class="bar"><button type="button">Bold<kbd>⌥B</kbd></button><button type="button">Link<kbd>⌥K</kbd></button><button type="button">Quote<kbd>⌥Q</kbd></button></div><p id="m" aria-live="polite">Hold Alt, or press and hold a button</p></div>
 <script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const bar = document.querySelector('.bar'), m = document.getElementById('m'); let t;
 const show = (on) => bar.classList.toggle('show', on);
 addEventListener('keydown', (e) => { if (e.key === 'Alt') show(true); const b = { b: 0, k: 1, q: 2 }[e.code.replace('Key', '').toLowerCase()];
   if (e.altKey && b !== undefined) { e.preventDefault(); m.textContent = bar.children[b].firstChild.textContent + ' applied'; } });
 addEventListener('keyup', (e) => { if (e.key === 'Alt') show(false); });
 addEventListener('blur', () => show(false));
-bar.addEventListener('pointerdown', () => { t = setTimeout(() => show(true), 450); });
+bar.addEventListener('pointerdown', () => { t = setTimeout(() => show(true), tv('--press')); });
 addEventListener('pointerup', () => { clearTimeout(t); show(false); });
 </script>
 </body></html>

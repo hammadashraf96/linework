@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Use it · Linework</title>
-<meta name="description" content="Add a Linework drawing to a page: a box, one import and your colours.">
+<meta name="description" content="Add a Linework drawing to a page: a box, one import and your colors.">
 <link rel="canonical" href="https://hammadashraf96.github.io/linework/use.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Linework">
 <meta property="og:title" content="Use it · Linework">
-<meta property="og:description" content="Add a Linework drawing to a page: a box, one import and your colours.">
+<meta property="og:description" content="Add a Linework drawing to a page: a box, one import and your colors.">
 <meta property="og:url" content="https://hammadashraf96.github.io/linework/use.html">
 <meta property="og:image" content="https://hammadashraf96.github.io/linework/og.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=14">
   <link rel="stylesheet" href="motion.css?v=1" />
 </head>
 <body>
@@ -32,7 +32,7 @@
 <main id="main" class="container">
 <section>
   <h1>Use it</h1>
-  <p class="lead" style="margin-top:var(--space-lg)">A box, one import, and your page’s colours.</p>
+  <p class="lead" style="margin-top:var(--space-lg)">A box, one import, and your page’s colors.</p>
 </section>
 <section class="section"><ol class="steps">
   <li><div><h2>Pick a drawing</h2><p>Each drawing is its own file. Choose the one whose subject fits the section it sits in; the drawer on the first page shows them all.</p><label class="field"><span>Drawing</span><select id="pick-name"><option value="jobs">Job board</option><option value="scale">Balance</option><option value="resume">Resume</option><option value="envelope">Envelope</option><option value="door" selected>Door</option><option value="form">Form</option><option value="steps">Steps</option><option value="clock">Clock</option><option value="greenhouse">Greenhouse</option><option value="lever">Lever</option><option value="ladder">Ladder</option><option value="monitor">Monitor</option><option value="toolbox">Toolbox</option><option value="barrier">Barrier</option><option value="magnet">Paper clips</option><option value="traffic">Traffic light</option><option value="archive">Archive boxes</option><option value="calendar">Calendar</option><option value="reader">Card reader</option><option value="chair">Chair</option><option value="shutters">Shutters</option><option value="wardrobe">Wardrobe</option><option value="fridge">Fridge</option><option value="stove">Stove</option><option value="washer">Washer</option><option value="mailbox">Mailbox</option><option value="gate">Gate</option><option value="garage">Garage</option><option value="switches">Switches</option><option value="teapot">Teapot</option><option value="toaster">Toaster</option><option value="jar">Jar</option><option value="cups">Cups</option><option value="pans">Pans</option><option value="spices">Spice rack</option><option value="cake">Cake</option><option value="eggs">Egg box</option><option value="desklamp">Desk lamp</option><option value="bookshelf">Bookshelf</option><option value="windmill">Windmill</option><option value="lighthouse">Lighthouse</option><option value="crane">Crane</option><option value="drawbridge">Drawbridge</option><option value="tent">Tent</option><option value="sailboat">Sailboat</option><option value="seesaw">Seesaw</option><option value="xylophone">Xylophone</option><option value="dominoes">Dominoes</option><option value="telescope">Telescope</option><option value="fan">Fan</option><option value="vane">Weathervane</option><option value="compass">Compass</option><option value="hourglass">Hourglass</option><option value="abacus">Abacus</option><option value="forklift">Forklift</option><option value="conveyor">Conveyor</option><option value="solar">Solar panels</option><option value="chimes">Wind chimes</option><option value="printer">Printer</option><option value="stapler">Stapler</option><option value="microscope">Microscope</option><option value="tubes">Test tubes</option><option value="battery">Battery</option><option value="speaker">Speaker</option><option value="metronome">Metronome</option><option value="camera">Camera</option><option value="streetlights">Street lights</option><option value="rocket">Rocket</option><option value="gondola">Cable car</option><option value="coins">Coins</option><option value="bulbs">Party bulbs</option><option value="pencils">Pencils</option><option value="dice">Dice</option><option value="podium">Podium</option><option value="thermometer">Thermometer</option><option value="sprinkler">Sprinkler</option><option value="swing">Swing</option><option value="car">Car</option><option value="wheelbarrow">Wheelbarrow</option><option value="dumbbells">Dumbbells</option><option value="vise">Vise</option><option value="birdhouse">Birdhouse</option><option value="hive">Beehive</option><option value="well">Well</option><option value="flag">Flag</option><option value="chest">Treasure chest</option><option value="laundry">Washing line</option><option value="stools">Bar stools</option><option value="cones">Traffic cones</option><option value="pins">Skittles</option><option value="tower">Block tower</option><option value="radio">Radio</option><option value="ballot">Ballot box</option><option value="projector">Projector</option><option value="mixer">Stand mixer</option><option value="faucet">Tap</option><option value="hammock">Hammock</option><option value="periscope">Periscope</option><option value="book">Book</option><option value="bin">Pedal bin</option></select></label></div></li>
@@ -40,15 +40,15 @@
   <li><div><h2>Import it</h2><p>From the CDN, pinned to a release, or from a copy of the file on your own site.</p>
     <div class="chips" role="group" aria-label="Where from"><button type="button" class="chip" data-src="cdn" aria-pressed="true">CDN</button><button type="button" class="chip" data-src="self" aria-pressed="false">Your own copy</button><button type="button" class="chip" data-src="late" aria-pressed="false">Load when seen</button></div>
     <div class="snippet"><pre><code id="code-import"></code></pre><button type="button" class="copy">Copy</button></div></div></li>
-  <li><div><h2>Match your page</h2><p>Five colours, set from your own tokens on the box or anything around it. The plate must be the colour behind the drawing.</p><div class="snippet"><pre><code id="code-css"></code></pre><button type="button" class="copy">Copy</button></div></div></li>
+  <li><div><h2>Match your page</h2><p>Five colors, set from your own tokens on the box or anything around it. The plate must be the color behind the drawing.</p><div class="snippet"><pre><code id="code-css"></code></pre><button type="button" class="copy">Copy</button></div></div></li>
 </ol></section>
 <section class="section split">
   <div class="prose"><h2>Options</h2><p>All four are optional. The call returns <code>update(options)</code> and <code>destroy()</code>; call <code>destroy()</code> before you remove the box or draw another drawing into it.</p></div>
   <div class="table-wrap"><table class="spec"><thead><tr><th>Option</th><th>What it does</th></tr></thead><tbody>
     <tr><td class="code">label</td><td>The accessible name. Say what the drawing means on your page; the default only describes it. <code>""</code> makes it decorative: hidden from screen readers.</td></tr>
     <tr><td class="code">play</td><td><code>true</code> walks the drawing through its answer on its own until someone points at it. It stays still for people who ask for reduced motion.</td></tr>
-    <tr><td class="code">theme</td><td><code>"auto"</code> follows the page; <code>"light"</code> or <code>"dark"</code> force one palette when you set no colours.</td></tr>
-    <tr><td class="code">color</td><td><code>true</code> paints the hundred line drawings: every part gets a shaded material, a light follows the pointer and the drawing casts a soft shadow on the floor. Set <code>--lw-m1</code> to <code>--lw-m4</code> on the box to choose the materials (big parts, middle parts, small fittings, flat panels). All four options can change later through <code>update()</code>.</td></tr>
+    <tr><td class="code">theme</td><td><code>"auto"</code> follows the page; <code>"light"</code> or <code>"dark"</code> force one palette when you set no colors.</td></tr>
+    <tr><td class="code">color</td><td><code>true</code> paints the hundred line drawings: every part gets the color of the real object (a red traffic lamp, a wooden chair, a steel tap), a light follows the pointer and the drawing casts a soft shadow on the floor. Set <code>--lw-m1</code> to <code>--lw-m4</code> on the box to choose the materials (big parts, middle parts, small fittings, flat panels). All four options can change later through <code>update()</code>.</td></tr>
   </tbody></table></div>
 </section>
 <p class="next"><a class="btn btn--primary" href="claude.html">Next: Claude skill</a></p>
@@ -57,7 +57,7 @@
   <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Familjen Grotesk and IBM Plex Mono (SIL Open Font License), served from this site.</p></div>
   <div><p>Layout after <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
 </div></footer>
-<script src="site.js?v=18" type="module"></script>
+<script src="site.js?v=20" type="module"></script>
   <script src="motion.js?v=2" defer></script>
 </body>
 </html>

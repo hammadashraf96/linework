@@ -6,17 +6,19 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--lag:0.2;--tag:#173022}
 .area{position:relative;width:min(380px,88vw);aspect-ratio:4/3;border-radius:14px;background:linear-gradient(135deg,#c9d6c3,#7f9b88);cursor:none;overflow:hidden}
 .area p{position:absolute;left:18px;bottom:14px;margin:0;color:#173022;font-weight:600}
-.tag{position:absolute;left:0;top:0;padding:6px 12px;border-radius:999px;background:#173022;color:#fff;font-size:13px;font-weight:600;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .2s}
+.tag{position:absolute;left:0;top:0;padding:6px 12px;border-radius:999px;background:var(--tag);color:#fff;font-size:13px;font-weight:600;pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .2s}
 .area:hover .tag{opacity:1}@media (hover:none){.area{cursor:auto}.tag{display:none}}
 </style></head><body>
 <div class="area" role="link" tabindex="0" aria-label="Open the case study"><p>Greenhouse, 2026</p><span class="tag" aria-hidden="true">Open case study →</span></div>
 <script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const area = document.querySelector('.area'), tag = area.querySelector('.tag');
 let x = 0, y = 0, tx = 0, ty = 0;
 area.addEventListener('pointermove', (e) => { const r = area.getBoundingClientRect(); tx = e.clientX - r.left + 14; ty = e.clientY - r.top + 14; if (still) { x = tx; y = ty; } });
-(function tick() { x += (tx - x) * 0.2; y += (ty - y) * 0.2; tag.style.transform = `translate(${x}px, ${y}px)`; requestAnimationFrame(tick); })();
+(function tick() { const k = tv('--lag'); x += (tx - x) * k; y += (ty - y) * k; tag.style.transform = `translate(${x}px, ${y}px)`; requestAnimationFrame(tick); })();
 </script>
 </body></html>

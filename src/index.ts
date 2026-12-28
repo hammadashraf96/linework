@@ -4,6 +4,7 @@
  * One function per drawing: drawing(el, { theme, label, play }) draws into el and returns { update, destroy }.
  */
 import { scene } from "./scene";
+export { materials } from "./scene";
 import * as S1 from "./scenes/batch1";
 import * as S2 from "./scenes/batch2";
 import * as S3 from "./scenes/batch3";

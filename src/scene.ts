@@ -1,3 +1,4 @@
+import { COLOURS } from "./colours";
 /* A scene: a drawing written as parts and one behaviour, instead of a hand-written engine.
    Parts are blocks, cylinders, flat faces and lines in world units (z up). A behaviour turns the pointer
    into one value per unit (0..1, or degrees for aim); each part reads its unit's value to lift, slide,
@@ -11,7 +12,7 @@ export type Axis = "x" | "y" | "z";
     `axis` by `deg`, then moved by `t`. `zlo` and `zhi`: only what lies between these heights is drawn (see `above`); `ylo`: only what lies past this y, for a
     part sliding out of a slot (each point is moved to it; meshes are cut for real at zlo and zhi). */
 export type Pose = { t?: V3; axis?: Axis | V3; deg?: number; at?: V3; pre?: { axis: Axis; at: V3; deg: number }; zlo?: number; zhi?: number; ylo?: number };
-type Common = { u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Axis | "-x" | "-y" | "-z"; above?: number };
+type Common = { paint?: string; lamp?: boolean; glow?: string; u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Axis | "-x" | "-y" | "-z"; above?: number };
 /* side: a detail drawn on a face that looks toward +side (see scenes/_kit.ts). It is hidden while that face turns away,
    and it is drawn after anything wholly behind its face and before anything wholly in front of it.
    above: only what is above this height is drawn (each point is raised to it), for a part that rises out of a slot or a hole. */
@@ -260,11 +261,31 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
    picked by the drawing's id; --lw-m1..--lw-m4 on the box override them (m1 the biggest parts, m2 the middle ones, m3 small
    fittings, m4 flat panels). */
 const PAL = [
-  ["#6f8f74", "#c9a26f", "#aab2bb", "#efe7d6"], ["#b65a43", "#eadfca", "#5d6875", "#d4ad55"],
-  ["#34527d", "#e8e3d9", "#b3b9c1", "#de7546"], ["#dba844", "#7a5640", "#474b52", "#f1ebdf"],
-  ["#3f8088", "#e7d8bb", "#b9bec6", "#e46f55"], ["#c96f4a", "#7d8450", "#a9a39a", "#f0e9dc"],
-  ["#3d5fc4", "#f0d77c", "#585c66", "#f4f2ee"], ["#d98c8c", "#3f6b52", "#9aa0a8", "#f2ead9"],
+  ["#6f8f74", "#c9a26f", "#aab2bb", "#efe7d6", "green"], ["#b65a43", "#eadfca", "#5d6875", "#dfe8e2", "red"],
+  ["#34527d", "#e8e3d9", "#b3b9c1", "#de7546", "blue"], ["#dba844", "#7a5640", "#474b52", "#f1ebdf", "yellow"],
+  ["#3f8088", "#e7d8bb", "#b9bec6", "#e46f55", "green"], ["#c96f4a", "#7d8450", "#a9a39a", "#f0e9dc", "orange"],
+  ["#3d5fc4", "#f0d77c", "#585c66", "#f4f2ee", "blue"], ["#d98c8c", "#3f6b52", "#9aa0a8", "#f2ead9", "pink"],
+  ["#b8875a", "#e9dcc3", "#5b5f66", "#f2ebdd", "brown"], ["#5d7a99", "#d9dde2", "#33373d", "#eef0f2", "grey"],
+  ["#c49a45", "#6b2f2a", "#3c3f44", "#efe6d2", "yellow"],
 ];
+/* What a drawing is made of decides its palette: the first rule whose words appear in its id or label wins; anything else gets one by its id. */
+const KIND: [RegExp, number][] = [
+  [/brick|greenhouse|chimney|kiln|oven|well\b|barn|post ?box|shed|house/, 1],
+  [/sea\b|boat|sail|lighthouse|harbou?r|anchor|buoy|fish|wave|tide|periscope/, 2],
+  [/clock|bell|brass|coin|trophy|compass|telescope|metronome|hourglass|horn|medal|gramophone/, 10],
+  [/plant|garden|leaf|tree|hive|\bbee|flower|seed|cactus|fern|watering/, 0],
+  [/wood|chair|ladder|shelf|desk|crate|barrel|stool|table|drawer|cabinet|easel|abacus|bench|rocking|xylophone|domino|pencil/, 8],
+  [/machine|tool|vise|magnet|stapler|lever|meter|gauge|battery|engine|press|drill|server|monitor|camera|radio|speaker|projector|printer|reader|router|fan|faucet|mixer|microscope|dumbbell|crane|forklift/, 9],
+  [/cake|candy|toy|balloon|gift|dice|swing|seesaw|kite|carousel|puzzle/, 7],
+  [/car\b|bus|train|tram|rocket|scooter|bike|barrier|traffic|cone/, 6],
+];
+/** The four materials a drawing is painted with (big parts, middle parts, small fittings, flat panels), then the name of its colour family. */
+export const materials = (id: string, label = ""): string[] => {
+  if (COLOURS[id]) return COLOURS[id].m;
+  const t = (id + " " + label).toLowerCase();
+  for (const [re, k] of KIND) if (re.test(t)) return PAL[k];
+  return PAL[[...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % 8];
+};
 type Face = { pts: V3[]; n: V3 };
 const turnN = (n: V3, ps: Pose | null): V3 => {
   const q = ps?.pre && ps.pre.deg ? rot(n, ps.pre.axis, ps.pre.deg, [0, 0, 0]) : n;
@@ -298,9 +319,9 @@ function facesOf(p: Part, ps: Pose | null): Face[] {
   }
   return out;
 }
-/** How light a face is, as a step from -13 (deep shade) to 13 (catching the light). */
-const tone = (n: V3, L: V3) => { const d = dot(n, L); return clamp(Math.round((0.5 + 0.5 * Math.max(0, d) + 0.12 * n[2] - 0.06 * Math.max(0, -d) - 0.78) / 0.032), -13, 13); };
-const paint = (k: number) => (k === 0 ? "var(--m)" : k > 0 ? `color-mix(in oklab,var(--m),#fff ${k * 3.8}%)` : `color-mix(in oklab,var(--m),#0b0d12 ${-k * 4.3}%)`);
+/** How light a face is, as a step from -21 (deep shade) to 21 (catching the light). */
+const tone = (n: V3, L: V3) => { const d = dot(n, L); return clamp(Math.round((0.5 + 0.5 * Math.max(0, d) + 0.12 * n[2] - 0.06 * Math.max(0, -d) - 0.78) / 0.02), -21, 21); };
+const paint = (k: number) => (k === 0 ? "var(--m)" : k > 0 ? `color-mix(in oklab,var(--m),#fff ${k * 2.4}%)` : `color-mix(in oklab,var(--m),#0b0d12 ${-k * 1.9}%)`);
 
 /** A drawing from a spec, built when first drawn: draw(el, { theme, label, play }). */
 export function scene(id: string, label: string, make: () => Spec) {
@@ -326,7 +347,7 @@ export function scene(id: string, label: string, make: () => Spec) {
     const P = proj(C), PV = (q: V3): Vec2 => P(q[0], q[1], q[2]);
 
     const colour = stage.hasAttribute("data-lw-color");
-    const pal = PAL[[...id].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) % PAL.length];
+    const pal = materials(id, label);
     // the biggest solid at rest sets the scale for which material a part gets
     const vol = (p: Part) => { const w: Box6 = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const q of geom(p, poseOf(p, rest)).sil) for (let k = 0; k < 3; k++) { w[k] = Math.min(w[k], q[k]); w[k + 3] = Math.max(w[k + 3], q[k]); }
       return Math.max(0.5, w[3] - w[0]) * Math.max(0.5, w[4] - w[1]) * Math.max(0.5, w[5] - w[2]); };
@@ -343,9 +364,13 @@ export function scene(id: string, label: string, make: () => Spec) {
       shadow = mk("path", { class: "fo lw-shadow", filter: `url(#lw-sh-${id})` }, mk("g", {}, svg));
       z0 = Math.min(...s.parts.flatMap((p) => geom(p, poseOf(p, rest)).sil.map((q) => q[2])));
     }
-    const els = s.parts.map((p) => {
-      const g = mk("g", {}, svg), m = colour ? matOf(p) : 0, base = m ? `var(--lw-m${m},${pal[m - 1]})` : "";
+    const own = COLOURS[id]; let nth = 0;
+    const els = s.parts.map((p, i) => {
+      const g = mk("g", { "data-i": i }, svg), m = colour ? (p.paint ? (p.k === "face" ? 4 : 2) : matOf(p)) : 0;
+      const pick = p.paint ?? own?.p?.[i] ?? (m === 2 && own?.cyc ? own.cyc[nth++ % own.cyc.length] : m === 4 && own?.cf && own.cyc ? own.cyc[(p.u ?? 0) % own.cyc.length] : null);
+      const base = !m ? "" : pick ? (p.lamp ? `color-mix(in oklab,${pick} 28%,#15171a)` : pick) : `var(--lw-m${m},${pal[m - 1]})`;
       if (m) g.style.setProperty("--m", base);
+      if (p.glow) g.style.setProperty("--hl-glow", p.glow); // a lamp that glows its own colour
       if (p.k === "mesh") {
         const lo = /\blo\b/.test(p.cls ?? ""), main = mk("path", { class: "fo" + (p.cls ? " " + p.cls.replace(/\b(lo|sil|nf)\b/g, "").trim() : "") }, g);
         const cr = mk("path", { class: "nf lo" }, g), ed = mk("path", { class: lo ? "nf lo" : "nf sil" }, g);
@@ -406,7 +431,7 @@ export function scene(id: string, label: string, make: () => Spec) {
         if (e.cr) e.cr.setAttribute("d", g.crease && g.crease.length > 1 ? open(g.crease.map(PV)) : "");
         const lit = e.p.hi ? e.p.hi(sp[e.p.u ?? 0]?.t ?? 0) : false;
         // a faint line that lights loses its faintness, or the lit colour would not show
-        if (lit !== e.lit && e.m) e.g.style.setProperty("--m", lit ? `color-mix(in oklab,var(--hl-c1) 62%,${e.mat})` : e.mat);
+        if (lit !== e.lit && e.m) e.g.style.setProperty("--m", lit ? (e.p.lamp ? e.p.paint! : `color-mix(in oklab,var(--hl-c1) 14%,color-mix(in oklab,${e.mat},#fff 24%))`) : e.mat);
         if (lit !== e.lit) { e.lit = lit; if (e.p.k !== "mesh" || /\bglow\b/.test(e.base)) e.main.classList.toggle("hi", lit); if (!(e.p.k === "mesh" && /\bglow\b/.test(e.base))) e.ed?.classList.toggle("hi", lit); if (/\blo\b/.test(e.base)) { e.main.classList.toggle("lo", !lit); if (e.p.k === "mesh") e.ed?.classList.toggle("lo", !lit); } }
         sl[i] = g.sil; nm[i] = null;
         if (e.p.side) {

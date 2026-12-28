@@ -6,16 +6,18 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--tick:45ms}
 a{font:700 34px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em;color:#1c1d22;text-decoration:none;padding:6px 10px;border-radius:8px}
 a:focus-visible{outline:2px solid #4b63ff}
 </style></head><body>
 <a href="#" data-text="DECRYPTED">DECRYPTED</a>
 <script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const a = document.querySelector('a'), word = a.dataset.text, CH = '!<>-_/[]{}=+*^?#01';
 let raf = 0;
 const run = () => { if (still) return; cancelAnimationFrame(raf); const t0 = performance.now();
-  const step = (t) => { const done = Math.floor((t - t0) / 45);
+  const step = (t) => { const done = Math.floor((t - t0) / tv('--tick'));
     a.textContent = [...word].map((c, i) => (i < done ? c : CH[(Math.random() * CH.length) | 0])).join('');
     if (done < word.length) raf = requestAnimationFrame(step); else a.textContent = word; };
   raf = requestAnimationFrame(step); };

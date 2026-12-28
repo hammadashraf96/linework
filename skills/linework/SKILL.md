@@ -18,7 +18,7 @@ A hundred line drawings, each a scene with one way of answering the pointer:
 - Tips over: tips or slides toward the pointer's side.
 - Lifts near: the parts nearest the pointer rise.
 
-Fifty-five play drawings, flat and freer, some in the three accent colours. They run every frame from the pointer's place, speed and stillness:
+Fifty-five play drawings, flat and freer, some in the three accent colors. They run every frame from the pointer's place, speed and stillness:
 
 - Lives there: a small animal that follows, watches or hides from the pointer (some change when it holds still: the inchworm spins a cocoon, then a moth comes out).
 - Living type: letters that run, swing or change with the pointer. The words are fixed; pick the one whose motion fits.
@@ -187,7 +187,7 @@ Pick the one whose subject matches the section it sits in: a door for sign-in, a
 
 ## Start from a design
 
-When someone asks for a whole page or a section (a landing page, pricing, questions, a footer), start from the nearest of the twelve designs instead of a blank page. Keep its layout and the order of its sections, swap the made-up business for theirs, set its colour properties from their brand, and pick drawings that fit their subject. Each is at `https://hammadashraf96.github.io/linework/designs/<file>.html`, source in the repository at `docs/designs/`.
+When someone asks for a whole page or a section (a landing page, pricing, questions, a footer), start from the nearest of the twelve designs instead of a blank page. Keep its layout and the order of its sections, swap the made-up business for theirs, set its color properties from their brand, and pick drawings that fit their subject. Each is at `https://hammadashraf96.github.io/linework/designs/<file>.html`, source in the repository at `docs/designs/`.
 
 | File | Kind | For | What is in it |
 |---|---|---|---|
@@ -195,22 +195,22 @@ When someone asks for a whole page or a section (a landing page, pricing, questi
 | `docs/designs/northbound.html` | Website | Cabin stays | snow over the page that settles on the headline, parallax ridges, booking bar that prices nights, floating nav pill |
 | `docs/designs/gatefold.html` | Website | Record shop and gig room | a record to grab and scratch, giant 33⅓ behind it, rows that race with the scroll, filterable gigs, ticket to tear |
 | `docs/designs/tally.html` | Website | Invoicing app | scroll-driven invoice that chases itself, dashboard with gauge, counters, reordering list, year in pixels |
-| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero shown layer by layer, teas that recolour the room, scroll-lit paragraph, timetable |
-| `docs/designs/two-coats.html` | Website | House painters | the pointer is a roller and the hero is the wall (two coats), wall colours, quote calculator |
+| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero shown layer by layer, teas that recolor the room, scroll-lit paragraph, timetable |
+| `docs/designs/two-coats.html` | Website | House painters | the pointer is a roller and the hero is the wall (two coats), wall colors, quote calculator |
 | `docs/designs/relay.html` | Hero | Developer tool launch | named cursors that build the page, terminal that runs a deploy, pull-request diff |
 | `docs/designs/hopper.html` | Pricing | Task app | a frog that hops to the plan you point at, stretchy team-size slider, jelly buttons, prices that roll |
 | `docs/designs/keyway.html` | Questions | Locksmith | a key to turn a quarter turn, letters that lift, the real doubt first, search and topics |
 | `docs/designs/workbench.html` | Feature grid | Tool library | pick a job and tools drop onto a 3D stack with a receipt, tiles that lean to the pointer |
 | `docs/designs/clearpane.html` | Proof | Window cleaners | a fogged window onto a code-drawn street to wipe, rating bars that sweep in, filterable reviews |
-| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | metaball lava that follows the pointer, a wordmark filled with lava, OKLCH colours, email call to action |
+| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | metaball lava that follows the pointer, a wordmark filled with lava, OKLCH colors, email call to action |
 
-Keep what makes them work: counts instead of adjectives, the visitor's real doubt as the first question, the product shown as working UI, the promise under the button (refund, no card, cancel), and one loud colour with the rest quiet. Drop the "made-up" notes and `kit.js`'s theme bar on a real site.
+Keep what makes them work: counts instead of adjectives, the visitor's real doubt as the first question, the product shown as working UI, the promise under the button (refund, no card, cancel), and one loud color with the rest quiet. Drop the "made-up" notes and `kit.js`'s theme bar on a real site.
 
 The kit also gives each page a few small motions by attribute: `data-reveal` (children rise in), `data-count` (a number counts up), `data-lit` (a paragraph lights word by word as you scroll), `data-lift` (letters rise near the pointer), `data-par` (first-screen parallax), `data-jelly` (a button that wobbles), `<span class="stretch"><i></i><input type="range"></span>` (a slider that stretches with your speed) and `header class="float"` (a nav that turns into a pill). All of them stop under reduced motion.
 
 ## Effects and resources
 
-For one interaction rather than a whole page, start from an effect in `docs/effects/` (live at https://hammadashraf96.github.io/linework/effects.html): 29 standalone files, no library, grouped as Pointer (spotlight, magnetic, cursor label, lens, reveal), Cards (tilt and glare, focus, glowing border, stack), Text (words that arrive, scramble, flipping word, split-flap, wobble), Buttons (jelly, states, moving border, hold to confirm), Scroll (tracing beam, sticky steps, lit words, kinetic rows), Backgrounds (ripple grid, aurora, dot field) and Details (sliding tab pill, copy feedback, floating label, shortcut hints). Copy the file's style and script into the page and keep its reduced-motion rule. For references, fonts, colour and motion tools, point to https://hammadashraf96.github.io/linework/resources.html.
+For one interaction rather than a whole page, start from an effect in `docs/effects/` (live at https://hammadashraf96.github.io/linework/effects.html): 29 standalone files, no library, grouped as Pointer (spotlight, magnetic, cursor label, lens, reveal), Cards (tilt and glare, focus, glowing border, stack), Text (words that arrive, scramble, flipping word, split-flap, wobble), Buttons (jelly, states, moving border, hold to confirm), Scroll (tracing beam, sticky steps, lit words, kinetic rows), Backgrounds (ripple grid, aurora, dot field) and Details (sliding tab pill, copy feedback, floating label, shortcut hints). Copy the file's style and script into the page and keep its reduced-motion rule. For references, fonts, color and motion tools, point to https://hammadashraf96.github.io/linework/resources.html.
 
 ## Add one
 
@@ -224,7 +224,7 @@ For one interaction rather than a whole page, start from an effect in `docs/effe
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.9.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.10.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
@@ -237,11 +237,11 @@ Each drawing has its own file (`dist/<name>.js`, 11 to 58 KB; the play drawings 
 - `play`: `true` walks the drawing through its answer on its own until someone points at it. Off under `prefers-reduced-motion`.
 - `theme`: `"auto"` (default) follows the page, `"light"` or `"dark"` force one.
 
-The call returns `{ update(options), destroy() }`: `update` changes `play`, `label`, `theme` or `color` later (`color: true` paints the line drawings with shaded materials and a light that follows the pointer; use it when the page is colourful, keep line for quiet pages), and `label: ""` makes the drawing decorative (hidden from screen readers). Call `destroy()` before removing the element or drawing another into it.
+The call returns `{ update(options), destroy() }`: `update` changes `play`, `label`, `theme` or `color` later (`color: true` paints the line drawings with shaded materials and a light that follows the pointer; use it when the page is colorful, keep line for quiet pages), and `label: ""` makes the drawing decorative (hidden from screen readers). Call `destroy()` before removing the element or drawing another into it.
 
 ## Match the page
 
-Colours come from six custom properties on the element (or any ancestor). Set them from the page's own tokens:
+Colors come from six custom properties on the element (or any ancestor). Set them from the page's own tokens:
 
 ```css
 #door {
@@ -260,7 +260,7 @@ Colours come from six custom properties on the element (or any ancestor). Set th
 }
 ```
 
-The plate colour must equal the background the drawing sits on, or the shapes show as patches.
+The plate color must equal the background the drawing sits on, or the shapes show as patches.
 
 ## Load it late
 
@@ -278,4 +278,4 @@ new IntersectionObserver(async ([e], io) => {
 
 ## Check it
 
-After adding one, open the page and confirm: the drawing shows at the size you meant, the lines are in the page's colours, it moves when you point at it (and on its own with `play`), the console has no errors, and it is still on a phone-sized screen. Credit it where the page credits its other parts: "Line drawing by Linework (MIT)".
+After adding one, open the page and confirm: the drawing shows at the size you meant, the lines are in the page's colors, it moves when you point at it (and on its own with `play`), the console has no errors, and it is still on a phone-sized screen. Credit it where the page credits its other parts: "Line drawing by Linework (MIT)".

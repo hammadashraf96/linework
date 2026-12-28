@@ -6,13 +6,15 @@
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit}
+:root{--wobble:6}
 h1{font-size:56px;margin:0;font-weight:800;cursor:default;color:#1c1d22}
 h1:hover,h1:focus{filter:url(#wob)}h1:focus{outline:none}
 </style></head><body>
-<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="wob"><feTurbulence id="tb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></svg><h1 tabindex="0">Sketchy</h1>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="wob"><feTurbulence id="tb" type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1"/><feDisplacementMap id="dm" in="SourceGraphic" scale="6"/></filter></svg><h1 tabindex="0">Sketchy</h1>
 <script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const tb = document.getElementById('tb'); let s = 1;
-if (!still) setInterval(() => tb.setAttribute('seed', (s = (s % 5) + 1)), 110); // a new seed ten times a second: the boil of a hand-drawn line
+if (!still) setInterval(() => { tb.setAttribute('seed', (s = (s % 5) + 1)); document.getElementById('dm').setAttribute('scale', tv('--wobble')); }, 110); // a new seed ten times a second: the boil of a hand-drawn line
 </script>
 </body></html>
