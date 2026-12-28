@@ -101,16 +101,16 @@ export const envelope = (): Spec => {
       face([[-14, -10, 0], [74, -10, 0], [74, 18, 0], [-14, 18, 0]], { cls: "nf lo" }),
       // the back sheet, and its flap folded down behind it
       box([0, 0, 0], [60, 0.8, 40], { r: 0.3 }),
-      ...all([face([[0, -0.1, 40], [60, -0.1, 40], [32, -0.1, 15], [28, -0.1, 15]]), line([[28.5, -0.15, 16.2], [31.5, -0.15, 16.2]], { cls: "nf lo" })], { pose: flap, hi: on }),
+      ...all([face([[0, -0.1, 40], [60, -0.1, 40], [32, -0.1, 15], [28, -0.1, 15]])], { pose: flap, hi: on }),
       // the letter between the sheets
       ...all([
-        face([[4, 1, 4], [56, 1, 4], [56, 1, 38], [4, 1, 38]]),
+        face([[4, 1, 4], [56, 1, 4], [56, 1, 38], [4, 1, 38]], { paint: "#fbfaf6" }),
         ...[32, 28, 24, 20, 16].map((z, k): Part => line([[9, 1.05, z], [k === 4 ? 34 : 51, 1.05, z]], { cls: "nf lo" })),
         line([[9, 1.05, 35], [20, 1.05, 35]], { cls: "nf" }), line([[38, 1.05, 10], [51, 1.05, 10], [49, 1.05, 8], [53, 1.05, 7]], { cls: "nf lo" }),
       ], { pose: lift(17), hi: on }),
       // the front sheet: stamp, postmark, address and return address
       box([0, 1.2, 0], [60, 2, 40], { r: 0.3 }),
-      panel("y", 2, 46, 28, 55, 37, { cls: "nf" }), panel("y", 2.05, 47, 29, 54, 36, { cls: "nf lo" }), disc("y", 2.05, 50.5, 32.5, 1.6, { cls: "nf lo", n: 10 }),
+      panel("y", 2, 46, 28, 55, 37, { cls: "nf", paint: "#f4f1ea" }), panel("y", 2.05, 47, 29, 54, 36, { cls: "nf lo", paint: "#c8322a" }), disc("y", 2.05, 50.5, 32.5, 1.6, { cls: "nf lo", n: 10 }),
       disc("y", 2.05, 42, 31, 4, { cls: "nf lo", n: 18 }), ...[29.6, 31, 32.4].map((z): Part => trace("y", 2.05, [[44.6, z], [52, z + 0.6]], { cls: "nf lo" })),
       ...[14, 11, 8].map((z, k): Part => trace("y", 2.05, [[22, z], [k === 2 ? 34 : 40, z]], { cls: k ? "nf lo" : "nf" })),
       trace("y", 2.05, [[4, 36], [14, 36]], { cls: "nf lo" }), trace("y", 2.05, [[4, 34], [11, 34]], { cls: "nf lo" }),
