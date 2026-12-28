@@ -139,7 +139,7 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 20px; }
 </main>
 <div class="wrap"><footer><a class="brand" href="#top">North<span>bound</span></a><span>Lindvik, Minnesota, 4 miles past the gate</span><span>A made-up place: a Linework design, MIT</span></footer></div>
 <script type="module">
-import { still } from "./kit.js?v=3";
+import { still } from "./kit.js?v=4";
 // Nights and price follow the dates
 const inp = document.getElementById("in"), out = document.getElementById("out");
 const sum = () => { const n = Math.max(1, Math.round((new Date(out.value) - new Date(inp.value)) / 864e5)) || 1; document.getElementById("n").textContent = n + (n === 1 ? " night" : " nights"); document.getElementById("cost").textContent = "$" + (190 * n).toLocaleString("en-US"); };

@@ -100,7 +100,7 @@ h1 { font: 400 clamp(40px, 5vw, 66px)/1.05 Gloock, Georgia, serif; letter-spacin
   <p class="src">These are made-up reviews for a made-up firm, to show the layout.</p>
 </main>
 <script type="module">
-import { still } from "./kit.js?v=3";
+import { still } from "./kit.js?v=4";
 // Filter the reviews; "All" shows the first three
 const fs = [...document.querySelectorAll("[data-f]")], rs = [...document.querySelectorAll(".rev")];
 fs.forEach((b) => b.addEventListener("click", () => { fs.forEach((x) => x.setAttribute("aria-pressed", x === b)); const f = b.dataset.f; rs.forEach((r, i) => (r.hidden = f === "all" ? i > 2 : r.dataset.k !== f)); }));

@@ -12,6 +12,7 @@ button{padding:15px 28px;border:0;border-radius:12px;background:#1c1d22;color:#f
 </style></head><body>
 <button type="button">Mark as paid</button><canvas aria-hidden="true"></canvas><p id="m" aria-live="polite" style="position:absolute;left:-9999px"></p>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const b = document.querySelector('button'), c = document.querySelector('canvas'), g = c.getContext('2d'), inks = ['#e5484d', '#f4a81d', '#3f9d63', '#3f7fbf', '#c2508a']; let bits = [], run = false;
@@ -20,10 +21,10 @@ const step = () => { g.clearRect(0, 0, innerWidth, innerHeight);
   bits = bits.filter((p) => p.y < innerHeight + 20);
   for (const p of bits) { p.vx *= 0.97; p.vy = p.vy * 0.97 + 0.22; p.x += p.vx + Math.sin(p.t) * 0.8; p.y += p.vy; p.t += p.w; // air drag, then a flutter
     g.save(); g.translate(p.x, p.y); g.rotate(p.t); g.scale(1, Math.cos(p.t * 1.7)); g.fillStyle = p.ink; g.fillRect(-p.s, -p.s / 2, p.s * 2, p.s); g.restore(); }
-  if (bits.length) requestAnimationFrame(step); else run = false; };
+  if (bits.length) paced(step); else run = false; };
 b.addEventListener('click', () => { document.getElementById('m').textContent = 'Invoice paid'; b.textContent = 'Paid'; setTimeout(() => (b.textContent = 'Mark as paid'), 1800); if (still) return;
   const r = b.getBoundingClientRect(), pow = tv('--power');
   for (let i = 0; i < tv('--bits'); i++) { const a = -Math.PI / 2 + (Math.random() - 0.5) * 1.9, v = pow * (0.45 + Math.random() * 0.75); bits.push({ x: r.left + r.width * Math.random(), y: r.top, vx: Math.cos(a) * v, vy: Math.sin(a) * v, t: Math.random() * 6, w: 0.08 + Math.random() * 0.14, s: 3 + Math.random() * 3, ink: inks[i % 5] }); }
-  if (!run) { run = true; requestAnimationFrame(step); } });
+  if (!run) { run = true; paced(step); } });
 </script>
 </body></html>

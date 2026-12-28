@@ -12,6 +12,7 @@ body{overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%}h1{pos
 </style></head><body>
 <canvas aria-hidden="true"></canvas><h1>Find the high ground</h1>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const c = document.querySelector('canvas'), g = c.getContext('2d'), D = Math.min(2, devicePixelRatio || 1), S = 9; let W, H, nx, ny, f; const size = () => { W = innerWidth; H = innerHeight; c.width = W * D; c.height = H * D; nx = Math.ceil(W / S) + 1; ny = Math.ceil(H / S) + 1; f = new Float32Array(nx * ny); }; size(); addEventListener('resize', size);
@@ -22,6 +23,6 @@ const draw = () => { t += still ? 0 : 0.004; mx += (tx - mx) * 0.1; my += (ty - 
   for (let n = -7, v; (v = n * 0.42) < 9; n++) { g.beginPath(); // marching squares: where does this height cross each cell's edges?
     for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const q = j * nx + i, a = f[q], b = f[q + 1], d = f[q + nx + 1], e = f[q + nx], P = []; if ((a > v) !== (b > v)) P.push((i + (v - a) / (b - a)) * S, j * S); if ((b > v) !== (d > v)) P.push((i + 1) * S, (j + (v - b) / (d - b)) * S); if ((e > v) !== (d > v)) P.push((i + (v - e) / (d - e)) * S, (j + 1) * S); if ((a > v) !== (e > v)) P.push(i * S, (j + (v - a) / (e - a)) * S);
       for (let z = 0; z + 3 < P.length; z += 4) { g.moveTo(P[z], P[z + 1]); g.lineTo(P[z + 2], P[z + 3]); } }
-    g.lineWidth = n % 5 === 0 ? 1.7 : 0.8; g.globalAlpha = Math.max(0.16, Math.min(1, 0.4 + v * 0.13)); g.stroke(); } g.globalAlpha = 1; requestAnimationFrame(draw); }; draw();
+    g.lineWidth = n % 5 === 0 ? 1.7 : 0.8; g.globalAlpha = Math.max(0.16, Math.min(1, 0.4 + v * 0.13)); g.stroke(); } g.globalAlpha = 1; paced(draw); }; draw();
 </script>
 </body></html>

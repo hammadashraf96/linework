@@ -12,6 +12,7 @@ canvas{width:min(270px,80vw);aspect-ratio:1;cursor:grab;touch-action:pan-y;borde
 </style></head><body>
 <canvas role="img" aria-label="A spinning globe of dots with six cities marked"></canvas>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const c = document.querySelector('canvas'), g = c.getContext('2d'), S = 270, d = devicePixelRatio; c.width = c.height = S * d; g.scale(d, d);
@@ -23,7 +24,7 @@ const R = 118, step = () => { const base = still ? 0 : tv('--turn') / 1000; if (
   g.clearRect(0, 0, S, S); for (const p of dots) { const [x, y, z] = turn(p); g.globalAlpha = z > 0 ? 0.35 + z * 0.65 : 0.1; g.fillStyle = '#9aa3c7'; g.beginPath(); g.arc(S / 2 + x * R, S / 2 - y * R, z > 0 ? 0.8 + z * 0.7 : 0.7, 0, 7); g.fill(); }
   g.font = '600 11px ui-sans-serif,system-ui,sans-serif'; const pin = getComputedStyle(document.documentElement).getPropertyValue('--pin');
   for (const [n, p] of cities) { const [x, y, z] = turn(p); if (z < 0.05) continue; g.globalAlpha = Math.min(1, z * 2.5); g.fillStyle = pin; g.beginPath(); g.arc(S / 2 + x * R, S / 2 - y * R, 3.6, 0, 7); g.fill(); if (z > 0.45) { g.fillStyle = '#fff'; g.textAlign = x > 0.1 ? 'right' : 'left'; g.fillText(n, S / 2 + x * R + (x > 0.1 ? -8 : 8), S / 2 - y * R + 4); } }
-  g.globalAlpha = 1; requestAnimationFrame(step); };
+  g.globalAlpha = 1; paced(step); };
 c.addEventListener('pointerdown', (e) => { last = [e.clientX, e.clientY]; v = 0; c.setPointerCapture(e.pointerId); });
 c.addEventListener('pointermove', (e) => { if (!last) return; v = (e.clientX - last[0]) / R; spin += v; tip = Math.max(-1, Math.min(1, tip + (e.clientY - last[1]) / R)); last = [e.clientX, e.clientY]; });
 const up = () => (last = null); c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up); step();

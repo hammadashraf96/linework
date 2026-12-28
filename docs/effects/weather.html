@@ -13,6 +13,7 @@ body{overflow:hidden;transition:background .8s;background:var(--sky,#5aa9e0)}can
 </style></head><body>
 <canvas aria-hidden="true"></canvas><div style="display:grid;justify-items:center"><div class="w" aria-live="polite"><b></b><span></span></div><div class="tabs" role="group" aria-label="Weather"><button type="button">Sun</button><button type="button">Rain</button><button type="button">Snow</button><button type="button">Storm</button></div></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const c = document.querySelector('canvas'), g = c.getContext('2d'), D = Math.min(2, devicePixelRatio || 1), card = document.querySelector('.w'), tabs = [...document.querySelectorAll('.tabs button')], KINDS = [['88°F', 'Phoenix, clear', '#3f97d8'], ['52°F', 'Seattle, steady rain', '#4b6078'], ['24°F', 'Duluth, light snow', '#7e93aa'], ['71°F', 'Tulsa, thunderstorm', '#2a3040']];
@@ -30,6 +31,6 @@ const draw = () => { n++; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W,
     if (d.y > H + 10) { d.y = -10 - Math.random() * 40; d.x = Math.random() * (W + 80) - 60; } if (snow) { g.moveTo(d.x + 3, d.y); g.arc(d.x, d.y, 1 + d.z * 1.7, 0, 7); } else { g.moveTo(d.x, d.y); g.lineTo(d.x - slant * 1.6, d.y - 9 - d.z * 7); } }
   snow ? g.fill() : g.stroke(); bits = bits.filter((b) => { b.vy += 0.22; b.x += b.vx; b.y += b.vy; g.fillRect(b.x, b.y, 1.6, 1.6); return b.y < box.y + 5; });
   let most = 0; for (let i = 0; i < 200; i++) { if (!snow) pile[i] *= 0.95; else if (i && i < 199) pile[i] += ((pile[i - 1] + pile[i + 1]) / 2 - pile[i]) * 0.04; most = Math.max(most, pile[i]); } if (most > 0.3) { g.beginPath(); g.moveTo(box.x + 8, box.y + 5); for (let i = 8; i < box.w - 8; i += 2) g.lineTo(box.x + i, box.y - pile[i] * Math.min(1, (i - 8) / 12, (box.w - 8 - i) / 12)); g.lineTo(box.x + box.w - 8, box.y + 5); g.fill(); }
-  if (!still) requestAnimationFrame(draw); }; size(); set(1); draw();
+  if (!still) paced(draw); }; size(); set(1); draw();
 </script>
 </body></html>

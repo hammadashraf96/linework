@@ -1,5 +1,10 @@
 // Designs kit: loads the Linework drawings, adds the themes bar, and the small motions several designs share.
 // Every motion here stops for people who ask for reduced motion: the page then shows its final state.
+// Springs here step once a frame: hold every page to about 60 a second, so a 120 Hz screen doesn't run them twice as fast.
+const raf0 = requestAnimationFrame.bind(window), caf0 = cancelAnimationFrame.bind(window), ids = new Map();
+let rafs = 0;
+window.requestAnimationFrame = (f) => { const id = ++rafs, t0 = document.timeline.currentTime, go = (t) => { if (t - t0 < 12) ids.set(id, raf0(go)); else { ids.delete(id); f(t); } }; ids.set(id, raf0(go)); return id; };
+window.cancelAnimationFrame = (id) => { caf0(ids.get(id)); ids.delete(id); };
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement, q = new URLSearchParams(location.search);
 export { still };

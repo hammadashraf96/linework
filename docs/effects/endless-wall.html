@@ -11,6 +11,7 @@ body{overflow:hidden}.v{position:fixed;inset:0;overflow:hidden;cursor:grab;touch
 </style></head><body>
 <div class="v" tabindex="0" role="group" aria-label="Wall of landscapes. Drag it, or use the arrow keys"></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const D = Math.min(2, devicePixelRatio || 1), PAL = [['#43357c', '#ff9d5c', '#ffe9b8', '#b5628a', '#6f3c68', '#2a1d3d'], ['#6fbbe6', '#fbe6c0', '#fffbe6', '#dd9465', '#b4532f', '#54261c'], ['#0c1534', '#345a96', '#f4f1de', '#2d4a7c', '#1b3059', '#091228'], ['#9fd3e4', '#f3f8ee', '#ffffff', '#92b8c4', '#4f8277', '#1d4139'], ['#ee9ab4', '#fff0d6', '#fff8e0', '#dc86a0', '#8f4a74', '#3d2147'], ['#e9a21f', '#fff0c4', '#ffffff', '#cf9234', '#805b1c', '#30240d']];
 const paint = (w, h, k = 0) => { const c = document.createElement('canvas'); c.width = w * D; c.height = h * D; const g = c.getContext('2d', { willReadFrequently: true }); g.scale(D, D);
@@ -36,6 +37,6 @@ v.addEventListener('pointerdown', (e) => { last = [e.clientX, e.clientY]; vx = v
 const up = () => (last = null); v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
 v.addEventListener('keydown', (e) => { const d = { ArrowLeft: [9, 0], ArrowRight: [-9, 0], ArrowUp: [0, 9], ArrowDown: [0, -9] }[e.key]; if (d) { e.preventDefault(); [vx, vy] = still ? [0, 0] : d; if (still) { x += d[0] * 8; y += d[1] * 8; } } });
 const draw = () => { if (!last) { x += vx; y += vy; const F = tv('--glide'); vx *= F; vy *= F; } const w = innerWidth, h = innerHeight, bulge = tv('--bulge');
-  for (const c of cards) { const X = wrap(c.x + x, cols * CX) - CX, Y = wrap(c.y + y, rows * CY) - CY, d = Math.hypot(X + 56 - w / 2, Y + 42 - h / 2) / 230; c.e.style.transform = `translate(${X}px,${Y}px) scale(${1 + bulge * Math.max(-1, 0.6 - d)})`; c.e.style.zIndex = Math.round(100 - d * 50); } requestAnimationFrame(draw); }; draw();
+  for (const c of cards) { const X = wrap(c.x + x, cols * CX) - CX, Y = wrap(c.y + y, rows * CY) - CY, d = Math.hypot(X + 56 - w / 2, Y + 42 - h / 2) / 230; c.e.style.transform = `translate(${X}px,${Y}px) scale(${1 + bulge * Math.max(-1, 0.6 - d)})`; c.e.style.zIndex = Math.round(100 - d * 50); } paced(draw); }; draw();
 </script>
 </body></html>

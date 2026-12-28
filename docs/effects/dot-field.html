@@ -12,6 +12,7 @@ canvas{width:min(420px,90vw);aspect-ratio:16/10;border-radius:16px;background:#1
 </style></head><body>
 <canvas aria-label="A field of dots that moves away from the pointer" role="img"></canvas>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = document.querySelector('canvas'), x = cv.getContext('2d'), dpr = Math.min(2, devicePixelRatio || 1);
@@ -26,6 +27,6 @@ cv.addEventListener('pointerleave', () => { px = py = -1e4; });
     d.vx += (d.hx - d.x) * 0.08 + (dx / (r || 1)) * push * 3; d.vy += (d.hy - d.y) * 0.08 + (dy / (r || 1)) * push * 3; d.vx *= 0.78; d.vy *= 0.78; d.x += d.vx; d.y += d.vy;
     const lit = Math.min(1, Math.hypot(d.x - d.hx, d.y - d.hy) / 14); x.fillStyle = `rgb(${120 + lit * 135},${130 + lit * 20},${255 - lit * 60})`;
     x.beginPath(); x.arc(d.x, d.y, 1.6 + lit, 0, 7); x.fill(); }
-  requestAnimationFrame(tick); })();
+  paced(tick); })();
 </script>
 </body></html>

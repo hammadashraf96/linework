@@ -13,6 +13,7 @@ body{overflow:hidden;transition:background .5s;background:color-mix(in srgb,var(
 </style></head><body>
 <div class="d" role="slider" tabindex="0" aria-label="Bedroom temperature" aria-valuemin="60" aria-valuemax="80"><svg class="turn" viewBox="-115 -115 230 230" aria-hidden="true"><path class="sc"/><path d="M-9-79 0-94 9-79z" fill="#fffdf4"/><g class="tk" stroke="#fffdf4" stroke-width="3" stroke-linecap="round" opacity=".55"></g></svg><svg class="hub" viewBox="-115 -115 230 230" aria-hidden="true"><circle r="66" fill="#fffdf4"/></svg><div class="v"><b></b><span>Bedroom</span></div></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const d = document.querySelector('.d'), turn = d.querySelector('.turn'), sc = d.querySelector('.sc'), num = d.querySelector('b'), LO = 60, HI = 80, ARC = 270;
@@ -20,8 +21,8 @@ let path = ''; const N = 26; for (let i = 0; i <= N; i++) { const a = (i / N) * 
 d.querySelector('.tk').innerHTML = Array.from({ length: 21 }, (_, i) => { const a = ((i / 20) * ARC * Math.PI) / 180; return i ? `<path d="M${Math.sin(a) * 76} ${-Math.cos(a) * 76}L${Math.sin(a) * 84} ${-Math.cos(a) * 84}"/>` : ''; }).join('');
 let val = 68, raw = 68, shown = 68, v = 0, last = null, raf = 0; const ang = (x) => ((x - (LO + HI) / 2) / (HI - LO)) * ARC;
 const paint = () => { turn.style.transform = `rotate(${ang(shown)}deg)`; const t = Math.max(0, Math.min(1, (shown - LO) / (HI - LO))); document.body.style.setProperty('--t', t); sc.setAttribute('fill', `color-mix(in srgb, var(--warm) ${t * 100}%, var(--cool))`); };
-const run = () => { if (still) shown = val; else { v = (v + (val - shown) * 0.2) * tv('--spring'); shown += v; } paint(); raf = Math.abs(val - shown) > 0.004 || Math.abs(v) > 0.004 ? requestAnimationFrame(run) : 0; };
-const set = (x) => { raw = Math.max(LO, Math.min(HI, x)); const n = Math.round(raw); if (n !== val) navigator.vibrate?.(8); val = n; num.textContent = n + '°F'; d.setAttribute('aria-valuenow', n); d.setAttribute('aria-valuetext', n + ' degrees'); if (!raf) raf = requestAnimationFrame(run); };
+const run = () => { if (still) shown = val; else { v = (v + (val - shown) * 0.2) * tv('--spring'); shown += v; } paint(); raf = Math.abs(val - shown) > 0.004 || Math.abs(v) > 0.004 ? paced(run) : 0; };
+const set = (x) => { raw = Math.max(LO, Math.min(HI, x)); const n = Math.round(raw); if (n !== val) navigator.vibrate?.(8); val = n; num.textContent = n + '°F'; d.setAttribute('aria-valuenow', n); d.setAttribute('aria-valuetext', n + ' degrees'); if (!raf) raf = paced(run); };
 const at = (e) => { const r = d.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI; };
 d.addEventListener('pointerdown', (e) => { last = at(e); raw = val; d.setPointerCapture(e.pointerId); }); d.addEventListener('pointermove', (e) => { if (last === null) return; const a = at(e), by = ((a - last + 540) % 360) - 180; last = a; set(raw + (by / ARC) * (HI - LO)); }); // only the change in angle counts, so you can grab it anywhere
 const up = () => (last = null); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
