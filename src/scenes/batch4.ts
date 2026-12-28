@@ -254,9 +254,9 @@ export const gondola = (): Spec => {
 export const coins = (): Spec => ({
   id: "coins", label: "Five stacks of coins whose top coins hop up, one stack after another, as far as the pointer.",
   act: { k: "sweep", from: [0, 10, 10], to: [90, 10, 10], n: 5 },
-  parts: Array.from({ length: 5 }, (_, i): Part[] => { const x = 8 + i * 18 + ((i * 7) % 3) - 1, y = 10 + ((i * 5) % 3) - 1, n = 3 + ((i * 3) % 5), o = { u: i, pose: lift(10) };
+  parts: Array.from({ length: 5 }, (_, i): Part[] => { const x = 8 + i * 18 + ((i * 7) % 3) - 1, y = 10 + ((i * 5) % 3) - 1, n = 3 + ((i * 3) % 5), o = { u: i, pose: lift(10) , paint: i % 2 ? "#b8733f" : "#c3c8cd" }; // pennies on every other stack, silver on the rest
     return [
-      ...Array.from({ length: n }, (_, k): Part => cyl([x + ((k * 3) % 2) * 0.4, y, k * 2.6], 7, 2.6, { n: 36 })),
+      ...Array.from({ length: n }, (_, k): Part => cyl([x + ((k * 3) % 2) * 0.4, y, k * 2.6], 7, 2.6, { n: 36, paint: o.paint })),
       cyl([x, y, n * 2.6], 7, 2.6, { n: 36, ...o, hi: on }),
       disc("z", n * 2.6 + 2.6, x, y, 5.6, { cls: "nf lo", n: 30, ...o }), disc("z", n * 2.6 + 2.6, x, y, 2.4, { cls: "nf lo", n: 16, ...o }),
       ...Array.from({ length: 9 }, (_, k): Part => { const t = ((-40 + k * 20) * Math.PI) / 180; return line([[x + 7.05 * Math.cos(t), y + 7.05 * Math.sin(t), n * 2.6 + 0.4], [x + 7.05 * Math.cos(t), y + 7.05 * Math.sin(t), n * 2.6 + 2.2]], { cls: "nf lo", ...o }); }),
