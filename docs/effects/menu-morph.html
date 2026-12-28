@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Button that becomes its menu · Linework effects</title><link rel="icon" href="data:,">
+<!-- Button that becomes its menu: The button grows into the menu it opens, so the menu clearly comes from it. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--morph:0.4s}
+.m{position:relative;width:132px;height:44px;border-radius:22px;background:#1c1d22;color:#fff;overflow:hidden;transition:width var(--morph) cubic-bezier(.3,1.15,.4,1),height var(--morph) cubic-bezier(.3,1.15,.4,1),border-radius var(--morph)}
+.m.open{width:220px;height:212px;border-radius:14px}.t{width:132px;height:44px;border:0;background:none;color:inherit;font-weight:600;cursor:pointer;text-align:left;padding:0 20px}
+.t::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);margin-left:10px;transition:transform .2s}.open .t::after{transform:translateY(1px) rotate(-135deg)}
+ul{list-style:none;margin:0;padding:0 8px 8px}li button{width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:#e9eaee;text-align:left;cursor:pointer;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+.open li button{opacity:1;transform:none}.open li:nth-child(2) button{transition-delay:.04s}.open li:nth-child(3) button{transition-delay:.08s}.open li:nth-child(4) button{transition-delay:.12s}
+li button:hover,li button:focus-visible{background:#2d2f36}.box{height:220px}
+</style></head><body>
+<div class="box"><div class="m"><button type="button" class="t" aria-expanded="false" aria-controls="menu">Options</button><ul id="menu" hidden><li><button type="button">Rename</button></li><li><button type="button">Duplicate</button></li><li><button type="button">Move to…</button></li><li><button type="button">Archive</button></li></ul></div></div>
+<script>
+const m = document.querySelector('.m'), t = m.querySelector('.t'), menu = m.querySelector('ul');
+const open = (on) => { m.classList.toggle('open', on); t.setAttribute('aria-expanded', on); if (on) { menu.hidden = false; menu.querySelector('button').focus(); } else setTimeout(() => { if (!m.classList.contains('open')) menu.hidden = true; }, 300); };
+t.addEventListener('click', () => open(!m.classList.contains('open')));
+menu.addEventListener('click', (e) => { if (e.target.closest('button')) { t.firstChild.textContent = e.target.textContent; open(false); t.focus(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) { open(false); t.focus(); } });
+addEventListener('pointerdown', (e) => { if (!m.contains(e.target)) open(false); });
+</script>
+</body></html>

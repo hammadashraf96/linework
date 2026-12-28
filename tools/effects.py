@@ -38,6 +38,17 @@ TUNES = {
  "copy": [("--ok", "Copied", 0, 0, 0, "#2f8f5b", "color")],
  "floating-label": [("--focus", "Focus", 0, 0, 0, "#4b63ff", "color")],
  "shortcut-hints": [("--press", "Press and hold for", 150, 1200, 50, 450, "ms")],
+ "elastic-slider": [("--stretch", "Stretch past the end", 0, 0.4, 0.02, 0.18, ""), ("--bounce", "Bounce back", 0, 1, 0.05, 0.5, "")],
+ "avatar-lift": [("--lift", "Lift", 0, 30, 1, 14, "px"), ("--reach", "Reach", 40, 240, 10, 110, "px")],
+ "drag-marquee": [("--speed", "Speed at rest", 0, 3, 0.1, 0.6, "")],
+ "hover-image": [("--lag", "Follow", 0.05, 1, 0.05, 0.15, ""), ("--turn", "Lean", 0, 20, 1, 8, "deg")],
+ "rolling-counter": [("--roll", "Roll", 200, 2000, 50, 700, "ms")],
+ "shimmer": [("--sweep", "One sweep", 0.6, 5, 0.1, 1.8, "s"), ("--shine", "Shine", 0, 0, 0, "#1c1d22", "color")],
+ "dust": [("--dust", "Takes", 400, 2000, 50, 900, "ms"), ("--drift", "Drift", 0.2, 2, 0.1, 1, "")],
+ "menu-morph": [("--morph", "Morph", 0.15, 1, 0.05, 0.4, "s")],
+ "flip-sort": [("--glide", "Glide", 0.1, 1.2, 0.05, 0.45, "s")],
+ "shake": [("--shake", "Shake", 2, 20, 1, 8, "px"), ("--no", "Wrong", 0, 0, 0, "#c8362c", "color")],
+ "rings": [("--fill", "Fill", 300, 3000, 100, 1200, "ms")],
 }
 TV = "const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live"
 
@@ -433,6 +444,175 @@ addEventListener('keyup', (e) => { if (e.key === 'Alt') show(false); });
 addEventListener('blur', () => show(false));
 bar.addEventListener('pointerdown', () => { t = setTimeout(() => show(true), tv('--press')); });
 addEventListener('pointerup', () => { clearTimeout(t); show(false); });""")
+
+
+# ---------- v0.11: ideas from bencho.dev, transitions.dev, boardui.com and obsidianui.dev, written from scratch ----------
+fx("elastic-slider", "Rubber slider", "Pointer", "Drag past either end and the slider stretches like rubber, then snaps back.", """
+.track{width:min(300px,80vw);height:46px;border-radius:999px;background:#e4e2db;position:relative;overflow:hidden;touch-action:none;cursor:grab;outline-offset:4px}
+.track:active{cursor:grabbing}.fill{position:absolute;inset:0 auto 0 0;background:#1c1d22;border-radius:999px}
+.track span{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-weight:600;font-size:14px;pointer-events:none}
+.track span i{font-style:normal;color:#fff;mix-blend-mode:difference}""",
+"""<div class="track" role="slider" tabindex="0" aria-label="Volume" aria-valuemin="0" aria-valuemax="100"><div class="fill"></div><span><i>Volume</i><i id="v"></i></span></div>""",
+"""const t = document.querySelector('.track'), f = t.querySelector('.fill'), out = document.getElementById('v'); let v = 0.64, drag = false;
+const draw = () => { f.style.width = v * 100 + '%'; out.textContent = Math.round(v * 100) + '%'; t.setAttribute('aria-valuenow', Math.round(v * 100)); };
+const at = (e) => { const r = t.getBoundingClientRect(), raw = (e.clientX - r.left) / r.width; v = Math.min(1, Math.max(0, raw));
+  const over = raw < 0 ? raw : raw > 1 ? raw - 1 : 0, k = tv('--stretch') * (1 - 1 / (1 + Math.abs(over) * 8)); // resistance grows the further you pull
+  t.style.transformOrigin = over < 0 ? 'right' : 'left'; t.style.transform = `scale(${1 + k},${1 - k * 0.5})`; draw(); };
+t.addEventListener('pointerdown', (e) => { drag = true; t.setPointerCapture(e.pointerId); t.style.transition = 'none'; at(e); });
+t.addEventListener('pointermove', (e) => drag && at(e));
+const up = () => { if (!drag) return; drag = false; t.style.transition = `transform .6s cubic-bezier(.25,${1 + tv('--bounce') * 1.5},.4,1)`; t.style.transform = ''; };
+t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+t.addEventListener('keydown', (e) => { const d = { ArrowRight: 0.05, ArrowUp: 0.05, ArrowLeft: -0.05, ArrowDown: -0.05 }[e.key]; if (d) { e.preventDefault(); v = Math.min(1, Math.max(0, v + d)); draw(); } });
+draw();""")
+
+fx("avatar-lift", "Avatars that lean up", "Pointer", "Faces in a row rise toward the pointer, the nearest most, and settle with a bounce.", """
+.row{display:flex;padding:30px 20px 14px}.a{width:52px;height:52px;margin-left:-10px;border-radius:50%;border:3px solid #f6f5f1;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.row.on .a{transition:transform .12s ease-out}p{margin:0;text-align:center;color:#6b6e78;font-size:13px}""",
+"""<div><div class="row" aria-label="Seven people on this project"><span class="a" style="background:#d9534f">AM</span><span class="a" style="background:#e8913a">JR</span><span class="a" style="background:#c9a227">LS</span><span class="a" style="background:#4f9d69">TK</span><span class="a" style="background:#3f7fbf">DW</span><span class="a" style="background:#7a5cc2">EB</span><span class="a" style="background:#c2508a">NP</span></div><p>Move along the row</p></div>""",
+"""const row = document.querySelector('.row'), faces = [...row.children];
+row.addEventListener('pointermove', (e) => { row.classList.add('on'); const reach = tv('--reach'), lift = tv('--lift');
+  faces.forEach((f) => { const r = f.getBoundingClientRect(), k = Math.max(0, 1 - Math.abs(r.left + r.width / 2 - e.clientX) / reach);
+    f.style.transform = `translateY(${-lift * k}px) scale(${1 + 0.15 * k})`; }); });
+row.addEventListener('pointerleave', () => { row.classList.remove('on'); faces.forEach((f) => (f.style.transform = '')); });""")
+
+fx("drag-marquee", "Marquee you can throw", "Pointer", "A row of names drifts along on its own; grab it and fling it either way, and it slows back to its drift.", """
+body{overflow:hidden}.belt{width:100vw;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;padding:20px 0}.belt:active{cursor:grabbing}
+.strip{display:flex;gap:12px;width:max-content}.strip span{padding:12px 20px;border-radius:999px;background:#fff;border:1px solid #e2dfd6;font-weight:600;white-space:nowrap}
+p{text-align:center;color:#6b6e78;font-size:13px;margin:0}""",
+"""<div><div class="belt" aria-label="Cities we ship to"><div class="strip"></div></div><p>Grab the row and throw it</p></div>""",
+STILL + """
+const belt = document.querySelector('.belt'), strip = belt.querySelector('.strip'), names = ['Seattle', 'Austin', 'Miami', 'Denver', 'Boston', 'Phoenix', 'Chicago', 'Portland', 'Atlanta', 'San Diego'];
+strip.innerHTML = [...names, ...names].map((n, i) => `<span${i >= names.length ? ' aria-hidden="true"' : ''}>${n}</span>`).join('');
+let x = 0, vel = 0, drag = false, last = 0;
+belt.addEventListener('pointerdown', (e) => { drag = true; last = e.clientX; vel = 0; belt.setPointerCapture(e.pointerId); });
+belt.addEventListener('pointermove', (e) => { if (!drag) return; const d = e.clientX - last; last = e.clientX; x += d; vel = d; });
+const up = () => (drag = false); belt.addEventListener('pointerup', up); belt.addEventListener('pointercancel', up);
+(function step() { const rest = still ? 0 : -tv('--speed'), half = strip.scrollWidth / 2;
+  if (!drag) { vel += (rest - vel) * 0.04; x += vel; } // the throw decays back to the drift
+  x = ((x % half) - half) % half; strip.style.transform = `translateX(${x}px)`; requestAnimationFrame(step); })();""")
+
+fx("hover-image", "List with a picture that follows", "Pointer", "Point at a row and its picture appears beside the pointer, trailing it and leaning into the move.", """
+ul{list-style:none;margin:0;padding:0;width:min(420px,88vw)}li a{display:flex;justify-content:space-between;padding:16px 4px;border-bottom:1px solid #dedbd2;color:inherit;text-decoration:none;font-size:20px;font-weight:600}
+li a span{color:#8a8d96;font-weight:400;font-size:14px;align-self:center}li a:hover,li a:focus-visible{color:#5a4bd6}
+.pic{position:fixed;left:0;top:0;width:170px;height:120px;border-radius:12px;pointer-events:none;opacity:0;scale:.85;transition:opacity .2s,scale .25s;display:grid;place-items:end start;padding:10px;color:#fff;font:600 12px ui-monospace,Menlo,monospace;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.pic.on{opacity:1;scale:1}@media (hover:none){.pic{display:none}}""",
+"""<ul><li><a href="#" data-c="linear-gradient(135deg,#ff8a5b,#c8362c)">Desert lodge<span>Arizona</span></a></li><li><a href="#" data-c="linear-gradient(135deg,#5fb2ff,#2b4fbf)">Harbor house<span>Maine</span></a></li><li><a href="#" data-c="linear-gradient(135deg,#7fd38a,#2f7a4b)">Forest cabin<span>Oregon</span></a></li><li><a href="#" data-c="linear-gradient(135deg,#ffd45e,#d18a12)">Prairie barn<span>Kansas</span></a></li></ul><div class="pic" aria-hidden="true"></div>""",
+"""const pic = document.querySelector('.pic'); let px = 0, py = 0, x = 0, y = 0, on = false;
+document.querySelectorAll('li a').forEach((a) => { a.addEventListener('pointerenter', () => { pic.style.background = a.dataset.c; pic.textContent = a.firstChild.textContent; pic.classList.add('on'); on = true; });
+  a.addEventListener('pointerleave', () => { pic.classList.remove('on'); on = false; }); a.addEventListener('click', (e) => e.preventDefault()); });
+addEventListener('pointermove', (e) => { px = e.clientX + 24; py = e.clientY - 60; if (!on) { x = px; y = py; } });
+(function step() { const k = tv('--lag'), dx = (px - x) * k; x += dx; y += (py - y) * k;
+  const lean = Math.max(-1, Math.min(1, dx / 20)) * tv('--turn'); pic.style.transform = `translate(${x}px,${y}px) rotate(${lean}deg)`; requestAnimationFrame(step); })();""")
+
+fx("rolling-counter", "Rolling counter", "Text", "Each digit rolls on its own drum to the new number, and overshoots a little as it lands.", """
+.num{display:flex;font:700 56px/1 ui-sans-serif,system-ui,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.d{height:1em;overflow:hidden}.s{display:flex;flex-direction:column;transition:transform var(--roll) cubic-bezier(.2,1.3,.4,1)}
+button{margin-top:18px;padding:10px 18px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;cursor:pointer;font-weight:600}
+.wrap{display:grid;justify-items:center}small{color:#6b6e78;font-size:13px;margin-bottom:6px}@media (prefers-reduced-motion:reduce){.s{transition:none}}""",
+"""<div class="wrap"><small>Revenue today</small><div class="num" role="img"></div><button type="button">New total</button></div>""",
+"""const box = document.querySelector('.num'), shape = '$00,000'; const drums = [];
+for (const ch of shape) { if (ch !== '0') { const s = document.createElement('span'); s.textContent = ch; box.append(s); continue; }
+  const d = document.createElement('span'), s = document.createElement('span'); d.className = 'd'; s.className = 's'; s.innerHTML = [...'0123456789'].map((n) => `<span>${n}</span>`).join(''); d.append(s); box.append(d); drums.push(s); }
+const set = (n) => { const ds = String(n).padStart(5, '0'); box.setAttribute('aria-label', '$' + n.toLocaleString('en-US'));
+  drums.forEach((s, i) => { s.style.transitionDelay = i * 45 + 'ms'; s.style.transform = `translateY(${-ds[i]}em)`; }); };
+document.querySelector('button').addEventListener('click', () => set(10000 + Math.floor(Math.random() * 89999)));
+set(12840);""")
+
+fx("shimmer", "Shimmering text", "Text", "A bright band sweeps across the words while something is still working.", """
+.s{font-size:22px;font-weight:600;background:linear-gradient(100deg,#9a9da6 0 40%,var(--shine) 50%,#9a9da6 60% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep var(--sweep) linear infinite}
+.s.done{animation:none;background:none;color:#2f8f5b}@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+button{display:block;margin:16px auto 0;padding:9px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.s{animation:none;color:#6b6e78;background:none}}""",
+"""<div><p class="s" aria-live="polite">Reading your files…</p><button type="button">Finish</button></div>""",
+"""const s = document.querySelector('.s'), b = document.querySelector('button');
+b.addEventListener('click', () => { const done = s.classList.toggle('done'); s.textContent = done ? 'Read 14 files' : 'Reading your files…'; b.textContent = done ? 'Again' : 'Finish'; });""")
+
+fx("dust", "Delete into dust", "Buttons", "Delete a card and it crumbles from left to right into dust that drifts away; Undo brings it back.", """
+.card{width:min(320px,84vw);padding:20px;border-radius:14px;background:#fff;border:1px solid #e2dfd6;box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
+.card h2{margin:0 0 4px;font-size:18px}.card p{margin:0 0 14px;color:#6b6e78;font-size:14px}
+button{padding:9px 16px;border-radius:999px;border:0;background:#c8362c;color:#fff;font-weight:600;cursor:pointer}.undo{background:#1c1d22;display:none;margin:0 auto}
+.g{position:fixed;width:3px;height:3px;border-radius:1px;pointer-events:none}.wrap{display:grid;justify-items:center;gap:12px}""",
+"""<div class="wrap"><div class="card"><h2>Draft: Q3 plan</h2><p>Edited 2 hours ago</p><button type="button" class="del">Delete</button></div><button type="button" class="undo">Undo</button><p id="m" class="sr" aria-live="polite" style="position:absolute;left:-9999px"></p></div>""",
+STILL + """
+const card = document.querySelector('.card'), undo = document.querySelector('.undo'), m = document.getElementById('m'), ink = ['#1c1d22', '#c9c6bc', '#e2dfd6', '#c8362c'];
+const grain = (x, y) => { const g = document.createElement('i'); g.className = 'g'; g.style.left = x + 'px'; g.style.top = y + 'px'; g.style.background = ink[Math.floor(Math.random() * 4)]; document.body.append(g);
+  const d = tv('--drift'); g.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(20 + Math.random() * 70) * d}px,${(-10 - Math.random() * 60) * d}px) rotate(${Math.random() * 180}deg)`, opacity: 0 }], { duration: 700 + Math.random() * 600, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => g.remove(); };
+document.querySelector('.del').addEventListener('click', () => { const r = card.getBoundingClientRect(), T = still ? 1 : tv('--dust'), t0 = performance.now();
+  (function step(now) { const p = Math.min(1, (now - t0) / T) * 100; card.style.maskImage = card.style.webkitMaskImage = `linear-gradient(90deg,transparent ${p}%,#000 ${p + 6}%)`;
+    if (!still) for (let k = 0; k < 7; k++) grain(r.left + (r.width * p) / 100 + Math.random() * 8, r.top + Math.random() * r.height);
+    if (p < 100) requestAnimationFrame(step); else { card.style.visibility = 'hidden'; undo.style.display = 'block'; undo.focus(); m.textContent = 'Draft deleted'; } })(t0); });
+undo.addEventListener('click', () => { card.style.maskImage = card.style.webkitMaskImage = ''; card.style.visibility = ''; undo.style.display = ''; m.textContent = 'Draft restored'; card.querySelector('.del').focus(); });""")
+
+fx("menu-morph", "Button that becomes its menu", "Buttons", "The button grows into the menu it opens, so the menu clearly comes from it.", """
+.m{position:relative;width:132px;height:44px;border-radius:22px;background:#1c1d22;color:#fff;overflow:hidden;transition:width var(--morph) cubic-bezier(.3,1.15,.4,1),height var(--morph) cubic-bezier(.3,1.15,.4,1),border-radius var(--morph)}
+.m.open{width:220px;height:212px;border-radius:14px}.t{width:132px;height:44px;border:0;background:none;color:inherit;font-weight:600;cursor:pointer;text-align:left;padding:0 20px}
+.t::after{content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg);margin-left:10px;transition:transform .2s}.open .t::after{transform:translateY(1px) rotate(-135deg)}
+ul{list-style:none;margin:0;padding:0 8px 8px}li button{width:100%;padding:10px 12px;border:0;border-radius:8px;background:none;color:#e9eaee;text-align:left;cursor:pointer;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s}
+.open li button{opacity:1;transform:none}.open li:nth-child(2) button{transition-delay:.04s}.open li:nth-child(3) button{transition-delay:.08s}.open li:nth-child(4) button{transition-delay:.12s}
+li button:hover,li button:focus-visible{background:#2d2f36}.box{height:220px}""",
+"""<div class="box"><div class="m"><button type="button" class="t" aria-expanded="false" aria-controls="menu">Options</button><ul id="menu" hidden><li><button type="button">Rename</button></li><li><button type="button">Duplicate</button></li><li><button type="button">Move to…</button></li><li><button type="button">Archive</button></li></ul></div></div>""",
+"""const m = document.querySelector('.m'), t = m.querySelector('.t'), menu = m.querySelector('ul');
+const open = (on) => { m.classList.toggle('open', on); t.setAttribute('aria-expanded', on); if (on) { menu.hidden = false; menu.querySelector('button').focus(); } else setTimeout(() => { if (!m.classList.contains('open')) menu.hidden = true; }, 300); };
+t.addEventListener('click', () => open(!m.classList.contains('open')));
+menu.addEventListener('click', (e) => { if (e.target.closest('button')) { t.firstChild.textContent = e.target.textContent; open(false); t.focus(); } });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && m.classList.contains('open')) { open(false); t.focus(); } });
+addEventListener('pointerdown', (e) => { if (!m.contains(e.target)) open(false); });""")
+
+fx("flip-sort", "Rows that glide when sorted", "Details", "Sort the list and each row slides to its new place instead of jumping there.", """
+.w{width:min(360px,88vw)}.bar{display:flex;gap:6px;margin-bottom:10px}.bar button{padding:7px 12px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;cursor:pointer;font-size:13px}
+.bar button[aria-pressed=true]{background:#1c1d22;color:#fff;border-color:#1c1d22}ol{list-style:none;margin:0;padding:0}
+li{display:flex;justify-content:space-between;padding:8px 14px;margin-bottom:5px;background:#fff;border:1px solid #e2dfd6;border-radius:10px;font-weight:600}li span{color:#6b6e78;font-weight:400;font-variant-numeric:tabular-nums}""",
+"""<div class="w"><div class="bar" role="group" aria-label="Sort by"><button type="button" data-k="pop" aria-pressed="true">Largest</button><button type="button" data-k="name" aria-pressed="false">A to Z</button><button type="button" data-k="small" aria-pressed="false">Smallest</button></div><ol aria-live="polite"><li data-p="8804190">New York<span>8,804,190</span></li><li data-p="3898747">Los Angeles<span>3,898,747</span></li><li data-p="2746388">Chicago<span>2,746,388</span></li><li data-p="2304580">Houston<span>2,304,580</span></li><li data-p="1608139">Phoenix<span>1,608,139</span></li></ol></div>""",
+STILL + """
+const ol = document.querySelector('ol'), btns = document.querySelectorAll('.bar button');
+const by = { pop: (a, b) => b.dataset.p - a.dataset.p, small: (a, b) => a.dataset.p - b.dataset.p, name: (a, b) => a.firstChild.textContent.localeCompare(b.firstChild.textContent) };
+btns.forEach((b) => b.addEventListener('click', () => { btns.forEach((x) => x.setAttribute('aria-pressed', x === b));
+  const rows = [...ol.children], first = new Map(rows.map((r) => [r, r.getBoundingClientRect().top])); // First
+  rows.sort(by[b.dataset.k]).forEach((r) => ol.append(r)); // Last
+  if (still) return; rows.forEach((r) => { const d = first.get(r) - r.getBoundingClientRect().top; if (d) r.animate([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: tv('--glide') * 1000, easing: 'cubic-bezier(.3,1.2,.4,1)' }); }); })); // Invert, Play""")
+
+fx("shake", "Field that shakes no", "Details", "A wrong code shakes the field side to side, like a head saying no, and says what went wrong.", """
+form{display:grid;gap:8px;width:min(280px,84vw)}label{font-weight:600;font-size:14px}input{padding:12px 14px;border-radius:10px;border:1.5px solid #d6d3ca;font:600 20px ui-monospace,Menlo,monospace;letter-spacing:.3em;background:#fff}
+input.no{border-color:var(--no);animation:no .42s cubic-bezier(.36,.07,.19,.97)}input.ok{border-color:#2f8f5b}
+@keyframes no{20%,60%{transform:translateX(calc(var(--shake)*-1))}40%,80%{transform:translateX(var(--shake))}}
+#m{margin:0;font-size:13px;color:#6b6e78;min-height:1.4em}#m.no{color:var(--no)}#m.ok{color:#2f8f5b}button{padding:10px;border-radius:10px;border:0;background:#1c1d22;color:#fff;font-weight:600;cursor:pointer}
+@media (prefers-reduced-motion:reduce){input.no{animation:none}}""",
+"""<form novalidate><label for="c">Enter the 4-digit code</label><input id="c" inputmode="numeric" maxlength="4" autocomplete="one-time-code" aria-describedby="m"><p id="m" aria-live="polite">Hint: it's 2468</p><button>Check</button></form>""",
+"""const f = document.querySelector('form'), i = f.querySelector('input'), m = document.getElementById('m');
+f.addEventListener('submit', (e) => { e.preventDefault(); const ok = i.value === '2468'; i.classList.remove('no', 'ok'); void i.offsetWidth; i.classList.add(ok ? 'ok' : 'no'); i.setAttribute('aria-invalid', !ok);
+  m.className = ok ? 'ok' : 'no'; m.textContent = ok ? 'Code accepted' : i.value.length < 4 ? 'The code has 4 digits' : "That code didn't match. Try again."; if (!ok) i.select(); });""")
+
+fx("rings", "Rings that fill", "Details", "Three progress rings fill to the day's numbers; point at one and the others fade so you can read it.", """
+.w{display:grid;justify-items:center;gap:10px}.dial{position:relative;width:180px;height:180px}svg{width:180px;height:180px;transform:rotate(-90deg)}circle{fill:none;stroke-width:16;stroke-linecap:round}
+.bg{stroke:#e6e4dd}.r{transition:stroke-dashoffset var(--fill) cubic-bezier(.3,1.1,.4,1),opacity .2s;cursor:pointer}svg:hover .r:not(:hover){opacity:.25}
+.lbl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.lbl b{display:block;font-size:26px}.lbl span{font-size:12px;color:#6b6e78}
+button{padding:8px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;cursor:pointer}@media (prefers-reduced-motion:reduce){.r{transition:none}}""",
+"""<div class="w"><div class="dial"><svg viewBox="0 0 200 200" role="img" aria-label="Today's rings"><circle class="bg" cx="100" cy="100" r="84"/><circle class="bg" cx="100" cy="100" r="64"/><circle class="bg" cx="100" cy="100" r="44"/><circle class="r" cx="100" cy="100" r="84" stroke="#e5484d" data-n="Move"/><circle class="r" cx="100" cy="100" r="64" stroke="#8ccf3f" data-n="Exercise"/><circle class="r" cx="100" cy="100" r="44" stroke="#33b5e5" data-n="Stand"/></svg><div class="lbl" aria-live="polite"><b id="v">72%</b><span id="n">Move</span></div></div><button type="button">Next day</button></div>""",
+"""const rings = [...document.querySelectorAll('.r')], v = document.getElementById('v'), n = document.getElementById('n'); let vals = [0.72, 0.45, 0.9];
+const draw = () => { rings.forEach((r, i) => { const c = 2 * Math.PI * r.r.baseVal.value; r.style.strokeDasharray = c; r.style.strokeDashoffset = c * (1 - vals[i]); }); show(0); };
+const show = (i) => { v.textContent = Math.round(vals[i] * 100) + '%'; n.textContent = rings[i].dataset.n; };
+rings.forEach((r, i) => { r.style.strokeDasharray = r.style.strokeDashoffset = 2 * Math.PI * r.r.baseVal.value; r.addEventListener('pointerenter', () => show(i)); });
+document.querySelector('button').addEventListener('click', () => { vals = vals.map(() => 0.15 + Math.random() * 0.85); draw(); });
+requestAnimationFrame(() => requestAnimationFrame(draw));""")
+
+# Rebuild the Effects page's filter chips, grid and counts from FX, so the page never drifts from the files.
+import re, html as H
+PAGE = os.path.join(OUT, '..', 'effects.html')
+if os.path.exists(PAGE):
+    pg = open(PAGE).read(); cats = list(dict.fromkeys(e['cat'] for e in FX))
+    chip = lambda k, label, n, on: f'<button type="button" class="chip" aria-pressed="{"true" if on else "false"}" data-fc="{k}">{label} <span class="count">{n}</span></button>'
+    chips = chip('all', 'All', len(FX), True) + ''.join(chip(c, c, sum(e['cat'] == c for e in FX), False) for c in cats)
+    pg = re.sub(r'(<div class="chips" role="group" aria-label="Show">).*?(</div>)', lambda m: m[1] + chips + m[2], pg, count=1, flags=re.S)
+    card = lambda e: (f'<li data-c="{e["cat"]}" data-t="{H.escape((e["name"] + " " + e["what"] + " " + e["cat"]).lower())}"><article class="fx">\n'
+        f'  <div class="fx-frame"><iframe data-src="effects/{e["id"]}.html" title="{H.escape(e["name"])}, live" loading="lazy"></iframe></div>\n'
+        f'  <div class="design-cap"><h2>{H.escape(e["name"])}</h2><span class="code">{e["cat"]}</span></div>\n'
+        f'  <p class="design-what">{H.escape(e["what"])}</p>\n'
+        f'  <div class="fx-foot"><button type="button" class="btn btn--secondary fx-copy" data-id="{e["id"]}">Copy code</button><a class="link" href="effects/{e["id"]}.html">Open</a><a class="link" href="https://github.com/hammadashraf96/linework/blob/main/docs/effects/{e["id"]}.html">Source</a></div>\n'
+        '</article></li>')
+    pg = re.sub(r'(<ul class="design-grid fx-grid" id="fx">).*?(</ul>)', lambda m: m[1] + ''.join(card(e) for e in FX) + m[2], pg, count=1, flags=re.S)
+    pg = re.sub(r'\d+ copy-paste interaction effects', f'{len(FX)} copy-paste interaction effects', pg)
+    pg = re.sub(r'<span><b>\d+</b> effects</span><span><b>\d+</b> kinds</span>', f'<span><b>{len(FX)}</b> effects</span><span><b>{len(cats)}</b> kinds</span>', pg)
+    open(PAGE, 'w').write(pg)
 
 json.dump(FX, open(os.path.join(OUT, "list.json"), "w"), indent=1)
 print(len(FX), "effects")

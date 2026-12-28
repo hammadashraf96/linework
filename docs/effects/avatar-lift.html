@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Avatars that lean up · Linework effects</title><link rel="icon" href="data:,">
+<!-- Avatars that lean up: Faces in a row rise toward the pointer, the nearest most, and settle with a bounce. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--lift:14px;--reach:110px}
+.row{display:flex;padding:30px 20px 14px}.a{width:52px;height:52px;margin-left:-10px;border-radius:50%;border:3px solid #f6f5f1;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px;transition:transform .5s cubic-bezier(.3,1.8,.5,1)}
+.row.on .a{transition:transform .12s ease-out}p{margin:0;text-align:center;color:#6b6e78;font-size:13px}
+</style></head><body>
+<div><div class="row" aria-label="Seven people on this project"><span class="a" style="background:#d9534f">AM</span><span class="a" style="background:#e8913a">JR</span><span class="a" style="background:#c9a227">LS</span><span class="a" style="background:#4f9d69">TK</span><span class="a" style="background:#3f7fbf">DW</span><span class="a" style="background:#7a5cc2">EB</span><span class="a" style="background:#c2508a">NP</span></div><p>Move along the row</p></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const row = document.querySelector('.row'), faces = [...row.children];
+row.addEventListener('pointermove', (e) => { row.classList.add('on'); const reach = tv('--reach'), lift = tv('--lift');
+  faces.forEach((f) => { const r = f.getBoundingClientRect(), k = Math.max(0, 1 - Math.abs(r.left + r.width / 2 - e.clientX) / reach);
+    f.style.transform = `translateY(${-lift * k}px) scale(${1 + 0.15 * k})`; }); });
+row.addEventListener('pointerleave', () => { row.classList.remove('on'); faces.forEach((f) => (f.style.transform = '')); });
+</script>
+</body></html>

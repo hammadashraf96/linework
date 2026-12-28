@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shimmering text · Linework effects</title><link rel="icon" href="data:,">
+<!-- Shimmering text: A bright band sweeps across the words while something is still working. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--sweep:1.8s;--shine:#1c1d22}
+.s{font-size:22px;font-weight:600;background:linear-gradient(100deg,#9a9da6 0 40%,var(--shine) 50%,#9a9da6 60% 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sweep var(--sweep) linear infinite}
+.s.done{animation:none;background:none;color:#2f8f5b}@keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
+button{display:block;margin:16px auto 0;padding:9px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.s{animation:none;color:#6b6e78;background:none}}
+</style></head><body>
+<div><p class="s" aria-live="polite">Reading your files…</p><button type="button">Finish</button></div>
+<script>
+const s = document.querySelector('.s'), b = document.querySelector('button');
+b.addEventListener('click', () => { const done = s.classList.toggle('done'); s.textContent = done ? 'Read 14 files' : 'Reading your files…'; b.textContent = done ? 'Again' : 'Finish'; });
+</script>
+</body></html>

@@ -662,5 +662,246 @@
     "unit": "ms"
    }
   ]
+ },
+ {
+  "id": "elastic-slider",
+  "name": "Rubber slider",
+  "cat": "Pointer",
+  "what": "Drag past either end and the slider stretches like rubber, then snaps back.",
+  "tune": [
+   {
+    "v": "--stretch",
+    "label": "Stretch past the end",
+    "min": 0,
+    "max": 0.4,
+    "step": 0.02,
+    "value": 0.18,
+    "unit": ""
+   },
+   {
+    "v": "--bounce",
+    "label": "Bounce back",
+    "min": 0,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.5,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "avatar-lift",
+  "name": "Avatars that lean up",
+  "cat": "Pointer",
+  "what": "Faces in a row rise toward the pointer, the nearest most, and settle with a bounce.",
+  "tune": [
+   {
+    "v": "--lift",
+    "label": "Lift",
+    "min": 0,
+    "max": 30,
+    "step": 1,
+    "value": 14,
+    "unit": "px"
+   },
+   {
+    "v": "--reach",
+    "label": "Reach",
+    "min": 40,
+    "max": 240,
+    "step": 10,
+    "value": 110,
+    "unit": "px"
+   }
+  ]
+ },
+ {
+  "id": "drag-marquee",
+  "name": "Marquee you can throw",
+  "cat": "Pointer",
+  "what": "A row of names drifts along on its own; grab it and fling it either way, and it slows back to its drift.",
+  "tune": [
+   {
+    "v": "--speed",
+    "label": "Speed at rest",
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "value": 0.6,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "hover-image",
+  "name": "List with a picture that follows",
+  "cat": "Pointer",
+  "what": "Point at a row and its picture appears beside the pointer, trailing it and leaning into the move.",
+  "tune": [
+   {
+    "v": "--lag",
+    "label": "Follow",
+    "min": 0.05,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.15,
+    "unit": ""
+   },
+   {
+    "v": "--turn",
+    "label": "Lean",
+    "min": 0,
+    "max": 20,
+    "step": 1,
+    "value": 8,
+    "unit": "deg"
+   }
+  ]
+ },
+ {
+  "id": "rolling-counter",
+  "name": "Rolling counter",
+  "cat": "Text",
+  "what": "Each digit rolls on its own drum to the new number, and overshoots a little as it lands.",
+  "tune": [
+   {
+    "v": "--roll",
+    "label": "Roll",
+    "min": 200,
+    "max": 2000,
+    "step": 50,
+    "value": 700,
+    "unit": "ms"
+   }
+  ]
+ },
+ {
+  "id": "shimmer",
+  "name": "Shimmering text",
+  "cat": "Text",
+  "what": "A bright band sweeps across the words while something is still working.",
+  "tune": [
+   {
+    "v": "--sweep",
+    "label": "One sweep",
+    "min": 0.6,
+    "max": 5,
+    "step": 0.1,
+    "value": 1.8,
+    "unit": "s"
+   },
+   {
+    "v": "--shine",
+    "label": "Shine",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#1c1d22",
+    "unit": "color"
+   }
+  ]
+ },
+ {
+  "id": "dust",
+  "name": "Delete into dust",
+  "cat": "Buttons",
+  "what": "Delete a card and it crumbles from left to right into dust that drifts away; Undo brings it back.",
+  "tune": [
+   {
+    "v": "--dust",
+    "label": "Takes",
+    "min": 400,
+    "max": 2000,
+    "step": 50,
+    "value": 900,
+    "unit": "ms"
+   },
+   {
+    "v": "--drift",
+    "label": "Drift",
+    "min": 0.2,
+    "max": 2,
+    "step": 0.1,
+    "value": 1,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "menu-morph",
+  "name": "Button that becomes its menu",
+  "cat": "Buttons",
+  "what": "The button grows into the menu it opens, so the menu clearly comes from it.",
+  "tune": [
+   {
+    "v": "--morph",
+    "label": "Morph",
+    "min": 0.15,
+    "max": 1,
+    "step": 0.05,
+    "value": 0.4,
+    "unit": "s"
+   }
+  ]
+ },
+ {
+  "id": "flip-sort",
+  "name": "Rows that glide when sorted",
+  "cat": "Details",
+  "what": "Sort the list and each row slides to its new place instead of jumping there.",
+  "tune": [
+   {
+    "v": "--glide",
+    "label": "Glide",
+    "min": 0.1,
+    "max": 1.2,
+    "step": 0.05,
+    "value": 0.45,
+    "unit": "s"
+   }
+  ]
+ },
+ {
+  "id": "shake",
+  "name": "Field that shakes no",
+  "cat": "Details",
+  "what": "A wrong code shakes the field side to side, like a head saying no, and says what went wrong.",
+  "tune": [
+   {
+    "v": "--shake",
+    "label": "Shake",
+    "min": 2,
+    "max": 20,
+    "step": 1,
+    "value": 8,
+    "unit": "px"
+   },
+   {
+    "v": "--no",
+    "label": "Wrong",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#c8362c",
+    "unit": "color"
+   }
+  ]
+ },
+ {
+  "id": "rings",
+  "name": "Rings that fill",
+  "cat": "Details",
+  "what": "Three progress rings fill to the day's numbers; point at one and the others fade so you can read it.",
+  "tune": [
+   {
+    "v": "--fill",
+    "label": "Fill",
+    "min": 300,
+    "max": 3000,
+    "step": 100,
+    "value": 1200,
+    "unit": "ms"
+   }
+  ]
  }
 ]

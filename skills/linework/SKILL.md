@@ -210,7 +210,7 @@ The kit also gives each page a few small motions by attribute: `data-reveal` (ch
 
 ## Effects and resources
 
-For one interaction rather than a whole page, start from an effect in `docs/effects/` (live at https://hammadashraf96.github.io/linework/effects.html): 29 standalone files, no library, grouped as Pointer (spotlight, magnetic, cursor label, lens, reveal), Cards (tilt and glare, focus, glowing border, stack), Text (words that arrive, scramble, flipping word, split-flap, wobble), Buttons (jelly, states, moving border, hold to confirm), Scroll (tracing beam, sticky steps, lit words, kinetic rows), Backgrounds (ripple grid, aurora, dot field) and Details (sliding tab pill, copy feedback, floating label, shortcut hints). Copy the file's style and script into the page and keep its reduced-motion rule. For references, fonts, color and motion tools, point to https://hammadashraf96.github.io/linework/resources.html.
+For one interaction rather than a whole page, start from an effect in `docs/effects/` (live at https://hammadashraf96.github.io/linework/effects.html): 40 standalone files, no library, grouped as Pointer (spotlight, magnetic, cursor label, lens, reveal, rubber slider, avatars that lean up, throwable marquee, list with a following picture), Cards (tilt and glare, focus, glowing border, stack), Text (words that arrive, scramble, flipping word, split-flap, wobble, rolling counter, shimmer), Buttons (jelly, states, moving border, hold to confirm, delete into dust, button that becomes its menu), Scroll (tracing beam, sticky steps, lit words, kinetic rows), Backgrounds (ripple grid, aurora, dot field) and Details (sliding tab pill, copy feedback, floating label, shortcut hints, rows that glide when sorted, field that shakes no, progress rings). Copy the file's style and script into the page and keep its reduced-motion rule. For references, fonts, color and motion tools, point to https://hammadashraf96.github.io/linework/resources.html.
 
 ## Add one
 
@@ -224,7 +224,7 @@ For one interaction rather than a whole page, start from an effect in `docs/effe
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.10.2/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.11.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```

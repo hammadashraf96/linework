@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete into dust · Linework effects</title><link rel="icon" href="data:,">
+<!-- Delete into dust: Delete a card and it crumbles from left to right into dust that drifts away; Undo brings it back. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--dust:900ms;--drift:1}
+.card{width:min(320px,84vw);padding:20px;border-radius:14px;background:#fff;border:1px solid #e2dfd6;box-shadow:0 10px 30px -20px rgba(0,0,0,.4)}
+.card h2{margin:0 0 4px;font-size:18px}.card p{margin:0 0 14px;color:#6b6e78;font-size:14px}
+button{padding:9px 16px;border-radius:999px;border:0;background:#c8362c;color:#fff;font-weight:600;cursor:pointer}.undo{background:#1c1d22;display:none;margin:0 auto}
+.g{position:fixed;width:3px;height:3px;border-radius:1px;pointer-events:none}.wrap{display:grid;justify-items:center;gap:12px}
+</style></head><body>
+<div class="wrap"><div class="card"><h2>Draft: Q3 plan</h2><p>Edited 2 hours ago</p><button type="button" class="del">Delete</button></div><button type="button" class="undo">Undo</button><p id="m" class="sr" aria-live="polite" style="position:absolute;left:-9999px"></p></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const card = document.querySelector('.card'), undo = document.querySelector('.undo'), m = document.getElementById('m'), ink = ['#1c1d22', '#c9c6bc', '#e2dfd6', '#c8362c'];
+const grain = (x, y) => { const g = document.createElement('i'); g.className = 'g'; g.style.left = x + 'px'; g.style.top = y + 'px'; g.style.background = ink[Math.floor(Math.random() * 4)]; document.body.append(g);
+  const d = tv('--drift'); g.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${(20 + Math.random() * 70) * d}px,${(-10 - Math.random() * 60) * d}px) rotate(${Math.random() * 180}deg)`, opacity: 0 }], { duration: 700 + Math.random() * 600, easing: 'cubic-bezier(.2,.6,.4,1)' }).onfinish = () => g.remove(); };
+document.querySelector('.del').addEventListener('click', () => { const r = card.getBoundingClientRect(), T = still ? 1 : tv('--dust'), t0 = performance.now();
+  (function step(now) { const p = Math.min(1, (now - t0) / T) * 100; card.style.maskImage = card.style.webkitMaskImage = `linear-gradient(90deg,transparent ${p}%,#000 ${p + 6}%)`;
+    if (!still) for (let k = 0; k < 7; k++) grain(r.left + (r.width * p) / 100 + Math.random() * 8, r.top + Math.random() * r.height);
+    if (p < 100) requestAnimationFrame(step); else { card.style.visibility = 'hidden'; undo.style.display = 'block'; undo.focus(); m.textContent = 'Draft deleted'; } })(t0); });
+undo.addEventListener('click', () => { card.style.maskImage = card.style.webkitMaskImage = ''; card.style.visibility = ''; undo.style.display = ''; m.textContent = 'Draft restored'; card.querySelector('.del').focus(); });
+</script>
+</body></html>

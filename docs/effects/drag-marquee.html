@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marquee you can throw · Linework effects</title><link rel="icon" href="data:,">
+<!-- Marquee you can throw: A row of names drifts along on its own; grab it and fling it either way, and it slows back to its drift. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--speed:0.6}
+body{overflow:hidden}.belt{width:100vw;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;padding:20px 0}.belt:active{cursor:grabbing}
+.strip{display:flex;gap:12px;width:max-content}.strip span{padding:12px 20px;border-radius:999px;background:#fff;border:1px solid #e2dfd6;font-weight:600;white-space:nowrap}
+p{text-align:center;color:#6b6e78;font-size:13px;margin:0}
+</style></head><body>
+<div><div class="belt" aria-label="Cities we ship to"><div class="strip"></div></div><p>Grab the row and throw it</p></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const belt = document.querySelector('.belt'), strip = belt.querySelector('.strip'), names = ['Seattle', 'Austin', 'Miami', 'Denver', 'Boston', 'Phoenix', 'Chicago', 'Portland', 'Atlanta', 'San Diego'];
+strip.innerHTML = [...names, ...names].map((n, i) => `<span${i >= names.length ? ' aria-hidden="true"' : ''}>${n}</span>`).join('');
+let x = 0, vel = 0, drag = false, last = 0;
+belt.addEventListener('pointerdown', (e) => { drag = true; last = e.clientX; vel = 0; belt.setPointerCapture(e.pointerId); });
+belt.addEventListener('pointermove', (e) => { if (!drag) return; const d = e.clientX - last; last = e.clientX; x += d; vel = d; });
+const up = () => (drag = false); belt.addEventListener('pointerup', up); belt.addEventListener('pointercancel', up);
+(function step() { const rest = still ? 0 : -tv('--speed'), half = strip.scrollWidth / 2;
+  if (!drag) { vel += (rest - vel) * 0.04; x += vel; } // the throw decays back to the drift
+  x = ((x % half) - half) % half; strip.style.transform = `translateX(${x}px)`; requestAnimationFrame(step); })();
+</script>
+</body></html>
