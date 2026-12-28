@@ -4,135 +4,187 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Northbound: cabins past the last road (a Linework design)</title>
-<meta name="description" content="A Linework website design for made-up cabin stays, with a cabin in falling snow and a booking bar.">
+<meta name="description" content="A Linework website design for made-up cabin stays: snow falls over the whole page and settles on the headline, the pointer blows it off, and the mountains move with you.">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: "Big Shoulders"; src: url(https://cdn.jsdelivr.net/fontsource/fonts/big-shoulders-display@latest/latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: Hanken; src: url(https://cdn.jsdelivr.net/fontsource/fonts/hanken-grotesk@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Hanken; src: url(https://cdn.jsdelivr.net/fontsource/fonts/hanken-grotesk@latest/latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-:root { --bg: #10201c; --bg2: #18302a; --card: #1e3a32; --ink: #eef3ee; --ink2: #a9bdb4; --line: #2c4a41; --acc: #f0b44c; --on-acc: #10201c; --snow: #eef3ee; color-scheme: dark; }
-[data-theme="birch"] { --bg: #f2f4f1; --bg2: #e4e8e2; --card: #ffffff; --ink: #172420; --ink2: #56655f; --line: #cfd6cd; --acc: #c43d2b; --on-acc: #fff; --snow: #ffffff; color-scheme: light; }
-[data-theme="aurora"] { --bg: #0d0f22; --bg2: #151937; --card: #1b2045; --ink: #eef0ff; --ink2: #a3a8d1; --line: #2a3060; --acc: #5ef0b0; --on-acc: #0d0f22; --snow: #e7ebff; }
+:root { --bg: #10201c; --bg2: #18302a; --card: #1e3a32; --ink: #eef3ee; --ink2: #a9bdb4; --line: #2c4a41; --acc: #f0b44c; --on-acc: #10201c; --m1: #2a4a40; --m2: #1d362f; --m3: #142822; --sky: #0b1714; --snow: #f4f8f4; --glow: rgb(240 180 76 / .18); color-scheme: dark; }
+[data-theme="birch"] { --bg: #eef1f3; --bg2: #e1e7ea; --card: #ffffff; --ink: #142026; --ink2: #52626a; --line: #cfd8dc; --acc: #c43d2b; --on-acc: #fff; --m1: #b9c6cc; --m2: #9caeb6; --m3: #7d929c; --sky: #dbe4e8; --snow: #ffffff; --glow: rgb(196 61 43 / .12); color-scheme: light; }
+[data-theme="aurora"] { --bg: #0d0f22; --bg2: #151937; --card: #1b2045; --ink: #eef0ff; --ink2: #a3a8d1; --line: #2a3060; --acc: #5ef0b0; --on-acc: #0d0f22; --m1: #232a5a; --m2: #1a1f46; --m3: #121633; --sky: #080a1a; --snow: #e7ebff; --glow: rgb(94 240 176 / .22); }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Hanken, system-ui, sans-serif; transition: background-color .4s, color .4s; }
 .lw-ink { --hairline-plate: var(--bg2); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg); --hairline-c1: var(--acc); --hairline-c2: var(--card); --hairline-c3: var(--ink2); --hairline-glow: var(--acc); }
 .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
 .display { font-family: "Big Shoulders", Impact, sans-serif; font-weight: 800; text-transform: uppercase; letter-spacing: .005em; line-height: .92; }
-header { display: flex; align-items: center; gap: 28px; padding-block: 20px; }
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 40; pointer-events: none; }
+header.float { display: flex; align-items: center; gap: 28px; padding-block: 16px; }
 .brand { text-decoration: none; font: 800 26px/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; letter-spacing: .04em; }
 .brand span { color: var(--acc); }
 header nav { display: flex; gap: 26px; margin-left: auto; font-weight: 600; font-size: 15px; }
 header nav a { text-decoration: none; color: var(--ink2); padding: 10px 0; } header nav a:hover { color: var(--ink); }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 6px; background: var(--acc); color: var(--on-acc); border: 0; text-decoration: none; font-weight: 600; white-space: nowrap; transition: transform .2s, filter .2s; }
-.btn:hover { filter: brightness(1.08); } .btn:active { transform: scale(.97); }
-.hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; padding-block: 40px 0; }
-h1 { font-size: clamp(64px, 10vw, 152px); }
-h1 span { color: var(--acc); }
-.lead { font-size: 19px; color: var(--ink2); max-width: 36ch; margin: 22px 0 8px; }
-.cabin { border-radius: 14px; overflow: hidden; background: var(--bg2); }
-.book { position: relative; z-index: 2; margin-top: -1px; display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; margin-top: 32px; box-shadow: 0 24px 60px -30px rgb(0 0 0 / .6); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 8px; background: var(--acc); color: var(--on-acc); border: 0; text-decoration: none; font-weight: 600; white-space: nowrap; }
+/* Hero: a valley in layers; the far ridges move least */
+.hero { position: relative; min-height: min(92dvh, 900px); display: grid; align-content: start; overflow: hidden; background: linear-gradient(var(--sky), var(--bg) 75%); }
+.hero h1 { position: relative; z-index: 3; font-size: clamp(64px, 11vw, 168px); margin-top: clamp(24px, 6vh, 72px); }
+.hero h1 span { color: var(--acc); }
+.lead { position: relative; z-index: 3; font-size: 19px; color: var(--ink2); max-width: 38ch; margin-top: 20px; }
+.ridges { position: absolute; left: -4%; right: -4%; bottom: 0; height: 62%; pointer-events: none; }
+.ridges svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cabin { position: absolute; z-index: 2; right: 8%; bottom: 12%; width: min(360px, 38vw); }
+.cabin [data-lw] { --hairline-plate: transparent; }
+.book { position: relative; z-index: 4; display: grid; grid-template-columns: repeat(3, 1fr) auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 8px; margin-top: -48px; box-shadow: 0 24px 60px -30px rgb(0 0 0 / .6); }
 .book label { min-width: 0; display: grid; gap: 2px; padding: 8px 16px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
 .book label + label { border-left: 1px solid var(--line); }
 .book select, .book input { border: 0; background: none; font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--ink); padding: 4px 0; min-height: 32px; font-weight: 400; color-scheme: inherit; width: 100%; min-width: 0; }
 .book .btn { align-self: stretch; min-height: 56px; }
-.nights { margin-top: 12px; font-size: 14px; color: var(--ink2); }
-.nights b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.nights { margin-top: 12px; font-size: 14px; color: var(--ink2); } .nights b { color: var(--ink); font-variant-numeric: tabular-nums; }
 section { padding-block: 104px; }
-.kicker { font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
-h2 { font-size: clamp(44px, 6vw, 88px); margin-top: 14px; max-width: 14ch; }
+h2 { font-size: clamp(44px, 6vw, 88px); max-width: 14ch; }
 .cabins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 48px; }
-.cab { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.cab { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; transition: transform .3s cubic-bezier(.2,.8,.2,1); }
+.cab:hover { transform: translateY(-4px); }
 .cab > div:last-child { padding: 22px; display: grid; gap: 8px; align-content: start; }
 .cab h3 { font: 800 34px/1 "Big Shoulders", Impact, sans-serif; text-transform: uppercase; }
 .cab p { color: var(--ink2); font-size: 15px; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-.meta span { font-size: 13px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink2); }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; } .meta span { font-size: 13px; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--line); color: var(--ink2); }
 .cab .row { display: flex; justify-content: space-between; align-items: baseline; margin-top: 12px; padding-top: 14px; border-top: 1px solid var(--line); }
 .cab .row b { font: 800 30px/1 "Big Shoulders", Impact, sans-serif; font-variant-numeric: tabular-nums; } .cab .row b small { font: 400 14px Hanken, sans-serif; color: var(--ink2); }
 .cab .row a { font-weight: 600; color: var(--acc); text-underline-offset: 4px; }
-.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-top: 48px; border-top: 1px solid var(--line); }
-.facts div { padding: 28px 24px 0 0; } .facts b { display: block; font: 800 64px/1 "Big Shoulders", Impact, sans-serif; color: var(--acc); }
+/* The seasonal skin lives on one card only */
+.cab--winter { border-color: color-mix(in oklab, var(--snow) 45%, var(--line)); }
+.cab--winter::before { content: ""; position: absolute; z-index: 2; left: -2px; right: -2px; top: -2px; height: 22px; background: var(--snow); border-radius: 14px 14px 0 0; -webkit-mask: radial-gradient(14px 12px at 14px 22px, #0000 98%, #000) -14px 0 / 28px 22px repeat-x; mask: radial-gradient(14px 12px at 14px 22px, #0000 98%, #000) -14px 0 / 28px 22px repeat-x; }
+.cab--winter .season { position: absolute; z-index: 3; top: 30px; right: 14px; font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 99px; background: var(--snow); color: #142026; }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 48px; border-top: 1px solid var(--line); }
+.facts div { padding: 28px 24px 0 0; } .facts b { display: block; font: 800 64px/1 "Big Shoulders", Impact, sans-serif; color: var(--acc); font-variant-numeric: tabular-nums; }
 .facts span { color: var(--ink2); font-size: 15px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-.list { margin-top: 8px; }
 .list li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--line); }
 .list li b { font-weight: 600; } .list li span { color: var(--ink2); }
 details { border-bottom: 1px solid var(--line); }
 summary { list-style: none; cursor: pointer; padding: 22px 0; font-weight: 600; font-size: 19px; display: flex; justify-content: space-between; gap: 16px; }
 summary::-webkit-details-marker { display: none; } summary::after { content: "↓"; color: var(--acc); transition: transform .3s; } details[open] summary::after { transform: rotate(180deg); }
 details p { color: var(--ink2); padding-bottom: 22px; max-width: 58ch; }
-.end { text-align: center; padding-block: 120px; }
+.end { text-align: center; padding-block: 140px 120px; --glow: var(--glow); }
 .end h2 { margin-inline: auto; max-width: 16ch; }
 .end p { color: var(--ink2); margin: 20px auto 30px; max-width: 40ch; }
 footer { border-top: 1px solid var(--line); padding-block: 36px; display: flex; flex-wrap: wrap; gap: 12px 36px; color: var(--ink2); font-size: 14px; }
 footer .brand { color: var(--ink); margin-right: auto; font-size: 20px; }
 @media (max-width: 900px) {
   header nav { display: none; } header .btn { margin-left: auto; }
-  .hero, .split { grid-template-columns: 1fr; }
-  .book { grid-template-columns: 1fr 1fr; } .book label:nth-child(3) { border-left: 0; } .book label:nth-child(n+3) { border-top: 1px solid var(--line); } .book .btn { grid-column: 1 / -1; margin-top: 8px; }
+  .hero { min-height: 720px; } .cabin { width: 58vw; right: 4%; bottom: 8%; } .ridges { height: 48%; }
+  .split { grid-template-columns: 1fr; }
+  .book { grid-template-columns: 1fr 1fr; margin-top: 16px; } .book label:nth-child(3) { border-left: 0; } .book label:nth-child(n+3) { border-top: 1px solid var(--line); } .book .btn { grid-column: 1 / -1; margin-top: 8px; }
   .cabins { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr 1fr; } .facts div { padding-bottom: 20px; }
   section { padding-block: 72px; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><a class="brand" href="#top">North<span>bound</span></a><nav aria-label="Sections"><a href="#cabins">Cabins</a><a href="#getting-there">Getting there</a><a href="#questions">Questions</a></nav><a class="btn" href="#book">Check dates</a></header>
-  <main id="top">
-    <div class="hero">
-      <div>
-        <h1 class="display">Three cabins past <span>the last road.</span></h1>
-        <p class="lead">No signal, a wood stove, and a lake that freezes thick enough to walk on in February. Two nights minimum, because the first one is for unwinding.</p>
-      </div>
-      <div class="cabin lw-ink" data-lw="snow" data-play data-label="A cabin in falling snow. Move the pointer to blow snow off the roof."></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="float wrap"><a class="brand" href="#top">North<span>bound</span></a><nav aria-label="Sections"><a href="#cabins">Cabins</a><a href="#getting-there">Getting there</a><a href="#questions">Questions</a></nav><a class="btn" href="#book">Check dates</a></header>
+<main id="top">
+  <div class="hero">
+    <div class="ridges" aria-hidden="true">
+      <svg data-par="0.32" data-x="10" viewBox="0 0 1440 500" preserveAspectRatio="none"><path fill="var(--m1)" d="M0 260 L120 180 L210 230 L330 120 L430 210 L560 90 L690 200 L800 150 L930 240 L1050 110 L1170 200 L1290 140 L1440 230 V500 H0Z"/><path fill="var(--snow)" opacity=".5" d="M330 120 L360 145 L340 150 L312 132Z M560 90 L596 122 L572 126 L540 104Z M1050 110 L1084 140 L1060 144 L1030 124Z"/></svg>
+      <svg data-par="0.12" data-x="22" viewBox="0 0 1440 500" preserveAspectRatio="none"><path fill="var(--m2)" d="M0 330 L160 250 L300 320 L470 220 L620 310 L780 240 L960 330 L1120 250 L1290 320 L1440 270 V500 H0Z"/></svg>
+      <svg data-par="0.06" data-x="40" viewBox="0 0 1440 500" preserveAspectRatio="none"><path fill="var(--m3)" d="M0 420 C240 360 420 400 640 380 C880 356 1080 410 1260 380 C1340 368 1400 372 1440 380 V500 H0Z"/></svg>
     </div>
+    <div class="cabin lw-ink" data-lw="snow" data-play data-label="A cabin in falling snow."></div>
+    <div class="wrap">
+      <h1 class="display" id="headline">Three cabins past <span>the last road.</span></h1>
+      <p class="lead">No signal, a wood stove, and a lake that freezes thick enough to walk on in February. Snow settles on everything here, this headline too: wave the pointer to blow it off.</p>
+    </div>
+  </div>
+  <div class="wrap">
     <form class="book" id="book" onsubmit="event.preventDefault()">
       <label>Arrive<input type="date" id="in" value="2027-02-12"></label>
       <label>Leave<input type="date" id="out" value="2027-02-15"></label>
       <label>Guests<select><option>2 adults</option><option>2 adults, 1 child</option><option>4 adults</option></select></label>
-      <button class="btn" type="submit">See what's free</button>
+      <button class="btn" type="submit" data-jelly>See what's free</button>
     </form>
-    <p class="nights" aria-live="polite"><b id="n">3 nights</b> · from <b id="cost">£570</b> for the cabin, linen and wood included</p>
+    <p class="nights" aria-live="polite"><b id="n">3 nights</b> · from <b id="cost">£570</b> for the cabin, linen and wood included · free cancellation up to 14 days</p>
 
     <section id="cabins">
       <h2 class="display">Each one out of sight of the others</h2>
-      <div class="cabins">
-        <article class="cab"><div class="lw-ink" data-lw="stove" data-label=""></div><div><h3>Stove</h3><p>The oldest. One room, a sleeping loft, and the best stove of the three.</p><div class="meta"><span>Sleeps 2</span><span>Dogs welcome</span></div><div class="row"><b>£190<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
-        <article class="cab"><div class="lw-ink" data-lw="telescope" data-label=""></div><div><h3>Lookout</h3><p>On the ridge, with a glass roof over the bed and a telescope we will show you how to use.</p><div class="meta"><span>Sleeps 2</span><span>Sauna</span></div><div class="row"><b>£240<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
-        <article class="cab"><div class="lw-ink" data-lw="sailboat" data-label=""></div><div><h3>Shore</h3><p>On the water, with a rowing boat in summer and skates by the door in winter.</p><div class="meta"><span>Sleeps 4</span><span>Boat</span></div><div class="row"><b>£280<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
+      <div class="cabins" data-reveal>
+        <article class="cab" style="--i:0"><div class="lw-ink" data-lw="stove" data-label=""></div><div><h3>Stove</h3><p>The oldest. One room, a sleeping loft, and the best stove of the three.</p><div class="meta"><span>Sleeps 2</span><span>Dogs welcome</span></div><div class="row"><b>£190<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
+        <article class="cab" style="--i:1"><div class="lw-ink" data-lw="telescope" data-label=""></div><div><h3>Lookout</h3><p>On the ridge, with a glass roof over the bed and a telescope we will show you how to use.</p><div class="meta"><span>Sleeps 2</span><span>Sauna</span></div><div class="row"><b>£240<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
+        <article class="cab cab--winter" style="--i:2"><span class="season">Winter: skates by the door</span><div class="lw-ink" data-lw="sailboat" data-label=""></div><div><h3>Shore</h3><p>On the water: a rowing boat in summer, and in winter the lake is yours to skate on.</p><div class="meta"><span>Sleeps 4</span><span>Boat</span></div><div class="row"><b>£280<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
       </div>
-      <div class="facts"><div><b>41 km</b><span>to the nearest shop</span></div><div><b>0</b><span>bars of signal</span></div><div><b>−18°</b><span>coldest night last winter</span></div><div><b>4.9</b><span>from 1,206 stays</span></div></div>
+      <div class="facts"><div><b data-count="41" data-suf=" km">41 km</b><span>to the nearest shop</span></div><div><b>0</b><span>bars of signal</span></div><div><b data-count="18" data-pre="−" data-suf="°">−18°</b><span>coldest night last winter</span></div><div><b data-count="1206">1,206</b><span>stays, 4.9 on average</span></div></div>
     </section>
 
     <section id="getting-there" class="split">
-      <div><h2 class="display">The last 6 km are on foot or by sledge</h2></div>
-      <ul class="list">
-        <li><b>By train</b><span>To Lindvik, then our van meets every train on arrival days.</span></li>
-        <li><b>By car</b><span>Park at the gate. We pull your bags in on a sledge or a cart.</span></li>
-        <li><b>Arrive</b><span>From 3 pm. The stove is lit and the kettle is full.</span></li>
-        <li><b>Leave</b><span>By 11 am. Leave the dishes; we will do them.</span></li>
+      <h2 class="display">The last 6 km are on foot or by sledge</h2>
+      <ul class="list" data-reveal>
+        <li style="--i:0"><b>By train</b><span>To Lindvik, then our van meets every train on arrival days.</span></li>
+        <li style="--i:1"><b>By car</b><span>Park at the gate. We pull your bags in on a sledge or a cart.</span></li>
+        <li style="--i:2"><b>Arrive</b><span>From 3 pm. The stove is lit and the kettle is full.</span></li>
+        <li style="--i:3"><b>Leave</b><span>By 11 am. Leave the dishes; we will do them.</span></li>
       </ul>
     </section>
 
     <section id="questions" class="split">
-      <div><h2 class="display">Before you book</h2></div>
+      <h2 class="display">Before you book</h2>
       <div>
         <details open><summary>No signal at all? What if something goes wrong?</summary><p>Each cabin has a radio to the farmhouse, answered day and night, and we are 15 minutes away on the snowmobile. The farmhouse has wifi if you need to check something.</p></details>
         <details><summary>Is it warm enough in winter?</summary><p>Yes. The walls are 30 cm of insulation, the stove heats the room in twenty minutes, and there is underfloor heating in the bathroom.</p></details>
         <details><summary>What if we have to cancel?</summary><p>Full refund up to 14 days before. After that, we refund what we can rebook.</p></details>
       </div>
     </section>
-
-    <section class="end"><h2 class="display">Book two nights. Stay three.</h2><p>The third night is free on any winter stay booked before 31 January.</p><a class="btn" href="#book">Check dates</a></section>
-  </main>
-  <footer><a class="brand" href="#top">North<span>bound</span></a><span>Lindvik, 6 km past the gate</span><span>A made-up place: a Linework design, MIT</span></footer>
-</div>
-<script>
+  </div>
+  <section class="end lightsrc"><div class="wrap"><h2 class="display">Book two nights. Stay three.</h2><p>The third night is free on every winter stay. Arrive on a Friday and leave on a Monday.</p><a class="btn" href="#book" data-jelly>Check dates</a></div></section>
+</main>
+<div class="wrap"><footer><a class="brand" href="#top">North<span>bound</span></a><span>Lindvik, 6 km past the gate</span><span>A made-up place: a Linework design, MIT</span></footer></div>
+<script type="module">
+import { still } from "./kit.js?v=2";
 // Nights and price follow the dates
 const inp = document.getElementById("in"), out = document.getElementById("out");
 const sum = () => { const n = Math.max(1, Math.round((new Date(out.value) - new Date(inp.value)) / 864e5)) || 1; document.getElementById("n").textContent = n + (n === 1 ? " night" : " nights"); document.getElementById("cost").textContent = "£" + (190 * n).toLocaleString("en-GB"); };
 inp.addEventListener("change", sum); out.addEventListener("change", sum);
+
+// The ridges also lean a little with the pointer
+const ridges = [...document.querySelectorAll(".ridges svg")];
+if (!still) addEventListener("pointermove", (e) => { const k = e.clientX / innerWidth - .5; ridges.forEach((s) => (s.style.translate = `${(-k * +s.dataset.x).toFixed(1)}px 0`)); }, { passive: true });
+
+// Snow over the whole page. Flakes settle on the top of each line of the headline; the pointer's wind blows them about and clears the ledges.
+if (!still) {
+  const cv = document.getElementById("snow"), x = cv.getContext("2d"), h1 = document.getElementById("headline");
+  let W, H, dpr; const size = () => { dpr = Math.min(2, devicePixelRatio); W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }; size(); addEventListener("resize", size);
+  const N = Math.round(Math.min(260, W * H / 6000)), flakes = Array.from({ length: N }, () => ({ x: Math.random() * W, y: Math.random() * H, r: .8 + Math.random() * 2.2, v: .4 + Math.random() * .8, ph: Math.random() * 6 }));
+  const P = { x: -1e3, y: -1e3, vx: 0, vy: 0 }; let lt = 0;
+  addEventListener("pointermove", (e) => { const t = performance.now(), dt = Math.max(8, t - lt); P.vx = (e.clientX - P.x) / dt * 16; P.vy = (e.clientY - P.y) / dt * 16; P.x = e.clientX; P.y = e.clientY; lt = t; }, { passive: true });
+  // a ledge per line box of the headline, in page coordinates, with a heightmap of settled snow every 4px
+  let ledges = [];
+  const measure = () => { const old = ledges; ledges = []; const r = document.createRange(); r.selectNodeContents(h1);
+    [...r.getClientRects()].forEach((b) => { if (b.width < 20) return; const top = Math.round(b.top + scrollY + b.height * .16); const L = ledges.find((l) => Math.abs(l.top - top) < 6); if (L) { L.x0 = Math.min(L.x0, b.left); L.x1 = Math.max(L.x1, b.right); } else ledges.push({ top, x0: b.left, x1: b.right }); });
+    ledges.forEach((l, i) => (l.h = old[i]?.h?.length === Math.ceil((l.x1 - l.x0) / 4) ? old[i].h : new Float32Array(Math.ceil((l.x1 - l.x0) / 4)))); };
+  document.fonts.ready.then(measure); measure(); addEventListener("resize", measure);
+  const color = () => getComputedStyle(document.documentElement).getPropertyValue("--snow").trim(); let snow = color(); addEventListener("themechange", () => (snow = color()));
+  let vis = true; document.addEventListener("visibilitychange", () => (vis = !document.hidden));
+  const frame = (ms) => { requestAnimationFrame(frame); if (!vis) return;
+    x.clearRect(0, 0, W, H); x.fillStyle = snow; P.vx *= .92; P.vy *= .92; const t = ms / 1000;
+    for (const f of flakes) {
+      const dx = f.x - P.x, dy = f.y - P.y, d2 = dx * dx + dy * dy;
+      if (d2 < 140 * 140) { const k = 1 - Math.sqrt(d2) / 140; f.x += P.vx * k * .5; f.y += P.vy * k * .5; }
+      f.y += f.v; f.x += Math.sin(t + f.ph) * .4;
+      if (f.y > H + 5) { f.y = -5; f.x = Math.random() * W; } if (f.x < -5) f.x = W + 5; if (f.x > W + 5) f.x = -5;
+      // landing on a ledge
+      for (const l of ledges) { const ly = l.top - scrollY; if (f.x > l.x0 && f.x < l.x1 && f.y > ly - 2 && f.y < ly + 3) { const i = Math.floor((f.x - l.x0) / 4), top = ly - l.h[i]; if (f.y >= top && l.h[i] < 14) { l.h[i] += f.r * .55; f.y = -5; f.x = Math.random() * W; } } }
+      x.globalAlpha = .85; x.beginPath(); x.arc(f.x, f.y, f.r, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+    for (const l of ledges) { const ly = l.top - scrollY; if (ly < -40 || ly > H + 40) continue; const n = l.h.length;
+      // the wind near the pointer lifts settled snow back into the air; the heap also slumps sideways
+      for (let i = 0; i < n; i++) { const px = l.x0 + i * 4, near = Math.abs(px - P.x) < 50 && Math.abs(ly - P.y) < 60, wind = Math.hypot(P.vx, P.vy);
+        if (near && l.h[i] > .5 && wind > 2) { l.h[i] *= .8; if (Math.random() < .3) { const f = flakes[(Math.random() * N) | 0]; f.x = px; f.y = ly - 6; } }
+        if (i && l.h[i] - l.h[i - 1] > 2) { l.h[i] -= .3; l.h[i - 1] += .3; } }
+      x.beginPath(); x.moveTo(l.x0, ly); for (let i = 0; i < n; i++) x.lineTo(l.x0 + i * 4, ly - l.h[i]); x.lineTo(l.x1, ly); x.closePath(); x.fill(); }
+  };
+  requestAnimationFrame(frame);
+}
 </script>
-<script type="module" src="kit.js"></script>
 </body>
 </html>

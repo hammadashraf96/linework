@@ -1,128 +1,186 @@
 <!doctype html>
-<html lang="en" data-name="Stillwater" data-theme="jade" data-themes="jade:#2f6b5e,dusk:#f2a77c,paper:#c8402b">
+<html lang="en" data-name="Stillwater" data-theme="jade" data-themes="jade:#2f6b5e,dusk:#f2a77c,ink:#e9c46a">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stillwater: a tea house by the pond (a Linework design)</title>
-<meta name="description" content="A Linework website design for a made-up tea house, with a koi pond that answers the pointer.">
+<meta name="description" content="A Linework website design for a made-up tea house: the hero is a koi pond you can stir, built in layers, and each tea turns the page its colour.">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: Newsreader; src: url(https://cdn.jsdelivr.net/fontsource/fonts/newsreader@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: Newsreader; src: url(https://cdn.jsdelivr.net/fontsource/fonts/newsreader@latest/latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: Hanken; src: url(https://cdn.jsdelivr.net/fontsource/fonts/hanken-grotesk@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Hanken; src: url(https://cdn.jsdelivr.net/fontsource/fonts/hanken-grotesk@latest/latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-:root { --bg: #eef1ec; --bg2: #e1e7df; --ink: #17221e; --ink2: #52605a; --line: #c9d2c8; --acc: #2f6b5e; --on-acc: #f3f6f1; --c1: #e0703a; --c3: #e7d9a8; color-scheme: light; }
-[data-theme="dusk"] { --bg: #171a2b; --bg2: #20243a; --ink: #f1ece4; --ink2: #aeb0c4; --line: #33384f; --acc: #f2a77c; --on-acc: #171a2b; --c1: #f2a77c; --c3: #8f9ad6; color-scheme: dark; }
-[data-theme="paper"] { --bg: #faf6ee; --bg2: #f1eadc; --ink: #231a14; --ink2: #6b5e52; --line: #ddd2bf; --acc: #c8402b; --on-acc: #fff8f0; --c1: #c8402b; --c3: #e9c46a; }
+:root { --bg: #e9efea; --bg2: #dbe5dd; --ink: #142019; --ink2: #4c5c53; --line: #c4d1c7; --acc: #2f6b5e; --on-acc: #f1f5f1; --w1: #1f6b5f; --w2: #08201f; --pad: #3f8a3a; color-scheme: light; }
+[data-theme="dusk"] { --bg: #171a2b; --bg2: #20243a; --ink: #f1ece4; --ink2: #aeb0c4; --line: #33384f; --acc: #f2a77c; --on-acc: #171a2b; --w1: #2b3466; --w2: #0b0d1e; --pad: #4f7a52; color-scheme: dark; }
+[data-theme="ink"] { --bg: #f3f1ec; --bg2: #e6e2d8; --ink: #121212; --ink2: #555049; --line: #d5d0c4; --acc: #121212; --on-acc: #f3f1ec; --w1: #2a2a2a; --w2: #050505; --pad: #5f7f3a; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.65 Hanken, system-ui, sans-serif; transition: background-color .5s, color .5s; }
-.lw-ink { --hairline-plate: var(--bg2); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg); --hairline-c1: var(--c1); --hairline-c2: var(--acc); --hairline-c3: var(--c3); }
+.lw-ink { --hairline-plate: var(--tb, var(--bg2)); --hairline-hi: var(--ta, var(--acc)); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg); }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
-.serif { font-family: Newsreader, Georgia, serif; font-weight: 400; }
-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 22px; }
-header nav { display: flex; gap: 22px; font-size: 15px; } header nav a { text-decoration: none; color: var(--ink2); padding: 10px 0; } header nav a:hover { color: var(--ink); }
-.brand { font: italic 400 28px/1 Newsreader, Georgia, serif; text-decoration: none; }
-.hours { justify-self: end; font-size: 14px; color: var(--ink2); display: flex; align-items: center; gap: 8px; }
-.hours::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3aa76d; box-shadow: 0 0 0 4px color-mix(in oklab, #3aa76d 25%, transparent); }
-.hero { text-align: center; padding-block: 40px 0; }
-.hero p.small { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink2); }
-h1 { font: 400 clamp(52px, 8vw, 120px)/1 Newsreader, Georgia, serif; letter-spacing: -.03em; margin-top: 14px; }
-h1 em { color: var(--acc); }
-.lead { max-width: 40ch; margin: 22px auto 0; color: var(--ink2); font-size: 19px; }
-.pond { margin-top: 44px; border-radius: 200px 200px 24px 24px; overflow: hidden; background: var(--bg2); max-width: 900px; margin-inline: auto; }
-.cap { margin-top: 12px; text-align: center; font-size: 14px; color: var(--ink2); font-style: italic; font-family: Newsreader, Georgia, serif; }
-section { padding-block: 100px; }
-.two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }
-h2 { font: 400 clamp(36px, 4.6vw, 60px)/1.08 Newsreader, Georgia, serif; letter-spacing: -.02em; }
-h2 em { color: var(--acc); }
-.intro { color: var(--ink2); margin-top: 18px; max-width: 38ch; }
-.menu li { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 0; border-bottom: 1px dotted var(--line); }
-.menu h3 { font: 400 24px/1.2 Newsreader, Georgia, serif; } .menu .p { font-variant-numeric: tabular-nums; font-weight: 600; }
-.menu p { grid-column: 1 / -1; color: var(--ink2); font-size: 15px; }
-.menu .add { grid-column: 2; grid-row: 1; }
-.menu button { min-height: 40px; min-width: 76px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: none; font-size: 14px; font-weight: 600; }
-.menu button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
-.basket { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: var(--bg2); font-size: 15px; }
-.basket b { font-variant-numeric: tabular-nums; }
-.pots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; } .pots > div { border-radius: 18px; overflow: hidden; background: var(--bg2); }
-table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15px; }
-th { text-align: left; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); padding: 12px 8px 12px 0; border-bottom: 1px solid var(--ink); }
-td { padding: 16px 8px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; } td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
-td .left { color: var(--acc); font-weight: 600; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 99px; background: var(--acc); color: var(--on-acc); border: 0; text-decoration: none; font-weight: 600; white-space: nowrap; transition: transform .2s, filter .2s; }
-.btn:hover { filter: brightness(1.08); } .btn:active { transform: scale(.97); }
+/* Hero: the pond is the page */
+.pond { position: relative; height: min(100dvh, 960px); min-height: 620px; color: #f3f1e8; overflow: hidden; background: var(--w2); }
+.pond canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
+.pond header { position: relative; z-index: 2; display: flex; align-items: center; gap: 24px; padding-block: 22px; }
+.brand { font: 400 30px/1 Newsreader, Georgia, serif; text-decoration: none; }
+.pond nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; } .pond nav a { text-decoration: none; color: #d5dcd2; padding: 10px 0; } .pond nav a:hover { color: #fff; }
+.open { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #d5dcd2; }
+.open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5fd38d; }
+.say { position: relative; z-index: 2; pointer-events: none; margin-top: clamp(40px, 12vh, 140px); max-width: 640px; }
+h1 { font: 400 clamp(56px, 8.4vw, 124px)/.98 Newsreader, Georgia, serif; letter-spacing: -.03em; text-shadow: 0 2px 30px rgb(0 0 0 / .35); }
+h1 span { color: #f6c98a; }
+.say p { margin-top: 22px; max-width: 36ch; font-size: 19px; color: #e1e6dd; text-shadow: 0 1px 12px rgb(0 0 0 / .5); }
+.say .acts { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; pointer-events: auto; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 99px; background: #f3f1e8; color: #10201a; border: 0; text-decoration: none; font-weight: 600; white-space: nowrap; }
+.btn--glass { background: rgb(255 255 255 / .12); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / .3); backdrop-filter: blur(6px); }
+.layers { position: absolute; z-index: 2; left: 50%; bottom: 96px; transform: translateX(-50%); display: flex; gap: 4px; align-items: center; padding: 6px; border-radius: 99px; background: rgb(0 0 0 / .35); backdrop-filter: blur(8px); max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; }
+.layers span { font-size: 13px; color: #cfd6cc; padding: 0 10px 0 12px; white-space: nowrap; }
+.layers button { min-height: 36px; padding: 0 12px; border-radius: 99px; border: 0; background: none; color: #e9ece5; font-size: 13px; white-space: nowrap; }
+.layers button[aria-pressed="true"] { background: #f3f1e8; color: #10201a; }
+.hint { position: absolute; z-index: 2; right: 24px; bottom: 150px; font: 400 16px Newsreader, serif; color: #cfd6cc; }
+section { padding-block: 104px; }
+h2 { font: 400 clamp(38px, 4.8vw, 62px)/1.06 Newsreader, Georgia, serif; letter-spacing: -.02em; }
+.lit { font: 400 clamp(26px, 3.2vw, 40px)/1.3 Newsreader, Georgia, serif; max-width: 30ch; }
+/* Teas: each one brings its own colour world */
+.teas { --ta: var(--acc); --tb: color-mix(in oklab, var(--ta) 16%, var(--bg)); background: var(--tb); transition: background-color .6s; position: relative; overflow: hidden; }
+.teas .two { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: center; }
+.stage { position: relative; aspect-ratio: 1; display: grid; place-items: center; }
+.giant { position: absolute; inset: 0; display: grid; place-items: center; font: 400 clamp(90px, 15vw, 210px)/.8 Newsreader, Georgia, serif; letter-spacing: -.05em; color: var(--ta); opacity: .22; transition: color .6s; white-space: nowrap; pointer-events: none; }
+.stage [data-lw] { position: relative; width: 80%; }
+.teas ul { display: grid; gap: 8px; margin-top: 28px; }
+.tea { width: 100%; display: grid; grid-template-columns: 14px 1fr auto; gap: 14px; align-items: center; text-align: left; padding: 16px 18px; border-radius: 16px; border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent); background: color-mix(in oklab, var(--bg) 70%, transparent); transition: border-color .3s, background-color .3s; }
+.tea i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.tea b { font: 400 22px/1.2 Newsreader, Georgia, serif; display: block; } .tea small { color: var(--ink2); font-size: 14px; } .tea .p { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tea[aria-pressed="true"] { border-color: var(--ta); background: var(--bg); box-shadow: 0 0 0 1px var(--ta); }
+table { width: 100%; border-collapse: collapse; margin-top: 28px; }
+th { text-align: left; font-weight: 600; font-size: 14px; color: var(--ink2); padding: 12px 8px 12px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 18px 8px 18px 0; border-bottom: 1px solid var(--line); vertical-align: top; } td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.left { color: var(--acc); font-weight: 600; }
+.qa { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; }
 details { border-bottom: 1px solid var(--line); } summary { list-style: none; cursor: pointer; padding: 20px 0; font: 400 24px/1.25 Newsreader, Georgia, serif; display: flex; justify-content: space-between; gap: 16px; }
 summary::-webkit-details-marker { display: none; } summary::after { content: "+"; color: var(--acc); } details[open] summary::after { content: "−"; }
 details p { color: var(--ink2); padding-bottom: 20px; max-width: 58ch; }
-.visit { border-radius: 28px; background: var(--acc); color: var(--on-acc); padding: clamp(32px, 6vw, 72px); display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
-.visit dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; font-size: 15px; } .visit dt { font-weight: 600; }
-.visit .btn { background: var(--on-acc); color: var(--acc); margin-top: 24px; }
+.visit { border-radius: 28px; background: var(--ink); color: var(--bg); padding: clamp(32px, 6vw, 72px); display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+.visit dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; } .visit dt { font-weight: 600; }
+.visit .btn { margin-top: 24px; background: var(--bg); color: var(--ink); }
+.visit small { display: block; margin-top: 10px; font-size: 14px; color: color-mix(in oklab, var(--bg) 75%, transparent); }
 footer { padding-block: 40px; text-align: center; color: var(--ink2); font-size: 14px; }
-footer .brand { display: block; font-size: 40px; color: var(--ink); margin-bottom: 8px; }
 @media (max-width: 860px) {
-  header { grid-template-columns: 1fr auto; } header nav { display: none; }
-  .two, .visit { grid-template-columns: 1fr; gap: 32px; } .pond { border-radius: 120px 120px 20px 20px; }
-  section { padding-block: 64px; } .tbl { overflow-x: auto; }
+  .pond nav { display: none; } .open { margin-left: auto; }
+  .teas .two, .qa, .visit { grid-template-columns: 1fr; gap: 32px; } .stage { max-width: 420px; width: 100%; margin-inline: auto; }
+  section { padding-block: 72px; } .hint { display: none; } .layers { bottom: 88px; }
 }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><nav aria-label="Sections"><a href="#teas">Teas</a><a href="#classes">Classes</a><a href="#visit">Visit</a></nav><a class="brand" href="#top">Stillwater</a><span class="hours">Open today until 6</span></header>
-  <main id="top">
-    <div class="hero">
-      <h1>Sit for an hour. <em>The koi will.</em></h1>
-      <p class="lead">Twelve teas from four farms we visit each spring, poured slowly in a room with a window onto the water.</p>
-      <div class="pond lw-ink" data-lw="koi" data-play data-label="A koi pond under lily pads. The koi dart away from the pointer, and moving it drops ripples."></div>
-      <p class="cap">Move slowly and they come back.</p>
+<div class="pond" id="top">
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <header><a class="brand" href="#top">Stillwater</a><nav aria-label="Sections"><a href="#teas">Teas</a><a href="#classes">Classes</a><a href="#visit">Visit</a></nav><span class="open">Open today until 6</span></header>
+    <div class="say">
+      <h1>Sit for an hour. <span>The koi will.</span></h1>
+      <p>Twelve teas from four farms we visit each spring, poured slowly by a window onto the water.</p>
+      <div class="acts"><a class="btn" href="#teas">See this season's teas</a><a class="btn btn--glass" href="#visit">Find us</a></div>
     </div>
-
-    <section id="teas" class="two">
-      <div><h2>This season's <em>teas</em></h2><p class="intro">Pour-overs at the table, or loose leaf to take home. Add a few to the basket and we will have them wrapped when you arrive.</p>
-        <div class="pots"><div class="lw-ink" data-lw="teapot" data-label=""></div><div class="lw-ink" data-lw="cups" data-label=""></div></div></div>
-      <div>
-        <ul class="menu">
-          <li><h3>First flush, Darjeeling</h3><span class="p">£9</span><p>Bright, almost grapey. Best with nothing at all.</p><span class="add"><button type="button" aria-pressed="false" data-p="9">Add</button></span></li>
-          <li><h3>Roasted oolong, Wuyi</h3><span class="p">£12</span><p>Charcoal and dark honey. Steeps five times.</p><span class="add"><button type="button" aria-pressed="false" data-p="12">Add</button></span></li>
-          <li><h3>Sencha, Shizuoka</h3><span class="p">£10</span><p>Grassy and sweet, steeped cooler than you expect.</p><span class="add"><button type="button" aria-pressed="false" data-p="10">Add</button></span></li>
-          <li><h3>Hojicha</h3><span class="p">£8</span><p>Roasted green tea, low in caffeine, good after four.</p><span class="add"><button type="button" aria-pressed="false" data-p="8">Add</button></span></li>
-        </ul>
-        <p class="basket" aria-live="polite"><span id="bk">Your basket is empty</span><b id="bt">£0</b></p>
-      </div>
-    </section>
-
-    <section id="classes" class="two">
-      <div><h2>Learn to <em>pour</em></h2><p class="intro">Small classes at the long table, six people at most, with everything you need.</p></div>
-      <div class="tbl"><table><thead><tr><th>When</th><th>Class</th><th>Places</th></tr></thead><tbody>
-        <tr><td class="n">Sat 9 Mar, 10:00</td><td>Gongfu for beginners<br><small>90 min · £35</small></td><td><span class="left">2 left</span></td></tr>
-        <tr><td class="n">Sun 10 Mar, 15:00</td><td>Matcha, whisked properly<br><small>60 min · £28</small></td><td>5 left</td></tr>
-        <tr><td class="n">Sat 16 Mar, 10:00</td><td>Tasting four oolongs<br><small>2 hours · £45</small></td><td><span class="left">1 left</span></td></tr>
-      </tbody></table></div>
-    </section>
-
-    <section class="two">
-      <h2>Before you come</h2>
-      <div>
-        <details open><summary>I don't really know tea. Will I feel lost?</summary><p>Most people who come in don't. Tell us what you usually drink and we will pour you something close, then something a little further.</p></details>
-        <details><summary>Can I bring a laptop?</summary><p>Before noon, yes. After that the room is for talking and looking at the water.</p></details>
-        <details><summary>Do I need to book?</summary><p>Not for a pot. Classes, yes: there are only six seats.</p></details>
-      </div>
-    </section>
-
-    <section id="visit"><div class="visit"><div><h2>Find us at the end of Mill Lane.</h2><a class="btn" href="#classes">Book a class</a></div><dl><dt>Tue–Fri</dt><dd>10 – 6</dd><dt>Sat–Sun</dt><dd>9 – 7</dd><dt>Monday</dt><dd>Closed, for cleaning the pond</dd></dl></div></section>
-  </main>
-  <footer><span class="brand">Stillwater</span>A made-up tea house: a Linework design, MIT</footer>
+  </div>
+  <p class="hint">Stir the water. Tap to drop a ripple.</p>
+  <div class="layers" role="group" aria-label="Build the pond one layer at a time"><span>How it's made</span></div>
 </div>
-<script>
-// Basket count and total
-const adds = [...document.querySelectorAll("[data-p]")];
-adds.forEach((b) => b.addEventListener("click", () => {
-  const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); b.textContent = on ? "Added" : "Add";
-  const got = adds.filter((x) => x.getAttribute("aria-pressed") === "true");
-  document.getElementById("bk").textContent = got.length ? `${got.length} tea${got.length > 1 ? "s" : ""}, wrapped for you` : "Your basket is empty";
-  document.getElementById("bt").textContent = "£" + got.reduce((s, x) => s + +x.dataset.p, 0);
-}));
+
+<main>
+  <section class="wrap"><p class="lit" data-lit>Nothing here is fast. The water is boiled once, cooled to the leaf, and poured in small cups so the third steep tastes different from the first. Bring a book, or bring nobody.</p></section>
+
+  <section class="teas" id="teas">
+    <div class="wrap two">
+      <div class="stage"><span class="giant" id="giant" aria-hidden="true">Sencha</span><div class="lw-ink" data-lw="teapot" data-play data-label="A teapot."></div></div>
+      <div>
+        <h2>Pick a tea. The room takes its colour.</h2>
+        <ul id="teaList">
+          <li><button type="button" class="tea" aria-pressed="true" data-name="Sencha" data-ta="#4c7a2c" style="--c:#7aa64a"><i></i><span><b>Sencha, Shizuoka</b><small>Grassy and sweet, steeped cooler than you expect.</small></span><span class="p">£10</span></button></li>
+          <li><button type="button" class="tea" aria-pressed="false" data-name="Oolong" data-ta="#8a4b1c" style="--c:#b0703a"><i></i><span><b>Roasted oolong, Wuyi</b><small>Charcoal and dark honey. Steeps five times.</small></span><span class="p">£12</span></button></li>
+          <li><button type="button" class="tea" aria-pressed="false" data-name="Darjeeling" data-ta="#b4462e" style="--c:#d0744f"><i></i><span><b>First flush, Darjeeling</b><small>Bright, almost grapey. Best with nothing at all.</small></span><span class="p">£9</span></button></li>
+          <li><button type="button" class="tea" aria-pressed="false" data-name="Hojicha" data-ta="#6b3f2a" style="--c:#8f5b41"><i></i><span><b>Hojicha</b><small>Roasted green tea, low in caffeine, good after four.</small></span><span class="p">£8</span></button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="classes">
+    <h2>Learn to pour</h2>
+    <p style="color:var(--ink2);margin-top:12px">Small classes at the long table, six people at most, everything provided.</p>
+    <table><thead><tr><th>When</th><th>Class</th><th>Places</th></tr></thead><tbody data-reveal>
+      <tr style="--i:0"><td class="n">Sat 9 Mar, 10:00</td><td>Gongfu for beginners<br><small>90 min · £35</small></td><td><span class="left">2 left</span></td></tr>
+      <tr style="--i:1"><td class="n">Sun 10 Mar, 15:00</td><td>Matcha, whisked properly<br><small>60 min · £28</small></td><td>5 left</td></tr>
+      <tr style="--i:2"><td class="n">Sat 16 Mar, 10:00</td><td>Tasting four oolongs<br><small>2 hours · £45</small></td><td><span class="left">1 left</span></td></tr>
+    </tbody></table>
+  </section>
+
+  <section class="wrap qa">
+    <h2>Before you come</h2>
+    <div>
+      <details open><summary>I don't really know tea. Will I feel lost?</summary><p>Most people who come in don't. Tell us what you usually drink and we will pour you something close, then something a little further.</p></details>
+      <details><summary>Can I bring a laptop?</summary><p>Before noon, yes. After that the room is for talking and looking at the water.</p></details>
+      <details><summary>Do I need to book?</summary><p>Not for a pot. Classes, yes: there are only six seats.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap" id="visit"><div class="visit"><div><h2>Find us at the end of Mill Lane.</h2><a class="btn" href="#classes">Book a class</a><small>Pay at the table · cancel a class up to a day before</small></div><dl><dt>Tue–Fri</dt><dd>10 – 6</dd><dt>Sat–Sun</dt><dd>9 – 7</dd><dt>Monday</dt><dd>Closed, for cleaning the pond</dd></dl></div></section>
+</main>
+<footer>Stillwater · a made-up tea house: a Linework design, MIT</footer>
+
+<script type="module">
+import { still } from "./kit.js?v=2";
+// The pond, drawn in code in layers. Each button shows the pond up to that layer, so the effect can be read as it is built.
+const hero = document.querySelector(".pond"), cv = document.getElementById("c"), x = cv.getContext("2d");
+let W, H, dpr;
+const size = () => { dpr = Math.min(2, devicePixelRatio); W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); };
+size(); addEventListener("resize", size);
+const names = ["Water", "Ripples", "Light", "Fish", "Shadows", "Pads", "Flee"]; let level = 7;
+const bar = document.querySelector(".layers");
+names.forEach((n, i) => { const b = document.createElement("button"); b.type = "button"; b.textContent = `${i + 1} ${n}`; b.setAttribute("aria-pressed", i + 1 === level); b.onclick = () => { level = i + 1; bar.querySelectorAll("button").forEach((y, j) => y.setAttribute("aria-pressed", j + 1 === level)); }; bar.append(b); });
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let C = {}; const read = () => (C = { w1: css("--w1"), w2: css("--w2"), pad: css("--pad") }); read(); addEventListener("themechange", read);
+const ptr = { x: -999, y: -999 }, rings = [];
+hero.addEventListener("pointermove", (e) => { const r = cv.getBoundingClientRect(), nx = e.clientX - r.left, ny = e.clientY - r.top; if (Math.hypot(nx - ptr.x, ny - ptr.y) > 40 && rings.length < 24) rings.push({ x: nx, y: ny, t: 0 }); ptr.x = nx; ptr.y = ny; });
+hero.addEventListener("pointerdown", (e) => { const r = cv.getBoundingClientRect(); ptr.x = e.clientX - r.left; ptr.y = e.clientY - r.top; rings.push({ x: ptr.x, y: ptr.y, t: 0, big: 1 }); });
+hero.addEventListener("pointerleave", () => { ptr.x = ptr.y = -999; });
+const cols = [["#f4efe6", "#d9442b"], ["#f2a531", "#1b1b1b"], ["#f4efe6", "#1b1b1b"], ["#e8532f", "#f4efe6"], ["#f7d64a", "#f4efe6"], ["#f4efe6", "#e8532f"]];
+const fish = cols.map((c, i) => ({ x: W * (.45 + Math.random() * .5), y: Math.random() * H, a: Math.random() * 6.28, sp: .8 + Math.random() * .4, c, len: 70 + i * 7, s: Array.from({ length: 12 }, () => ({ x: 0, y: 0 })), t: Math.random() * 100 }));
+fish.forEach((f) => f.s.forEach((p) => { p.x = f.x; p.y = f.y; }));
+const pads = Array.from({ length: 8 }, (_, i) => ({ fx: .5 + ((i * .23) % 1) * .46, fy: .2 + ((i * .37 + .15) % 1) * .7, r: 30 + ((i * 13) % 22), rot: i, ox: 0, oy: 0, vx: 0, vy: 0 }));
+const water = (t) => { const g = x.createRadialGradient(W * .7, H * .3, 0, W * .5, H * .5, Math.max(W, H)); g.addColorStop(0, C.w1); g.addColorStop(1, C.w2); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  for (let i = 0; i < 170; i++) { const px = (Math.sin(i * 91.7) * .5 + .5) * W, py = (Math.sin(i * 47.3) * .5 + .5) * H, r = 3 + (i % 7); x.fillStyle = `rgba(${150 + i % 40},${160 + i % 30},140,.07)`; x.beginPath(); x.ellipse(px + (level >= 2 ? Math.sin(t * .7 + py * .02) * 3 : 0), py, r, r * .7, i, 0, 7); x.fill(); } };
+const ripples = () => { for (let i = rings.length - 1; i >= 0; i--) { const r = rings[i]; r.t += still ? 1 : .012; const R = r.t * (r.big ? 220 : 120); x.strokeStyle = `rgba(230,245,235,${(1 - r.t) * .35})`; x.lineWidth = 1.5; x.beginPath(); x.ellipse(r.x, r.y, R, R * .7, 0, 0, 7); x.stroke(); if (r.t >= 1) rings.splice(i, 1); } };
+const light = (t) => { x.save(); x.globalCompositeOperation = "lighter"; x.strokeStyle = "rgba(200,255,230,.05)"; x.lineWidth = 2; for (let k = 0; k < 18; k++) { x.beginPath(); for (let s = 0; s <= W; s += 24) { const y = (k / 18) * H + Math.sin(s * .012 + t * .6 + k) * 18 + Math.sin(s * .03 - t * .9) * 6; s ? x.lineTo(s, y) : x.moveTo(s, y); } x.stroke(); } x.restore(); };
+const swim = (f) => { f.t += .05; let turn = Math.sin(f.t * .3) * .02;
+  if (f.x < 60 || f.x > W - 60 || f.y < 60 || f.y > H - 60) turn += Math.sin(Math.atan2(H / 2 - f.y, W / 2 - f.x) - f.a) * .07;
+  let sp = f.sp; if (level >= 7) { const dx = f.x - ptr.x, dy = f.y - ptr.y, d = Math.hypot(dx, dy); if (d < 160) { turn += Math.sin(Math.atan2(dy, dx) - f.a) * .25; sp += (160 - d) / 30; } }
+  f.a += turn; f.x += Math.cos(f.a) * sp; f.y += Math.sin(f.a) * sp; f.s[0].x = f.x; f.s[0].y = f.y; const seg = f.len / 12;
+  for (let i = 1; i < 12; i++) { const p = f.s[i], q = f.s[i - 1], an = Math.atan2(p.y - q.y, p.x - q.x) + Math.sin(f.t * 2 - i * .5) * .04; p.x = q.x + Math.cos(an) * seg; p.y = q.y + Math.sin(an) * seg; } };
+const body = (f, dx, dy, fill) => { x.beginPath(); const L = [], R = [];
+  for (let i = 0; i < 12; i++) { const p = f.s[i], q = f.s[Math.min(11, i + 1)], an = Math.atan2(q.y - p.y, q.x - p.x) + Math.PI / 2, w = Math.sin((i / 11) * Math.PI * .9 + .25) * f.len * .16 * (1 - i / 14); L.push([p.x + Math.cos(an) * w + dx, p.y + Math.sin(an) * w + dy]); R.push([p.x - Math.cos(an) * w + dx, p.y - Math.sin(an) * w + dy]); }
+  x.moveTo(...L[0]); L.forEach((p) => x.lineTo(...p)); R.reverse().forEach((p) => x.lineTo(...p)); x.closePath(); x.fillStyle = fill; x.fill();
+  const t = f.s[11], t2 = f.s[9], ta = Math.atan2(t.y - t2.y, t.x - t2.x) + Math.sin(f.t * 2) * .4; x.beginPath(); x.moveTo(t.x + dx, t.y + dy); x.lineTo(t.x + Math.cos(ta + .5) * f.len * .22 + dx, t.y + Math.sin(ta + .5) * f.len * .22 + dy); x.lineTo(t.x + Math.cos(ta - .5) * f.len * .22 + dx, t.y + Math.sin(ta - .5) * f.len * .22 + dy); x.fill(); };
+const koi = (f) => { body(f, 0, 0, f.c[0]); x.save(); x.clip(); for (let i = 2; i < 10; i += 3) { const p = f.s[i]; x.fillStyle = f.c[1]; x.beginPath(); x.ellipse(p.x, p.y, f.len * .09, f.len * .06, i, 0, 7); x.fill(); } x.restore(); };
+const pad = (p, t) => { // pads drift, and the pointer pushes them; a spring brings them home
+  const hx = p.fx * W, hy = p.fy * H, px = hx + p.ox, py = hy + p.oy, d = Math.hypot(px - ptr.x, py - ptr.y) || 1;
+  if (d < p.r + 40) { p.vx += (px - ptr.x) / d * .6; p.vy += (py - ptr.y) / d * .6; }
+  p.vx = (p.vx - p.ox * .01) * .94; p.vy = (p.vy - p.oy * .01) * .94; p.ox += p.vx; p.oy += p.vy;
+  x.save(); x.translate(px + Math.sin(t * .3 + p.rot) * 2, py); x.rotate(p.rot + Math.sin(t * .2 + p.rot) * .05 + p.ox * .004);
+  x.fillStyle = "rgba(0,0,0,.25)"; x.beginPath(); x.arc(6, 8, p.r, .25, Math.PI * 2 - .05); x.lineTo(6, 8); x.fill();
+  x.fillStyle = C.pad; x.beginPath(); x.arc(0, 0, p.r, .25, Math.PI * 2 - .05); x.lineTo(0, 0); x.fill();
+  x.strokeStyle = "rgba(10,40,10,.3)"; x.lineWidth = 1; for (let k = 0; k < 6; k++) { x.beginPath(); x.moveTo(0, 0); x.lineTo(Math.cos(k + .6) * p.r * .9, Math.sin(k + .6) * p.r * .9); x.stroke(); } x.restore(); };
+let vis = true; new IntersectionObserver(([e]) => (vis = e.isIntersecting)).observe(hero);
+const draw = (ms) => { const t = still ? 0 : ms / 1000; water(t); if (level >= 2) ripples(); if (level >= 3) light(t);
+  if (level >= 4) { if (!still) fish.forEach(swim); if (level >= 5) { x.save(); x.shadowColor = "rgba(0,0,0,.4)"; x.shadowOffsetX = 1e4 * dpr; x.shadowBlur = 12 * dpr; fish.forEach((f) => body(f, 14 - 1e4, 18, "#000")); x.restore(); } fish.forEach(koi); }
+  if (level >= 6) pads.forEach((p) => pad(p, t)); };
+const frame = (ms) => { if (vis) draw(ms); requestAnimationFrame(frame); };
+// Under reduced motion the pond is drawn once, still, and redrawn only when something changes
+if (still) { for (let i = 0; i < 200; i++) fish.forEach(swim); draw(0); ["themechange", "resize", "click"].forEach((ev) => addEventListener(ev, () => requestAnimationFrame(() => draw(0)))); } else requestAnimationFrame(frame);
+
+// Teas: the section, the giant word and the teapot take each tea's colour
+const teas = document.querySelector(".teas"), giant = document.getElementById("giant"), list = [...document.querySelectorAll(".tea")];
+list.forEach((b) => b.addEventListener("click", () => { list.forEach((y) => y.setAttribute("aria-pressed", y === b)); teas.style.setProperty("--ta", b.dataset.ta); giant.textContent = b.dataset.name; }));
+list[0].click();
 </script>
-<script type="module" src="kit.js"></script>
 </body>
 </html>

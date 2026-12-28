@@ -191,20 +191,22 @@ When someone asks for a whole page or a section (a landing page, pricing, questi
 
 | File | Kind | For | What is in it |
 |---|---|---|---|
-| `docs/designs/fernhouse.html` | Website | Plant nursery by post | garden hero, counts, steps, three boxes, quote, questions |
-| `docs/designs/northbound.html` | Website | Cabin stays | booking bar that prices nights, cabin cards, facts, questions |
-| `docs/designs/gatefold.html` | Website | Record shop and gig room | poster type, ticket to tear, filterable gig list, giant wordmark |
-| `docs/designs/tally.html` | Website | Invoicing app | product shown as working UI, billing switch, questions |
-| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero, menu with basket, class timetable, hours |
-| `docs/designs/two-coats.html` | Website | House painters | self-painting hero, wall colours, quote calculator |
-| `docs/designs/relay.html` | Hero | Developer tool launch | install command, terminal that runs a deploy, bell |
-| `docs/designs/hopper.html` | Pricing | Task app | monthly/yearly, team-size slider, three plans, frog |
-| `docs/designs/keyway.html` | Questions | Locksmith | the real doubt first, search and topics, door |
-| `docs/designs/workbench.html` | Feature grid | Tool library | bento of six tiles with drawings and one number |
-| `docs/designs/clearpane.html` | Proof | Window cleaners | fogged window, rating bars, filterable reviews |
-| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | email call to action, lava lamp, footer columns, wordmark |
+| `docs/designs/fernhouse.html` | Website | Plant nursery by post | plants on ropes you swing, a picture in the headline, a vine that grows as you scroll, counts, boxes, questions |
+| `docs/designs/northbound.html` | Website | Cabin stays | snow over the page that settles on the headline, parallax ridges, booking bar that prices nights, floating nav pill |
+| `docs/designs/gatefold.html` | Website | Record shop and gig room | a record to grab and scratch, giant 33⅓ behind it, rows that race with the scroll, filterable gigs, ticket to tear |
+| `docs/designs/tally.html` | Website | Invoicing app | scroll-driven invoice that chases itself, dashboard with gauge, counters, reordering list, year in pixels |
+| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero shown layer by layer, teas that recolour the room, scroll-lit paragraph, timetable |
+| `docs/designs/two-coats.html` | Website | House painters | the pointer is a roller and the hero is the wall (two coats), wall colours, quote calculator |
+| `docs/designs/relay.html` | Hero | Developer tool launch | named cursors that build the page, terminal that runs a deploy, pull-request diff |
+| `docs/designs/hopper.html` | Pricing | Task app | a frog that hops to the plan you point at, stretchy team-size slider, jelly buttons, prices that roll |
+| `docs/designs/keyway.html` | Questions | Locksmith | a key to turn a quarter turn, letters that lift, the real doubt first, search and topics |
+| `docs/designs/workbench.html` | Feature grid | Tool library | pick a job and tools drop onto a 3D stack with a receipt, tiles that lean to the pointer |
+| `docs/designs/clearpane.html` | Proof | Window cleaners | a fogged window onto a code-drawn street to wipe, rating bars that sweep in, filterable reviews |
+| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | metaball lava that follows the pointer, a wordmark filled with lava, OKLCH colours, email call to action |
 
 Keep what makes them work: counts instead of adjectives, the visitor's real doubt as the first question, the product shown as working UI, the promise under the button (refund, no card, cancel), and one loud colour with the rest quiet. Drop the "made-up" notes and `kit.js`'s theme bar on a real site.
+
+The kit also gives each page a few small motions by attribute: `data-reveal` (children rise in), `data-count` (a number counts up), `data-lit` (a paragraph lights word by word as you scroll), `data-lift` (letters rise near the pointer), `data-par` (first-screen parallax), `data-jelly` (a button that wobbles), `<span class="stretch"><i></i><input type="range"></span>` (a slider that stretches with your speed) and `header class="float"` (a nav that turns into a pill). All of them stop under reduced motion.
 
 ## Add one
 
@@ -218,7 +220,7 @@ Keep what makes them work: counts instead of adjectives, the visitor's real doub
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.7.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.8.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```

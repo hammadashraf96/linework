@@ -6,22 +6,26 @@
 <title>Glowworks: a closing section and footer (a Linework design)</title>
 <meta name="description" content="A Linework closing call to action and footer for a made-up lamp shop, with a lava lamp and a giant wordmark.">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: Bodoni; src: url(https://cdn.jsdelivr.net/fontsource/fonts/bodoni-moda@latest/latin-700-italic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
 @font-face { font-family: Bodoni; src: url(https://cdn.jsdelivr.net/fontsource/fonts/bodoni-moda@latest/latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-:root { --bg: #1a0f0c; --bg2: #26150f; --ink: #fbe9df; --ink2: #c4a597; --line: #3b241b; --acc: #ff5a36; --on-acc: #1a0f0c; --c2: #ffb23e; --c3: #3a1f8f; color-scheme: dark; }
-[data-theme="violet"] { --bg: #120d1f; --bg2: #1c1530; --ink: #efe8ff; --ink2: #aea3cc; --line: #2e2547; --acc: #b48cff; --on-acc: #120d1f; --c2: #ff7ac6; --c3: #2d1b69; }
-[data-theme="cream"] { --bg: #f4ead9; --bg2: #ecdfc8; --ink: #2c2420; --ink2: #6e6157; --line: #d8c8ad; --acc: #2c2420; --on-acc: #f4ead9; --c2: #e0613b; --c3: #e8b13d; color-scheme: light; }
+/* Colours in OKLCH: the dark layers step up only in lightness (L), so they stay one family */
+:root { --bg: oklch(16% .03 40); --bg2: oklch(20% .04 40); --ink: oklch(95% .02 55); --ink2: oklch(76% .045 45); --line: oklch(30% .05 40); --acc: oklch(68% .2 35); --on-acc: oklch(16% .03 40); --c2: oklch(82% .16 72); --c3: oklch(34% .17 285); color-scheme: dark; }
+[data-theme="violet"] { --bg: oklch(15% .04 295); --bg2: oklch(20% .05 295); --ink: oklch(94% .03 300); --ink2: oklch(74% .06 295); --line: oklch(30% .07 295); --acc: oklch(72% .16 300); --on-acc: oklch(15% .04 295); --c2: oklch(75% .17 350); --c3: oklch(30% .14 285); }
+[data-theme="cream"] { --bg: oklch(94% .025 85); --bg2: oklch(90% .035 85); --ink: oklch(26% .02 50); --ink2: oklch(48% .03 55); --line: oklch(84% .04 85); --acc: oklch(26% .02 50); --on-acc: oklch(94% .025 85); --c2: oklch(62% .17 38); --c3: oklch(80% .14 80); color-scheme: light; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Jost, system-ui, sans-serif; transition: background-color .5s, color .5s; }
 .lw-ink { --hairline-plate: var(--bg2); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg); --hairline-c1: var(--acc); --hairline-c2: var(--c3); --hairline-c3: var(--c2); --hairline-glow: var(--c2); }
 .wrap { width: min(1240px, 100% - 40px); margin-inline: auto; }
-.cta { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: center; padding-block: 88px 72px; }
+.hero { position: relative; min-height: min(100dvh, 920px); display: grid; align-items: center; overflow: hidden; touch-action: pan-y; }
+.hero canvas, .word canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cta { position: relative; z-index: 1; padding-block: 88px 72px; max-width: 640px; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.hint { position: absolute; z-index: 1; right: 32px; bottom: 28px; font-size: 14px; color: var(--ink2); }
 .kick { font-weight: 500; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--acc); }
 h1 { font: italic 700 clamp(56px, 8.4vw, 128px)/.95 Bodoni, Didot, serif; letter-spacing: -.02em; margin-top: 16px; }
-h1 span { font-style: normal; color: var(--acc); }
 .lead { color: var(--ink2); font-size: 19px; max-width: 40ch; margin-top: 22px; }
 form { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; max-width: 520px; }
 form label { flex: 1 1 260px; }
@@ -31,7 +35,6 @@ input[type="email"]:focus { border-color: var(--acc); }
 .btn:hover { filter: brightness(1.08); } .btn:active { transform: scale(.97); }
 .fine { width: 100%; font-size: 13px; color: var(--ink2); }
 .msg { width: 100%; font-weight: 500; color: var(--acc); min-height: 1.6em; }
-.lamp { max-width: 380px; justify-self: center; width: 100%; border-radius: 200px 200px 28px 28px; overflow: hidden; background: var(--bg2); }
 footer { border-top: 1px solid var(--line); padding-top: 48px; }
 .cols { display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 32px; }
 .cols h2 { font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--ink2); margin-bottom: 14px; }
@@ -39,26 +42,27 @@ footer { border-top: 1px solid var(--line); padding-top: 48px; }
 .cols p { color: var(--ink2); max-width: 30ch; }
 .open { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 14px; }
 .open::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #4cd07d; }
-.word { font: italic 700 clamp(60px, 15.5vw, 250px)/.85 Bodoni, Didot, serif; letter-spacing: -.035em; margin-top: 56px; white-space: nowrap; color: var(--acc); text-align: center; overflow: hidden; }
+.word { position: relative; margin-top: 56px; height: clamp(80px, 17vw, 270px); touch-action: pan-y; }
+.word span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-block: 22px; font-size: 13px; color: var(--ink2); border-top: 1px solid var(--line); margin-top: 8px; }
-@media (max-width: 860px) { .cta { grid-template-columns: 1fr; padding-top: 48px; } .lamp { max-width: 280px; grid-row: 1; } .cols { grid-template-columns: 1fr 1fr; } .cols > div:first-child { grid-column: 1 / -1; } }
+@media (max-width: 860px) { .cta { padding-block: 64px 200px; } .hint { left: 20px; right: auto; } .cols { grid-template-columns: 1fr 1fr; } .cols > div:first-child { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
-<main class="wrap">
-  <section class="cta">
+<main class="hero"><canvas aria-hidden="true"></canvas>
+  <section class="cta wrap">
     <div>
-      <h1>Warm light, <span>slow</span> wax.</h1>
+      <h1 data-lift>Warm light, slow wax.</h1>
       <p class="lead">One email a month: the lamps we restored, the ones coming in, and first pick before they go in the window.</p>
       <form id="f" novalidate>
         <label><span class="vh">Email address</span><input type="email" id="e" placeholder="you@example.com" autocomplete="email" required></label>
-        <button class="btn" type="submit">Get first pick</button>
+        <button class="btn" type="submit" data-jelly>Get first pick</button>
         <p class="msg" id="m" aria-live="polite"></p>
         <p class="fine">One email a month. Leave with one click. We never share it.</p>
       </form>
     </div>
-    <div class="lamp lw-ink" data-lw="lava" data-play data-label="A lava lamp. Wax rises and falls; it warms and quickens near the pointer."></div>
   </section>
+  <p class="hint" aria-hidden="true">The wax follows you.</p>
 </main>
 <footer class="wrap">
   <div class="cols">
@@ -67,16 +71,52 @@ footer { border-top: 1px solid var(--line); padding-top: 48px; }
     <div><h2>Help</h2><ul><li><a href="#f">Repairs</a></li><li><a href="#f">Delivery</a></li><li><a href="#f">Returns</a></li></ul></div>
     <div><h2>Visit</h2><ul><li><a href="#f">4 Canal Street</a></li><li><a href="#f">Instagram</a></li><li><a href="#f">hello@glowworks.example</a></li></ul></div>
   </div>
-  <p class="word" aria-hidden="true">Glowworks</p>
+  <div class="word"><canvas aria-hidden="true"></canvas><span>Glowworks</span></div>
   <div class="legal"><span>A made-up shop: a Linework design, MIT</span><span>Prices include VAT</span></div>
 </footer>
-<script>
+<script type="module">
+import { still } from "./kit.js?v=2";
 // A friendly check on the email, without a server
 document.getElementById("f").addEventListener("submit", (ev) => {
   ev.preventDefault(); const e = document.getElementById("e"), m = document.getElementById("m");
   m.textContent = e.checkValidity() && e.value ? "You're on the list. The next email goes out on the first Thursday." : "That email doesn't look complete. Check for the @ and the part after it.";
 });
+// Lava, drawn as metaballs: each blob adds r²/d² to a field, and the field above 1 is wax. Blobs rise when hot, sink when cool, and lean to the pointer.
+const rgb = (v) => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = getComputedStyle(document.documentElement).getPropertyValue(v).trim(); c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data.slice(0, 3)]; };
+function lava(cv, { n, word, side, floor = 0 }) {
+  const host = cv.parentElement, x = cv.getContext("2d"), R = 4; let W, H, w, h, img, C, mask;
+  const ptr = { x: -1e4, y: -1e4, on: 0 };
+  const size = () => { W = host.clientWidth; H = host.clientHeight; w = Math.ceil(W / R); h = Math.ceil(H / R); cv.width = w; cv.height = h; img = x.createImageData(w, h);
+    if (word) { const m = document.createElement("canvas"); m.width = w; m.height = h; const mx = m.getContext("2d"); mx.font = `italic 700 ${h * 1.02}px Bodoni, Didot, serif`; mx.textAlign = "center"; mx.textBaseline = "alphabetic";
+      let fs = h * 1.02; while (mx.measureText("Glowworks").width > w * .98 && fs > 10) { fs *= .96; mx.font = `italic 700 ${fs}px Bodoni, Didot, serif`; } mx.fillText("Glowworks", w / 2, h * .82); mask = mx.getImageData(0, 0, w, h).data; } };
+  const colours = () => (C = { a: rgb("--acc"), b: rgb("--c2"), bg: rgb("--bg"), line: rgb("--line") });
+  const blobs = Array.from({ length: n }, (_, i) => ({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, r: .032 + (i % 4) * .014, heat: Math.random() }));
+  host.addEventListener("pointermove", (e) => { const b = host.getBoundingClientRect(); ptr.x = (e.clientX - b.left) / b.width; ptr.y = (e.clientY - b.top) / b.height; ptr.on = 1; });
+  host.addEventListener("pointerleave", () => (ptr.on = 0));
+  const step = () => { for (const b of blobs) {
+      b.heat += (b.y > .85 ? .004 : -.0016); b.heat = Math.max(0, Math.min(1, b.heat)); b.vy += (.5 - b.heat) * .00012; // hot wax rises, cool wax sinks
+      if (ptr.on) { const dx = ptr.x - b.x, dy = ptr.y - b.y, d = Math.hypot(dx, dy) + .05; b.vx += dx / d * .00035; b.vy += dy / d * .00035; }
+      else { if (side) b.vx += (side - b.x) * .00006; if (b.y < floor) b.vy += .0004; } // at rest the wax keeps clear of the words
+      b.vx *= .97; b.vy *= .97; b.x += b.vx; b.y += b.vy;
+      if (b.y < .05) { b.y = .05; b.vy *= -.3; } if (b.y > .98) { b.y = .98; b.vy *= -.3; } if (b.x < .02) { b.x = .02; b.vx *= -.5; } if (b.x > .98) { b.x = .98; b.vx *= -.5; } } };
+  const draw = () => { const d = img.data, A = C.a, B = C.b, k = Math.min(W, H) / R, aspect = W / H;
+    for (let j = 0; j < h; j++) { const t = j / h; const cr = B[0] + (A[0] - B[0]) * t, cg = B[1] + (A[1] - B[1]) * t, cb = B[2] + (A[2] - B[2]) * t;
+      for (let i = 0; i < w; i++) { let f = 0; const px = i / w, py = j / h;
+        for (const b of blobs) { const dx = (px - b.x) * aspect, dy = py - b.y, rr = b.r * b.r * (word ? 5 : 1); f += rr / (dx * dx + dy * dy + 1e-4); }
+        const p = (j * w + i) * 4; let a = f > 1.12 ? 1 : f > .9 ? .35 + (f - .9) / .22 * .65 : f > .5 ? (f - .5) / .4 * .35 : 0; // a soft edge, and a glow outside it
+        if (word) { const m = mask[p + 3] / 255; if (!m) { d[p + 3] = 0; continue; } a = Math.max(a, .14) * m; }
+        d[p] = cr; d[p + 1] = cg; d[p + 2] = cb; d[p + 3] = a * 255; } }
+    x.putImageData(img, 0, 0); };
+  let vis = true; new IntersectionObserver(([e]) => (vis = e.isIntersecting)).observe(host);
+  const loop = () => { requestAnimationFrame(loop); if (vis) { step(); draw(); } };
+  size(); colours(); if (side) blobs.forEach((b) => (b.x = side + (Math.random() - .5) * .3));
+  addEventListener("resize", () => { size(); draw(); }); addEventListener("themechange", () => { colours(); draw(); });
+  document.fonts.ready.then(() => { size(); draw(); });
+  if (still) { for (let i = 0; i < 400; i++) step(); draw(); host.addEventListener("pointermove", () => draw()); } else loop();
+}
+const phone = innerWidth <= 860;
+lava(document.querySelector(".hero canvas"), { n: 11, side: phone ? .5 : .76, floor: phone ? .66 : 0 });
+lava(document.querySelector(".word canvas"), { n: 12, word: true });
 </script>
-<script type="module" src="kit.js"></script>
 </body>
 </html>

@@ -7,12 +7,13 @@
 <meta name="description" content="A Linework hero section for a made-up developer tool, with a terminal you can run and a bell that rings.">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,600&display=swap">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: Departure; src: url(https://cdn.jsdelivr.net/fontsource/fonts/departure-mono@latest/latin-400-normal.woff2) format("woff2"); font-display: swap; }
 :root { --bg: #0a0c0b; --bg2: #121614; --ink: #e9f0ec; --ink2: #8d9a93; --line: #222a26; --acc: #7cf2c4; --on-acc: #0a0c0b; --warn: #f2c94c; color-scheme: dark; }
 [data-theme="paper"] { --bg: #f4f2ee; --bg2: #e9e6df; --ink: #1a1a1a; --ink2: #5e5b55; --line: #d5d1c8; --acc: #1a1a1a; --on-acc: #f4f2ee; --warn: #a66a00; color-scheme: light; }
 [data-theme="signal"] { --bg: #120a08; --bg2: #1d1210; --ink: #fbeee9; --ink2: #b0948c; --line: #34201b; --acc: #ff4d2e; --on-acc: #120a08; --warn: #ffd166; }
+html { overflow-x: clip; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Switzer, system-ui, sans-serif; transition: background-color .4s, color .4s; }
 .mono { font-family: Departure, ui-monospace, monospace; }
 .lw-ink { --hairline-plate: var(--bg); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg2); --hairline-c1: var(--acc); --hairline-c2: var(--warn); --hairline-c3: var(--ink2); --hairline-glow: var(--warn); }
@@ -26,7 +27,7 @@ header nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; } hea
 .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-block: 64px 96px; }
 .new { display: inline-flex; gap: 10px; align-items: center; font-size: 13px; padding: 5px 12px 5px 5px; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; color: var(--ink2); }
 .new b { background: var(--acc); color: var(--on-acc); padding: 3px 8px; border-radius: 99px; font-weight: 600; }
-h1 { font: 600 clamp(48px, 6.4vw, 86px)/1 Switzer, sans-serif; letter-spacing: -.045em; margin-top: 22px; }
+h1 { font: 600 clamp(48px, 6.4vw, 86px)/1 Switzer, sans-serif; letter-spacing: -.045em; }
 h1 .mono { font-weight: 400; letter-spacing: -.02em; color: var(--acc); }
 .lead { color: var(--ink2); font-size: 19px; max-width: 42ch; margin-top: 22px; }
 .install { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
@@ -44,8 +45,27 @@ h1 .mono { font-weight: 400; letter-spacing: -.02em; color: var(--acc); }
 .term pre { margin: 0; padding: 18px; min-height: 230px; font: 400 14px/1.75 Departure, monospace; white-space: pre-wrap; color: var(--ink); }
 .term .d { color: var(--ink2); } .term .ok { color: var(--acc); } .term .w { color: var(--warn); }
 .bellbox { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; border-top: 1px solid var(--line); padding: 12px 18px; font-size: 14px; color: var(--ink2); }
-.logos { border-top: 1px solid var(--line); padding-block: 28px; display: flex; flex-wrap: wrap; gap: 14px 44px; align-items: center; color: var(--ink2); font: 400 15px Departure, monospace; }
-.logos span:first-child { font-family: Switzer, sans-serif; font-size: 14px; margin-right: 12px; }
+/* Named cursors: three people build the hero in front of you, then step aside */
+.cur { position: absolute; left: 0; top: 0; z-index: 30; pointer-events: none; transition: transform .5s cubic-bezier(.3,.8,.3,1), opacity .4s; }
+.cur svg { width: 18px; height: 20px; display: block; filter: drop-shadow(0 2px 3px rgb(0 0 0 / .3)); }
+.cur span { position: absolute; left: 14px; top: 16px; padding: 3px 8px; border-radius: 6px 6px 6px 2px; background: var(--c); color: var(--t, #111); font: 400 12px/1.3 Departure, monospace; white-space: nowrap; }
+[data-build] { transition: transform .5s cubic-bezier(.3,.8,.3,1), opacity .3s; }
+[data-build].away { opacity: 0; }
+[data-build].held { opacity: 1; box-shadow: 0 0 0 2px var(--hold); border-radius: 12px; }
+/* A pull request, as the tool shows it */
+.pr { border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); overflow: hidden; margin-bottom: 96px; }
+.pr .top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 14px 18px; border-bottom: 1px solid var(--line); font-size: 15px; }
+.pr .top b { font-weight: 600; } .pr .top .st { margin-left: auto; font: 400 13px Departure, monospace; color: var(--acc); }
+.pr .file { padding: 8px 18px; font: 400 13px Departure, monospace; color: var(--ink2); border-bottom: 1px solid var(--line); }
+.pr pre { margin: 0; font: 400 14px/1.7 Departure, monospace; overflow-x: auto; }
+.pr pre span { display: block; padding: 0 18px; white-space: pre; }
+.pr .add { background: color-mix(in oklab, var(--acc) 14%, transparent); } .pr .add::before { content: "+ "; color: var(--acc); }
+.pr .del { background: color-mix(in oklab, var(--warn) 14%, transparent); color: var(--ink2); } .pr .del::before { content: "− "; color: var(--warn); }
+.pr .ctx::before { content: "  "; }
+.pr .bot { display: grid; grid-template-columns: 28px 1fr; gap: 12px; padding: 16px 18px; border-top: 1px solid var(--line); font-size: 15px; }
+.pr .bot i { width: 28px; height: 28px; border-radius: 8px; background: var(--acc); }
+.pr .bot p { color: var(--ink2); } .pr .bot b { color: var(--ink); font-weight: 600; } .pr .bot code { font: 400 14px Departure, monospace; color: var(--acc); }
+h2 { font: 600 clamp(32px, 4vw, 52px)/1.05 Switzer, sans-serif; letter-spacing: -.035em; margin-bottom: 20px; }
 @media (max-width: 900px) { header nav { display: none; } .gh { margin-left: auto; } .hero { grid-template-columns: 1fr; padding-top: 32px; } .cmd { flex: 1 1 100%; justify-content: space-between; } }
 </style>
 </head>
@@ -55,21 +75,29 @@ h1 .mono { font-weight: 400; letter-spacing: -.02em; color: var(--acc); }
   <header><a class="brand" href="#top"><i></i>relay</a><nav aria-label="Pages"><a href="#top">Docs</a><a href="#top">Changelog</a><a href="#top">Pricing</a></nav><a class="gh" href="#top">★ <b>18.2k</b> on GitHub</a></header>
   <main id="top" class="hero">
     <div>
-      <a class="new" href="#top"><b>New</b>Relay 2.0: deploys in under 9 seconds →</a>
-      <h1>Ship on push. <span class="mono">Hear</span> when it's live.</h1>
-      <p class="lead">Relay builds every branch, puts it on its own URL, and rings once when it's up. No YAML, no dashboard you have to keep open.</p>
-      <div class="install"><div class="cmd"><span id="c">npx relay init</span><button type="button" id="copy">Copy</button></div><a class="btn" href="#top">Read the docs</a></div>
+      <h1 data-build="0">Ship on push. <span class="mono">Hear</span> when it's live.</h1>
+      <p class="lead" data-build="1">Relay builds every branch, puts it on its own URL, and rings once when it's up. No YAML, no dashboard you have to keep open.</p>
+      <div class="install" data-build="2"><div class="cmd"><span id="c">npx relay init</span><button type="button" id="copy">Copy</button></div><a class="btn" href="#top">Read the docs</a></div>
       <p class="small">Free for open source and side projects · MIT CLI · runs on your own cloud if you like</p>
     </div>
-    <div class="term">
+    <div class="term" data-build="3">
       <div class="bar"><i></i><i></i><i></i><span>~/shop · main</span><button type="button" id="run">Run git push</button></div>
       <pre id="out" aria-live="polite"><span class="d">$ press Run to push a branch</span></pre>
       <div class="bellbox"><div class="lw-ink" data-lw="bell" data-play data-label=""></div><span id="bt">The bell rings when the deploy is live. Sweep across it to ring it now.</span></div>
     </div>
   </main>
-  <div class="logos"><span>Deploys for</span><span>northwind</span><span>halden</span><span>parcel/os</span><span>tidewater</span><span>kiln.run</span></div>
+  <section data-build="4">
+    <h2>Every pull request gets its own URL.</h2>
+    <div class="pr">
+      <div class="top"><b>Fewer steps at checkout</b><span class="mono">#482 · checkout-redesign → main</span><span class="st">✓ preview live</span></div>
+      <div class="file">src/checkout/Cart.tsx</div>
+      <pre><span class="ctx">export function Cart({ items }) {</span><span class="del">  const [step, setStep] = useState("address");</span><span class="add">  const [step, setStep] = useState("pay");</span><span class="ctx">  const total = sum(items);</span><span class="del">  return &lt;Steps count={4} at={step} /&gt;;</span><span class="add">  return &lt;Steps count={2} at={step} total={total} /&gt;;</span><span class="ctx">}</span></pre>
+      <div class="bot"><i aria-hidden="true"></i><p><b>relay</b> built this branch in 8.6 s. Try it at <code>checkout-redesign.shop.relay.page</code>. The bell rang in #shop.</p></div>
+    </div>
+  </section>
 </div>
-<script>
+<script type="module">
+import { still } from "./kit.js?v=2";
 // A fake deploy, line by line; skipped to the end under reduced motion
 const out = document.getElementById("out"), run = document.getElementById("run");
 const lines = [["d", "$ git push origin checkout-redesign"], ["", "→ relay: building checkout-redesign"], ["d", "  install   1.9s"], ["d", "  build     4.2s"], ["w", "  warn      2 images over 500 KB"], ["d", "  upload    1.1s"], ["ok", "✓ live in 8.6s: checkout-redesign.shop.relay.page"], ["ok", "  rang the bell"]];
@@ -80,7 +108,34 @@ run.addEventListener("click", () => {
   next();
 });
 document.getElementById("copy").addEventListener("click", (e) => { navigator.clipboard?.writeText(document.getElementById("c").textContent); e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy"), 1500); });
+
+// Named cursors build the hero. Each carries a piece in from the side and lets go where it belongs.
+const crew = [["Ana · design", "#ff8fc4"], ["Kofi · backend", "#66d3ff"], ["relay-bot", "var(--acc)"]].map(([n, c]) => {
+  const el = document.createElement("div"); el.className = "cur"; el.style.setProperty("--c", c); if (c.startsWith("var")) el.style.setProperty("--t", "var(--on-acc)"); el.setAttribute("aria-hidden", "true");
+  el.innerHTML = `<svg viewBox="0 0 18 20"><path d="M1 1l15 8-7 2-3 7z" fill="${c}" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/></svg><span>${n}</span>`; el.style.opacity = 0; document.body.append(el); return el; });
+const pieces = [...document.querySelectorAll("[data-build]")].sort((a, b) => a.dataset.build - b.dataset.build), who = [0, 0, 1, 1, 2];
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const at = (c, x, y) => (c.style.transform = `translate(${x}px, ${y}px)`);
+async function build() {
+  const off = [[-180, 40], [-160, 80], [-120, 120], [200, -60], [0, 160]];
+  pieces.forEach((p, i) => { p.classList.add("away"); p.style.transform = `translate(${off[i][0]}px, ${off[i][1]}px)`; });
+  crew.forEach((c, i) => { c.style.transition = "none"; at(c, i === 1 ? innerWidth + 40 : -60, 200 + i * 120); c.getBoundingClientRect(); c.style.transition = ""; c.style.opacity = 1; });
+  for (const [i, p] of pieces.entries()) {
+    const c = crew[who[i]], r = p.getBoundingClientRect(), gx = r.left + scrollX + 28, gy = r.top + scrollY + 22; // grab point, in the piece's final place
+    if (r.top > innerHeight) continue; // pieces below the fold are simply there
+    p.style.setProperty("--hold", c.style.getPropertyValue("--c"));
+    at(c, gx, gy); await wait(380); p.classList.remove("away"); p.classList.add("held"); await wait(160);
+    at(c, gx - off[i][0], gy - off[i][1]); p.style.transform = "none"; await wait(520); p.classList.remove("held");
+  }
+  pieces.forEach((p) => { p.classList.remove("away"); p.style.transform = "none"; });
+  // then they step aside: two leave, relay-bot waits by the Run button
+  const runR = run.getBoundingClientRect(); at(crew[0], -80, 120); at(crew[1], innerWidth + 60, 260); at(crew[2], runR.left + scrollX + runR.width - 8, runR.top + scrollY + runR.height - 6);
+  await wait(500); crew[0].style.opacity = crew[1].style.opacity = 0;
+}
+if (!still) build();
+// relay-bot presses Run for you if you don't, once
+let pressed = false; run.addEventListener("click", () => (pressed = true), { once: true });
+if (!still) setTimeout(() => { if (!pressed && scrollY < 200) { crew[2].animate([{ scale: 1 }, { scale: .8 }, { scale: 1 }], { duration: 240 }); run.click(); } }, 6000);
 </script>
-<script type="module" src="kit.js"></script>
 </body>
 </html>

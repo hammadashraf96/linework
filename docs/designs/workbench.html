@@ -6,7 +6,7 @@
 <title>Workbench: a feature grid (a Linework design)</title>
 <meta name="description" content="A Linework feature grid for a made-up tool library: six tiles, each with a drawing that answers the pointer.">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: Familjen; src: url(../fonts/familjen-grotesk-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Familjen; src: url(../fonts/familjen-grotesk-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
@@ -41,6 +41,31 @@ h1 { font-weight: 700; font-size: clamp(42px, 5.4vw, 74px); line-height: 1; lett
 .t--f { flex-direction: row; } .t--f [data-lw] { width: 44%; flex: none; } .t--f > div:last-child { align-self: center; margin-top: 0; }
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 24px; padding: 18px 22px; border: 1px dashed var(--line); border-radius: 18px; }
 .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 12px; background: var(--acc); color: var(--on-acc); font-weight: 700; text-decoration: none; white-space: nowrap; }
+/* Tiles lean toward the pointer, in real 3D */
+.bento { perspective: 1400px; }
+.t { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: border-color .25s, transform .3s cubic-bezier(.2,.8,.2,1); }
+/* 07: build a kit. Each tool drops onto a code-built 3D stack; the receipt keeps the sum */
+.kit { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.1fr 1fr; gap: 24px; padding: 24px; align-items: center; }
+.kit .mono { position: static; color: var(--acc); }
+.kit h2 { margin-top: 8px; }
+.jobs, .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.jobs button, .tools button { min-height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--tile2); font: inherit; font-size: 15px; }
+.jobs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tools button[aria-pressed="true"] { border-color: var(--acc); box-shadow: inset 0 0 0 1px var(--acc); }
+.stack { position: relative; height: 300px; perspective: 900px; }
+.stack .base { position: absolute; left: 50%; top: 58%; width: 200px; height: 130px; margin: -65px 0 0 -100px; transform-style: preserve-3d; transform: rotateX(58deg) rotateZ(-38deg); }
+.stack .base::before { content: ""; position: absolute; inset: -18px; border-radius: 8px; background: var(--tile2); border: 1px dashed var(--line); }
+.blk { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateZ(var(--z)); background: var(--c); border-radius: 3px; display: grid; place-items: center; font: 700 15px/1.1 Familjen, sans-serif; color: #111; text-align: center; padding: 8px;
+  transition: transform .32s cubic-bezier(.3,1.5,.5,1), opacity .2s; }
+.blk.drop { transform: translateZ(calc(var(--z) + 220px)); opacity: 0; }
+.blk::before, .blk::after { content: ""; position: absolute; background: var(--c); filter: brightness(.72); }
+.blk::before { left: 0; right: 0; bottom: 0; height: 30px; transform-origin: bottom; transform: rotateX(-90deg); }
+.blk::after { top: 0; bottom: 0; right: 0; width: 30px; transform-origin: right; transform: rotateY(-90deg); filter: brightness(.55); }
+.receipt { background: var(--tile2); border-radius: 12px; padding: 18px 18px 16px; font-family: Plex, ui-monospace, monospace; font-size: 14px; font-variant-numeric: tabular-nums slashed-zero; }
+.receipt li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+.receipt .sum { display: flex; justify-content: space-between; margin-top: 12px; font-size: 15px; } .receipt .sum b { color: var(--acc); font-size: 18px; }
+.receipt .note { margin-top: 8px; color: var(--ink2); font-size: 12px; }
+@media (max-width: 900px) { .kit { grid-template-columns: 1fr; } .stack { height: 240px; } }
 @media (max-width: 900px) {
   .head { grid-template-columns: 1fr; } .bento { grid-template-columns: 1fr 1fr; }
   .t--a, .t--b, .t--c, .t--d, .t--e, .t--f { grid-column: span 2; grid-row: auto; }
@@ -59,11 +84,48 @@ h1 { font-weight: 700; font-size: clamp(42px, 5.4vw, 74px); line-height: 1; lett
     <article class="t t--b"><span class="mono">02 · LEARN</span><div class="lw-ink" data-lw="vise" data-label=""></div><div><h2>Ten minutes of how-to with every tool</h2><p>Someone shows you, at the counter, on scrap wood.</p></div></article>
     <article class="t t--c"><span class="mono">03</span><div class="lw-ink" data-lw="magnet" data-label=""></div><div><h2>Bits and blades included</h2><p>The right ones, sharp. Pay only for what you wear out.</p></div></article>
     <article class="t t--d"><span class="mono">04</span><div class="lw-ink" data-lw="hourglass" data-label=""></div><div><h2>Late? We text first</h2><p>A day's grace, then 50p a day. Nobody is banned for a slow job.</p></div></article>
-    <article class="t t--e stat"><span class="mono">05 · SAVED</span><b>£612</b><p>The average a member saved last year, against buying the same tools new.</p></article>
+    <article class="t t--e stat"><span class="mono">05 · SAVED</span><b data-count="612" data-pre="£">£612</b><p>The average a member saved last year, against buying the same tools new.</p></article>
     <article class="t t--f"><span class="mono">06 · FIX</span><div class="lw-ink" data-lw="lever" data-label=""></div><div><h2>Repair café on Sundays</h2><p>Bring a broken lamp, toaster or chair. Fix it with us, free.</p></div></article>
+    <article class="t kit">
+      <div><span class="mono">07 · YOUR KIT</span><h2>What's the job?</h2>
+        <div class="jobs" role="group" aria-label="Job"></div>
+        <div class="tools" role="group" aria-label="Tools in the kit"></div></div>
+      <div class="stack" aria-hidden="true"><div class="base"></div></div>
+      <div class="receipt"><ul id="lines"></ul><p class="sum"><span>Buy new</span><span id="new">£0</span></p><p class="sum"><span>Borrow, members</span><b>£0</b></p><p class="note" id="note" aria-live="polite"></p></div>
+    </article>
   </div>
   <div class="row"><span>Membership is £40 a year, or £15 if you're on benefits.</span><a class="btn" href="#top">Join the library</a></div>
 </main>
-<script type="module" src="kit.js"></script>
+<script type="module">
+import { still } from "./kit.js?v=2";
+// Tiles lean toward the pointer
+if (!still && matchMedia("(pointer: fine)").matches) document.querySelectorAll(".bento .t").forEach((t) => {
+  t.addEventListener("pointermove", (e) => { const r = t.getBoundingClientRect(), k = t.classList.contains("kit") ? 1.5 : 5; t.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * k + "deg"); t.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * k + "deg"); });
+  t.addEventListener("pointerleave", () => { t.style.setProperty("--rx", "0deg"); t.style.setProperty("--ry", "0deg"); }); });
+
+// The kit. Prices are what each tool costs new, roughly, in the UK.
+const JOBS = { "Put up shelves": [["Drill", 89], ["Spirit level", 18], ["Stud finder", 24], ["Bits and plugs", 12]],
+  "Tile a splashback": [["Tile cutter", 65], ["Notched trowel", 14], ["Grout float", 9], ["Spacers", 4]],
+  "Tame the garden": [["Hedge trimmer", 79], ["Loppers", 28], ["Wheelbarrow", 55]],
+  "Fix the bike": [["Bike stand", 60], ["Torque wrench", 45], ["Chain tool", 15]] };
+const COLS = ["#ff9a5a", "#ffd25e", "#8fd6b4", "#9cc7ff", "#e7a6ff"];
+const jobs = document.querySelector(".jobs"), tools = document.querySelector(".tools"), base = document.querySelector(".base"), lines = document.getElementById("lines");
+let job = Object.keys(JOBS)[0], on = new Set();
+for (const j of Object.keys(JOBS)) { const b = document.createElement("button"); b.type = "button"; b.textContent = j; b.addEventListener("click", () => pick(j)); jobs.append(b); }
+function pick(j) { job = j; on = new Set(JOBS[j].map(([n]) => n)); jobs.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.textContent === j));
+  tools.innerHTML = ""; JOBS[j].forEach(([n]) => { const b = document.createElement("button"); b.type = "button"; b.textContent = n; b.addEventListener("click", () => { on.has(n) ? on.delete(n) : on.add(n); draw(); }); tools.append(b); });
+  base.querySelectorAll(".blk").forEach((b) => b.remove()); draw(); }
+function draw() { const list = JOBS[job].filter(([n]) => on.has(n));
+  tools.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", on.has(b.textContent)));
+  // keep blocks that stay, drop new ones in from above, in stack order
+  const have = new Map([...base.querySelectorAll(".blk")].map((b) => [b.dataset.n, b]));
+  for (const [n, b] of have) if (!on.has(n)) b.remove();
+  list.forEach(([n], i) => { let b = have.get(n); if (!b || !b.isConnected) { b = document.createElement("div"); b.className = "blk drop"; b.dataset.n = n; b.textContent = n; b.style.setProperty("--c", COLS[JOBS[job].findIndex(([m]) => m === n) % COLS.length]); base.append(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.remove("drop"))); }
+    b.style.setProperty("--z", i * 31 + "px"); b.style.zIndex = i; });
+  lines.innerHTML = list.map(([n, p]) => `<li><span>${n}</span><span>£${p}</span></li>`).join("");
+  const total = list.reduce((a, [, p]) => a + p, 0); document.getElementById("new").textContent = "£" + total;
+  document.getElementById("note").textContent = list.length ? `${list.length} tool${list.length > 1 ? "s" : ""} for a week. Membership is £40 a year.` : "Pick a tool to start a kit."; }
+pick(job);
+</script>
 </body>
 </html>

@@ -6,31 +6,39 @@
 <title>Hopper: a pricing section (a Linework design)</title>
 <meta name="description" content="A Linework pricing section for a made-up task app, with a billing switch, a team-size slider and a frog.">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: Nunito; src: url(https://cdn.jsdelivr.net/fontsource/fonts/nunito@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Nunito; src: url(https://cdn.jsdelivr.net/fontsource/fonts/nunito@latest/latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 :root { --bg: #f5f8ee; --card: #fff; --ink: #14210f; --ink2: #56634f; --line: #dce5d0; --acc: #2f7d3f; --on-acc: #fff; --pick: #14210f; --on-pick: #f5f8ee; --c3: #ffd75e; color-scheme: light; }
 [data-theme="winter"] { --bg: #eef2fa; --card: #fff; --ink: #0f1a33; --ink2: #4f5b75; --line: #d6deef; --acc: #2c4f9e; --on-acc: #fff; --pick: #2c4f9e; --on-pick: #fff; --c3: #e3ecff; }
 [data-theme="pond"] { --bg: #0c1a14; --card: #13261d; --ink: #eaf6e4; --ink2: #9fb8a6; --line: #22392d; --acc: #b6f36a; --on-acc: #0c1a14; --pick: #b6f36a; --on-pick: #0c1a14; --c3: #ffd75e; color-scheme: dark; }
+:root { --frog: #5fae4a; --belly: #c9e7a1; }
+[data-theme="winter"] { --frog: #3f8f6a; --belly: #d8efe0; }
+[data-theme="pond"] { --frog: #8fd25a; --belly: #e7f7c9; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 Nunito, system-ui, sans-serif; transition: background-color .4s, color .4s; }
 .lw-ink { --hairline-plate: var(--bg); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--card); --hairline-c1: #e85a4f; --hairline-c2: var(--acc); --hairline-c3: var(--c3); }
 .wrap { width: min(1140px, 100% - 40px); margin-inline: auto; }
-.top { display: grid; grid-template-columns: 1.3fr 1fr; gap: 32px; align-items: center; padding-block: 64px 8px; }
+.top { padding-block: 64px 8px; }
 .kick { font-weight: 800; color: var(--acc); font-size: 15px; }
 h1 { font-weight: 800; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.02; letter-spacing: -.03em; margin-top: 10px; max-width: 14ch; }
 .lead { color: var(--ink2); font-size: 19px; max-width: 40ch; margin-top: 16px; }
-.frog { max-width: 360px; justify-self: end; width: 100%; }
-.frog p { text-align: center; font-size: 14px; color: var(--ink2); }
 .ctrl { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between; padding: 18px 22px; margin-top: 24px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
 .tog { display: inline-flex; padding: 4px; border-radius: 99px; background: var(--bg); border: 1px solid var(--line); }
 .tog button { min-height: 40px; padding: 0 18px; border-radius: 99px; border: 0; background: none; font-weight: 800; color: var(--ink2); }
 .tog button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); }
 .tog small { font-weight: 800; color: inherit; }
 .seats { display: flex; align-items: center; gap: 14px; flex: 1 1 320px; max-width: 460px; font-weight: 800; }
-.seats input { flex: 1; accent-color: var(--acc); min-height: 44px; }
+.seats .stretch { flex: 1; }
 .seats output { min-width: 84px; font-variant-numeric: tabular-nums; text-align: right; }
-.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; align-items: stretch; }
+.plans { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 70px; align-items: stretch; }
+/* The frog: code-drawn, it hops to the plan under the pointer and catches the pointer with its tongue when you hold still */
+.hop { position: absolute; z-index: 3; left: 0; top: 0; width: 84px; height: 64px; pointer-events: none; transform-origin: 50% 100%; }
+.hop svg { width: 100%; height: 100%; overflow: visible; }
+.ask { margin-top: 28px; font-weight: 800; font-size: 20px; }
+.ask span { color: var(--ink2); font-weight: 400; font-size: 16px; margin-left: 8px; }
+[data-theme="winter"] .plan--pick { position: relative; }
+[data-theme="winter"] .plan--pick::before { content: ""; position: absolute; left: -1px; right: -1px; top: -10px; height: 24px; background: #fff; border-radius: 22px 22px 0 0; -webkit-mask: radial-gradient(12px 10px at 12px 24px, #0000 98%, #000) -12px 0 / 24px 24px repeat-x; mask: radial-gradient(12px 10px at 12px 24px, #0000 98%, #000) -12px 0 / 24px 24px repeat-x; }
 .plan { border-radius: 22px; background: var(--card); border: 1px solid var(--line); padding: 28px; display: grid; grid-template-rows: auto auto auto 1fr auto auto; gap: 14px; }
 .plan--pick { background: var(--pick); color: var(--on-pick); border-color: var(--pick); transform: translateY(-8px); box-shadow: 0 24px 50px -30px rgb(0 0 0 / .45); }
 .plan--pick .muted, .plan--pick .tiny { color: color-mix(in oklab, var(--on-pick) 78%, transparent); }
@@ -49,39 +57,64 @@ h1 { font-weight: 800; font-size: clamp(42px, 5.6vw, 72px); line-height: 1.02; l
 .tiny { font-size: 13px; color: var(--ink2); text-align: center; }
 .trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; margin: 36px 0 80px; color: var(--ink2); font-size: 15px; }
 .trust b { color: var(--ink); }
-@media (max-width: 900px) { .top { grid-template-columns: 1fr; padding-top: 32px; } .frog { justify-self: center; } .plans { grid-template-columns: 1fr; } .plan--pick { transform: none; } }
+@media (max-width: 900px) { .top { padding-top: 32px; } .plans { grid-template-columns: 1fr; } .plan--pick { transform: none; } }
 </style>
 </head>
 <body>
 <main class="wrap" id="top">
   <div class="top">
-    <div><h1>Pay for the team you have today.</h1><p class="lead">Every plan has every feature that matters. You pay more only for more people and more history.</p></div>
-    <figure class="frog"><div class="lw-ink" data-lw="frog" data-play data-label="A frog whose eyes follow the pointer. Hold still and its tongue catches it."></div><p>Hold still. It is hungry.</p></figure>
+    <h1>Pay for the team you have today.</h1><p class="lead">Every plan has every feature that matters. You pay more only for more people and more history.</p>
+    <p class="ask">Which would you pick? <span>The frog sits on the one you point at.</span></p>
   </div>
   <div class="ctrl">
     <div class="tog" role="group" aria-label="Billing"><button type="button" aria-pressed="false" data-y="0">Monthly</button><button type="button" aria-pressed="true" data-y="1">Yearly <small>−20%</small></button></div>
-    <label class="seats"><span>Team size</span><input type="range" id="seats" min="1" max="50" value="8" aria-describedby="sn"><output id="sn" for="seats">8 people</output></label>
+    <label class="seats"><span>Team size</span><span class="stretch"><i></i><input type="range" id="seats" min="1" max="50" value="8" aria-describedby="sn"></span><output id="sn" for="seats">8 people</output></label>
   </div>
   <div class="plans">
-    <article class="plan"><h2>Tadpole</h2><p class="amt">£0</p><p class="muted">For one person and their lists.</p><ul><li>Unlimited tasks</li><li>3 projects</li><li>7 days of history</li></ul><a class="btn btn--line" href="#top">Start free</a><p class="tiny">Free forever. No card.</p></article>
-    <article class="plan plan--pick"><h2>Team <span class="badge">Most teams</span></h2><p class="amt" data-base="6"><span>£48</span><small> a month</small></p><p class="muted" data-each="6">£6 a person, billed yearly</p><ul><li>Unlimited projects</li><li>A year of history</li><li>Guests free</li><li>Slack and email in</li></ul><a class="btn" href="#top">Try Team free for 14 days</a><p class="tiny">14-day refund · cancel anytime</p></article>
-    <article class="plan"><h2>Pond</h2><p class="amt" data-base="11"><span>£88</span><small> a month</small></p><p class="muted" data-each="11">£11 a person, billed yearly</p><ul><li>Everything in Team</li><li>All history, forever</li><li>Sign-in with your company</li><li>A named person to call</li></ul><a class="btn btn--line" href="#top">Talk to us</a><p class="tiny">Invoice and purchase orders</p></article>
+    <div class="hop" aria-hidden="true"><svg viewBox="0 0 84 64"><path class="tongue" d="M42 40 L42 40" stroke="#e85a7a" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="42" cy="44" rx="34" ry="20" fill="var(--frog)"/><ellipse cx="42" cy="50" rx="22" ry="11" fill="var(--belly)"/><circle cx="26" cy="22" r="12" fill="var(--frog)"/><circle cx="58" cy="22" r="12" fill="var(--frog)"/><circle cx="26" cy="22" r="8" fill="#fff"/><circle cx="58" cy="22" r="8" fill="#fff"/><circle class="eye" cx="26" cy="22" r="4" fill="#111"/><circle class="eye" cx="58" cy="22" r="4" fill="#111"/><path d="M28 40 Q42 47 56 40" stroke="#14301a" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="60" rx="12" ry="5" fill="var(--frog)"/><ellipse cx="70" cy="60" rx="12" ry="5" fill="var(--frog)"/></svg></div>
+    <article class="plan"><h2>Tadpole</h2><p class="amt">£0</p><p class="muted">For one person and their lists.</p><ul><li>Unlimited tasks</li><li>3 projects</li><li>7 days of history</li></ul><a class="btn btn--line" href="#top" data-jelly>Start free</a><p class="tiny">Free forever. No card.</p></article>
+    <article class="plan plan--pick"><h2>Team <span class="badge">Most teams</span></h2><p class="amt" data-base="6"><span>£48</span><small> a month</small></p><p class="muted" data-each="6">£6 a person, billed yearly</p><ul><li>Unlimited projects</li><li>A year of history</li><li>Guests free</li><li>Slack and email in</li></ul><a class="btn" href="#top" data-jelly>Try Team free for 14 days</a><p class="tiny">14-day refund · cancel anytime</p></article>
+    <article class="plan"><h2>Pond</h2><p class="amt" data-base="11"><span>£88</span><small> a month</small></p><p class="muted" data-each="11">£11 a person, billed yearly</p><ul><li>Everything in Team</li><li>All history, forever</li><li>Sign-in with your company</li><li>A named person to call</li></ul><a class="btn btn--line" href="#top" data-jelly>Talk to us</a><p class="tiny">Invoice and purchase orders</p></article>
   </div>
   <p class="trust"><span><b>2,900</b> teams</span><span><b>4.7</b> on 1,100 reviews</span><span>Prices in GBP, VAT added at checkout</span></p>
 </main>
-<script>
+<script type="module">
+import { still } from "./kit.js?v=2";
 // Price = per person × team size, 20% off yearly
 const seats = document.getElementById("seats"); let yearly = true;
 const sum = () => {
   const n = +seats.value; document.getElementById("sn").textContent = n + (n === 1 ? " person" : " people");
-  document.querySelectorAll("[data-base]").forEach((el) => { const each = +el.dataset.base * (yearly ? 1 : 1.25); el.querySelector("span").textContent = "£" + Math.round(each * n); });
+  document.querySelectorAll("[data-base]").forEach((el) => { const each = +el.dataset.base * (yearly ? 1 : 1.25); roll(el.querySelector("span"), Math.round(each * n)); });
   document.querySelectorAll("[data-each]").forEach((el) => { const each = +el.dataset.each * (yearly ? 1 : 1.25); el.textContent = `£${each % 1 ? each.toFixed(2) : each} a person, billed ${yearly ? "yearly" : "monthly"}`; });
 };
+// prices roll to their new value instead of jumping
+function roll(el, to) { const from = +el.textContent.replace(/\D/g, "") || 0; if (still || from === to) { el.textContent = "£" + to; return; } cancelAnimationFrame(el._r); const t0 = performance.now();
+  const go = (t) => { const k = Math.min(1, (t - t0) / 260), e = 1 - Math.pow(1 - k, 3); el.textContent = "£" + Math.round(from + (to - from) * e); if (k < 1) el._r = requestAnimationFrame(go); }; el._r = requestAnimationFrame(go); }
 seats.addEventListener("input", sum);
 const ys = [...document.querySelectorAll("[data-y]")];
 ys.forEach((b) => b.addEventListener("click", () => { ys.forEach((x) => x.setAttribute("aria-pressed", x === b)); yearly = b.dataset.y === "1"; sum(); }));
 sum();
+
+// The frog
+const plans = document.querySelector(".plans"), hop = plans.querySelector(".hop"), cards = [...plans.querySelectorAll(".plan")], eyes = hop.querySelectorAll(".eye"), tongue = hop.querySelector(".tongue");
+let at = cards[1], fx = 0, fy = 0, busy = false;
+const spot = (c) => [c.offsetLeft + c.offsetWidth - 110, c.offsetTop - 56];
+const place = () => { [fx, fy] = spot(at); hop.style.transform = `translate(${fx}px, ${fy}px)`; };
+const jump = (c) => { if (c === at || busy) return; at = c; const [tx, ty] = spot(c), sx = fx, sy = fy;
+  if (still) { place(); return; } busy = true; const t0 = performance.now(), d = 480;
+  const go = (t) => { const k = Math.min(1, (t - t0) / d), up = Math.sin(Math.PI * k) * (90 + Math.abs(tx - sx) * .15);
+    fx = sx + (tx - sx) * k; fy = sy + (ty - sy) * k - up; const sq = k < .15 ? 1 - k * 1.5 : k > .9 ? 1 - (1 - k) * 2 : 1 + Math.sin(Math.PI * k) * .12;
+    hop.style.transform = `translate(${fx}px, ${fy}px) scale(${2 - sq}, ${sq}) rotate(${(tx - sx) / 40 * Math.sin(Math.PI * k)}deg)`;
+    if (k < 1) requestAnimationFrame(go); else { busy = false; place(); } }; requestAnimationFrame(go); };
+cards.forEach((c) => { c.addEventListener("pointerenter", () => jump(c)); c.addEventListener("focusin", () => jump(c)); });
+addEventListener("resize", place); place();
+// eyes follow the pointer; hold still near the frog and the tongue flicks out to it
+let still_t = 0, px = 0, py = 0, licking = false;
+addEventListener("pointermove", (e) => { const r = hop.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top;
+  eyes.forEach((el, i) => { const cx = i ? 58 : 26, a = Math.atan2(py - 22 * r.height / 64, px - cx * r.width / 84); el.setAttribute("cx", cx + Math.cos(a) * 3.5); el.setAttribute("cy", 22 + Math.sin(a) * 3.5); });
+  clearTimeout(still_t); if (!still) still_t = setTimeout(lick, 700); }, { passive: true });
+function lick() { const d = Math.hypot(px - 42, py - 40); if (licking || busy || d > 240) return; licking = true; const t0 = performance.now();
+  const go = (t) => { const k = Math.min(1, (t - t0) / 320), e = Math.sin(Math.PI * k); tongue.setAttribute("d", `M42 40 L${42 + (px - 42) * e} ${40 + (py - 40) * e}`); if (k < 1) requestAnimationFrame(go); else { tongue.setAttribute("d", "M42 40 L42 40"); licking = false; } }; requestAnimationFrame(go); }
 </script>
-<script type="module" src="kit.js"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@
 <title>Gatefold: records and gigs (a Linework design)</title>
 <meta name="description" content="A Linework website design for a made-up record shop and gig room, with a ticket you tear and a gig list.">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: Anton; src: url(https://cdn.jsdelivr.net/fontsource/fonts/anton@latest/latin-400-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Archivo; src: url(https://cdn.jsdelivr.net/fontsource/fonts/archivo@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
@@ -25,18 +25,33 @@ header nav a { text-decoration: none; padding: 10px 0; } header nav a:hover { co
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; background: var(--acc); color: var(--on-acc); border: 2px solid var(--acc); text-decoration: none; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; font-size: 14px; white-space: nowrap; transition: transform .15s; }
 .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--ink); } .btn:active { transform: none; box-shadow: none; }
 .btn--line { background: none; color: var(--ink); border-color: var(--ink); }
+main { overflow-x: clip; }
 .hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 32px; padding-block: 36px 24px; align-items: center; }
 h1 { font-size: clamp(76px, 12.5vw, 210px); }
 h1 span { color: var(--acc); }
 .under { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 28px; }
 .under p { max-width: 34ch; color: var(--ink2); margin-right: auto; }
-.tick { border: 2px solid var(--ink); padding: 10px; }
+.deck { position: relative; aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: end; touch-action: none; }
+.deck .giant { position: absolute; inset: -6% -20% auto auto; font: 400 clamp(150px, 22vw, 340px)/.8 Anton, Impact, sans-serif; color: transparent; -webkit-text-stroke: 2px color-mix(in oklab, var(--ink) 28%, transparent); white-space: nowrap; pointer-events: none; z-index: 0; }
+.sleeve { position: absolute; left: 0; bottom: 0; width: 64%; aspect-ratio: 1; background: var(--acc); color: var(--on-acc); z-index: 2; transform: rotate(-4deg); box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7); padding: 6%; display: flex; flex-direction: column; justify-content: space-between; }
+.sleeve b { font: 400 clamp(46px, 7vw, 104px)/.82 Anton, Impact, sans-serif; text-transform: uppercase; }
+.sleeve span { font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.record { position: absolute; right: 0; top: 0; width: 72%; aspect-ratio: 1; border-radius: 50%; z-index: 1; cursor: grab; transition: translate .6s cubic-bezier(.2,.8,.2,1);
+  background: radial-gradient(circle, transparent 0 15%, #0b0b0b 15.2% 16%, transparent 16.2%), repeating-radial-gradient(circle, #141414 0 1.5px, #1e1e1e 1.5px 3px); box-shadow: 0 0 0 1px #000, 0 24px 50px -20px rgb(0 0 0 / .8); }
+.record:active { cursor: grabbing; }
+.record .lbl { position: absolute; inset: 34%; border-radius: 50%; background: var(--c3); display: grid; place-items: center; text-align: center; font: 700 clamp(9px, 1vw, 12px)/1.2 Archivo, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--bg); }
+.record .lbl::after { content: ""; position: absolute; width: 7%; aspect-ratio: 1; border-radius: 50%; background: var(--bg); }
+.record .lbl i { position: absolute; top: 14%; font-style: normal; }
+.sheen { position: absolute; right: 0; top: 0; width: 72%; aspect-ratio: 1; border-radius: 50%; z-index: 1; pointer-events: none; background: conic-gradient(from 20deg, transparent 0 8%, rgb(255 255 255 / .16) 12%, transparent 18% 50%, rgb(255 255 255 / .12) 62%, transparent 68%); mix-blend-mode: screen; }
+.rpm { position: absolute; z-index: 3; right: 2%; bottom: 4%; font: 700 13px Archivo, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); font-variant-numeric: tabular-nums; }
+.rpm b { font: 400 34px/1 Anton, Impact, sans-serif; color: var(--ink); margin-right: 6px; }
+.tick { border: 2px solid var(--ink); padding: 10px; margin-top: 28px; }
 .tick p { font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .06em; padding: 8px 4px 0; display: flex; justify-content: space-between; }
-.marquee { overflow: hidden; border-block: 2px solid var(--ink); margin-top: 32px; white-space: nowrap; }
-.marquee div { display: inline-flex; gap: 40px; padding: 14px 0; font: 400 34px/1 Anton, Impact, sans-serif; text-transform: uppercase; animation: run 32s linear infinite; }
-.marquee span::after { content: "✶"; margin-left: 40px; color: var(--acc); }
-@keyframes run { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee div { animation: none; } }
+/* Kinetic rows: they drift on their own and race with the scroll, in opposite directions */
+.rows { overflow: hidden; border-block: 2px solid var(--ink); margin-top: 32px; white-space: nowrap; }
+.rows div { display: flex; gap: 40px; width: max-content; padding: 12px 0; font: 400 clamp(30px, 4vw, 56px)/1 Anton, Impact, sans-serif; text-transform: uppercase; will-change: transform; }
+.rows div + div { border-top: 2px solid var(--ink); color: var(--acc); }
+.rows span::after { content: "✶"; margin-left: 40px; color: var(--acc); } .rows div + div span::after { color: var(--ink); }
 section { padding-block: 88px; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px; margin-bottom: 28px; }
 h2 { font-size: clamp(52px, 7vw, 112px); }
@@ -73,17 +88,22 @@ footer .row { display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--ink2)
 </style>
 </head>
 <body>
+<header class="float wrap"><a class="brand" href="#top">Gatefold</a><nav aria-label="Sections"><a href="#gigs">Gigs</a><a href="#records">Records</a><a href="#questions">Questions</a></nav><a class="btn" href="#gigs">Tickets</a></header>
 <div class="wrap">
-  <header><a class="brand" href="#top">Gatefold</a><nav aria-label="Sections"><a href="#gigs">Gigs</a><a href="#records">Records</a><a href="#questions">Questions</a></nav><a class="btn" href="#gigs">Tickets</a></header>
   <main id="top">
     <div class="hero">
       <div>
         <h1 class="big">Records by day. <span>Loud</span> by night.</h1>
         <div class="under"><p>A record shop with a 180-person room in the back. New stock every Thursday, a gig most nights, and the bar opens at six.</p><a class="btn" href="#gigs">This week's gigs</a><a class="btn btn--line" href="#records">The shop</a></div>
       </div>
-      <figure class="tick"><div class="lw-ink" data-lw="tear" data-play data-label="A gig ticket. Run the pointer down the perforation to tear off the stub."></div><p><span>Tear the stub</span><span>Admit one</span></p></figure>
+      <div class="deck"><span class="giant" aria-hidden="true">33⅓</span>
+        <div class="record" role="slider" tabindex="0" aria-label="Record of the week. Drag it round to scratch; arrow keys nudge it." aria-valuemin="-200" aria-valuemax="200" aria-valuenow="33" aria-valuetext="33 and a third RPM"><div class="lbl"><i>Small Hours · Side B</i>Glass House</div></div>
+        <div class="sheen" aria-hidden="true"></div>
+        <div class="sleeve" aria-hidden="true"><span>Record of the week</span><b>Glass<br>House</b><span>£24 · 20 copies</span></div>
+        <p class="rpm" aria-live="off"><b id="rpm">33⅓</b>RPM</p>
+      </div>
     </div>
-    <div class="marquee" aria-hidden="true"><div><span>Mon closed</span><span>Thu new stock</span><span>Fri late till 2</span><span>Sat listening party</span><span>Sun swap day</span><span>Mon closed</span><span>Thu new stock</span><span>Fri late till 2</span><span>Sat listening party</span><span>Sun swap day</span></div></div>
+    <div class="rows" aria-hidden="true"><div><span>Mon closed</span><span>Thu new stock</span><span>Fri late till 2</span><span>Sat listening party</span><span>Sun swap day</span></div><div><span>Doors at seven</span><span>180 in the room</span><span>Bar opens at six</span><span>Vinyl only on Fridays</span><span>Under 18s till nine</span></div></div>
 
     <section id="gigs">
       <div class="head"><h2 class="big">On the stage</h2>
@@ -105,7 +125,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--ink2)
     </section>
 
     <section id="questions" class="faq">
-      <h2 class="big">Before you come</h2>
+      <div><h2 class="big">Before you come</h2><figure class="tick"><div class="lw-ink" data-lw="tear" data-play data-label="A gig ticket. Run the pointer down the perforation to tear off the stub."></div><p><span>Tear the stub</span><span>Admit one</span></p></figure></div>
       <div>
         <details open><summary>Why not just buy the ticket at the door?</summary><p>You can, if it isn't sold out. Online is £2 cheaper, and it holds a spot until 9 pm.</p></details>
         <details><summary>Can I return a ticket?</summary><p>Up to 48 hours before, for a full refund. After that, you can pass it to a friend: names are not checked.</p></details>
@@ -115,11 +135,32 @@ footer .row { display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--ink2)
   </main>
   <footer><p class="huge" aria-hidden="true">Gatefold</p><div class="row"><span>12 Wharf Lane, open 11 till late</span><span>A made-up venue: a Linework design, MIT</span></div></footer>
 </div>
-<script>
+<script type="module">
+import { still } from "./kit.js?v=2";
 // Filter the gig list
 const fs = [...document.querySelectorAll("[data-f]")];
 fs.forEach((b) => b.addEventListener("click", () => { fs.forEach((x) => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll(".gigs li").forEach((li) => (li.hidden = b.dataset.f !== "all" && li.dataset.k !== b.dataset.f)); }));
+
+// The record turns at 33⅓; grab it and it follows the hand, let go and it spins back up to speed
+const rec = document.querySelector(".record"), rpmOut = document.getElementById("rpm");
+const NORMAL = 200 / 1000; // degrees per ms at 33⅓ rpm
+let ang = 0, vel = NORMAL, held = false, lastA = 0, lastT = 0;
+const angleAt = (e) => { const r = rec.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+rec.addEventListener("pointerdown", (e) => { held = true; rec.setPointerCapture(e.pointerId); lastA = angleAt(e); lastT = performance.now(); });
+rec.addEventListener("pointermove", (e) => { if (!held) return; const a = angleAt(e), t = performance.now(); let d = a - lastA; if (d > 180) d -= 360; if (d < -180) d += 360; ang += d; vel = d / Math.max(8, t - lastT); lastA = a; lastT = t; paint(); });
+["pointerup", "pointercancel"].forEach((t) => rec.addEventListener(t, () => (held = false)));
+rec.addEventListener("keydown", (e) => { if (e.key === "ArrowRight" || e.key === "ArrowUp") { ang += 30; paint(); e.preventDefault(); } if (e.key === "ArrowLeft" || e.key === "ArrowDown") { ang -= 30; paint(); e.preventDefault(); } });
+const paint = () => { rec.style.transform = `rotate(${ang}deg)`; const r = Math.round(vel / NORMAL * 33.3); rpmOut.textContent = Math.abs(r - 33) < 2 ? "33⅓" : r; rec.setAttribute("aria-valuenow", r); };
+let pt = performance.now();
+const spin = (t) => { const dt = Math.min(50, t - pt); pt = t; if (!held) { vel += (NORMAL - vel) * .04; ang += vel * dt; paint(); } requestAnimationFrame(spin); };
+if (!still) requestAnimationFrame(spin); else paint();
+
+// Kinetic rows
+const rows = [...document.querySelectorAll(".rows div")]; rows.forEach((r) => (r.innerHTML += r.innerHTML));
+let off = 0, boost = 0, lastY = scrollY;
+addEventListener("scroll", () => { boost += Math.abs(scrollY - lastY) * .6; lastY = scrollY; }, { passive: true });
+const drift = () => { boost *= .9; off += .5 + boost * .1; rows.forEach((r, i) => { const w = r.scrollWidth / 2, o = off % w; r.style.transform = `translateX(${i ? o - w : -o}px)`; }); requestAnimationFrame(drift); };
+if (!still) requestAnimationFrame(drift);
 </script>
-<script type="module" src="kit.js"></script>
 </body>
 </html>
