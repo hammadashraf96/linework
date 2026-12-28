@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en" data-name="Stillwater" data-theme="jade" data-themes="jade:#2f6b5e,dusk:#f2a77c,paper:#c8402b">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stillwater: a tea house by the pond (a Linework design)</title>
+<meta name="description" content="A Linework website design for a made-up tea house, with a koi pond that answers the pointer.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="kit.css">
+<style>
+@font-face { font-family: Newsreader; src: url(https://cdn.jsdelivr.net/fontsource/fonts/newsreader@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Newsreader; src: url(https://cdn.jsdelivr.net/fontsource/fonts/newsreader@latest/latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: Hanken; src: url(https://cdn.jsdelivr.net/fontsource/fonts/hanken-grotesk@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Hanken; src: url(https://cdn.jsdelivr.net/fontsource/fonts/hanken-grotesk@latest/latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --bg: #eef1ec; --bg2: #e1e7df; --ink: #17221e; --ink2: #52605a; --line: #c9d2c8; --acc: #2f6b5e; --on-acc: #f3f6f1; --c1: #e0703a; --c3: #e7d9a8; color-scheme: light; }
+[data-theme="dusk"] { --bg: #171a2b; --bg2: #20243a; --ink: #f1ece4; --ink2: #aeb0c4; --line: #33384f; --acc: #f2a77c; --on-acc: #171a2b; --c1: #f2a77c; --c3: #8f9ad6; color-scheme: dark; }
+[data-theme="paper"] { --bg: #faf6ee; --bg2: #f1eadc; --ink: #231a14; --ink2: #6b5e52; --line: #ddd2bf; --acc: #c8402b; --on-acc: #fff8f0; --c1: #c8402b; --c3: #e9c46a; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.65 Hanken, system-ui, sans-serif; transition: background-color .5s, color .5s; }
+.lw-ink { --hairline-plate: var(--bg2); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg); --hairline-c1: var(--c1); --hairline-c2: var(--acc); --hairline-c3: var(--c3); }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.serif { font-family: Newsreader, Georgia, serif; font-weight: 400; }
+header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-block: 22px; }
+header nav { display: flex; gap: 22px; font-size: 15px; } header nav a { text-decoration: none; color: var(--ink2); padding: 10px 0; } header nav a:hover { color: var(--ink); }
+.brand { font: italic 400 28px/1 Newsreader, Georgia, serif; text-decoration: none; }
+.hours { justify-self: end; font-size: 14px; color: var(--ink2); display: flex; align-items: center; gap: 8px; }
+.hours::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #3aa76d; box-shadow: 0 0 0 4px color-mix(in oklab, #3aa76d 25%, transparent); }
+.hero { text-align: center; padding-block: 40px 0; }
+.hero p.small { font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: var(--ink2); }
+h1 { font: 400 clamp(52px, 8vw, 120px)/1 Newsreader, Georgia, serif; letter-spacing: -.03em; margin-top: 14px; }
+h1 em { color: var(--acc); }
+.lead { max-width: 40ch; margin: 22px auto 0; color: var(--ink2); font-size: 19px; }
+.pond { margin-top: 44px; border-radius: 200px 200px 24px 24px; overflow: hidden; background: var(--bg2); max-width: 900px; margin-inline: auto; }
+.cap { margin-top: 12px; text-align: center; font-size: 14px; color: var(--ink2); font-style: italic; font-family: Newsreader, Georgia, serif; }
+section { padding-block: 100px; }
+.two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: start; }
+h2 { font: 400 clamp(36px, 4.6vw, 60px)/1.08 Newsreader, Georgia, serif; letter-spacing: -.02em; }
+h2 em { color: var(--acc); }
+.intro { color: var(--ink2); margin-top: 18px; max-width: 38ch; }
+.menu li { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 0; border-bottom: 1px dotted var(--line); }
+.menu h3 { font: 400 24px/1.2 Newsreader, Georgia, serif; } .menu .p { font-variant-numeric: tabular-nums; font-weight: 600; }
+.menu p { grid-column: 1 / -1; color: var(--ink2); font-size: 15px; }
+.menu .add { grid-column: 2; grid-row: 1; }
+.menu button { min-height: 40px; min-width: 76px; padding: 0 14px; border-radius: 99px; border: 1px solid var(--line); background: none; font-size: 14px; font-weight: 600; }
+.menu button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
+.basket { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 18px; border-radius: 14px; background: var(--bg2); font-size: 15px; }
+.basket b { font-variant-numeric: tabular-nums; }
+.pots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px; } .pots > div { border-radius: 18px; overflow: hidden; background: var(--bg2); }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15px; }
+th { text-align: left; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); padding: 12px 8px 12px 0; border-bottom: 1px solid var(--ink); }
+td { padding: 16px 8px 16px 0; border-bottom: 1px solid var(--line); vertical-align: top; } td.n { font-variant-numeric: tabular-nums; white-space: nowrap; }
+td .left { color: var(--acc); font-weight: 600; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 99px; background: var(--acc); color: var(--on-acc); border: 0; text-decoration: none; font-weight: 600; white-space: nowrap; transition: transform .2s, filter .2s; }
+.btn:hover { filter: brightness(1.08); } .btn:active { transform: scale(.97); }
+details { border-bottom: 1px solid var(--line); } summary { list-style: none; cursor: pointer; padding: 20px 0; font: 400 24px/1.25 Newsreader, Georgia, serif; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; } summary::after { content: "+"; color: var(--acc); } details[open] summary::after { content: "−"; }
+details p { color: var(--ink2); padding-bottom: 20px; max-width: 58ch; }
+.visit { border-radius: 28px; background: var(--acc); color: var(--on-acc); padding: clamp(32px, 6vw, 72px); display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: end; }
+.visit dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 20px; font-size: 15px; } .visit dt { font-weight: 600; }
+.visit .btn { background: var(--on-acc); color: var(--acc); margin-top: 24px; }
+footer { padding-block: 40px; text-align: center; color: var(--ink2); font-size: 14px; }
+footer .brand { display: block; font-size: 40px; color: var(--ink); margin-bottom: 8px; }
+@media (max-width: 860px) {
+  header { grid-template-columns: 1fr auto; } header nav { display: none; }
+  .two, .visit { grid-template-columns: 1fr; gap: 32px; } .pond { border-radius: 120px 120px 20px 20px; }
+  section { padding-block: 64px; } .tbl { overflow-x: auto; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><nav aria-label="Sections"><a href="#teas">Teas</a><a href="#classes">Classes</a><a href="#visit">Visit</a></nav><a class="brand" href="#top">Stillwater</a><span class="hours">Open today until 6</span></header>
+  <main id="top">
+    <div class="hero">
+      <p class="small">A tea house by the pond</p>
+      <h1>Sit for an hour. <em>The koi will.</em></h1>
+      <p class="lead">Twelve teas from four farms we visit each spring, poured slowly in a room with a window onto the water.</p>
+      <div class="pond lw-ink" data-lw="koi" data-play data-label="A koi pond under lily pads. The koi dart away from the pointer, and moving it drops ripples."></div>
+      <p class="cap">Move slowly and they come back.</p>
+    </div>
+
+    <section id="teas" class="two">
+      <div><h2>This season's <em>teas</em></h2><p class="intro">Pour-overs at the table, or loose leaf to take home. Add a few to the basket and we will have them wrapped when you arrive.</p>
+        <div class="pots"><div class="lw-ink" data-lw="teapot" data-label=""></div><div class="lw-ink" data-lw="cups" data-label=""></div></div></div>
+      <div>
+        <ul class="menu">
+          <li><h3>First flush, Darjeeling</h3><span class="p">£9</span><p>Bright, almost grapey. Best with nothing at all.</p><span class="add"><button type="button" aria-pressed="false" data-p="9">Add</button></span></li>
+          <li><h3>Roasted oolong, Wuyi</h3><span class="p">£12</span><p>Charcoal and dark honey. Steeps five times.</p><span class="add"><button type="button" aria-pressed="false" data-p="12">Add</button></span></li>
+          <li><h3>Sencha, Shizuoka</h3><span class="p">£10</span><p>Grassy and sweet, steeped cooler than you expect.</p><span class="add"><button type="button" aria-pressed="false" data-p="10">Add</button></span></li>
+          <li><h3>Hojicha</h3><span class="p">£8</span><p>Roasted green tea, low in caffeine, good after four.</p><span class="add"><button type="button" aria-pressed="false" data-p="8">Add</button></span></li>
+        </ul>
+        <p class="basket" aria-live="polite"><span id="bk">Your basket is empty</span><b id="bt">£0</b></p>
+      </div>
+    </section>
+
+    <section id="classes" class="two">
+      <div><h2>Learn to <em>pour</em></h2><p class="intro">Small classes at the long table, six people at most, with everything you need.</p></div>
+      <div class="tbl"><table><thead><tr><th>When</th><th>Class</th><th>Places</th></tr></thead><tbody>
+        <tr><td class="n">Sat 9 Mar, 10:00</td><td>Gongfu for beginners<br><small>90 min · £35</small></td><td><span class="left">2 left</span></td></tr>
+        <tr><td class="n">Sun 10 Mar, 15:00</td><td>Matcha, whisked properly<br><small>60 min · £28</small></td><td>5 left</td></tr>
+        <tr><td class="n">Sat 16 Mar, 10:00</td><td>Tasting four oolongs<br><small>2 hours · £45</small></td><td><span class="left">1 left</span></td></tr>
+      </tbody></table></div>
+    </section>
+
+    <section class="two">
+      <h2>Before you come</h2>
+      <div>
+        <details open><summary>I don't really know tea. Will I feel lost?</summary><p>Most people who come in don't. Tell us what you usually drink and we will pour you something close, then something a little further.</p></details>
+        <details><summary>Can I bring a laptop?</summary><p>Before noon, yes. After that the room is for talking and looking at the water.</p></details>
+        <details><summary>Do I need to book?</summary><p>Not for a pot. Classes, yes: there are only six seats.</p></details>
+      </div>
+    </section>
+
+    <section id="visit"><div class="visit"><div><h2>Find us at the end of Mill Lane.</h2><a class="btn" href="#classes">Book a class</a></div><dl><dt>Tue–Fri</dt><dd>10 – 6</dd><dt>Sat–Sun</dt><dd>9 – 7</dd><dt>Monday</dt><dd>Closed, for cleaning the pond</dd></dl></div></section>
+  </main>
+  <footer><span class="brand">Stillwater</span>A made-up tea house: a Linework design, MIT</footer>
+</div>
+<script>
+// Basket count and total
+const adds = [...document.querySelectorAll("[data-p]")];
+adds.forEach((b) => b.addEventListener("click", () => {
+  const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); b.textContent = on ? "Added" : "Add";
+  const got = adds.filter((x) => x.getAttribute("aria-pressed") === "true");
+  document.getElementById("bk").textContent = got.length ? `${got.length} tea${got.length > 1 ? "s" : ""}, wrapped for you` : "Your basket is empty";
+  document.getElementById("bt").textContent = "£" + got.reduce((s, x) => s + +x.dataset.p, 0);
+}));
+</script>
+<script type="module" src="kit.js"></script>
+</body>
+</html>

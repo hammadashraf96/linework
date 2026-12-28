@@ -1,6 +1,6 @@
 ---
 name: linework
-description: Add an interactive drawing from Linework to a web page: an isometric line drawing, or a playful creature, living word, dot field or string toy. Use when someone wants a line drawing, illustration, spot drawing, cursor creature, kinetic type or small animation on a page that reacts to the pointer, or names Linework. Covers choosing the drawing that fits the page's subject, adding it from the CDN or a copied file, theming it, play mode, and swapping drawings.
+description: Add an interactive drawing from Linework to a web page: an isometric line drawing, or a playful creature, living word, dot field or string toy. Use when someone wants a line drawing, illustration, spot drawing, cursor creature, kinetic type or small animation on a page that reacts to the pointer, or names Linework. Covers choosing the drawing that fits the page's subject, adding it from the CDN or a copied file, theming it, play mode, and swapping drawings. Also use to start a landing page or a section (hero, pricing, questions, feature grid, proof, footer) from one of twelve Linework website designs.
 ---
 
 # Linework
@@ -185,6 +185,27 @@ Fifty-five play drawings, flat and freer, some in the three accent colours. They
 
 Pick the one whose subject matches the section it sits in: a door for sign-in, an envelope for messages, a calendar for scheduling, a printer for exports. Choose the way it moves to suit the section too: "Fills along" and "Picks one" suit steps and lists, "Opens up" suits a call to action. Use each drawing once per site. If nothing fits, say so instead of forcing one.
 
+## Start from a design
+
+When someone asks for a whole page or a section (a landing page, pricing, questions, a footer), start from the nearest of the twelve designs instead of a blank page. Keep its layout and the order of its sections, swap the made-up business for theirs, set its colour properties from their brand, and pick drawings that fit their subject. Each is at `https://hammadashraf96.github.io/linework/designs/<file>.html`, source in the repository at `docs/designs/`.
+
+| File | Kind | For | What is in it |
+|---|---|---|---|
+| `docs/designs/fernhouse.html` | Website | Plant nursery by post | garden hero, counts, steps, three boxes, quote, questions |
+| `docs/designs/northbound.html` | Website | Cabin stays | booking bar that prices nights, cabin cards, facts, questions |
+| `docs/designs/gatefold.html` | Website | Record shop and gig room | poster type, ticket to tear, filterable gig list, giant wordmark |
+| `docs/designs/tally.html` | Website | Invoicing app | product shown as working UI, billing switch, questions |
+| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero, menu with basket, class timetable, hours |
+| `docs/designs/two-coats.html` | Website | House painters | self-painting hero, wall colours, quote calculator |
+| `docs/designs/relay.html` | Hero | Developer tool launch | install command, terminal that runs a deploy, bell |
+| `docs/designs/hopper.html` | Pricing | Task app | monthly/yearly, team-size slider, three plans, frog |
+| `docs/designs/keyway.html` | Questions | Locksmith | the real doubt first, search and topics, door |
+| `docs/designs/workbench.html` | Feature grid | Tool library | bento of six tiles with drawings and one number |
+| `docs/designs/clearpane.html` | Proof | Window cleaners | fogged window, rating bars, filterable reviews |
+| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | email call to action, lava lamp, footer columns, wordmark |
+
+Keep what makes them work: counts instead of adjectives, the visitor's real doubt as the first question, the product shown as working UI, the promise under the button (refund, no card, cancel), and one loud colour with the rest quiet. Drop the "made-up" notes and `kit.js`'s theme bar on a real site.
+
 ## Add one
 
 1. A box for it. The drawing fills the element's width at a 5:4 ratio, so give it a width, not a height:
@@ -197,7 +218,7 @@ Pick the one whose subject matches the section it sits in: a door for sign-in, a
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.6.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.7.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```

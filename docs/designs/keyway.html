@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-name="Keyway" data-theme="brass" data-themes="brass:#a6741c,steel:#3d5a73,night:#f0b23e">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keyway: an FAQ section (a Linework design)</title>
+<meta name="description" content="A Linework FAQ section for a made-up locksmith, with the visitor's real doubt first, a search, and a door that opens.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="kit.css">
+<style>
+@font-face { font-family: "Young Serif"; src: url(https://cdn.jsdelivr.net/fontsource/fonts/young-serif@latest/latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Archivo; src: url(https://cdn.jsdelivr.net/fontsource/fonts/archivo@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: Archivo; src: url(https://cdn.jsdelivr.net/fontsource/fonts/archivo@latest/latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+:root { --bg: #f7f3ea; --card: #fffdf8; --ink: #1d1a15; --ink2: #5f584c; --line: #e0d8c7; --acc: #8a5e12; --on-acc: #fff; --tint: #efe4cc; color-scheme: light; }
+[data-theme="steel"] { --bg: #eef1f4; --card: #fff; --ink: #121a22; --ink2: #51606e; --line: #d4dbe2; --acc: #3d5a73; --on-acc: #fff; --tint: #dfe6ed; }
+[data-theme="night"] { --bg: #111113; --card: #19191c; --ink: #f1ede4; --ink2: #a29d93; --line: #2b2b30; --acc: #f0b23e; --on-acc: #111113; --tint: #22201b; color-scheme: dark; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Archivo, system-ui, sans-serif; transition: background-color .4s, color .4s; }
+.lw-ink { --hairline-plate: var(--tint); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--card); --hairline-glow: var(--acc); }
+.wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: 380px 1fr; gap: 56px; padding-block: 72px 96px; align-items: start; }
+aside { position: sticky; top: 24px; display: grid; gap: 16px; }
+.kick { font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--acc); }
+h1 { font: 400 clamp(40px, 4.6vw, 60px)/1.05 "Young Serif", Georgia, serif; letter-spacing: -.02em; }
+.door { border-radius: 18px; overflow: hidden; background: var(--tint); }
+.call { border-radius: 18px; background: var(--ink); color: var(--bg); padding: 22px; display: grid; gap: 6px; }
+.call p { color: color-mix(in oklab, var(--bg) 75%, transparent); font-size: 15px; }
+.call a { font: 400 30px/1.1 "Young Serif", Georgia, serif; color: var(--bg); text-decoration: none; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.call .live { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14px; color: var(--bg); }
+.call .live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #45c46b; }
+.find { display: flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); }
+.find:focus-within { border-color: var(--acc); box-shadow: 0 0 0 3px color-mix(in oklab, var(--acc) 22%, transparent); }
+.find svg { width: 20px; height: 20px; fill: none; stroke: var(--ink2); stroke-width: 1.8; flex: none; }
+.find input { flex: 1; min-width: 0; border: 0; background: none; outline: none; font-size: 17px; min-height: 44px; }
+.cats { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
+.cats button { min-height: 40px; padding: 0 16px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 14px; }
+.cats button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); border-color: var(--acc); }
+.qs { margin-top: 12px; }
+details { border-bottom: 1px solid var(--line); }
+details[hidden] { display: none; }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr auto; gap: 16px; padding: 22px 0; align-items: start; }
+summary::-webkit-details-marker { display: none; }
+summary b { font: 400 22px/1.3 "Young Serif", Georgia, serif; }
+summary small { display: block; margin-top: 4px; font-size: 13px; color: var(--ink2); font-family: Archivo, sans-serif; }
+summary::after { content: ""; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M11 14l5 5 5-5' fill='none' stroke='%23777' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E"); transition: transform .3s; }
+details[open] summary::after { transform: rotate(180deg); }
+details p { padding: 0 48px 22px 0; color: var(--ink2); max-width: 62ch; }
+details.first { border: 1px solid var(--acc); border-radius: 16px; padding: 0 20px; background: var(--card); margin-bottom: 8px; }
+.first .tag { display: block; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--acc); margin-bottom: 6px; font-family: Archivo, sans-serif; }
+.none { padding: 28px 0; color: var(--ink2); }
+.more { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 20px 22px; border-radius: 16px; background: var(--tint); }
+.btn { display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 12px; background: var(--acc); color: var(--on-acc); font-weight: 600; text-decoration: none; white-space: nowrap; }
+@media (max-width: 920px) { .grid { grid-template-columns: 1fr; gap: 32px; padding-top: 40px; } aside { position: static; } details p { padding-right: 0; } }
+</style>
+</head>
+<body>
+<main class="wrap grid" id="top">
+  <aside>
+    <p class="kick">Keyway locksmiths · questions</p>
+    <h1>Straight answers before you call.</h1>
+    <div class="door lw-ink" data-lw="door" data-play data-label="A door in its frame. It swings open as the pointer nears."></div>
+    <div class="call"><span class="live">Locked out right now?</span><a href="#top">0113 496 0000</a><p>Answered day and night. Usually at your door in 40 minutes.</p></div>
+  </aside>
+  <div>
+    <label class="find"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/></svg><span class="vh">Search the questions</span><input id="q" type="search" placeholder="Search: price, lock, insurance…" autocomplete="off"></label>
+    <div class="cats" role="group" aria-label="Topic"><button type="button" aria-pressed="true" data-c="all">All</button><button type="button" aria-pressed="false" data-c="price">Price</button><button type="button" aria-pressed="false" data-c="locks">Locks</button><button type="button" aria-pressed="false" data-c="safety">Safety</button></div>
+    <div class="qs" id="qs">
+      <details class="first" open data-c="price"><summary><span><span class="tag">Asked most</span><b>How do I know you won't overcharge me at 2 am?</b><small>Price</small></span></summary><p>You get the full price on the phone, before we set off: £89 to open the door at any hour, plus the lock only if it has to be replaced. If the job turns out cheaper, you pay less. It never goes up once we are there.</p></details>
+      <details data-c="locks"><summary><span><b>Will you have to drill the lock?</b><small>Locks</small></span></summary><p>Nine times in ten, no. We pick or bypass it and the lock still works afterwards. If it has to be drilled, we tell you first and fit a new one from the van.</p></details>
+      <details data-c="safety"><summary><span><b>How do you know it's really my house?</b><small>Safety</small></span></summary><p>We ask for something with your name and the address once the door is open: a letter, a bill or your ID. No proof, and we close it again and call the police. It protects you too.</p></details>
+      <details data-c="locks"><summary><span><b>Which lock does my insurer want?</b><small>Locks</small></span></summary><p>Most UK insurers ask for a five-lever mortice to BS3621 on wooden doors, and an anti-snap cylinder on uPVC doors. We check yours on the visit and give you a note for your insurer.</p></details>
+      <details data-c="price"><summary><span><b>Do you charge for the call-out if you can't open it?</b><small>Price</small></span></summary><p>No. If we can't get you in, you pay nothing.</p></details>
+      <details data-c="safety"><summary><span><b>Are your locksmiths checked?</b><small>Safety</small></span></summary><p>Every one has an enhanced DBS check, carries ID with a photo, and arrives in a marked van. You can ask for their name when you call.</p></details>
+    </div>
+    <p class="none" id="none" hidden>Nothing about that here. Call us: we answer that sort of question all day.</p>
+    <div class="more"><span>Something else? We answer by phone or message within the hour.</span><a class="btn" href="#top">Send a message</a></div>
+  </div>
+</main>
+<script>
+// Topic chips and search narrow the questions together
+const q = document.getElementById("q"), items = [...document.querySelectorAll("#qs details")], cats = [...document.querySelectorAll("[data-c]:not(details)")];
+let cat = "all";
+const show = () => { const w = q.value.trim().toLowerCase(); let n = 0; items.forEach((d) => { const hit = (cat === "all" || d.dataset.c === cat) && (!w || d.textContent.toLowerCase().includes(w)); d.hidden = !hit; n += hit; }); document.getElementById("none").hidden = n > 0; };
+q.addEventListener("input", show);
+cats.forEach((b) => b.addEventListener("click", () => { cats.forEach((x) => x.setAttribute("aria-pressed", x === b)); cat = b.dataset.c; show(); }));
+</script>
+<script type="module" src="kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-name="Relay" data-theme="night" data-themes="night:#7cf2c4,paper:#1a1a1a,signal:#ff4d2e">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Relay: a launch hero (a Linework design)</title>
+<meta name="description" content="A Linework hero section for a made-up developer tool, with a terminal you can run and a bell that rings.">
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,600&display=swap">
+<link rel="stylesheet" href="kit.css">
+<style>
+@font-face { font-family: Departure; src: url(https://cdn.jsdelivr.net/fontsource/fonts/departure-mono@latest/latin-400-normal.woff2) format("woff2"); font-display: swap; }
+:root { --bg: #0a0c0b; --bg2: #121614; --ink: #e9f0ec; --ink2: #8d9a93; --line: #222a26; --acc: #7cf2c4; --on-acc: #0a0c0b; --warn: #f2c94c; color-scheme: dark; }
+[data-theme="paper"] { --bg: #f4f2ee; --bg2: #e9e6df; --ink: #1a1a1a; --ink2: #5e5b55; --line: #d5d1c8; --acc: #1a1a1a; --on-acc: #f4f2ee; --warn: #a66a00; color-scheme: light; }
+[data-theme="signal"] { --bg: #120a08; --bg2: #1d1210; --ink: #fbeee9; --ink2: #b0948c; --line: #34201b; --acc: #ff4d2e; --on-acc: #120a08; --warn: #ffd166; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Switzer, system-ui, sans-serif; transition: background-color .4s, color .4s; }
+.mono { font-family: Departure, ui-monospace, monospace; }
+.lw-ink { --hairline-plate: var(--bg); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg2); --hairline-c1: var(--acc); --hairline-c2: var(--warn); --hairline-c3: var(--ink2); --hairline-glow: var(--warn); }
+.wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+.bg { position: fixed; inset: 0; z-index: -1; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 48px 48px; mask-image: radial-gradient(ellipse at 50% 30%, #000 10%, transparent 70%); opacity: .7; }
+header { display: flex; align-items: center; gap: 24px; padding-block: 20px; }
+.brand { font: 400 20px/1 Departure, monospace; text-decoration: none; display: flex; gap: 10px; align-items: center; }
+.brand i { width: 10px; height: 10px; background: var(--acc); box-shadow: 14px 0 0 var(--acc); margin-right: 14px; }
+header nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; } header nav a { text-decoration: none; color: var(--ink2); padding: 10px 0; } header nav a:hover { color: var(--ink); }
+.gh { font-size: 14px; text-decoration: none; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; } .gh b { font-variant-numeric: tabular-nums; }
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: center; padding-block: 64px 96px; }
+.new { display: inline-flex; gap: 10px; align-items: center; font-size: 13px; padding: 5px 12px 5px 5px; border: 1px solid var(--line); border-radius: 99px; text-decoration: none; color: var(--ink2); }
+.new b { background: var(--acc); color: var(--on-acc); padding: 3px 8px; border-radius: 99px; font-weight: 600; }
+h1 { font: 600 clamp(48px, 6.4vw, 86px)/1 Switzer, sans-serif; letter-spacing: -.045em; margin-top: 22px; }
+h1 .mono { font-weight: 400; letter-spacing: -.02em; color: var(--acc); }
+.lead { color: var(--ink2); font-size: 19px; max-width: 42ch; margin-top: 22px; }
+.install { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cmd { display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 0 8px 0 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg2); font: 400 15px Departure, monospace; }
+.cmd span::before { content: "$ "; color: var(--ink2); }
+.cmd button { min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); font-size: 13px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: 10px; background: var(--acc); color: var(--on-acc); border: 0; text-decoration: none; font-weight: 600; white-space: nowrap; transition: transform .15s; }
+.btn:active { transform: scale(.97); }
+.small { margin-top: 14px; font-size: 13px; color: var(--ink2); }
+.term { border: 1px solid var(--line); border-radius: 14px; background: var(--bg2); overflow: hidden; box-shadow: 0 40px 80px -40px rgb(0 0 0 / .6); }
+.term .bar { display: flex; align-items: center; gap: 6px; padding: 12px 14px; border-bottom: 1px solid var(--line); font: 400 13px Departure, monospace; color: var(--ink2); }
+.term .bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.term .bar span { margin-left: 10px; margin-right: auto; }
+.term .bar button { min-height: 32px; padding: 0 12px; border-radius: 6px; border: 0; background: var(--acc); color: var(--on-acc); font: 400 13px Departure, monospace; }
+.term pre { margin: 0; padding: 18px; min-height: 230px; font: 400 14px/1.75 Departure, monospace; white-space: pre-wrap; color: var(--ink); }
+.term .d { color: var(--ink2); } .term .ok { color: var(--acc); } .term .w { color: var(--warn); }
+.bellbox { display: grid; grid-template-columns: 140px 1fr; gap: 16px; align-items: center; border-top: 1px solid var(--line); padding: 12px 18px; font-size: 14px; color: var(--ink2); }
+.logos { border-top: 1px solid var(--line); padding-block: 28px; display: flex; flex-wrap: wrap; gap: 14px 44px; align-items: center; color: var(--ink2); font: 400 15px Departure, monospace; }
+.logos span:first-child { font-family: Switzer, sans-serif; font-size: 14px; margin-right: 12px; }
+@media (max-width: 900px) { header nav { display: none; } .gh { margin-left: auto; } .hero { grid-template-columns: 1fr; padding-top: 32px; } .cmd { flex: 1 1 100%; justify-content: space-between; } }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="wrap">
+  <header><a class="brand" href="#top"><i></i>relay</a><nav aria-label="Pages"><a href="#top">Docs</a><a href="#top">Changelog</a><a href="#top">Pricing</a></nav><a class="gh" href="#top">★ <b>18.2k</b> on GitHub</a></header>
+  <main id="top" class="hero">
+    <div>
+      <a class="new" href="#top"><b>New</b>Relay 2.0: deploys in under 9 seconds →</a>
+      <h1>Ship on push. <span class="mono">Hear</span> when it's live.</h1>
+      <p class="lead">Relay builds every branch, puts it on its own URL, and rings once when it's up. No YAML, no dashboard you have to keep open.</p>
+      <div class="install"><div class="cmd"><span id="c">npx relay init</span><button type="button" id="copy">Copy</button></div><a class="btn" href="#top">Read the docs</a></div>
+      <p class="small">Free for open source and side projects · MIT CLI · runs on your own cloud if you like</p>
+    </div>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i><span>~/shop · main</span><button type="button" id="run">Run git push</button></div>
+      <pre id="out" aria-live="polite"><span class="d">$ press Run to push a branch</span></pre>
+      <div class="bellbox"><div class="lw-ink" data-lw="bell" data-play data-label=""></div><span id="bt">The bell rings when the deploy is live. Sweep across it to ring it now.</span></div>
+    </div>
+  </main>
+  <div class="logos"><span>Deploys for</span><span>northwind</span><span>halden</span><span>parcel/os</span><span>tidewater</span><span>kiln.run</span></div>
+</div>
+<script>
+// A fake deploy, line by line; skipped to the end under reduced motion
+const out = document.getElementById("out"), run = document.getElementById("run");
+const lines = [["d", "$ git push origin checkout-redesign"], ["", "→ relay: building checkout-redesign"], ["d", "  install   1.9s"], ["d", "  build     4.2s"], ["w", "  warn      2 images over 500 KB"], ["d", "  upload    1.1s"], ["ok", "✓ live in 8.6s: checkout-redesign.shop.relay.page"], ["ok", "  rang the bell"]];
+run.addEventListener("click", () => {
+  run.disabled = true; out.textContent = ""; let i = 0;
+  const fast = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const next = () => { const [c, t] = lines[i++]; const s = document.createElement("span"); s.className = c; s.textContent = t + "\n"; out.append(s); if (i < lines.length) setTimeout(next, fast ? 0 : 420); else { run.disabled = false; run.textContent = "Run again"; document.getElementById("bt").textContent = "Live, and the bell rang."; } };
+  next();
+});
+document.getElementById("copy").addEventListener("click", (e) => { navigator.clipboard?.writeText(document.getElementById("c").textContent); e.target.textContent = "Copied"; setTimeout(() => (e.target.textContent = "Copy"), 1500); });
+</script>
+<script type="module" src="kit.js"></script>
+</body>
+</html>
