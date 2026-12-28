@@ -1,5 +1,5 @@
 import { box, cyl, face, line, lift, slide, hinge, on, shell, mesh, type Spec, type V3, type Part, type Pose } from "../scene";
-import { trace, panel, disc, arcOn, strokes, screw, corners, knob, arc, band, crook } from "./_kit";
+import { trace, panel, disc, arcOn, strokes, screw, corners, knob, rod, arc, band, crook } from "./_kit";
 import * as SP from "../meshes/speaker";
 import * as ST from "../meshes/stapler";
 import * as RK from "../meshes/rocket";
@@ -155,7 +155,7 @@ export const camera = (): Spec => ({
   act: { k: "aim", c: [20, 20, 46] }, rest: [-30],
   parts: [
     ...[[6, 8], [34, 10], [20, 38]].flatMap(([x, y]): Part[] => [
-      line([[20, 20, 34], [x, y, 0]], { cls: "nf sil" }),
+      rod([20, 20, 33], [x, y, 0.2], 0.7, "#3a3d42"),
       box([20 + (x - 20) * 0.5 - 1, 20 + (y - 20) * 0.5 - 1, 16], [20 + (x - 20) * 0.5 + 1, 20 + (y - 20) * 0.5 + 1, 19], { r: 0.4 }),
       cyl([x, y, -0.4], 1.2, 0.8, { n: 10 }),
     ]),
@@ -183,9 +183,9 @@ export const streetlights = (): Spec => ({
   id: "streetlights", label: "A row of four street lights that switch on along the road as far as the pointer.",
   act: { k: "sweep", from: [0, 10, 40], to: [110, 10, 40], n: 4 },
   parts: [
-    face([[-6, 0, 0], [116, 0, 0], [116, 12, 0], [-6, 12, 0]], { cls: "nf" }), line([[-6, 12, 0], [116, 12, 0]]),
-    face([[-6, 12, -1], [116, 12, -1], [116, 44, -1], [-6, 44, -1]], { cls: "nf lo" }),
-    ...[0, 1, 2, 3, 4, 5].map((i): Part => face([[-2 + i * 20, 27.5, -0.9], [8 + i * 20, 27.5, -0.9], [8 + i * 20, 28.5, -0.9], [-2 + i * 20, 28.5, -0.9]], { cls: "nf lo" })),
+    face([[-6, 0, 0], [116, 0, 0], [116, 12, 0], [-6, 12, 0]], { cls: "nf ground" }), line([[-6, 12, 0], [116, 12, 0]], { cls: "nf ground" }),
+    face([[-6, 12, -1], [116, 12, -1], [116, 44, -1], [-6, 44, -1]], { cls: "nf lo ground" }),
+    ...[0, 1, 2, 3, 4, 5].map((i): Part => face([[-2 + i * 20, 27.5, -0.9], [8 + i * 20, 27.5, -0.9], [8 + i * 20, 28.5, -0.9], [-2 + i * 20, 28.5, -0.9]], { cls: "nf lo ground" })),
     ...Array.from({ length: 4 }, (_, i): Part[] => { const x = 8 + i * 32;
       return [
         box([x - 2.4, 4.6, 0], [x + 2.4, 9.4, 8], { r: 0.8 }), panel("y", 9.4, x - 1.4, 2, x + 1.4, 6, { cls: "nf lo" }),
@@ -239,7 +239,7 @@ export const gondola = (): Spec => {
       line([[1, 10, 81], [99, 10, 24]]),
       ...all([
         cyl([50, 10, 51], 2, 2, { axis: "y", n: 12 }), box([47, 9, 48], [53, 11, 50], { r: 0.4 }),
-        line([[50, 10, 48], [50, 10, 44], [55, 10, 40]], { cls: "nf sil" }),
+        rod([50, 10, 48.4], [50, 10, 41], 0.8, "#3a3d42"),
         box([37, 2, 39], [63, 18, 41], { r: 1.6 }),
         box([38, 1, 17], [62, 19, 39], { r: 4 }),
         panel("y", 19, 40.5, 27, 49, 37, { r: 1 }), panel("y", 19, 51, 27, 59.5, 37, { r: 1 }), panel("x", 62, 3.5, 27, 16.5, 37, { r: 1 }),
@@ -269,12 +269,12 @@ export const bulbs = (): Spec => ({
   id: "bulbs", label: "A string of party bulbs that light up along the wire as far as the pointer.",
   act: { k: "sweep", from: [0, 10, 40], to: [100, 10, 40], n: 8 },
   parts: [
-    ...[-1, 101].flatMap((x): Part[] => [box([x - 2, 8, 0], [x + 2, 12, 56], { r: 0.5 }), box([x - 2.6, 7.4, 56], [x + 2.6, 12.6, 57.4], { r: 0.4 }), cyl([x, 10, -1], 3.6, 1, { n: 16 })]),
+    ...[-1, 101].flatMap((x): Part[] => [box([x - 2, 8, 0], [x + 2, 12, 56], { r: 0.5 }), box([x - 2.6, 7.4, 56], [x + 2.6, 12.6, 57.4], { r: 0.4, paint: "#3a3d42" }), cyl([x, 10, -1], 3.6, 1, { n: 16, paint: "#3a3d42" })]),
     line(Array.from({ length: 25 }, (_, i) => sag(i / 24))),
-    ...Array.from({ length: 8 }, (_, i): Part[] => { const p = sag((i + 0.6) / 8.2), x = p[0], z = p[2];
+    ...Array.from({ length: 8 }, (_, i): Part[] => { const p = sag((i + 0.6) / 8.2), x = p[0], z = p[2], paint = ["#d8352a", "#f2c230", "#4caf50", "#2f8fd8", "#f07a1c", "#e05aa0"][i % 6];
       return [
-        cyl([x, 10, z - 4.4], 1.4, 4.4, { n: 12 }), cyl([x, 10, z - 5.6], 1.9, 1.2, { n: 14 }),
-        cyl([x, 10, z - 8], 2.6, 2.4, { n: 18, u: i, hi: on }), cyl([x, 10, z - 12], 3.4, 4, { n: 22, u: i, hi: on }), cyl([x, 10, z - 13.4], 2.4, 1.4, { n: 18, u: i, hi: on }),
+        cyl([x, 10, z - 4.4], 1.4, 4.4, { n: 12, paint: "#3a3d42" }), cyl([x, 10, z - 5.6], 1.9, 1.2, { n: 14, paint: "#3a3d42" }),
+        cyl([x, 10, z - 8], 2.6, 2.4, { n: 18, u: i, hi: on, lamp: true, paint }), cyl([x, 10, z - 12], 3.4, 4, { n: 22, u: i, hi: on, lamp: true, paint }), cyl([x, 10, z - 13.4], 2.4, 1.4, { n: 18, u: i, hi: on, lamp: true, paint }),
         line([[x - 0.8, 12.2, z - 6], [x - 0.8, 12.2, z - 10], [x + 0.8, 12.2, z - 10], [x + 0.8, 12.2, z - 6]], { cls: "nf lo", u: i, hi: on }),
       ]; }).flat(),
   ],
@@ -380,8 +380,8 @@ export const swing = (): Spec => ({
   act: { k: "side", c: [20, 10, 30] },
   parts: [
     ...[-1, 41].flatMap((x): Part[] => [
-      line([[x - 1, -6, 0], [x - 1, 9, 52]], { cls: "nf sil" }), line([[x + 1, -6, 0], [x + 1, 9, 52]], { cls: "nf" }),
-      line([[x - 1, 26, 0], [x - 1, 11, 52]], { cls: "nf sil" }), line([[x + 1, 26, 0], [x + 1, 11, 52]], { cls: "nf" }),
+      rod([x, -6, 0.6], [x, 9, 51], 1, "#8b5a33"),
+      rod([x, 26, 0.6], [x, 11, 51], 1, "#8b5a33"),
       box([x - 1, 2, 22], [x + 1, 18, 24], { r: 0.4 }),
       box([x - 2, -8, 0], [x + 2, -4, 1], { r: 0.4 }), box([x - 2, 24, 0], [x + 2, 28, 1], { r: 0.4 }),
     ]),
@@ -396,28 +396,59 @@ export const swing = (): Spec => ({
   ],
 });
 
-/* Car: a rounded hatchback with windows, lights and wheels that drives along the road toward the side the pointer is on. */
-export const car = (): Spec => ({
-  id: "car", label: "A little car that drives along the road toward the side the pointer is on.",
-  act: { k: "side", c: [40, 14, 10] },
-  parts: [
-    face([[-14, -6, 0], [94, -6, 0], [94, 34, 0], [-14, 34, 0]], { cls: "nf lo" }),
-    line([[-14, 32, 0], [94, 32, 0]], { cls: "nf" }),
-    ...[0, 1, 2, 3, 4].map((i): Part => face([[-24 + i * 28, 13.5, 0.1], [-12 + i * 28, 13.5, 0.1], [-12 + i * 28, 14.5, 0.1], [-24 + i * 28, 14.5, 0.1]], { cls: "nf lo" })),
-    ...all([
-      mesh(CR.body, { crease: 34 }),
-      ...[27, 54].map((x): Part => line(arc([x, 25.05, 5.2], 6.4, 0, 180, "xz", 14).map((p): V3 => [p[0], 25.05, p[2]]), { cls: "nf" })),
-      ...[[27, 2.4], [54, 2.4], [27, 25.6], [54, 25.6]].flatMap(([x, y]): Part[] => [mesh(CR.tyre, { at: [x, y, 5.2], crease: 60, bias: 1 }), disc("y", y + 1.6, x, 5.2, 2.2, { cls: "nf lo", n: 14, side: "y", bias: 1.2 })]),
-      line([[46, 25.05, 14.8], [40.2, 25.05, 22.4], [26, 25.05, 22.4], [23.4, 25.05, 21.6], [21.4, 25.05, 14.8], [46, 25.05, 14.8]], { cls: "nf" }),
-      line([[33.5, 25.05, 22.4], [33.5, 25.05, 14.8]], { cls: "nf" }), line([[33.5, 25.05, 13.4], [34.5, 25.05, 4]], { cls: "nf lo" }), line([[47, 25.05, 13.6], [47.5, 25.05, 4]], { cls: "nf lo" }),
-      box([40, 25, 11], [43, 25.6, 11.8], { r: 0.2 }), box([28, 25, 11], [31, 25.6, 11.8], { r: 0.2 }),
-      box([45.6, 24.4, 13.6], [47.4, 27, 15.4], { r: 0.4 }),
-      line([[47.8, 3.2, 14.6], [40.8, 3.2, 22.8], [41, 24.8, 22.8], [48, 24.8, 14.6]], { cls: "nf lo" }),
-      panel("x", 63, 5.5, 8, 10.5, 10.6, { r: 0.8, cls: "glow" }), panel("x", 63, 17.5, 8, 22.5, 10.6, { r: 0.8, cls: "glow" }), panel("x", 63, 12, 5.4, 16, 8.4, { cls: "nf lo" }),
-      box([62, 3.4, 3], [64, 24.6, 5], { r: 0.8 }), box([17, 3.4, 3], [19, 24.6, 5], { r: 0.8 }),
-    ], { pose: (v) => ({ t: [26 * v, 0, 0] }), hi: (v) => Math.abs(v) > 0.6 }),
-  ],
-});
+/* Car: a hatchback in real proportions, with glass, lamps and wheels in their arches, that drives along the road toward the side the pointer is on. */
+/** The cabin: rings of a rounded rectangle, from the waist up to the roof, each [z, x0, x1, y0, y1, corner radius]. */
+const CABIN: [number, number, number, number, number, number][] = [[14.6, 11.5, 54, 2.2, 25.8, 2.5], [21.6, 16.5, 41, 4.7, 23.3, 2.5], [22.6, 19, 38.5, 6.7, 21.3, 2]];
+const cabin = () => {
+  const N = 16, v: number[] = [], f: number[] = [];
+  for (const [z, x0, x1, y0, y1, r] of CABIN) for (let i = 0; i < N; i++) {
+    const c = Math.floor(i / 4), t = ((c * 90 + (i % 4) * 30) * Math.PI) / 180;
+    v.push((c === 0 || c === 3 ? x1 - r : x0 + r) + r * Math.cos(t), (c < 2 ? y1 - r : y0 + r) + r * Math.sin(t), z);
+  }
+  for (let k = 0; k < CABIN.length - 1; k++) for (let i = 0; i < N; i++) { const j = (i + 1) % N, a = k * N + i, b = k * N + j; f.push(a, b, b + N, a, b + N, a + N); }
+  const cap = (o: number, up: boolean) => { for (let i = 1; i < N - 1; i++) f.push(o, o + (up ? i : i + 1), o + (up ? i + 1 : i)); };
+  cap(0, false); cap(2 * N, true);
+  return { v, f };
+};
+/** A point on the cabin's near side (x, z) and on its windscreen (y, z), which both lean in toward the roof. */
+const lean = (z: number) => (z - 14.6) / 7;
+const onSide = (x: number, z: number): V3 => [x, 25.9 - 2.5 * lean(z), z], onScreen = (y: number, z: number): V3 => [54.1 - 13 * lean(z), y, z];
+export const car = (): Spec => {
+  const RUBBER = "#1d1f22", GLASS = "#3d5262", BLACK = "#24272b", at = (xs: [number, number][], g: (a: number, b: number) => V3) => xs.map(([a, b]) => g(a, b));
+  const arch = (x: number): Part => face(arc([x, 27.06, 4.9], 6, 0, 180, "xz", 16), { paint: "#131417", side: "y", bias: 20 });
+  return {
+    id: "car", label: "A little car that drives along the road toward the side the pointer is on.",
+    act: { k: "side", c: [40, 14, 10] },
+    parts: [
+      face([[-12, -8, 0], [92, -8, 0], [92, 36, 0], [-12, 36, 0]], { cls: "nf lo ground", bias: -300 }),
+      line([[-12, 34, 0], [92, 34, 0]], { cls: "nf ground", bias: -300 }),
+      ...[0, 1, 2, 3].map((i): Part => face([[-8 + i * 27, 13.5, 0.1], [4 + i * 27, 13.5, 0.1], [4 + i * 27, 14.5, 0.1], [-8 + i * 27, 14.5, 0.1]], { cls: "nf lo ground", bias: -290 })),
+      ...all([
+        ...[20.5, 59.5].flatMap((x): Part[] => [cyl([x, 2, 4.9], 4.9, 5, { axis: "y", paint: RUBBER, bias: -90 }), cyl([x, 21.5, 4.9], 4.9, 5.4, { axis: "y", paint: RUBBER, bias: -80 })]),
+        mesh(CR.body, { crease: 40 }),
+        // near side: arches, wheels, sill, doors
+        ...[20.5, 59.5].flatMap((x): Part[] => [arch(x),
+          cyl([x, 27.1, 4.9], 4.9, 0.5, { axis: "y", paint: RUBBER, bias: 30 }), cyl([x, 27.6, 4.9], 3.2, 0.2, { axis: "y", paint: "#c3c8cd", bias: 34 }),
+          ...[0, 1, 2, 3, 4].map((k): Part => { const t = (k * 72 + 18) * Math.PI / 180, w = 0.42, c = (r: number, d: number): V3 => [x + r * Math.cos(t + d), 27.9, 4.9 + r * Math.sin(t + d)]; return face([c(1.1, w), c(2.7, w * 0.8), c(2.7, -w * 0.8), c(1.1, -w)], { paint: "#5a6067", bias: 38 }); })]),
+        trace("y", 27, [[27.5, 5.2], [52.5, 5.2]], { cls: "nf", bias: 20 }),
+        trace("y", 27, [[36.5, 14.9], [36.5, 5.2]], { cls: "nf", bias: 20 }), trace("y", 27, [[52, 14.6], [52, 8]], { cls: "nf", bias: 20 }), trace("y", 27, [[20.5, 14.9], [22, 11.6], [27, 9.4]], { cls: "nf lo", bias: 20 }),
+        panel("y", 27, 30.6, 12.2, 34.6, 13.2, { r: 0.4, bias: 22, paint: "#8f211b" }), panel("y", 27, 46, 12.2, 50, 13.2, { r: 0.4, bias: 22, paint: "#8f211b" }),
+        // the cabin and its glass
+        mesh(cabin(), { crease: 50, bias: 10, paint: "#c8322a" }),
+        face(at([[16.6, 15.6], [35.2, 15.6], [35.2, 20.8], [20, 20.8]], onSide), { paint: GLASS, bias: 40 }),
+        face(at([[37.4, 15.6], [50, 15.6], [40.4, 20.8], [37.4, 20.8]], onSide), { paint: GLASS, bias: 40 }),
+        face(at([[4.4, 15.5], [23.6, 15.5], [21.6, 20.9], [6.4, 20.9]], onScreen), { paint: GLASS, bias: 40 }),
+        face(at([[17, 15.8], [20, 15.8], [14.6, 20.7], [11.6, 20.7]], onScreen), { paint: "#6f8799", bias: 42 }),
+        box([47.6, 26.2, 15.6], [50.2, 28.6, 17.6], { r: 0.8, paint: "#c8322a", bias: 60 }),
+        // the bonnet's shut line, then the front: lamps, grille, bumper and plate
+        line([[69.4, 5.4, 12.5], [54.6, 4.6, 14.8]], { cls: "nf lo", bias: 30 }), line([[69.4, 22.6, 12.5], [54.6, 23.4, 14.8]], { cls: "nf lo", bias: 30 }),
+        panel("x", 72, 7.6, 8, 11.4, 10, { r: 0.8, paint: "#fdf3cf", bias: 30 }), panel("x", 72, 16.6, 8, 20.4, 10, { r: 0.8, paint: "#fdf3cf", bias: 30 }),
+        panel("x", 72, 11.9, 8.2, 16.1, 9.8, { r: 0.3, paint: BLACK, bias: 30 }),
+        panel("x", 72, 8.4, 4.6, 19.6, 6.4, { r: 0.6, paint: BLACK, bias: 30 }), panel("x", 72, 11.8, 5.6, 16.2, 7.2, { paint: "#f4f4f1", bias: 34 }),
+      ], { pose: (v) => ({ t: [18 * v, 0, 0] }) }),
+    ],
+  };
+};
 
 /* Wheelbarrow: a wheelbarrow with a rounded pressed tray of soil, tube handles and legs; it tips its load forward over the wheel as the pointer nears. */
 const dump = (v: number): Pose => ({ axis: "y", at: [50, 14, 6], deg: 40 * v });

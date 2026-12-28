@@ -12,9 +12,10 @@ export type Axis = "x" | "y" | "z";
     `axis` by `deg`, then moved by `t`. `zlo` and `zhi`: only what lies between these heights is drawn (see `above`); `ylo`: only what lies past this y, for a
     part sliding out of a slot (each point is moved to it; meshes are cut for real at zlo and zhi). */
 export type Pose = { t?: V3; axis?: Axis | V3; deg?: number; at?: V3; pre?: { axis: Axis; at: V3; deg: number }; zlo?: number; zhi?: number; ylo?: number };
-type Common = { paint?: string; lamp?: boolean; glow?: string; u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Axis | "-x" | "-y" | "-z"; above?: number };
+type Common = { paint?: string; lamp?: boolean; glow?: string; u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Axis | "-x" | "-y" | "-z"; above?: number; on?: boolean };
 /* side: a detail drawn on a face that looks toward +side (see scenes/_kit.ts). It is hidden while that face turns away,
    and it is drawn after anything wholly behind its face and before anything wholly in front of it.
+   on: printed on the part listed before it (after any other `on` parts), so always drawn straight after that part.
    above: only what is above this height is drawn (each point is raised to it), for a part that rises out of a slot or a hole. */
 export type Part =
   | (Common & { k: "box"; a: V3; b: V3; r?: number })
@@ -351,7 +352,7 @@ export function scene(id: string, label: string, make: () => Spec) {
     // the biggest solid at rest sets the scale for which material a part gets
     const vol = (p: Part) => { const w: Box6 = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (const q of geom(p, poseOf(p, rest)).sil) for (let k = 0; k < 3; k++) { w[k] = Math.min(w[k], q[k]); w[k + 3] = Math.max(w[k + 3], q[k]); }
       return Math.max(0.5, w[3] - w[0]) * Math.max(0.5, w[4] - w[1]) * Math.max(0.5, w[5] - w[2]); };
-    const vmax = Math.max(1, ...s.parts.filter((p) => p.k === "box" || p.k === "cyl" || p.k === "mesh").map(vol));
+    const vmax = Math.max(1, ...s.parts.filter((p) => p.k === "box" || p.k === "cyl" || (p.k === "mesh" && !p.paint)).map(vol));
     const matOf = (p: Part) => {
       if (p.k === "line" || /\b(nf|glass|glow)\b/.test(p.cls ?? "")) return 0;
       if (p.k === "face") return 4;
@@ -408,7 +409,7 @@ export function scene(id: string, label: string, make: () => Spec) {
     };
     const draw = () => {
       const vals = sp.map((x) => x.x), n = els.length, L = colour ? lightAt() : null, cast: Vec2[] = [];
-      const wb: Box6[] = [], sb: number[][] = [], dep: number[] = [], sl: V3[][] = [], nm: (V3 | null)[] = [], p0: V3[] = [];
+      const wb: Box6[] = [], sb: number[][] = [], dep: number[] = [], sl: V3[][] = [], nm: (V3 | null)[] = [], p0: V3[] = [], turned: V3[][] = [];
       els.forEach((e, i) => {
         const ps = poseOf(e.p, vals), g = geom(e.p, ps);
         const sc = g.sil.map(PV);
@@ -435,6 +436,7 @@ export function scene(id: string, label: string, make: () => Spec) {
         if (lit !== e.lit && e.m) e.g.style.setProperty("--m", lit ? (e.p.lamp ? e.p.paint! : e.p.paint ? `color-mix(in oklab,${e.mat},#fff 24%)` : `color-mix(in oklab,var(--hl-c1) 14%,color-mix(in oklab,${e.mat},#fff 24%))`) : e.mat);
         if (lit !== e.lit) { e.lit = lit; if (e.p.k !== "mesh" || /\bglow\b/.test(e.base)) e.main.classList.toggle("hi", lit); if (!(e.p.k === "mesh" && /\bglow\b/.test(e.base))) e.ed?.classList.toggle("hi", lit); if (/\blo\b/.test(e.base)) { e.main.classList.toggle("lo", !lit); if (e.p.k === "mesh") e.ed?.classList.toggle("lo", !lit); } }
         sl[i] = g.sil; nm[i] = null;
+        turned[i] = (ps?.deg && ps.axis) || ps?.pre?.deg ? ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as V3[]).map((a) => turnN(a, ps)) : [];
         if (e.p.side) {
           const ax = e.p.side.slice(-1), sg = e.p.side[0] === "-" ? -1 : 1, n0: V3 = [ax === "x" ? sg : 0, ax === "y" ? sg : 0, ax === "z" ? sg : 0];
           const nv = ps?.deg && ps.axis ? rot(n0, ps.axis, ps.deg, [0, 0, 0]) : n0, away = dot(nv, VIEW) < 0.03;
@@ -451,8 +453,24 @@ export function scene(id: string, label: string, make: () => Spec) {
       });
       if (shadow) shadow.setAttribute("d", cast.length > 2 ? poly(hull(cast)) : "");
       // a part is drawn after every part it overlaps on screen that is wholly behind it; ties go by depth
+      const spans = new Map<string, [number, number]>();
+      const span = (i: number, a: V3): [number, number] => { const key = i + "|" + a.map((k) => k.toFixed(3)); let r = spans.get(key);
+        if (!r) { r = [1e9, -1e9]; for (const q of sl[i]) { const t = dot(q, a); r[0] = Math.min(r[0], t); r[1] = Math.max(r[1], t); } spans.set(key, r); } return r; };
+      /** For turned parts: is there a clear gap along one of their own axes? true: i is behind j; false: in front; null: no gap, or gaps that disagree. */
+      const apart = (i: number, j: number): boolean | null => {
+        let r: boolean | null = null;
+        for (const a of turned[i].concat(turned[j])) {
+          const d = dot(a, VIEW); if (Math.abs(d) < 0.02) continue;
+          const [i0, i1] = span(i, a), [j0, j1] = span(j, a), low = i1 <= j0 + E, high = j1 <= i0 + E;
+          if (low === high) continue;
+          if (r !== null && r !== (low === d > 0)) return null;
+          r = low === d > 0;
+        }
+        return r;
+      };
       const after: number[][] = Array.from({ length: n }, () => []), need = new Array(n).fill(0);
       for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        if (els[i].p.on || els[j].p.on) continue;
         const A = sb[i], B = sb[j];
         if (A[2] < B[0] || B[2] < A[0] || A[3] < B[1] || B[3] < A[1]) continue;
         // a detail and a part not on its face: which side of the face the part is on decides
@@ -463,14 +481,17 @@ export function scene(id: string, label: string, make: () => Spec) {
         if (side === 1) { after[j].push(i); need[i]++; continue; }
         if (side === -1) { after[i].push(j); need[j]++; continue; }
         const ij = behind(wb[i], wb[j]), ji = behind(wb[j], wb[i]);
-        if (ij && !ji) { after[i].push(j); need[j]++; } else if (ji && !ij) { after[j].push(i); need[i]++; }
+        const first = ij !== ji ? ij : ij ? null : apart(i, j);
+        if (first === true) { after[i].push(j); need[j]++; } else if (first === false) { after[j].push(i); need[i]++; }
       }
-      const done = new Array(n).fill(false), idx: number[] = [];
+      const done = els.map((e) => !!e.p.on), idx: number[] = [];
       for (let k = 0; k < n; k++) {
         let pick = -1;
         for (let i = 0; i < n; i++) if (!done[i] && need[i] === 0 && (pick < 0 || dep[i] < dep[pick])) pick = i;
         if (pick < 0) for (let i = 0; i < n; i++) if (!done[i] && (pick < 0 || dep[i] < dep[pick])) pick = i; // a cycle: break it by depth
+        if (pick < 0) break; // only `on` parts are left, and they went in with theirs
         done[pick] = true; idx.push(pick);
+        for (let j = pick + 1; j < n && els[j].p.on; j++) idx.push(j);
         for (const j of after[pick]) need[j]--;
       }
       const key = idx.join(",");

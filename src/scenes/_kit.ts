@@ -2,7 +2,7 @@
    A face is named by its plane and where it sits: "x" is the plane x = c (seen from +x), "y" the plane y = c
    (seen from +y), "z" the plane z = c (seen from above). Points on it are given as (a, b): (y, z) on "x",
    (x, z) on "y" and (x, y) on "z". Details sit a hair in front of the face, so they are drawn after it. */
-import { box, cyl, face, line, smooth, type Part, type Pose, type V3 } from "../scene";
+import { box, cyl, face, line, mesh, smooth, type Part, type Pose, type V3 } from "../scene";
 
 export type Plane = "x" | "y" | "z";
 export type O = { u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Plane | "-x" | "-y" | "-z" };
@@ -55,6 +55,15 @@ export const handle = (pl: Plane, c: number, a0: number, a1: number, b: number, 
     blk(d(a1 - t, b - t / 2, 0), d(a1, b + t / 2, out)),
     blk(d(a0, b - t / 2, out - t), d(a1, b + t / 2, out)),
   ];
+};
+/** A round rod between any two points: a leg, an arm, a stay. A real solid, so what is behind it stays hidden. Give it a paint: its box is too big to pick one by size. */
+export const rod = (a: V3, b: V3, r: number, paint: string, o: O = {}, n = 10): Part => {
+  const d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(...d), w = d.map((k) => k / l), h = Math.abs(w[2]) > 0.9 ? [1, 0, 0] : [0, 0, 1];
+  const cross = (p: number[], q: number[]) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+  const u0 = cross(w, h), ul = Math.hypot(...u0), u = u0.map((k) => k / ul), q = cross(w, u), v: number[] = [], f: number[] = [];
+  for (const c of [a, b]) for (let i = 0; i < n; i++) { const t = (i / n) * Math.PI * 2; for (let k = 0; k < 3; k++) v.push(c[k] + r * (Math.cos(t) * u[k] + Math.sin(t) * q[k])); }
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n; f.push(i, j, n + j, i, n + j, n + i); if (i > 0 && i < n - 1) f.push(0, i + 1, i, n, n + i, n + i + 1); }
+  return mesh({ v, f }, { crease: 60, paint, ...o });
 };
 /** A knob: a short cylinder out of a face. */
 export const knob = (pl: Plane, c: number, a: number, b: number, r: number, h: number, o: O & { n?: number } = {}): Part =>
