@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Year of squares · Linework effects</title><link rel="icon" href="data:,">
+<!-- Year of squares: Half a year of activity fills in as a wave; point at a day to read it, and its neighbors swell. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--wave:25ms;--swell:1.45;--ink:#b5451f}
+.h{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;gap:3px;width:max-content;touch-action:none}.h i{width:10px;height:10px;border-radius:2.5px;background:color-mix(in oklab,var(--ink) calc(var(--l)*25%),#e4e1d8);transition:transform .25s cubic-bezier(.3,1.5,.4,1);animation:in .4s both;animation-delay:calc((var(--x) + var(--y)) * var(--wave))}
+@keyframes in{from{opacity:0;transform:scale(0)}}p{margin:0 0 12px;font-weight:600;font-variant-numeric:tabular-nums}.k{display:flex;gap:4px;align-items:center;justify-content:end;margin-top:12px;font-size:12px;color:#6b6e78}.k i{width:10px;height:10px;border-radius:2.5px;background:color-mix(in oklab,var(--ink) calc(var(--l)*25%),#e4e1d8)}
+@media (prefers-reduced-motion:reduce){.h i{animation:none;transition:none}}
+</style></head><body>
+<div><p aria-live="polite"></p><div class="h" role="img"></div><div class="k" aria-hidden="true">Less <i style="--l:0"></i><i style="--l:1"></i><i style="--l:2"></i><i style="--l:3"></i><i style="--l:4"></i> More</div></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const h = document.querySelector('.h'), p = document.querySelector('p'), W = 24, start = new Date(2026, 5, 7); let total = 0;
+const days = Array.from({ length: W * 7 }, (_, i) => { const x = Math.floor(i / 7), y = i % 7, r = Math.abs(Math.sin(i * 12.9898) * 43758.5453) % 1, n = Math.floor(r * (y === 0 || y === 6 ? 3 : 10) * (0.6 + 0.5 * Math.sin(x * 0.5))); total += n; const el = document.createElement('i'); el.style.cssText = `--x:${x};--y:${y};--l:${n ? Math.min(4, 1 + Math.floor(n / 2.5)) : 0}`; h.append(el); return { el, x, y, n, d: new Date(2026, 5, 7 + i) }; });
+const rest = () => { p.textContent = `${total} lessons since June`; days.forEach((d) => (d.el.style.transform = '')); }; h.setAttribute('aria-label', `${total} lessons over 24 weeks`);
+const read = (e) => { const r = h.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / 13), y = Math.floor((e.clientY - r.top) / 13), c = days[x * 7 + y]; if (!c || y < 0 || y > 6 || x < 0) return;
+  p.textContent = `${c.n || 'No'} lesson${c.n === 1 ? '' : 's'} on ${c.d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}`;
+  days.forEach((d) => { const k = Math.max(0, 1 - Math.hypot(d.x - x, d.y - y) / 2.2); d.el.style.transform = k ? `scale(${1 + k * (tv('--swell') - 1)})` : ''; }); };
+h.addEventListener('pointermove', read); h.addEventListener('pointerdown', read); h.addEventListener('pointerleave', rest); days.forEach((d) => d.el.addEventListener('animationend', () => (d.el.style.animation = 'none'))); rest();
+</script>
+</body></html>

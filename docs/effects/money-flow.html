@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the money goes · Linework effects</title><link rel="icon" href="data:,">
+<!-- Where the money goes: Ribbons carry income to where it is spent; point at one end and only its ribbons stay lit. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--run:1100ms;--dim:0.08}
+svg{width:min(360px,92vw);height:auto;overflow:visible}.r{fill:none;opacity:.38;transition:opacity .25s;stroke-dasharray:1;stroke-dashoffset:1;animation:run var(--run) cubic-bezier(.5,0,.2,1) forwards}@keyframes run{to{stroke-dashoffset:0}}
+.n{cursor:pointer;outline:none}.n:focus-visible rect:first-child{stroke:#1c1d22;stroke-width:2}.n .hit{fill:transparent}text{font-size:12px;font-weight:600;fill:#1c1d22}.a{font-weight:400;fill:#5f626c}
+svg.on .r{opacity:var(--dim)}svg.on .r.lit{opacity:.75}@media (prefers-reduced-motion:reduce){.r{animation:none;stroke-dashoffset:0}}
+</style></head><body>
+<svg viewBox="0 0 360 250" role="group" aria-label="Monthly money, from income to spending"></svg>
+<script>
+const svg = document.querySelector('svg'), NS = 'http://www.w3.org/2000/svg', el = (n, a, to = svg) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); to.append(e); return e; };
+const from = [['Salary', '#3f7fbf'], ['Freelance', '#d9822b']], to = [['Rent', '#6b6e78'], ['Food', '#6b6e78'], ['Travel', '#6b6e78'], ['Savings', '#6b6e78']], flow = [[0, 0, 1800], [0, 1, 650], [0, 2, 250], [0, 3, 900], [1, 1, 150], [1, 2, 450], [1, 3, 400]]; // [from, to, dollars a month]
+const PX = 0.04, GAP = 14, sum = (side, i) => flow.reduce((s, f) => s + (f[side] === i ? f[2] : 0), 0), place = (list, side) => { const h = list.map((_, i) => sum(side, i) * PX), all = h.reduce((a, b) => a + b) + GAP * (list.length - 1); let y = (250 - all) / 2; return h.map((k) => { const at = y; y += k + GAP; return { y: at, h: k, used: 0 }; }); };
+const A = place(from, 0), B = place(to, 1), ribs = flow.map(([a, b, d]) => { const w = d * PX, y1 = A[a].y + A[a].used + w / 2, y2 = B[b].y + B[b].used + w / 2; A[a].used += w; B[b].used += w; const p = el('path', { class: 'r', d: `M82,${y1}C170,${y1} 180,${y2} 268,${y2}`, stroke: from[a][1], 'stroke-width': w, pathLength: 1 }); return { p, a, b }; });
+const node = (list, pos, side) => list.forEach(([name, c], i) => { const money = '$' + sum(side, i).toLocaleString('en-US'), g = el('g', { class: 'n', tabindex: 0, role: 'img', 'aria-label': `${name}, ${money}` }), x = side ? 268 : 74, q = pos[i];
+  el('rect', { x, y: q.y, width: 8, height: q.h, rx: 2, fill: c }, g); const cy = q.y + q.h / 2, tx = side ? 284 : 66, anc = side ? 'start' : 'end'; el('text', { x: tx, y: cy - 1, 'text-anchor': anc }, g).textContent = name; el('text', { x: tx, y: cy + 13, 'text-anchor': anc, class: 'a' }, g).textContent = money; el('rect', { class: 'hit', x: side ? 262 : 0, y: q.y - 6, width: 98, height: Math.max(q.h + 12, 28) }, g);
+  const lit = (on) => { svg.classList.toggle('on', on); ribs.forEach((r) => r.p.classList.toggle('lit', on && (side ? r.b : r.a) === i)); }; for (const [ev, on] of [['pointerenter', true], ['pointerleave', false], ['focus', true], ['blur', false]]) g.addEventListener(ev, () => lit(on)); });
+node(from, A, 0); node(to, B, 1);
+</script>
+</body></html>

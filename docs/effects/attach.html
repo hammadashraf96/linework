@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Files that land in the prompt · Linework effects</title><link rel="icon" href="data:,">
+<!-- Files that land in the prompt: Added files drop in one after another, a little crooked, and the box makes room for them. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--gap:140ms;--drop:40px}
+.x{width:min(340px,88vw);background:#fff;border:1px solid #dcd9d0;border-radius:18px;padding:12px}.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.3,1.2,.4,1)}.fold.open{grid-template-rows:1fr}.row{display:flex;gap:8px;overflow:hidden;min-height:0}
+.f{position:relative;flex:1 1 0;min-width:0;height:92px;margin:8px 0 12px;padding:10px;border-radius:12px;background:var(--c);display:flex;flex-direction:column;justify-content:end;font-size:12px;font-weight:600;animation:land .55s cubic-bezier(.3,1.5,.4,1) both}.f span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@keyframes land{from{opacity:0;transform:translateY(calc(var(--drop)*-1)) rotate(var(--r)) scale(1.1)}}.f.out{transition:opacity .18s,transform .18s;opacity:0;transform:scale(.85)}
+.f button{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;border-radius:50%;background:none;font-size:16px;line-height:1;cursor:pointer}.f button:hover{background:rgb(0 0 0/.1)}
+.b{display:flex;justify-content:space-between;align-items:center;color:#6b6e78}.b button{padding:8px 14px;border:1px solid #d6d3ca;border-radius:999px;background:#fff;color:#1c1d22;font-weight:600;font-size:14px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.f{animation:none}.fold{transition:none}}
+</style></head><body>
+<div class="x"><div class="fold"><div class="row"></div></div><div class="b"><span aria-live="polite">Ask about your files</span><button type="button">Add files</button></div></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const fold = document.querySelector('.fold'), row = fold.firstElementChild, say = document.querySelector('.b span'), add = document.querySelector('.b button'), files = [['lease.pdf', '#ffd9cf', -7], ['kitchen.jpg', '#cfe6d6', 5], ['budget.csv', '#d5def7', -4]];
+const count = () => { const n = row.querySelectorAll('.f:not(.out)').length; fold.classList.toggle('open', n > 0); say.textContent = n ? `${n} file${n > 1 ? 's' : ''} attached` : 'Ask about your files'; add.disabled = false; };
+add.addEventListener('click', () => { add.disabled = true; row.innerHTML = ''; fold.classList.add('open');
+  files.forEach(([n, c, r], i) => setTimeout(() => { const f = document.createElement('div'); f.className = 'f'; f.style.cssText = `--c:${c};--r:${r}deg`; f.innerHTML = `<button type="button" aria-label="Remove ${n}">×</button><span>${n}</span>`; row.append(f);
+    f.firstChild.addEventListener('click', () => { f.classList.add('out'); add.focus(); count(); setTimeout(() => f.remove(), row.querySelector('.f:not(.out)') ? 180 : 400); }); if (i === files.length - 1) count(); }, i * tv('--gap'))); });
+</script>
+</body></html>

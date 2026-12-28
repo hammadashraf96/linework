@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steps that show the work · Linework effects</title><link rel="icon" href="data:,">
+<!-- Steps that show the work: Each step appears as it starts and gets its tick when done; then the list folds into one line. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--step:1100ms;--done:#2f8f5b}
+.t{width:min(320px,86vw);height:230px}#again{margin-top:12px;padding:8px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;font-weight:600;font-size:14px;cursor:pointer}.t>button:first-child{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 0;font-weight:600;cursor:pointer}.t>button:first-child::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .25s}.t>button:first-child[aria-expanded=true]::after{transform:translateY(-2px) rotate(45deg)}
+.fold{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.3,1,.4,1)}.fold.open{grid-template-rows:1fr}ol{list-style:none;margin:0;padding:0;overflow:hidden;min-height:0}
+li{position:relative;padding:7px 0 7px 28px;font-size:14px;animation:in .4s cubic-bezier(.2,.9,.3,1)}@keyframes in{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}li small{display:block;color:#6b6e78;font-size:13px}
+li::before{content:"";position:absolute;left:9px;top:28px;bottom:-9px;width:1px;background:#d6d3ca}li:last-child::before{display:none}
+li svg{position:absolute;left:0;top:8px;width:19px;height:19px;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ring{stroke:#a9acb5;stroke-dasharray:14 40;transform-origin:center;animation:r .8s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.ok{stroke:var(--done);stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .3s}.d .ok{stroke-dashoffset:0}.d .ring{animation:none;stroke:var(--done);stroke-dasharray:none;opacity:.3}
+@media (prefers-reduced-motion:reduce){li,.ring{animation:none}.fold,.ok{transition:none}}
+</style></head><body>
+<div class="t"><button type="button" aria-expanded="true" aria-controls="l">Thinking</button><div class="fold open"><ol id="l"></ol></div><button type="button" id="again" style="display:none">Ask again</button></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const head = document.querySelector('.t>button'), fold = document.querySelector('.fold'), ol = document.querySelector('ol'), steps = [['Read the question', 'A roof, two estimates'], ['Compare the estimates', '$9,400 and $12,150'], ['Check the warranties', '10 years and 25 years'], ['Write the answer', '']]; let run = 0;
+const open = (on) => { fold.classList.toggle('open', on); head.setAttribute('aria-expanded', on); ol.inert = !on; };
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const play = async () => { const me = ++run, t0 = performance.now(); ol.innerHTML = ''; head.textContent = 'Thinking'; open(true);
+  for (const [a, b] of steps) { const li = document.createElement('li'); li.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="9"/><path class="ok" d="m8 12.5 3 3 5.5-6"/></svg>${a}`; ol.append(li); await wait(tv('--step') * (0.7 + Math.random() * 0.6)); if (me !== run) return; li.classList.add('d'); if (b) li.insertAdjacentHTML('beforeend', `<small>${b}</small>`); await wait(180); if (me !== run) return; }
+  head.textContent = `Thought for ${Math.max(1, Math.round((performance.now() - t0) / 1000))} seconds`; await wait(900); if (me !== run) return; open(false); again.style.display = ''; };
+const again = document.getElementById('again'); again.addEventListener('click', () => { again.style.display = 'none'; play(); });
+head.addEventListener('click', () => open(!fold.classList.contains('open'))); play();
+</script>
+</body></html>

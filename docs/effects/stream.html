@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answer that streams in · Linework effects</title><link rel="icon" href="data:,">
+<!-- Answer that streams in: Words arrive a few at a time and settle out of a haze, with a dot that marks where the writing is. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--pace:110ms;--soft:500ms;--ink:#5b6cff}
+.a{width:min(330px,86vw);height:176px;margin:0 0 14px;font-size:17px;line-height:1.5}.a span{animation:in var(--soft) ease-out both}@keyframes in{from{opacity:0;filter:blur(5px);color:var(--ink)}}
+.a.on::after{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ink);margin-left:6px;animation:p .7s ease-in-out infinite alternate}@keyframes p{to{transform:scale(.55)}}
+@media (prefers-reduced-motion:reduce){.a span,.a.on::after{animation:none}}button{padding:9px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+</style></head><body>
+<div><p class="a"></p><button type="button">Stop</button><p id="full" aria-live="polite" style="position:absolute;left:-9999px"></p></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const a = document.querySelector('.a'), b = document.querySelector('button'), full = document.getElementById('full'), text = 'Take the second estimate. It costs $2,750 more, but the warranty runs 25 years instead of 10, and it includes the new flashing the first one leaves out. Ask them to put the start date in writing.'; let t, i = 0;
+const words = text.split(' '), end = (said) => { clearTimeout(t); t = 0; a.classList.remove('on'); b.textContent = 'Write it again'; full.textContent = said; }; a.setAttribute('aria-hidden', true);
+const next = () => { for (let n = 1 + Math.floor(Math.random() * 3); n-- && i < words.length; i++) { const s = document.createElement('span'); s.textContent = words[i]; a.append(s, ' '); } // models send uneven bites, so do we
+  if (i < words.length) t = setTimeout(next, tv('--pace') * (0.6 + Math.random() * 0.9)); else end(text); };
+const start = () => { i = 0; a.textContent = ''; full.textContent = ''; a.classList.add('on'); b.textContent = 'Stop'; next(); };
+b.addEventListener('click', () => (t ? end(words.slice(0, i).join(' ')) : start())); start();
+</script>
+</body></html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Letters that shy away · Linework effects</title><link rel="icon" href="data:,">
+<!-- Letters that shy away: Each letter slides and turns away from the pointer, and drifts home when it leaves. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--push:34px;--reach:110px}
+h1{margin:0;font-size:clamp(36px,13vw,60px);letter-spacing:-.03em;white-space:nowrap;cursor:default;padding:40px 16px;touch-action:none}
+h1 span{display:inline-block;transition:transform .7s cubic-bezier(.2,1.6,.4,1)}h1.on span{transition:transform .12s ease-out}
+</style></head><body>
+<h1>Stand back</h1>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const h = document.querySelector('h1'); h.setAttribute('aria-label', 'Stand back'); h.innerHTML = [...'Stand back'].map((c) => `<span aria-hidden="true">${c === ' ' ? '&nbsp;' : c}</span>`).join('');
+const ls = [...h.children]; let home = [];
+const measure = () => { ls.forEach((l) => (l.style.transform = '')); home = ls.map((l) => [l.offsetLeft + l.offsetWidth / 2, l.offsetTop + l.offsetHeight / 2]); };
+h.style.position = 'relative'; addEventListener('resize', measure); measure();
+h.addEventListener('pointermove', (e) => { if (still) return; h.classList.add('on'); const r = h.getBoundingClientRect(), reach = tv('--reach'), push = tv('--push');
+  ls.forEach((l, i) => { const dx = home[i][0] - (e.clientX - r.left), dy = home[i][1] - (e.clientY - r.top), d = Math.hypot(dx, dy) || 1, k = Math.max(0, 1 - d / reach) ** 1.5;
+    l.style.transform = k ? `translate(${(dx / d) * push * k}px,${(dy / d) * push * k}px) rotate(${(dx / d) * 24 * k}deg)` : ''; }); });
+const home_ = () => { h.classList.remove('on'); ls.forEach((l) => (l.style.transform = '')); };
+h.addEventListener('pointerleave', home_); h.addEventListener('pointerup', (e) => e.pointerType !== 'mouse' && home_());
+</script>
+</body></html>

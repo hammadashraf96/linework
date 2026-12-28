@@ -169,7 +169,7 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.11.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.12.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
@@ -180,7 +180,7 @@ Colors come from your page through six custom properties: `--hairline-plate` (th
 
 ## Effects and resources
 
-[Effects](https://hammadashraf96.github.io/linework/effects.html): 40 copy-paste interactions in plain HTML, CSS and JavaScript, one file each in `docs/effects/` (pointer lights, tilt cards, scrambled and flipping text, jelly and hold-to-confirm buttons, scroll beams, ripple grids, small details like a sliding tab pill, plus a rubber slider, rolling counter, dust delete, morphing menu and FLIP sort). `tools/effects.py` writes them; edit the effects there. [Resources](https://hammadashraf96.github.io/linework/resources.html): 43 places worth a visit (inspiration, component libraries, drawings and icons, type, color, motion, learning), each with what it is good for and what it costs.
+[Effects](https://hammadashraf96.github.io/linework/effects.html): 58 copy-paste interactions in plain HTML, CSS and JavaScript, one file each in `docs/effects/` (pointer lights, tilt cards, scrambled and flipping text, jelly and hold-to-confirm buttons, scroll beams, ripple grids, small details like a sliding tab pill, plus a rubber slider, rolling counter, dust delete, morphing menu and FLIP sort; AI chat parts such as thinking steps and a streaming answer; charts and maps of data that answer the pointer). `tools/effects.py` writes them; edit the effects there. [Resources](https://hammadashraf96.github.io/linework/resources.html): 43 places worth a visit (inspiration, component libraries, drawings and icons, type, color, motion, learning), each with what it is good for and what it costs.
 
 ## Designs
 

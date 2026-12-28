@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slider with stops · Linework effects</title><link rel="icon" href="data:,">
+<!-- Slider with stops: The handle is drawn to each stop as it gets close, and settles on the nearest when you let go. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--pull:0.4;--fill:#2b5fc4}
+.w{width:min(300px,82vw)}.w p{display:flex;justify-content:space-between;margin:0 0 18px;font-weight:600}.w output{color:var(--fill)}
+.t{position:relative;height:28px;touch-action:none;cursor:pointer;outline-offset:8px;border-radius:8px}.t::before{content:"";position:absolute;left:0;right:0;top:12px;height:4px;border-radius:2px;background:#dcd9d0}
+.r{position:absolute;left:0;top:12px;height:4px;border-radius:2px;background:var(--fill)}.t u{position:absolute;top:9px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#dcd9d0;transition:background .2s}.t u.on{background:var(--fill)}
+.h{position:absolute;top:1px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:#fff;border:2px solid var(--fill);box-shadow:0 3px 8px -3px rgba(0,0,0,.35)}
+.go .h{transition:left .4s cubic-bezier(.3,1.7,.4,1)}.go .r{transition:width .4s cubic-bezier(.3,1.3,.4,1)}.l{display:flex;justify-content:space-between;margin-top:10px;font-size:13px;color:#6b6e78}
+</style></head><body>
+<div class="w"><p><span id="n">Storage</span><output>50 GB</output></p><div class="t" role="slider" tabindex="0" aria-labelledby="n" aria-valuemin="0" aria-valuemax="4"><div class="r"></div><div class="h"></div></div><div class="l" aria-hidden="true"><span>5 GB</span><span>2 TB</span></div></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const t = document.querySelector('.t'), r = t.querySelector('.r'), h = t.querySelector('.h'), out = document.querySelector('output'), names = ['5 GB', '50 GB', '200 GB', '1 TB', '2 TB'], n = names.length - 1; let v = 1, drag = false;
+const dots = names.map((_, i) => { const u = document.createElement('u'); u.style.left = (i / n) * 100 + '%'; t.insertBefore(u, h); return u; });
+const draw = (x) => { h.style.left = r.style.width = (x / n) * 100 + '%'; const k = Math.round(x); dots.forEach((u, i) => u.classList.toggle('on', i <= x + 0.01)); out.textContent = names[k]; t.setAttribute('aria-valuenow', k); t.setAttribute('aria-valuetext', names[k]); };
+const at = (e) => { const b = t.getBoundingClientRect(); v = Math.max(0, Math.min(n, ((e.clientX - b.left) / b.width) * n)); const k = Math.round(v), d = v - k, p = 1 + tv('--pull') * 4; draw(k + Math.sign(d) * 0.5 * (Math.abs(d) * 2) ** p); }; // the curve is flat near a stop, steep between two
+const settle = (k) => { v = Math.max(0, Math.min(n, k)); t.classList.add('go'); draw(v); };
+t.addEventListener('pointerdown', (e) => { drag = true; t.classList.remove('go'); t.setPointerCapture(e.pointerId); at(e); }); t.addEventListener('pointermove', (e) => drag && at(e));
+const up = () => { if (drag) { drag = false; settle(Math.round(v)); } }; t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+t.addEventListener('keydown', (e) => { const k = { ArrowRight: v + 1, ArrowUp: v + 1, ArrowLeft: v - 1, ArrowDown: v - 1, Home: 0, End: n }[e.key]; if (k !== undefined) { e.preventDefault(); settle(k); } }); draw(v);
+</script>
+</body></html>

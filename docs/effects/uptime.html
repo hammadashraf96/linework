@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uptime bars that rise · Linework effects</title><link rel="icon" href="data:,">
+<!-- Uptime bars that rise: Sixty days as thin bars: they rise like a wave under the pointer, and the bad days say what happened. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--rise:1.45;--wide:6}
+.u{width:min(340px,88vw)}.top{display:flex;justify-content:space-between;font-weight:600;margin-bottom:26px}.top span:last-child{color:#23764a}
+.b{display:flex;gap:2px;align-items:end;height:44px;touch-action:pan-y;cursor:crosshair;outline-offset:6px}.b i{flex:1;height:34px;border-radius:2px;background:var(--c);transform-origin:bottom;transition:transform .3s cubic-bezier(.3,1.5,.4,1)}.b.on i{transition-duration:.1s}
+.say{margin:14px 0 0;font-size:14px;color:#5f626c;min-height:1.5em}
+</style></head><body>
+<div class="u"><div class="top"><span>Checkout</span><span>99.8% up</span></div><div class="b" role="slider" tabindex="0" aria-label="Day" aria-valuemin="1" aria-valuemax="60"></div><p class="say">Last 60 days</p></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const b = document.querySelector('.b'), say = document.querySelector('.say'), bad = { 17: ['#e0a100', 'Slow for 40 minutes'], 41: ['#d1382e', 'Down for 2 h 10 min'], 42: ['#e0a100', 'Slow for 25 minutes'] }; let at = 59;
+const bars = Array.from({ length: 60 }, (_, i) => { const e = document.createElement('i'); e.style.setProperty('--c', bad[i]?.[0] ?? '#3f9d63'); b.append(e); return e; });
+const text = (i) => { const d = new Date(2026, 11, 27 - (59 - i)).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); return `${d}: ${bad[i]?.[1] ?? 'No problems'}`; };
+const go = (x) => { at = Math.max(0, Math.min(59, Math.round(x))); const w = tv('--wide'); b.classList.add('on'); bars.forEach((e, i) => { const k = Math.max(0, 1 - Math.abs(i - x) / w); e.style.transform = `scaleY(${1 + (tv('--rise') - 1) * k * k * (3 - 2 * k)})`; }); say.textContent = text(at); b.setAttribute('aria-valuenow', at + 1); b.setAttribute('aria-valuetext', text(at)); };
+const rest = () => { b.classList.remove('on'); bars.forEach((e) => (e.style.transform = '')); say.textContent = 'Last 60 days'; };
+const move = (e) => { const r = b.getBoundingClientRect(); go(((e.clientX - r.left) / r.width) * 60 - 0.5); };
+b.addEventListener('pointermove', move); b.addEventListener('pointerdown', move); b.addEventListener('pointerleave', rest); b.addEventListener('blur', rest);
+b.addEventListener('keydown', (e) => { const i = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, Home: 0, End: 59 }[e.key]; if (i !== undefined) { e.preventDefault(); go(i); } }); b.setAttribute('aria-valuenow', 60); b.setAttribute('aria-valuetext', text(59));
+</script>
+</body></html>

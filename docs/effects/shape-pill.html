@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pill that changes shape · Linework effects</title><link rel="icon" href="data:,">
+<!-- Pill that changes shape: One dark pill grows, shrinks and refills itself for each thing it has to tell you. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--morph:0.5s}
+.stage{height:130px;display:grid;place-items:center}.pill{position:relative;background:#0f1014;color:#fff;overflow:hidden;width:120px;height:36px;border-radius:18px;transition:width var(--morph) cubic-bezier(.3,1.3,.4,1),height var(--morph) cubic-bezier(.3,1.3,.4,1),border-radius var(--morph)}
+.pill[data-s=timer]{width:210px;height:44px;border-radius:22px}.pill[data-s=ride]{width:300px;height:104px;border-radius:28px}
+.v{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;font-size:14px;font-weight:600;opacity:0;filter:blur(6px);transform:scale(.9);transition:opacity .2s,filter .2s,transform .2s;visibility:hidden}
+.v.on{opacity:1;filter:none;transform:none;visibility:visible;transition:opacity .3s .14s,filter .3s .14s,transform .3s .14s}
+.dot{width:8px;height:8px;border-radius:50%;background:#4fd08a}.amber{color:#ffb84d;font-variant-numeric:tabular-nums}.ride{display:grid;grid-template-columns:1fr;align-content:center;padding:0 20px;gap:10px}.ride p{display:flex;justify-content:space-between;margin:0}.ride small{color:#b3b6c0;font-weight:400;font-size:13px}
+.road{height:5px;border-radius:3px;background:#2d2f36}.road i{display:block;height:100%;width:64%;border-radius:3px;background:#4fd08a}
+.bar{display:flex;gap:8px;justify-content:center}.bar button[aria-pressed=true]{background:#1c1d22;color:#fff}@media (prefers-reduced-motion:reduce){.pill,.v,.v.on{transition:none}}button{padding:9px 16px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;font-weight:600;font-size:14px;cursor:pointer}
+</style></head><body>
+<div><div class="stage"><div class="pill" data-s="idle" aria-live="polite"><div class="v on" data-v="idle"><span>Online</span><i class="dot"></i></div><div class="v" data-v="timer"><span>Pasta</span><span class="amber" id="t">7:42</span></div><div class="v ride" data-v="ride"><p><span>Blue Civic, 4 min away</span></p><div class="road"><i></i></div><p><small>Plate 8KLM204</small><small>Pickup on Main St</small></p></div></div></div>
+<div class="bar" role="group" aria-label="Show"><button type="button" data-s="idle" aria-pressed="true">Idle</button><button type="button" data-s="timer" aria-pressed="false">Timer</button><button type="button" data-s="ride" aria-pressed="false">Ride</button></div></div>
+<script>
+const pill = document.querySelector('.pill'), bs = document.querySelectorAll('.bar button');
+bs.forEach((b) => b.addEventListener('click', () => { pill.dataset.s = b.dataset.s; bs.forEach((x) => x.setAttribute('aria-pressed', x === b));
+  pill.querySelectorAll('.v').forEach((v) => v.classList.toggle('on', v.dataset.v === b.dataset.s)); }));
+</script>
+</body></html>
