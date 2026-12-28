@@ -118,7 +118,7 @@
  },
  {
   "id": "barrier",
-  "label": "A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights.",
+  "label": "A parking lot barrier whose striped arm lifts as the pointer nears, and its lamp lights.",
   "kind": "near",
   "file": 1,
   "code": "LW-14",

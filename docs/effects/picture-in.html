@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Picture that arrives · Linework effects</title><link rel="icon" href="data:,">
+<!-- Picture that arrives: While a picture is being made, dots twinkle in its place; then it sharpens from big blocks to fine detail. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--wait:1600ms;--sharpen:1600ms}
+.f{position:relative;width:min(320px,88vw);aspect-ratio:8/5;border-radius:12px;overflow:hidden;box-shadow:0 14px 30px -18px rgba(0,0,0,.55);background:#ddd9cd}.f canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.say{margin:10px 0 0;text-align:center;font-size:13px;color:#6b6e78}.b1{display:block;margin:12px auto 0;padding:9px 18px;border:0;border-radius:999px;background:#1c1d22;color:#fff;font-weight:600;font-size:14px;cursor:pointer}.b1:active{scale:.97}.b1:focus-visible{outline:2px solid #4b63ff;outline-offset:3px}.f{background:#17181f}
+</style></head><body>
+<div><div class="f"><canvas role="img" aria-label="Picture"></canvas></div><button class="b1" type="button">Make another</button><p id="m" aria-live="polite" style="position:absolute;left:-9999px"></p></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const D = Math.min(2, devicePixelRatio || 1), PAL = [['#43357c', '#ff9d5c', '#ffe9b8', '#b5628a', '#6f3c68', '#2a1d3d'], ['#6fbbe6', '#fbe6c0', '#fffbe6', '#dd9465', '#b4532f', '#54261c'], ['#0c1534', '#345a96', '#f4f1de', '#2d4a7c', '#1b3059', '#091228'], ['#9fd3e4', '#f3f8ee', '#ffffff', '#92b8c4', '#4f8277', '#1d4139'], ['#ee9ab4', '#fff0d6', '#fff8e0', '#dc86a0', '#8f4a74', '#3d2147'], ['#e9a21f', '#fff0c4', '#ffffff', '#cf9234', '#805b1c', '#30240d']];
+const paint = (w, h, k = 0) => { const c = document.createElement('canvas'); c.width = w * D; c.height = h * D; const g = c.getContext('2d', { willReadFrequently: true }); g.scale(D, D);
+  const p = PAL[k], sea = h * 0.7, sx = w * [0.36, 0.7, 0.72, 0.3, 0.6, 0.42][k], sy = sea * [0.62, 0.34, 0.3, 0.4, 0.55, 0.62][k], r = h * 0.1, fill = (s, f) => { g.fillStyle = s; g.beginPath(); f(); g.fill(); };
+  let s = g.createLinearGradient(0, 0, 0, sea); s.addColorStop(0, p[0]); s.addColorStop(1, p[1]); g.fillStyle = s; g.fillRect(0, 0, w, h);
+  if (k === 2) for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(255,255,255,${0.3 + (i % 5) * 0.14})`; g.fillRect((i * 83.7) % w, (i * 37.3) % (sea * 0.7), 1 + (i % 3) * 0.4, 1 + (i % 3) * 0.4); }
+  s = g.createRadialGradient(sx, sy, r * 0.6, sx, sy, r * 4); s.addColorStop(0, p[2] + 'bb'); s.addColorStop(1, p[2] + '00'); g.fillStyle = s; g.fillRect(0, 0, w, h); fill(p[2], () => g.arc(sx, sy, r, 0, 7));
+  const hill = (y, a, q, col) => fill(col, () => { g.moveTo(0, h); for (let x = 0; x <= w; x += 2) { const t = (x / h) * 2 + q; g.lineTo(x, y - a * (Math.sin(t * 1.3) * 0.5 + Math.abs(Math.sin(t * 2.1 + 1)) * 0.7 + Math.sin(t * 5.3) * 0.12)); } g.lineTo(w, h); });
+  hill(sea * 0.9, h * 0.17, k * 1.7, p[3]); hill(sea, h * 0.11, k * 2.3 + 2, p[4]);
+  const wet = h - sea; g.save(); g.beginPath(); g.rect(0, sea, w, wet); g.clip(); g.translate(0, h); g.scale(1, -1); g.drawImage(c, 0, (sea - wet) * D, c.width, wet * D, 0, 0, w, wet); g.restore(); // the water is the sky, upside down and darker
+  g.fillStyle = p[5] + '55'; g.fillRect(0, sea, w, wet); for (let i = 0; i < 26; i++) { g.fillStyle = p[2] + '55'; const y = sea + 2 + ((i * 7.7) % (wet - 3)), l = 4 + ((i * 13) % 18) * (h / 200); g.fillRect(sx - l + Math.sin(i * 9) * h * 0.13, y, l * 1.6, Math.max(0.7, h / 220)); }
+  const pine = (x, y, t) => fill(p[5], () => { for (let j = 0; j < 3; j++) { g.moveTo(x, y - t + j * t * 0.22); g.lineTo(x + t * (0.13 + j * 0.05), y - t * 0.62 + j * t * 0.27); g.lineTo(x - t * (0.13 + j * 0.05), y - t * 0.62 + j * t * 0.27); } g.rect(x - t * 0.03, y - t * 0.15, t * 0.06, t * 0.2); });
+  if (k === 0) { const x = w * 0.8, u = h / 200; fill(p[5], () => { g.moveTo(w, h); g.lineTo(w, 122 * u); g.lineTo(x + 6 * u, 118 * u); g.lineTo(x - 26 * u, 124 * u); g.lineTo(x - 44 * u, 146 * u); g.lineTo(x - 60 * u, h); }); s = g.createRadialGradient(x, 52 * u, 0, x, 52 * u, 46 * u); s.addColorStop(0, '#fff3c4cc'); s.addColorStop(1, '#fff3c400'); g.fillStyle = s; g.fillRect(x - 50 * u, 0, 100 * u, 110 * u);
+    fill('#f6efe4', () => { g.moveTo(x - 7 * u, 60 * u); g.lineTo(x + 7 * u, 60 * u); g.lineTo(x + 11 * u, 122 * u); g.lineTo(x - 11 * u, 122 * u); }); fill('#c8412f', () => { g.rect(x - 8.4 * u, 72 * u, 16.8 * u, 12 * u); g.rect(x - 10 * u, 97 * u, 20 * u, 12 * u); }); fill('#ffe79a', () => g.rect(x - 5 * u, 48 * u, 10 * u, 10 * u)); fill('#3a2436', () => { g.rect(x - 9 * u, 58 * u, 18 * u, 3 * u); g.moveTo(x - 7 * u, 48 * u); g.lineTo(x, 39 * u); g.lineTo(x + 7 * u, 48 * u); }); }
+  if (k === 1) { hill(h * 0.93, h * 0.05, 1, p[5]); g.strokeStyle = p[5]; g.lineCap = 'round'; for (const [x, t] of [[0.18, 0.5], [0.3, 0.3], [0.86, 0.38]]) { const X = x * w, T = t * h; g.lineWidth = T * 0.13; g.beginPath(); g.moveTo(X, h); g.lineTo(X, h * 0.95 - T); g.stroke(); g.lineWidth = T * 0.09; g.beginPath(); g.moveTo(X, h * 0.95 - T * 0.45); g.lineTo(X + T * 0.22, h * 0.95 - T * 0.45); g.lineTo(X + T * 0.22, h * 0.95 - T * 0.75); g.moveTo(X, h * 0.95 - T * 0.32); g.lineTo(X - T * 0.2, h * 0.95 - T * 0.32); g.lineTo(X - T * 0.2, h * 0.95 - T * 0.58); g.stroke(); } }
+  if (k === 2 || k === 3) { hill(h * 0.97, h * 0.05, 3, p[5]); for (let i = 0; i < 9; i++) { const x = [0.03, 0.1, 0.17, 0.25, 0.34, 0.74, 0.83, 0.91, 0.98][i]; pine(x * w, h * 0.97, h * (0.3 + ((i * 7) % 5) * 0.06)); } }
+  if (k >= 4) { const x = w * 0.28, y = h * 0.85, u = h / 200; fill('#fffaf0', () => { g.moveTo(x, y - 66 * u); g.lineTo(x + 30 * u, y - 8 * u); g.lineTo(x, y - 8 * u); }); fill('#e8553a', () => { g.moveTo(x - 4 * u, y - 56 * u); g.lineTo(x - 4 * u, y - 8 * u); g.lineTo(x - 24 * u, y - 8 * u); }); fill(p[5], () => { g.moveTo(x - 30 * u, y - 4 * u); g.lineTo(x + 34 * u, y - 4 * u); g.lineTo(x + 24 * u, y + 8 * u); g.lineTo(x - 22 * u, y + 8 * u); }); }
+  return c; };const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const W = 320, H = 200, c = document.querySelector('canvas'), g = c.getContext('2d'), m = document.getElementById('m'), T = 20; c.width = W * D; c.height = H * D; g.scale(D, D);
+const names = ['a lighthouse at dusk', 'mesas and saguaros', 'pines under the moon', 'a misty forest lake', 'a boat at sunset', 'a sail in gold light']; let k = 5, t0, levels;
+const make = () => { k = (k + 1) % 6; const pic = paint(W, H, k); levels = [T, T / 2, T / 4].map((b) => { const s = document.createElement('canvas'); s.width = W / b; s.height = H / b; const q = s.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(pic, 0, 0, s.width, s.height); return [s, 1 / b]; }); levels.push([pic, D]); t0 = performance.now(); m.textContent = 'Making a picture'; c.setAttribute('aria-label', 'A picture is being made'); done = false; };
+let done; const draw = (now) => { const t = now - t0, wait = tv('--wait'), len = tv('--sharpen'); g.fillStyle = '#17181f'; g.fillRect(0, 0, W, H);
+  for (let y = 0; y < H; y += T) for (let x = 0; x < W; x += T) { const late = (Math.hypot(x - W / 2, y - H / 2) / 190) * 0.45 + ((Math.sin(x * 12.9 + y * 78.2) * 43758.5) % 1 + 1) % 1 * 0.2, q = still ? (t > wait ? 1 : 0) : (t - wait) / len - late; // spreads from the middle, a little uneven
+    if (q <= 0) { for (let i = 0; i < 4; i++) { const a = 0.2 + 0.6 * Math.max(0, Math.sin((still ? 0 : now * 0.003) + x * 0.045 - y * 0.03 + i * 1.7)) ** 3; g.fillStyle = `rgba(190,196,230,${a})`; g.fillRect(x + 4 + (i % 2) * 10, y + 4 + (i >> 1) * 10, 2, 2); } }
+    else { const [s, r] = levels[Math.min(3, Math.floor(q * 10))]; g.imageSmoothingEnabled = r === D; g.drawImage(s, x * r, y * r, T * r, T * r, x, y, T, T); } }
+  if (!done && t > wait + len) { done = true; m.textContent = 'Done: ' + names[k]; c.setAttribute('aria-label', names[k]); } requestAnimationFrame(draw); };
+document.querySelector('button').addEventListener('click', make); make(); requestAnimationFrame(draw);
+</script>
+</body></html>

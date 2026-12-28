@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shred it · Linework effects</title><link rel="icon" href="data:,">
+<!-- Shred it: Delete a note and it feeds through a shredder, comes out in strips and drops away; Undo tapes it back. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--strips:13;--feed:1200ms}
+.b1{display:block;margin:12px auto 0;padding:9px 18px;border:0;border-radius:999px;background:#1c1d22;color:#fff;font-weight:600;font-size:14px;cursor:pointer}.b1:active{scale:.97}.b1:focus-visible{outline:2px solid #4b63ff;outline-offset:3px}
+body{overflow:hidden}.m{position:relative;width:250px;height:204px;margin:0 auto}.in,.out{position:absolute;left:0;right:0;overflow:hidden}.in{top:0;height:88px}.out{top:98px;height:170px;overflow:visible;clip-path:inset(0 -40px -60px)}
+.bar{position:absolute;left:-14px;right:-14px;top:80px;height:26px;border-radius:7px;background:#2b2d38;box-shadow:0 8px 14px -6px rgba(0,0,0,.45),inset 0 1px 0 #4a4d5c}.bar::before{content:"";position:absolute;left:12px;right:12px;top:7px;height:4px;border-radius:2px;background:#101118}.bar i{position:absolute;right:12px;bottom:5px;width:6px;height:6px;border-radius:50%;background:#59d38a}
+.n{position:absolute;left:15px;top:6px;width:220px;height:92px;background:#fffdf4;box-shadow:0 2px 6px rgba(0,0,0,.16);padding:14px 16px}.n b{display:block;font-size:16px;white-space:nowrap}.n small{display:block;margin-top:6px;color:#5c5f69;font-size:13px;line-height:1.5}
+.s{position:absolute;top:0;height:92px;overflow:hidden;transform-origin:50% 0;background:#fffdf4;box-shadow:0 2px 5px rgba(0,0,0,.18)}.s .n{top:0;box-shadow:none}.b1{position:relative;z-index:2;margin-top:0}
+</style></head><body>
+<div><div class="m"><div class="out" aria-hidden="true"></div><div class="in"><div class="n"><b>Gift ideas for Sam</b><small>Climbing chalk, a better hat</small></div></div><div class="bar" aria-hidden="true"><i></i></div></div><button class="b1" type="button">Shred the note</button><p id="m" aria-live="polite" style="position:absolute;left:-9999px"></p></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const note = document.querySelector('.in .n'), out = document.querySelector('.out'), btn = document.querySelector('button'), m = document.getElementById('m'); let gone = false, busy = false;
+const strips = () => { const n = tv('--strips'), w = 220 / n; out.replaceChildren(...Array.from({ length: n }, (_, i) => { const s = document.createElement('div'), c = note.cloneNode(true); s.className = 's'; s.style.cssText = `left:${15 + i * w}px;width:${w - 1}px`; c.style.left = -i * w + 'px'; s.append(c); return s; })); return [...out.children]; };
+const wait = (a) => a.finished.catch(() => {});
+btn.addEventListener('click', async () => { if (busy) return; busy = true; const t = still ? 1 : tv('--feed');
+  if (!gone) { const all = strips(); m.textContent = 'Note shredded'; // each strip is a slice of the same note, so the words are really cut up
+    all.forEach((s) => (s.style.transform = 'translateY(-94px)')); note.animate([{ transform: 'none' }, { transform: 'translateY(94px)' }], { duration: t, easing: 'linear', fill: 'forwards' });
+    await Promise.all(all.map((s, i) => { const lean = ((i * 37) % 13) - 6; return wait(s.animate([{ transform: 'translateY(-94px)' }, { transform: `translateY(${-2 + ((i * 29) % 9)}px) rotate(${lean * 0.5}deg)` }], { duration: t, easing: 'linear', fill: 'forwards' })); }));
+    await Promise.all(all.map((s, i) => { const lean = ((i * 37) % 13) - 6; return wait(s.animate([{ transform: `translateY(${-2 + ((i * 29) % 9)}px) rotate(${lean * 0.5}deg)`, opacity: 1 }, { opacity: 1, offset: 0.5 }, { transform: `translate(${lean * 7}px,${150 + ((i * 53) % 40)}px) rotate(${lean * 9}deg)`, opacity: 0 }], { duration: still ? 1 : 750, delay: still ? 0 : (i * 31) % 160, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' })); }));
+    out.replaceChildren(); btn.textContent = 'Undo'; gone = true;
+  } else { m.textContent = 'Note is back'; await wait(note.animate([{ transform: 'translateY(94px)' }, { transform: 'none' }], { duration: still ? 1 : 420, easing: 'cubic-bezier(.2,1.2,.3,1)', fill: 'forwards' })); btn.textContent = 'Shred the note'; gone = false; } busy = false; });
+</script>
+</body></html>

@@ -103,7 +103,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--ink2)
         <p class="rpm" aria-live="off"><b id="rpm">33⅓</b>RPM</p>
       </div>
     </div>
-    <div class="rows" aria-hidden="true"><div><span>Mon closed</span><span>Thu new stock</span><span>Fri late till 2</span><span>Sat listening party</span><span>Sun swap day</span></div><div><span>Doors at seven</span><span>180 in the room</span><span>Bar opens at six</span><span>Vinyl only on Fridays</span><span>Under 18s till nine</span></div></div>
+    <div class="rows" aria-hidden="true"><div><span>Mon closed</span><span>Thu new stock</span><span>Fri late until 2</span><span>Sat listening party</span><span>Sun swap day</span></div><div><span>Doors at seven</span><span>180 in the room</span><span>Bar opens at six</span><span>Vinyl only on Fridays</span><span>All ages until nine</span></div></div>
 
     <section id="gigs">
       <div class="head"><h2 class="big">On the stage</h2>
@@ -133,10 +133,10 @@ footer .row { display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--ink2)
       </div>
     </section>
   </main>
-  <footer><p class="huge" aria-hidden="true">Gatefold</p><div class="row"><span>12 Wharf Lane, open 11 till late</span><span>A made-up venue: a Linework design, MIT</span></div></footer>
+  <footer><p class="huge" aria-hidden="true">Gatefold</p><div class="row"><span>12 Wharf Lane, open 11 am to late</span><span>A made-up venue: a Linework design, MIT</span></div></footer>
 </div>
 <script type="module">
-import { still } from "./kit.js?v=2";
+import { still } from "./kit.js?v=3";
 // Filter the gig list
 const fs = [...document.querySelectorAll("[data-f]")];
 fs.forEach((b) => b.addEventListener("click", () => { fs.forEach((x) => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll(".gigs li").forEach((li) => (li.hidden = b.dataset.f !== "all" && li.dataset.k !== b.dataset.f)); }));

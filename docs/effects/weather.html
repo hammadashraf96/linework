@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weather that lands on the card · Linework effects</title><link rel="icon" href="data:,">
+<!-- Weather that lands on the card: Pick the weather: rain splashes off the card's edge and parts around the pointer, and snow piles up on top. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+body{background:#0f1014;color:#e8e9ee}
+:root{--rain:130;--pile:0.8}
+body{overflow:hidden;transition:background .8s;background:var(--sky,#5aa9e0)}canvas{position:fixed;inset:0;width:100%;height:100%}.w{position:relative;width:200px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.94);color:#1c1d22;margin-top:26px}.w b{display:block;font-size:34px;line-height:1.1;letter-spacing:-.03em}.w span{font-size:14px;color:#4c4f59}
+.tabs{position:relative;display:flex;gap:6px;margin-top:22px}.tabs button{padding:8px 13px;border:0;border-radius:999px;background:rgba(255,255,255,.9);color:#1c1d22;font-weight:600;font-size:14px;cursor:pointer}.tabs button[aria-pressed=true]{background:#ffd45e;color:#1c1d22}.tabs button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style></head><body>
+<canvas aria-hidden="true"></canvas><div style="display:grid;justify-items:center"><div class="w" aria-live="polite"><b></b><span></span></div><div class="tabs" role="group" aria-label="Weather"><button type="button">Sun</button><button type="button">Rain</button><button type="button">Snow</button><button type="button">Storm</button></div></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c = document.querySelector('canvas'), g = c.getContext('2d'), D = Math.min(2, devicePixelRatio || 1), card = document.querySelector('.w'), tabs = [...document.querySelectorAll('.tabs button')], KINDS = [['88°F', 'Phoenix, clear', '#3f97d8'], ['52°F', 'Seattle, steady rain', '#4b6078'], ['24°F', 'Duluth, light snow', '#7e93aa'], ['71°F', 'Tulsa, thunderstorm', '#2a3040']];
+let W, H, box, kind = 1, drops = [], bits = [], pile = new Float32Array(200), mx = -999, my = 0, sun = 0, flash = 0, bolt = [], n = 0; const size = () => { W = innerWidth; H = innerHeight; c.width = W * D; c.height = H * D; const r = card.getBoundingClientRect(); box = { x: r.left, y: r.top, w: r.width }; }; addEventListener('resize', size);
+const set = (k) => { kind = k; const [t, s, sky] = KINDS[k]; card.firstElementChild.textContent = t; card.lastElementChild.textContent = s; document.body.style.setProperty('--sky', sky); tabs.forEach((b, i) => b.setAttribute('aria-pressed', i === k)); drops = Array.from({ length: k === 0 ? 0 : k === 2 ? 110 : Math.round(tv('--rain')) }, () => ({ x: Math.random() * (W + 80) - 40, y: Math.random() * H, z: 0.5 + Math.random() * 0.5, s: Math.random() * 6 })); flash = 0; size(); };
+const zap = () => { flash = 1; let x = W * (0.12 + Math.random() * 0.76), y = 0; bolt = [[x, 0]]; while (y < H * 0.62) { x += (Math.random() - 0.5) * 44; y += 12 + Math.random() * 18; bolt.push([x, y]); } };
+addEventListener('pointermove', (e) => { mx = e.clientX; my = e.clientY; }); document.documentElement.addEventListener('pointerleave', () => (mx = -999)); tabs.forEach((b, i) => b.addEventListener('click', () => { set(i); if (still) draw(); }));
+const draw = () => { n++; g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); const wet = kind === 1 || kind === 3, snow = kind === 2, slant = kind === 3 ? 3.2 : 1;
+  sun += ((kind === 0 ? 1 : 0) - sun) * (still ? 1 : 0.07); if (sun > 0.01) { const x = W * 0.8, y = 56 + (1 - sun) * -130; g.save(); g.translate(x, y); g.rotate(n * 0.004); const ray = g.createRadialGradient(0, 0, 36, 0, 0, 190); ray.addColorStop(0, 'rgba(255,240,170,.6)'); ray.addColorStop(1, 'rgba(255,240,170,0)'); g.fillStyle = ray; for (let i = 0; i < 12; i++) { g.rotate(Math.PI / 6); g.beginPath(); g.moveTo(-7, 40); g.lineTo(7, 40); g.lineTo(15, 190); g.lineTo(-15, 190); g.fill(); } g.restore(); g.fillStyle = '#ffe27a'; g.beginPath(); g.arc(x, y, 31, 0, 7); g.fill(); }
+  if (kind === 3 && !still && Math.random() < 0.006) zap(); if (flash > 0.02) { g.fillStyle = `rgba(214,224,255,${flash * 0.4})`; g.fillRect(0, 0, W, H); g.strokeStyle = `rgba(255,255,255,${flash})`; g.lineWidth = 2.6; g.lineJoin = 'round'; g.beginPath(); bolt.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.stroke(); flash *= 0.93; }
+  g.strokeStyle = 'rgba(225,238,250,.72)'; g.fillStyle = '#fff'; g.lineWidth = 1.4; g.beginPath();
+  for (const d of drops) { const near = Math.hypot(d.x - mx, d.y - my), push = near < 56 ? (1 - near / 56) * (snow ? 2.2 : 7) * Math.sign(d.x - mx || 1) : 0; d.x += push + (snow ? Math.sin(n * 0.02 + d.s) * 0.5 : slant * d.z); const v = snow ? 0.7 + d.z * 0.9 : 7 + d.z * 6; d.y += v;
+    const hit = d.x > box.x + 6 && d.x < box.x + box.w - 6, i = Math.max(0, Math.min(199, Math.round(d.x - box.x))), roof = box.y - (snow ? pile[i] : 0);
+    if (hit && d.y > roof && d.y < roof + v + 6) { if (snow) { for (let j = -5; j <= 5; j++) if (pile[i + j] < 15) pile[i + j] += (1 - Math.abs(j) / 6) * tv('--pile'); } else for (let j = 0; j < 2; j++) bits.push({ x: d.x, y: roof, vx: (Math.random() - 0.5) * 3, vy: -1 - Math.random() * 1.8 }); d.y = H + 99; } // it landed on the card
+    if (d.y > H + 10) { d.y = -10 - Math.random() * 40; d.x = Math.random() * (W + 80) - 60; } if (snow) { g.moveTo(d.x + 3, d.y); g.arc(d.x, d.y, 1 + d.z * 1.7, 0, 7); } else { g.moveTo(d.x, d.y); g.lineTo(d.x - slant * 1.6, d.y - 9 - d.z * 7); } }
+  snow ? g.fill() : g.stroke(); bits = bits.filter((b) => { b.vy += 0.22; b.x += b.vx; b.y += b.vy; g.fillRect(b.x, b.y, 1.6, 1.6); return b.y < box.y + 5; });
+  let most = 0; for (let i = 0; i < 200; i++) { if (!snow) pile[i] *= 0.95; else if (i && i < 199) pile[i] += ((pile[i - 1] + pile[i + 1]) / 2 - pile[i]) * 0.04; most = Math.max(most, pile[i]); } if (most > 0.3) { g.beginPath(); g.moveTo(box.x + 8, box.y + 5); for (let i = 8; i < box.w - 8; i += 2) g.lineTo(box.x + i, box.y - pile[i] * Math.min(1, (i - 8) / 12, (box.w - 8 - i) / 12)); g.lineTo(box.x + box.w - 8, box.y + 5); g.fill(); }
+  if (!still) requestAnimationFrame(draw); }; size(); set(1); draw();
+</script>
+</body></html>

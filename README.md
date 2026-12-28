@@ -21,7 +21,7 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 | LW-11 | `ladder` | A ladder leaning on a wall whose rungs light from the bottom up as the pointer climbs. |
 | LW-12 | `monitor` | A monitor on its stand that turns toward the side the pointer is on, one long page on its screen. |
 | LW-13 | `toolbox` | A toolbox whose lid swings open as the pointer nears, and the tray of tools inside rises. |
-| LW-14 | `barrier` | A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights. |
+| LW-14 | `barrier` | A parking lot barrier whose striped arm lifts as the pointer nears, and its lamp lights. |
 | LW-15 | `magnet` | A tray of paper clips beside a horseshoe magnet: the clips near the pointer jump up, as if it carried one. |
 | LW-16 | `traffic` | A traffic light: the pointer's height picks which lamp is lit, and at rest it waits on red. |
 | LW-17 | `archive` | Five archive boxes on a shelf: the one under the pointer slides out toward you. |
@@ -169,7 +169,7 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.12.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.13.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
@@ -180,7 +180,7 @@ Colors come from your page through six custom properties: `--hairline-plate` (th
 
 ## Effects and resources
 
-[Effects](https://hammadashraf96.github.io/linework/effects.html): 58 copy-paste interactions in plain HTML, CSS and JavaScript, one file each in `docs/effects/` (pointer lights, tilt cards, scrambled and flipping text, jelly and hold-to-confirm buttons, scroll beams, ripple grids, small details like a sliding tab pill, plus a rubber slider, rolling counter, dust delete, morphing menu and FLIP sort; AI chat parts such as thinking steps and a streaming answer; charts and maps of data that answer the pointer). `tools/effects.py` writes them; edit the effects there. [Resources](https://hammadashraf96.github.io/linework/resources.html): 43 places worth a visit (inspiration, component libraries, drawings and icons, type, color, motion, learning), each with what it is good for and what it costs.
+[Effects](https://hammadashraf96.github.io/linework/effects.html): 82 copy-paste interactions in plain HTML, CSS and JavaScript, one file each in `docs/effects/` (pointer lights, tilt cards, scrambled and flipping text, jelly and hold-to-confirm buttons, scroll beams, ripple grids, small details like a sliding tab pill, plus a rubber slider, rolling counter, dust delete, morphing menu and FLIP sort; AI chat parts such as thinking steps and a streaming answer; charts and maps of data that answer the pointer; pictures that burn, dither and blow apart, painted in code with no photo; galleries you spin, fly through and drag forever; paper that shreds, folds and pops up). `tools/effects.py` writes them; edit the effects there. [Resources](https://hammadashraf96.github.io/linework/resources.html): 43 places worth a visit (inspiration, component libraries, drawings and icons, type, color, motion, learning), each with what it is good for and what it costs.
 
 ## Designs
 

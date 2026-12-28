@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper dial · Linework effects</title><link rel="icon" href="data:,">
+<!-- Paper dial: A scalloped paper dial you turn by hand; it clicks over degree by degree and the room warms with it. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--cool:#3f86c4;--warm:#e5532d;--spring:0.6}
+body{overflow:hidden;transition:background .5s;background:color-mix(in srgb,var(--warm) calc(var(--t,.5)*42%),color-mix(in srgb,var(--cool) calc((1 - var(--t,.5))*42%),#f6f5f1))}
+.d{position:relative;width:230px;height:230px;touch-action:none;cursor:grab;border-radius:50%;user-select:none}.d:active{cursor:grabbing}.d:focus-visible{outline:3px solid #1c1d22;outline-offset:6px}.d>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}.turn{filter:drop-shadow(0 7px 6px rgba(40,20,10,.32))}.hub{filter:drop-shadow(0 5px 5px rgba(40,20,10,.35))}
+.v{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}.v b{font-size:46px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.v span{font-size:13px;margin-top:4px;color:#5c5f69}
+</style></head><body>
+<div class="d" role="slider" tabindex="0" aria-label="Bedroom temperature" aria-valuemin="60" aria-valuemax="80"><svg class="turn" viewBox="-115 -115 230 230" aria-hidden="true"><path class="sc"/><path d="M-9-79 0-94 9-79z" fill="#fffdf4"/><g class="tk" stroke="#fffdf4" stroke-width="3" stroke-linecap="round" opacity=".55"></g></svg><svg class="hub" viewBox="-115 -115 230 230" aria-hidden="true"><circle r="66" fill="#fffdf4"/></svg><div class="v"><b></b><span>Bedroom</span></div></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const d = document.querySelector('.d'), turn = d.querySelector('.turn'), sc = d.querySelector('.sc'), num = d.querySelector('b'), LO = 60, HI = 80, ARC = 270;
+let path = ''; const N = 26; for (let i = 0; i <= N; i++) { const a = (i / N) * Math.PI * 2, x = Math.cos(a) * 98, y = Math.sin(a) * 98; path += i ? `A12.4 12.4 0 0 1 ${x.toFixed(2)} ${y.toFixed(2)}` : `M${x} ${y}`; } sc.setAttribute('d', path + 'Z');
+d.querySelector('.tk').innerHTML = Array.from({ length: 21 }, (_, i) => { const a = ((i / 20) * ARC * Math.PI) / 180; return i ? `<path d="M${Math.sin(a) * 76} ${-Math.cos(a) * 76}L${Math.sin(a) * 84} ${-Math.cos(a) * 84}"/>` : ''; }).join('');
+let val = 68, raw = 68, shown = 68, v = 0, last = null, raf = 0; const ang = (x) => ((x - (LO + HI) / 2) / (HI - LO)) * ARC;
+const paint = () => { turn.style.transform = `rotate(${ang(shown)}deg)`; const t = Math.max(0, Math.min(1, (shown - LO) / (HI - LO))); document.body.style.setProperty('--t', t); sc.setAttribute('fill', `color-mix(in srgb, var(--warm) ${t * 100}%, var(--cool))`); };
+const run = () => { if (still) shown = val; else { v = (v + (val - shown) * 0.2) * tv('--spring'); shown += v; } paint(); raf = Math.abs(val - shown) > 0.004 || Math.abs(v) > 0.004 ? requestAnimationFrame(run) : 0; };
+const set = (x) => { raw = Math.max(LO, Math.min(HI, x)); const n = Math.round(raw); if (n !== val) navigator.vibrate?.(8); val = n; num.textContent = n + '°F'; d.setAttribute('aria-valuenow', n); d.setAttribute('aria-valuetext', n + ' degrees'); if (!raf) raf = requestAnimationFrame(run); };
+const at = (e) => { const r = d.getBoundingClientRect(); return (Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180) / Math.PI; };
+d.addEventListener('pointerdown', (e) => { last = at(e); raw = val; d.setPointerCapture(e.pointerId); }); d.addEventListener('pointermove', (e) => { if (last === null) return; const a = at(e), by = ((a - last + 540) % 360) - 180; last = a; set(raw + (by / ARC) * (HI - LO)); }); // only the change in angle counts, so you can grab it anywhere
+const up = () => (last = null); d.addEventListener('pointerup', up); d.addEventListener('pointercancel', up);
+d.addEventListener('keydown', (e) => { const n = { ArrowRight: val + 1, ArrowUp: val + 1, ArrowLeft: val - 1, ArrowDown: val - 1, PageUp: val + 5, PageDown: val - 5, Home: LO, End: HI }[e.key]; if (n !== undefined) { e.preventDefault(); set(n); } }); set(68); paint();
+</script>
+</body></html>

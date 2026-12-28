@@ -19,6 +19,6 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const area = document.querySelector('.area'), tag = area.querySelector('.tag');
 let x = 0, y = 0, tx = 0, ty = 0;
 area.addEventListener('pointermove', (e) => { const r = area.getBoundingClientRect(); tx = e.clientX - r.left + 14; ty = e.clientY - r.top + 14; if (still) { x = tx; y = ty; } });
-(function tick() { const k = tv('--lag'); x += (tx - x) * k; y += (ty - y) * k; tag.style.transform = `translate(${x}px, ${y}px)`; requestAnimationFrame(tick); })();
+(function tick() { const k = tv('--lag'); x += (tx - x) * k; y += (ty - y) * k; tag.style.transform = `translate(${Math.min(x, area.clientWidth - tag.offsetWidth - 8)}px, ${Math.min(y, area.clientHeight - tag.offsetHeight - 8)}px)`; requestAnimationFrame(tick); })();
 </script>
 </body></html>

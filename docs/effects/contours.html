@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contour lines that rise · Linework effects</title><link rel="icon" href="data:,">
+<!-- Contour lines that rise: A map of hills in thin lines; the ground swells into a peak under the pointer and sinks back behind it. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+body{background:#0f1014;color:#e8e9ee}
+:root{--peak:4.2;--reach:60;--line:#7fd3ad}
+body{overflow:hidden}canvas{position:fixed;inset:0;width:100%;height:100%}h1{position:relative;margin:0;font-size:30px;letter-spacing:-.02em;text-align:center;pointer-events:none;text-shadow:0 0 14px #10251f,0 0 14px #10251f,0 0 6px #10251f}body{background:#10251f}
+</style></head><body>
+<canvas aria-hidden="true"></canvas><h1>Find the high ground</h1>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c = document.querySelector('canvas'), g = c.getContext('2d'), D = Math.min(2, devicePixelRatio || 1), S = 9; let W, H, nx, ny, f; const size = () => { W = innerWidth; H = innerHeight; c.width = W * D; c.height = H * D; nx = Math.ceil(W / S) + 1; ny = Math.ceil(H / S) + 1; f = new Float32Array(nx * ny); }; size(); addEventListener('resize', size);
+let mx = -200, my = 0, tx = -200, ty = 0, k = 0, on = false, t = 0; const move = (e) => { tx = e.clientX; ty = e.clientY; if (!on && k < 0.05) { mx = tx; my = ty; } on = true; }; addEventListener('pointermove', move); addEventListener('pointerdown', move); document.documentElement.addEventListener('pointerleave', () => (on = false));
+const draw = () => { t += still ? 0 : 0.004; mx += (tx - mx) * 0.1; my += (ty - my) * 0.1; k += ((on ? 1 : 0) - k) * 0.05; const R = 2 * tv('--reach') ** 2;
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = i * S, y = j * S; f[j * nx + i] = Math.sin(x * 0.013 + t) * 1.3 + Math.cos(y * 0.019 - t * 0.7 + x * 0.006) * 1.2 + Math.sin((x + y) * 0.021 + t * 0.5) * 0.7 + k * tv('--peak') * Math.exp(-((x - mx) ** 2 + (y - my) ** 2) / R); }
+  g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H); const line = getComputedStyle(document.documentElement).getPropertyValue('--line'); g.strokeStyle = line;
+  for (let n = -7, v; (v = n * 0.42) < 9; n++) { g.beginPath(); // marching squares: where does this height cross each cell's edges?
+    for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const q = j * nx + i, a = f[q], b = f[q + 1], d = f[q + nx + 1], e = f[q + nx], P = []; if ((a > v) !== (b > v)) P.push((i + (v - a) / (b - a)) * S, j * S); if ((b > v) !== (d > v)) P.push((i + 1) * S, (j + (v - b) / (d - b)) * S); if ((e > v) !== (d > v)) P.push((i + (v - e) / (d - e)) * S, (j + 1) * S); if ((a > v) !== (e > v)) P.push(i * S, (j + (v - a) / (e - a)) * S);
+      for (let z = 0; z + 3 < P.length; z += 4) { g.moveTo(P[z], P[z + 1]); g.lineTo(P[z + 2], P[z + 3]); } }
+    g.lineWidth = n % 5 === 0 ? 1.7 : 0.8; g.globalAlpha = Math.max(0.16, Math.min(1, 0.4 + v * 0.13)); g.stroke(); } g.globalAlpha = 1; requestAnimationFrame(draw); }; draw();
+</script>
+</body></html>

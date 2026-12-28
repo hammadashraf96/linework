@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Note that flies off · Linework effects</title><link rel="icon" href="data:,">
+<!-- Note that flies off: Send a note and it folds itself into a paper plane, loops once and leaves. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--fold:1100ms;--flight:1700ms;--trail:#8a93c9}
+.b1{display:block;margin:12px auto 0;padding:9px 18px;border:0;border-radius:999px;background:#1c1d22;color:#fff;font-weight:600;font-size:14px;cursor:pointer}.b1:active{scale:.97}.b1:focus-visible{outline:2px solid #4b63ff;outline-offset:3px}
+body{overflow:hidden}svg{display:block;width:min(360px,96vw);height:210px;overflow:visible}.b1{margin-top:4px;min-width:150px}.b1:disabled{background:#2f8f5b}.tr{fill:none;stroke:var(--trail);stroke-width:2;stroke-dasharray:2 7;stroke-linecap:round}
+</style></head><body>
+<div><svg viewBox="0 0 360 210" aria-hidden="true"><path class="tr"/><ellipse class="sh" cx="180" cy="188" rx="40" ry="5" fill="#1c1d22" opacity=".12"/><g class="p"><polygon fill="#fffef8"/><polygon fill="#fffef8"/><polygon fill="#d9d4c4"/><polygon fill="#c8c2af"/><g class="w" stroke="#8a8d96" stroke-width="3" stroke-linecap="round"><path d="M-34-34h40M-34-18h66M-34-6h58M-34 6h64M-34 18h34"/></g></g></svg><button class="b1" type="button">Send the note</button><p id="m" aria-live="polite" style="position:absolute;left:-9999px"></p></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const p = document.querySelector('.p'), poly = p.querySelectorAll('polygon'), words = p.querySelector('.w'), tr = document.querySelector('.tr'), sh = document.querySelector('.sh'), btn = document.querySelector('button'), m = document.getElementById('m');
+// left half and left flap at each fold: flat sheet, top corners folded in, wings down. The right side is the mirror image.
+const HALF = [[[-46, -56], [0, -56], [0, 56], [-46, 56]], [[-46, -10], [0, -56], [0, 56], [-46, 56]], [[-32, 40], [0, -50], [-6, 34], [-19, 37]]], FLAP = [[[-46, -10], [0, -56], [-46, -10]], [[-46, -10], [0, -56], [0, -10]], [[-6, 34], [0, -50], [0, 46]]];
+const mix = (S, t) => { const i = Math.min(1, Math.floor(t)), k = t - i, e = k * k * (3 - 2 * k); return S[i].map((q, j) => [q[0] + (S[i + 1][j][0] - q[0]) * e, q[1] + (S[i + 1][j][1] - q[1]) * e]); };
+const fold = (t) => { const h = mix(HALF, t), f = mix(FLAP, t), s = (P, d) => P.map(([x, y]) => `${x * d},${y}`).join(' '); [s(h, 1), s(h, -1), s(f, 1), s(f, -1)].forEach((v, i) => poly[i].setAttribute('points', v)); words.setAttribute('opacity', Math.max(0, 1 - t * 1.4)); };
+const place = (x, y, a, s) => { p.setAttribute('transform', `translate(${x},${y}) rotate(${a}) scale(${s})`); sh.setAttribute('cx', x); sh.setAttribute('opacity', 0.12 * Math.max(0, Math.min(1, y / 110)) * s); };
+const road = document.createElementNS('http://www.w3.org/2000/svg', 'path'); road.setAttribute('d', 'M180 110C200 60 262 70 268 116C273 160 216 166 212 122C206 60 290 30 420 -30'); const L = road.getTotalLength();
+const frames = (ms, f) => new Promise((ok) => { const t0 = performance.now(), go = (n) => { const k = Math.max(0, Math.min(1, (n - t0) / ms)); f(k); k < 1 ? requestAnimationFrame(go) : ok(); }; requestAnimationFrame(go); });
+const rest = () => { fold(0); place(180, 110, 0, 1); tr.setAttribute('d', ''); }; rest();
+btn.addEventListener('click', async () => { btn.disabled = true; btn.textContent = 'Sending'; if (!still) { await frames(tv('--fold'), (k) => { fold(k * 2); place(180, 110, 0, 1 - 0.3 * k); });
+    let d = ''; await frames(tv('--flight'), (k) => { const e = k * k * (2 - k), q = road.getPointAtLength(e * L), r = road.getPointAtLength(Math.min(L, e * L + 1)), b = road.getPointAtLength(Math.max(0, Math.min(L, e * L + 1) - 1)); place(q.x, q.y, (Math.atan2(r.y - b.y, r.x - b.x) * 180) / Math.PI + 90, 0.7); d += `${d ? 'L' : 'M'}${q.x.toFixed(1)} ${q.y.toFixed(1)}`; tr.setAttribute('d', d); }); }
+  btn.textContent = m.textContent = 'On its way'; p.setAttribute('opacity', 0); setTimeout(() => { rest(); if (!still) p.animate([{ opacity: 0 }, { opacity: 1 }], 400); p.setAttribute('opacity', 1); btn.disabled = false; btn.textContent = 'Send the note'; }, 1500); });
+</script>
+</body></html>

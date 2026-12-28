@@ -1380,5 +1380,665 @@
     "unit": ""
    }
   ]
+ },
+ {
+  "id": "compare",
+  "name": "Before and after",
+  "cat": "Pictures",
+  "what": "Drag the line between two versions of a picture; it bends like a sail when you pull it fast.",
+  "tune": [
+   {
+    "v": "--bend",
+    "label": "Bend",
+    "min": 0,
+    "max": 3,
+    "step": 0.1,
+    "value": 1.2,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "ink-lens",
+  "name": "Newsprint with a color lens",
+  "cat": "Pictures",
+  "what": "A picture printed in ink dots; the pointer carries a lens that shows it in full color.",
+  "tune": [
+   {
+    "v": "--lens",
+    "label": "Lens",
+    "min": 25,
+    "max": 90,
+    "step": 5,
+    "value": 50,
+    "unit": "px"
+   },
+   {
+    "v": "--dots",
+    "label": "Dot spacing",
+    "min": 3,
+    "max": 9,
+    "step": 0.5,
+    "value": 4.5,
+    "unit": ""
+   },
+   {
+    "v": "--ink",
+    "label": "Ink",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#2a2456",
+    "unit": "color"
+   }
+  ]
+ },
+ {
+  "id": "ascii-wake",
+  "name": "Picture made of letters",
+  "cat": "Pictures",
+  "what": "A landscape typed out in characters; the pointer leaves a wake where they swell and take their real color.",
+  "tune": [
+   {
+    "v": "--reach",
+    "label": "Reach",
+    "min": 15,
+    "max": 80,
+    "step": 5,
+    "value": 40,
+    "unit": ""
+   },
+   {
+    "v": "--wake",
+    "label": "Wake lasts",
+    "min": 0.3,
+    "max": 5,
+    "step": 0.1,
+    "value": 1.8,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "grid-zoom",
+  "name": "Tiles that lean in",
+  "cat": "Pictures",
+  "what": "The picture is cut into tiles, and the ones near the pointer zoom in, with a soft trail behind it.",
+  "tune": [
+   {
+    "v": "--reach",
+    "label": "Reach",
+    "min": 30,
+    "max": 160,
+    "step": 5,
+    "value": 80,
+    "unit": ""
+   },
+   {
+    "v": "--zoom",
+    "label": "Zoom",
+    "min": 1.2,
+    "max": 5,
+    "step": 0.1,
+    "value": 2.4,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "picture-in",
+  "name": "Picture that arrives",
+  "cat": "Pictures",
+  "what": "While a picture is being made, dots twinkle in its place; then it sharpens from big blocks to fine detail.",
+  "tune": [
+   {
+    "v": "--wait",
+    "label": "Dots for",
+    "min": 200,
+    "max": 5000,
+    "step": 100,
+    "value": 1600,
+    "unit": "ms"
+   },
+   {
+    "v": "--sharpen",
+    "label": "Sharpens in",
+    "min": 300,
+    "max": 5000,
+    "step": 100,
+    "value": 1600,
+    "unit": "ms"
+   }
+  ]
+ },
+ {
+  "id": "shockwave",
+  "name": "Picture you can blow apart",
+  "cat": "Pictures",
+  "what": "A picture made of two thousand chips: they dodge the pointer, a press sends a shockwave through them, and they fly home.",
+  "tune": [
+   {
+    "v": "--blast",
+    "label": "Blast",
+    "min": 2,
+    "max": 30,
+    "step": 1,
+    "value": 13,
+    "unit": ""
+   },
+   {
+    "v": "--home",
+    "label": "Pull home",
+    "min": 0.005,
+    "max": 0.1,
+    "step": 0.005,
+    "value": 0.025,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "burn",
+  "name": "Burn through to the next",
+  "cat": "Pictures",
+  "what": "Touch the picture and a hole burns through it, with a glowing, ragged edge, until the next one shows.",
+  "tune": [
+   {
+    "v": "--speed",
+    "label": "Speed",
+    "min": 0.3,
+    "max": 3,
+    "step": 0.1,
+    "value": 1,
+    "unit": ""
+   },
+   {
+    "v": "--glow",
+    "label": "Ember",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#ff8a2b",
+    "unit": "color"
+   }
+  ]
+ },
+ {
+  "id": "ribbed-glass",
+  "name": "Ribbed glass",
+  "cat": "Pictures",
+  "what": "The picture sits behind ribbed glass, each rib bending it like a lens; the pointer presses the glass flat so you can see.",
+  "tune": [
+   {
+    "v": "--rib",
+    "label": "Rib width",
+    "min": 8,
+    "max": 40,
+    "step": 2,
+    "value": 20,
+    "unit": ""
+   },
+   {
+    "v": "--bend",
+    "label": "Bend",
+    "min": 0.2,
+    "max": 2.5,
+    "step": 0.1,
+    "value": 1.2,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "ring-gallery",
+  "name": "Ring you can turn",
+  "cat": "Galleries",
+  "what": "Pictures stand in a ring around you; throw it and it spins, slows and stops with one facing you.",
+  "tune": [
+   {
+    "v": "--radius",
+    "label": "Ring size",
+    "min": 190,
+    "max": 300,
+    "step": 10,
+    "value": 215,
+    "unit": ""
+   },
+   {
+    "v": "--loss",
+    "label": "Coast",
+    "min": 0.85,
+    "max": 0.99,
+    "step": 0.01,
+    "value": 0.95,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "tunnel",
+  "name": "Tunnel of pictures",
+  "cat": "Galleries",
+  "what": "Pictures hang on all four walls and drift past; the pointer steers, and holding it down speeds you up.",
+  "tune": [
+   {
+    "v": "--speed",
+    "label": "Drift",
+    "min": 0,
+    "max": 6,
+    "step": 0.2,
+    "value": 1.4,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "endless-wall",
+  "name": "Wall without edges",
+  "cat": "Galleries",
+  "what": "Drag the wall any way you like and it never runs out; pictures nearest the middle stand a little taller.",
+  "tune": [
+   {
+    "v": "--glide",
+    "label": "Glide",
+    "min": 0.8,
+    "max": 0.99,
+    "step": 0.01,
+    "value": 0.95,
+    "unit": ""
+   },
+   {
+    "v": "--bulge",
+    "label": "Bulge",
+    "min": 0,
+    "max": 0.6,
+    "step": 0.02,
+    "value": 0.22,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "shred",
+  "name": "Shred it",
+  "cat": "Paper",
+  "what": "Delete a note and it feeds through a shredder, comes out in strips and drops away; Undo tapes it back.",
+  "tune": [
+   {
+    "v": "--strips",
+    "label": "Strips",
+    "min": 5,
+    "max": 24,
+    "step": 1,
+    "value": 13,
+    "unit": ""
+   },
+   {
+    "v": "--feed",
+    "label": "Feed",
+    "min": 300,
+    "max": 3000,
+    "step": 100,
+    "value": 1200,
+    "unit": "ms"
+   }
+  ]
+ },
+ {
+  "id": "paper-plane",
+  "name": "Note that flies off",
+  "cat": "Paper",
+  "what": "Send a note and it folds itself into a paper plane, loops once and leaves.",
+  "tune": [
+   {
+    "v": "--fold",
+    "label": "Fold",
+    "min": 300,
+    "max": 3000,
+    "step": 100,
+    "value": 1100,
+    "unit": "ms"
+   },
+   {
+    "v": "--flight",
+    "label": "Flight",
+    "min": 600,
+    "max": 4000,
+    "step": 100,
+    "value": 1700,
+    "unit": "ms"
+   },
+   {
+    "v": "--trail",
+    "label": "Trail",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#8a93c9",
+    "unit": "color"
+   }
+  ]
+ },
+ {
+  "id": "pop-up-card",
+  "name": "Card that pops up",
+  "cat": "Paper",
+  "what": "Open the card and a paper street stands up inside it; drag to open it slowly and watch it unfold.",
+  "tune": [
+   {
+    "v": "--snap",
+    "label": "Snap",
+    "min": 0.01,
+    "max": 0.15,
+    "step": 0.01,
+    "value": 0.05,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "paper-dial",
+  "name": "Paper dial",
+  "cat": "Paper",
+  "what": "A scalloped paper dial you turn by hand; it clicks over degree by degree and the room warms with it.",
+  "tune": [
+   {
+    "v": "--cool",
+    "label": "Cool",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#3f86c4",
+    "unit": "color"
+   },
+   {
+    "v": "--warm",
+    "label": "Warm",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#e5532d",
+    "unit": "color"
+   },
+   {
+    "v": "--spring",
+    "label": "Spring",
+    "min": 0.3,
+    "max": 0.9,
+    "step": 0.05,
+    "value": 0.6,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "slingshot",
+  "name": "Slingshot button",
+  "cat": "Buttons",
+  "what": "Pull the ball back on its band and let go: it flies, bounces off the walls and rolls home.",
+  "tune": [
+   {
+    "v": "--power",
+    "label": "Power",
+    "min": 0.4,
+    "max": 2,
+    "step": 0.1,
+    "value": 1,
+    "unit": ""
+   },
+   {
+    "v": "--bounce",
+    "label": "Bounce",
+    "min": 0,
+    "max": 0.95,
+    "step": 0.05,
+    "value": 0.7,
+    "unit": ""
+   },
+   {
+    "v": "--ball",
+    "label": "Ball",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#e5532d",
+    "unit": "color"
+   }
+  ]
+ },
+ {
+  "id": "drop-slot",
+  "name": "Drop it in the slot",
+  "cat": "Pointer",
+  "what": "Drag the photo and it swings behind your hand; the slot lights as you near it, and the photo snaps in with a bounce.",
+  "tune": [
+   {
+    "v": "--swing",
+    "label": "Swing",
+    "min": 0,
+    "max": 5,
+    "step": 0.2,
+    "value": 2.2,
+    "unit": ""
+   },
+   {
+    "v": "--spring",
+    "label": "Bounce",
+    "min": 0.4,
+    "max": 0.88,
+    "step": 0.02,
+    "value": 0.74,
+    "unit": ""
+   },
+   {
+    "v": "--lit",
+    "label": "Slot",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#4b63ff",
+    "unit": "color"
+   }
+  ]
+ },
+ {
+  "id": "signature",
+  "name": "Signature that rewinds",
+  "cat": "Details",
+  "what": "Ink thins as you write faster and pools as you slow down; Clear takes it back stroke by stroke.",
+  "tune": [
+   {
+    "v": "--nib",
+    "label": "Nib",
+    "min": 1.5,
+    "max": 9,
+    "step": 0.5,
+    "value": 4.5,
+    "unit": ""
+   },
+   {
+    "v": "--thin",
+    "label": "Thins with speed",
+    "min": 0,
+    "max": 4,
+    "step": 0.1,
+    "value": 1.4,
+    "unit": ""
+   },
+   {
+    "v": "--ink",
+    "label": "Ink",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#1b2a6b",
+    "unit": "color"
+   }
+  ]
+ },
+ {
+  "id": "reactions",
+  "name": "Reactions that fly home",
+  "cat": "Details",
+  "what": "Pick a reaction and it arcs from the picker down to the message, where the count rolls up.",
+  "tune": [
+   {
+    "v": "--arc",
+    "label": "Arc",
+    "min": 0,
+    "max": 60,
+    "step": 2,
+    "value": 26,
+    "unit": "px"
+   },
+   {
+    "v": "--fly",
+    "label": "Flight",
+    "min": 200,
+    "max": 1600,
+    "step": 50,
+    "value": 620,
+    "unit": "ms"
+   }
+  ]
+ },
+ {
+  "id": "toast-stack",
+  "name": "Notices that stack",
+  "cat": "Details",
+  "what": "New notices land on top and the old ones tuck behind; point at the pile and it fans out so you can read them all.",
+  "tune": [
+   {
+    "v": "--peek",
+    "label": "Peek",
+    "min": 4,
+    "max": 18,
+    "step": 1,
+    "value": 9,
+    "unit": "px"
+   },
+   {
+    "v": "--gap",
+    "label": "Gap",
+    "min": 0,
+    "max": 14,
+    "step": 1,
+    "value": 7,
+    "unit": "px"
+   }
+  ]
+ },
+ {
+  "id": "day-night",
+  "name": "Switch from day to night",
+  "cat": "Details",
+  "what": "Slide the sun across and it turns into the moon, while the clouds sink and the stars come out.",
+  "tune": [
+   {
+    "v": "--slide",
+    "label": "Slide",
+    "min": 0.2,
+    "max": 1.5,
+    "step": 0.05,
+    "value": 0.6,
+    "unit": "s"
+   },
+   {
+    "v": "--over",
+    "label": "Overshoot",
+    "min": 1,
+    "max": 2,
+    "step": 0.05,
+    "value": 1.35,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "contours",
+  "name": "Contour lines that rise",
+  "cat": "Backgrounds",
+  "what": "A map of hills in thin lines; the ground swells into a peak under the pointer and sinks back behind it.",
+  "tune": [
+   {
+    "v": "--peak",
+    "label": "Peak",
+    "min": 0,
+    "max": 8,
+    "step": 0.2,
+    "value": 4.2,
+    "unit": ""
+   },
+   {
+    "v": "--reach",
+    "label": "Reach",
+    "min": 20,
+    "max": 140,
+    "step": 5,
+    "value": 60,
+    "unit": ""
+   },
+   {
+    "v": "--line",
+    "label": "Line",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#7fd3ad",
+    "unit": "color"
+   }
+  ]
+ },
+ {
+  "id": "weather",
+  "name": "Weather that lands on the card",
+  "cat": "Backgrounds",
+  "what": "Pick the weather: rain splashes off the card's edge and parts around the pointer, and snow piles up on top.",
+  "tune": [
+   {
+    "v": "--rain",
+    "label": "Rain",
+    "min": 20,
+    "max": 300,
+    "step": 10,
+    "value": 130,
+    "unit": ""
+   },
+   {
+    "v": "--pile",
+    "label": "Snow sticks",
+    "min": 0.1,
+    "max": 3,
+    "step": 0.1,
+    "value": 0.8,
+    "unit": ""
+   }
+  ]
+ },
+ {
+  "id": "voice-note",
+  "name": "Hold to record",
+  "cat": "AI chat",
+  "what": "Hold the button and it opens into a live wave; slide left to throw it away, or let go to get a clip you can scrub.",
+  "tune": [
+   {
+    "v": "--throw",
+    "label": "Slide to delete",
+    "min": 30,
+    "max": 160,
+    "step": 5,
+    "value": 80,
+    "unit": "px"
+   },
+   {
+    "v": "--wave",
+    "label": "Wave",
+    "min": 0,
+    "max": 0,
+    "step": 0,
+    "value": "#ff8a5b",
+    "unit": "color"
+   }
+  ]
  }
 ]

@@ -46,8 +46,8 @@ export const ladder = /* @__PURE__ */ scene("ladder", "A ladder leaning on a wal
 export const monitor = /* @__PURE__ */ scene("monitor", "A monitor on its stand that turns toward the side the pointer is on, one long page on its screen.", S1.monitor);
 /** A toolbox whose lid swings open as the pointer nears, and the tray of tools inside rises. */
 export const toolbox = /* @__PURE__ */ scene("toolbox", "A toolbox whose lid swings open as the pointer nears, and the tray of tools inside rises.", S1.toolbox);
-/** A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights. */
-export const barrier = /* @__PURE__ */ scene("barrier", "A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights.", S1.barrier);
+/** A parking lot barrier whose striped arm lifts as the pointer nears, and its lamp lights. */
+export const barrier = /* @__PURE__ */ scene("barrier", "A parking lot barrier whose striped arm lifts as the pointer nears, and its lamp lights.", S1.barrier);
 /** A tray of paper clips beside a horseshoe magnet: the clips near the pointer jump up, as if it carried one. */
 export const magnet = /* @__PURE__ */ scene("magnet", "A tray of paper clips beside a horseshoe magnet: the clips near the pointer jump up, as if it carried one.", S1.magnet);
 /** A traffic light: the pointer's height picks which lamp is lit, and at rest it waits on red. */
