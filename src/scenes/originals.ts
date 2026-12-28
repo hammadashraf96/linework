@@ -91,29 +91,35 @@ export const resume = (): Spec => ({
   ],
 });
 
-/* Envelope: an envelope standing on a desk, with a stamp, a postmark and an address; as the pointer nears, the flap on its back folds up and a letter rises out from inside. */
+/* Envelope: the back of an envelope standing on a desk, sealed with wax. As the pointer nears, the flap swings up and over the top,
+   then the letter rises out of the pocket in front of it. (The flap belongs to the address sheet, so from the stamp side it would hide the letter.) */
 export const envelope = (): Spec => {
-  const flap = hinge("x", [0, 0, 40], -165);
+  const part = (v: number, a: number, b: number) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const flap = (v: number): Pose => ({ axis: "x", at: [0, 0.4, 40], deg: 189 * part(v, 0, 0.6), t: [0, 1.9 * (1 - part(v, 0.2, 0.5)), 0] }); // clear of the letter before it moves
+  const rise = (v: number): Pose => ({ t: [0, 0, 14 * part(v, 0.5, 1)] });
   return {
     id: "envelope", label: "An envelope: as the pointer nears, the flap swings open and a letter rises out.",
     act: { k: "near", c: [30, 2, 30] },
     parts: [
       face([[-14, -10, 0], [74, -10, 0], [74, 18, 0], [-14, 18, 0]], { cls: "nf lo" }),
-      // the back sheet, and its flap folded down behind it
+      // the address sheet, at the back
       box([0, 0, 0], [60, 0.8, 40], { r: 0.3 }),
-      ...all([face([[0, -0.1, 40], [60, -0.1, 40], [32, -0.1, 15], [28, -0.1, 15]])], { pose: flap, hi: on }),
-      // the letter between the sheets
+      // the letter
       ...all([
-        face([[4, 1, 4], [56, 1, 4], [56, 1, 38], [4, 1, 38]], { paint: "#fbfaf6" }),
-        ...[32, 28, 24, 20, 16].map((z, k): Part => line([[9, 1.05, z], [k === 4 ? 34 : 51, 1.05, z]], { cls: "nf lo" })),
-        line([[9, 1.05, 35], [20, 1.05, 35]], { cls: "nf" }), line([[38, 1.05, 10], [51, 1.05, 10], [49, 1.05, 8], [53, 1.05, 7]], { cls: "nf lo" }),
-      ], { pose: lift(17), hi: on }),
-      // the front sheet: stamp, postmark, address and return address
-      box([0, 1.2, 0], [60, 2, 40], { r: 0.3 }),
-      panel("y", 2, 46, 28, 55, 37, { cls: "nf", paint: "#f4f1ea" }), panel("y", 2.05, 47, 29, 54, 36, { cls: "nf lo", paint: "#c8322a" }), disc("y", 2.05, 50.5, 32.5, 1.6, { cls: "nf lo", n: 10 }),
-      disc("y", 2.05, 42, 31, 4, { cls: "nf lo", n: 18 }), ...[29.6, 31, 32.4].map((z): Part => trace("y", 2.05, [[44.6, z], [52, z + 0.6]], { cls: "nf lo" })),
-      ...[14, 11, 8].map((z, k): Part => trace("y", 2.05, [[22, z], [k === 2 ? 34 : 40, z]], { cls: k ? "nf lo" : "nf" })),
-      trace("y", 2.05, [[4, 36], [14, 36]], { cls: "nf lo" }), trace("y", 2.05, [[4, 34], [11, 34]], { cls: "nf lo" }),
+        face([[4, 1.2, 4], [56, 1.2, 4], [56, 1.2, 38], [4, 1.2, 38]], { paint: "#fbfaf6" }),
+        ...[30, 26, 22, 18, 14].map((z, k): Part => line([[9, 1.25, z], [k === 4 ? 34 : 51, 1.25, z]], { cls: "nf lo", on: true })),
+        line([[9, 1.25, 34], [22, 1.25, 34]], { cls: "nf", on: true }),
+      ], { pose: rise, hi: on }),
+      // the pocket: two side folds meeting in a V, and the bottom fold glued over them
+      face([[60, 0.8, 0], [60, 2, 0], [60, 2, 40], [60, 0.8, 40]]),
+      face([[0, 2, 0], [60, 2, 0], [60, 2, 40], [33, 2, 19], [27, 2, 19], [0, 2, 40]]),
+      line([[0.6, 2.05, 0.4], [27, 2.05, 16.4], [30, 2.05, 17.4], [33, 2.05, 16.4], [59.4, 2.05, 0.4]], { cls: "nf", on: true }),
+      // the flap: its wax seal outside, its patterned lining inside
+      ...all([
+        face([[0, 0.4, 40], [60, 0.4, 40], [33, 0.4, 14.4], [30, 0.4, 13], [27, 0.4, 14.4]]),
+        face([[5, 0.35, 38.4], [55, 0.35, 38.4], [32, 0.35, 16.6], [30, 0.35, 15.8], [28, 0.35, 16.6]], { cls: "nf", paint: "#8ba3b8", side: "-y", on: true }),
+        disc("y", 0.45, 30, 17.5, 3.4, { n: 22, paint: "#b3261e", side: "y", on: true }), disc("y", 0.5, 30, 17.5, 2.1, { cls: "nf lo", n: 18, paint: "#b3261e", side: "y", on: true }),
+      ], { pose: flap, hi: on }),
     ],
   };
 };
