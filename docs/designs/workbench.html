@@ -97,7 +97,7 @@ h1 { font-weight: 700; font-size: clamp(42px, 5.4vw, 74px); line-height: 1; lett
   <div class="row"><span>Membership is $40 a year, or $15 if you're on SNAP.</span><a class="btn" href="#top">Join the library</a></div>
 </main>
 <script type="module">
-import { still } from "./kit.js?v=2";
+import { still } from "./kit.js?v=3";
 // Tiles lean toward the pointer
 if (!still && matchMedia("(pointer: fine)").matches) document.querySelectorAll(".bento .t").forEach((t) => {
   t.addEventListener("pointermove", (e) => { const r = t.getBoundingClientRect(), k = t.classList.contains("kit") ? 1.5 : 5; t.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * k + "deg"); t.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * k + "deg"); });

@@ -12,8 +12,8 @@ button{font:inherit;color:inherit}
 .f label{position:absolute;left:15px;top:15px;color:#7b7e88;pointer-events:none;transition:transform .2s,font-size .2s,color .2s;transform-origin:left}
 .f input:focus{border-color:var(--focus)}.f input:focus+label,.f input:not(:placeholder-shown)+label{transform:translateY(-9px) scale(.78);color:var(--focus)}
 .f small{display:block;margin-top:6px;color:#7b7e88;font-size:13px}.f input:not(:placeholder-shown):invalid{border-color:#c8362c}
-.f input:not(:placeholder-shown):invalid~small{color:#c8362c}
+.f .no{display:none;color:#c8362c}.f input:not(:placeholder-shown):invalid~small{display:none}.f input:not(:placeholder-shown):invalid~.no{display:block}
 </style></head><body>
-<div class="f"><input id="e" type="email" placeholder=" " autocomplete="email"><label for="e">Work email</label><small>We send one email a month. No more.</small></div>
+<div class="f"><input id="e" type="email" placeholder=" " autocomplete="email"><label for="e">Work email</label><small>We send one email a month. No more.</small><small class="no">Finish the address, like ana@studio.com</small></div>
 
 </body></html>

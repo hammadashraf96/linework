@@ -18,7 +18,7 @@ const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPrope
 const pic = document.querySelector('.pic'); let px = 0, py = 0, x = 0, y = 0, on = false;
 document.querySelectorAll('li a').forEach((a) => { a.addEventListener('pointerenter', () => { pic.style.background = a.dataset.c; pic.textContent = a.firstChild.textContent; pic.classList.add('on'); on = true; });
   a.addEventListener('pointerleave', () => { pic.classList.remove('on'); on = false; }); a.addEventListener('click', (e) => e.preventDefault()); });
-addEventListener('pointermove', (e) => { px = e.clientX + 24; py = e.clientY - 60; if (!on) { x = px; y = py; } });
+addEventListener('pointermove', (e) => { px = Math.min(innerWidth - 178, e.clientX + 24); py = Math.max(8, Math.min(innerHeight - 128, e.clientY - 60)); if (!on) { x = px; y = py; } });
 (function step() { const k = tv('--lag'), dx = (px - x) * k; x += dx; y += (py - y) * k;
   const lean = Math.max(-1, Math.min(1, dx / 20)) * tv('--turn'); pic.style.transform = `translate(${x}px,${y}px) rotate(${lean}deg)`; requestAnimationFrame(step); })();
 </script>

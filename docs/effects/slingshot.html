@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slingshot button · Linework effects</title><link rel="icon" href="data:,">
+<!-- Slingshot button: Pull the ball back on its band and let go: it flies, bounces off the walls and rolls home. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--power:1;--bounce:0.7;--ball:#e5532d}
+body{overflow:hidden}svg{position:fixed;inset:0;width:100%;height:100%;touch-action:none}.ball{cursor:grab;outline:none}.ball:active{cursor:grabbing}.ball:focus-visible{outline:none}.ball:focus-visible circle{stroke:#1c1d22;stroke-width:3}text{font-weight:600;font-size:13px;fill:#6b6e78;text-anchor:middle}
+</style></head><body>
+<svg><path class="band" fill="none" stroke="#7a3b22" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><g class="posts" fill="#3a3d49"><rect width="9" height="46" rx="4.5"/><rect width="9" height="46" rx="4.5"/></g><path class="aim" fill="none" stroke="#a9acb6" stroke-width="3" stroke-dasharray="0 11" stroke-linecap="round"/><g class="ball" tabindex="0" role="button" aria-label="Launch"><circle r="22" fill="var(--ball)"/><path d="M-5 7 0-8 5 7 0 4z" fill="#fff"/></g><text>Pull the ball down, then let go</text></svg>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg = document.querySelector('svg'), band = svg.querySelector('.band'), ball = svg.querySelector('.ball'), aim = svg.querySelector('.aim'), posts = svg.querySelectorAll('.posts rect'), text = svg.querySelector('text');
+let W, H, hx, hy, x, y, vx = 0, vy = 0, state = 'rest', n = 0, spin = 0; const size = () => { W = innerWidth; H = innerHeight; hx = W / 2; hy = H * 0.52; posts[0].setAttribute('x', hx - 54); posts[1].setAttribute('x', hx + 45); posts.forEach((p) => p.setAttribute('y', hy - 8)); text.setAttribute('x', hx); text.setAttribute('y', H - 14); if (state === 'rest') { x = hx; y = hy; } }; size(); addEventListener('resize', size);
+const MAX = 84, draw = () => { const on = state === 'pull' || state === 'rest', bx = on ? x : hx, by = on ? y : hy + Math.sin(n * 0.9) * 16 * Math.exp(-n / 9); band.setAttribute('d', `M${hx - 49} ${hy}Q${bx - 26} ${by + (on ? 14 : 0)} ${bx} ${by + (on ? 20 : 0)}Q${bx + 26} ${by + (on ? 14 : 0)} ${hx + 49} ${hy}`);
+  const shake = state === 'pull' && !still && Math.hypot(x - hx, y - hy) > MAX - 3 ? Math.random() * 2 - 1 : 0; ball.setAttribute('transform', `translate(${x + shake},${y}) rotate(${spin})`);
+  if (state === 'pull') { let px = x, py = y, ax = (hx - x) * 0.2 * tv('--power'), ay = (hy - y) * 0.2 * tv('--power'), d = `M${px} ${py}`; for (let i = 0; i < 16; i++) { ay += 0.45; px += ax; py += ay; d += `L${px} ${py}`; } aim.setAttribute('d', d); } else aim.setAttribute('d', ''); };
+const go = () => { state = 'fly'; n = 0; vx = (hx - x) * 0.2 * tv('--power'); vy = (hy - y) * 0.2 * tv('--power'); }, home = () => { state = 'home'; n = 0; };
+const step = () => { n++; if (state === 'fly') { vy += 0.45; x += vx; y += vy; spin += vx * 2; const B = tv('--bounce'); if (x < 22 || x > W - 22) { x = Math.max(22, Math.min(W - 22, x)); vx *= -B; } if (y < 22) { y = 22; vy *= -B; } if (y > H - 22) { y = H - 22; vy *= -B; vx *= 0.94; } if (n > 170 || (n > 30 && Math.hypot(vx, vy) < 0.7 && y > H - 24)) home(); }
+  if (state === 'home') { x += (hx - x) * 0.1; y += (hy - y) * 0.1; spin *= 0.86; if (Math.hypot(hx - x, hy - y) < 0.4) { x = hx; y = hy; spin = 0; state = 'rest'; } } draw(); requestAnimationFrame(step); };
+ball.addEventListener('pointerdown', (e) => { state = 'pull'; spin = 0; ball.setPointerCapture(e.pointerId); }); ball.addEventListener('pointermove', (e) => { if (state !== 'pull') return; const dx = e.clientX - hx, dy = e.clientY - hy, d = Math.hypot(dx, dy), k = d > MAX ? MAX / d : 1; x = hx + dx * k; y = hy + dy * k; });
+const up = () => { if (state !== 'pull') return; Math.hypot(x - hx, y - hy) < 12 || still ? home() : go(); }; ball.addEventListener('pointerup', up); ball.addEventListener('pointercancel', up);
+ball.addEventListener('keydown', (e) => { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); if (state !== 'rest' || still) return; x = hx - 34; y = hy + 62; go(); }); step();
+</script>
+</body></html>

@@ -126,18 +126,18 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 17px; }
     <div class="acts"><a class="btn" href="#pricing">Start free</a><a class="btn btn--ghost" href="#how">See it chase one</a></div>
     <p class="risk">Clients pay in 9 days on average · free for your first 3 clients · no card</p>
     <div class="scene" id="how"><div class="stage">
-    <div class="days"><b id="day">24 Feb</b><div class="track" id="track" aria-hidden="true"><em></em></div><small>Scroll to move the days</small></div>
+    <div class="days"><b id="day">Feb 24</b><div class="track" id="track" aria-hidden="true"><em></em></div><small>Scroll to move the days</small></div>
     <div class="app">
       <div class="inv">
-        <div class="top"><div><p class="mono inv-id">INV-0042</p><p class="to">To Halden Studio · due 3 March</p></div><span class="status" id="status">Overdue 2 days</span></div>
+        <div class="top"><div><p class="mono inv-id">INV-0042</p><p class="to">To Halden Studio · due March 3</p></div><span class="status" id="status">Overdue 2 days</span></div>
         <table><tbody><tr><td>Brand identity, round 2</td><td class="mono">$1,800.00</td></tr><tr><td>Type license (passed on)</td><td class="mono">$240.00</td></tr><tr><td>Print files</td><td class="mono">$160.00</td></tr></tbody><tfoot><tr><td>Total</td><td class="mono">$2,200.00</td></tr></tfoot></table>
       </div>
       <div class="chase" aria-live="polite">
         <p class="chase-h">What Tally sends</p>
-        <div class="step" data-on="0"><i></i><span>Invoice sent<br><small>with a pay-by-card link</small></span><small class="mono">24 Feb</small></div>
-        <div class="step" data-on="8"><i></i><span>Friendly nudge<br><small>“Just in case it got buried”</small></span><small class="mono">4 Mar</small></div>
-        <div class="step" id="firm" data-on="11"><i></i><span>Firmer note<br><small>“This is now a week late”</small></span><small class="mono">7 Mar</small></div>
-        <div class="step" id="thanks" data-on="12"><i></i><span>Thank-you<br><small>sent when it is paid</small></span><small class="mono">8 Mar</small></div>
+        <div class="step" data-on="0"><i></i><span>Invoice sent<br><small>with a pay-by-card link</small></span><small class="mono">Feb 24</small></div>
+        <div class="step" data-on="8"><i></i><span>Friendly nudge<br><small>“Just in case it got buried”</small></span><small class="mono">Mar 4</small></div>
+        <div class="step" id="firm" data-on="11"><i></i><span>Firmer note<br><small>“This is now a week late”</small></span><small class="mono">Mar 7</small></div>
+        <div class="step" id="thanks" data-on="12"><i></i><span>Thank-you<br><small>sent when it is paid</small></span><small class="mono">Mar 8</small></div>
       </div>
     </div>
     </div></div>
@@ -190,14 +190,14 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 17px; }
 </main>
 <footer class="wrap"><a class="brand" href="#top"><i></i>Tally</a><span>A made-up app: a Linework design, MIT</span></footer>
 <script type="module">
-import { still } from "./kit.js?v=2";
-// The scene: scroll through the scene moves the calendar from 24 Feb (day 0) to 8 Mar (day 12)
+import { still } from "./kit.js?v=3";
+// The scene: scroll through the scene moves the calendar from Feb 24 (day 0) to Mar 8 (day 12)
 const scene = document.querySelector(".scene"), track = document.getElementById("track"), mark = track.querySelector("em"), dayOut = document.getElementById("day"), status = document.getElementById("status"), steps = [...document.querySelectorAll(".step[data-on]")];
 const DAYS = 13, start = new Date(2027, 1, 24);
 for (let d = 0; d < DAYS; d++) { const t = document.createElement("i"); t.style.left = (d / (DAYS - 1) * 100) + "%"; if (d === 0 || d === 8 || d === 11 || d === 12) t.className = "big"; track.insertBefore(t, mark); }
 let lastDay = -1;
 const at = (day) => { if (day === lastDay) return; lastDay = day; const dt = new Date(start); dt.setDate(dt.getDate() + day);
-  dayOut.textContent = dt.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); mark.style.left = (day / (DAYS - 1) * 100) + "%";
+  dayOut.textContent = dt.toLocaleDateString("en-US", { day: "numeric", month: "short" }); mark.style.left = (day / (DAYS - 1) * 100) + "%";
   steps.forEach((s) => { s.classList.toggle("done", day >= +s.dataset.on); s.classList.toggle("now", day === +s.dataset.on); });
   const late = day - 7; status.classList.toggle("paid", day >= 12); status.textContent = day >= 12 ? "Paid" : late > 0 ? `Overdue ${late} day${late > 1 ? "s" : ""}` : `Due in ${7 - day} day${7 - day === 1 ? "" : "s"}`; };
 const onScroll = () => { const r = scene.getBoundingClientRect(), k = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); at(Math.round(k * (DAYS - 1))); };

@@ -92,15 +92,15 @@ h1 { font: 400 clamp(40px, 5vw, 66px)/1.05 Gloock, Georgia, serif; letter-spacin
   </div>
   <div class="filters" role="group" aria-label="Show reviews about"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="homes">Homes</button><button type="button" aria-pressed="false" data-f="shops">Shops</button><button type="button" aria-pressed="false" data-f="gutters">Gutters</button></div>
   <div class="reviews">
-    <article class="rev" data-k="homes"><span class="tag">Home · every 6 weeks</span><blockquote>“They came back the next day, free, because it rained an hour after. I didn't even ask.”</blockquote><footer><i>AM</i><span><b>Anna M.</b>Headingley, 2 years</span></footer></article>
-    <article class="rev" data-k="shops"><span class="tag">Shop front · weekly</span><blockquote>“Before we open, every Monday. Never once had to chase them.”</blockquote><footer><i>JO</i><span><b>Jide O.</b>Bakery on Otley Road</span></footer></article>
-    <article class="rev" data-k="gutters"><span class="tag">Gutters · once a year</span><blockquote>“They sent photos of the gutters before and after. That's how I knew what I was paying for.”</blockquote><footer><i>RK</i><span><b>Ruth K.</b>Roundhay, 4 years</span></footer></article>
+    <article class="rev" data-k="homes"><span class="tag">Home · every 6 weeks</span><blockquote>“They came back the next day, free, because it rained an hour after. I didn't even ask.”</blockquote><footer><i>AM</i><span><b>Anna M.</b>Ballard, 2 years</span></footer></article>
+    <article class="rev" data-k="shops"><span class="tag">Shop front · weekly</span><blockquote>“Before we open, every Monday. Never once had to chase them.”</blockquote><footer><i>JO</i><span><b>Jide O.</b>Bakery on Elm Street</span></footer></article>
+    <article class="rev" data-k="gutters"><span class="tag">Gutters · once a year</span><blockquote>“They sent photos of the gutters before and after. That's how I knew what I was paying for.”</blockquote><footer><i>RK</i><span><b>Ruth K.</b>Fremont, 4 years</span></footer></article>
     <article class="rev" data-k="homes" hidden><span class="tag">Home · every 8 weeks</span><blockquote>“The frames get cleaned too, not just the glass. Small thing, big difference.”</blockquote><footer><i>TS</i><span><b>Tom S.</b>Chapel Allerton</span></footer></article>
   </div>
   <p class="src">These are made-up reviews for a made-up firm, to show the layout.</p>
 </main>
 <script type="module">
-import { still } from "./kit.js?v=2";
+import { still } from "./kit.js?v=3";
 // Filter the reviews; "All" shows the first three
 const fs = [...document.querySelectorAll("[data-f]")], rs = [...document.querySelectorAll(".rev")];
 fs.forEach((b) => b.addEventListener("click", () => { fs.forEach((x) => x.setAttribute("aria-pressed", x === b)); const f = b.dataset.f; rs.forEach((r, i) => (r.hidden = f === "all" ? i > 2 : r.dataset.k !== f)); }));

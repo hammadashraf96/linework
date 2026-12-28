@@ -113,14 +113,14 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 20px; }
         <article class="cab" style="--i:1"><div class="lw-ink" data-lw="telescope" data-label=""></div><div><h3>Lookout</h3><p>On the ridge, with a glass roof over the bed and a telescope we will show you how to use.</p><div class="meta"><span>Sleeps 2</span><span>Sauna</span></div><div class="row"><b>$240<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
         <article class="cab cab--winter" style="--i:2"><span class="season">Winter: skates by the door</span><div class="lw-ink" data-lw="sailboat" data-label=""></div><div><h3>Shore</h3><p>On the water: a rowing boat in summer, and in winter the lake is yours to skate on.</p><div class="meta"><span>Sleeps 4</span><span>Boat</span></div><div class="row"><b>$280<small> a night</small></b><a href="#book">Check dates</a></div></div></article>
       </div>
-      <div class="facts"><div><b data-count="41" data-suf=" km">41 km</b><span>to the nearest shop</span></div><div><b>0</b><span>bars of signal</span></div><div><b data-count="18" data-pre="−" data-suf="°">−18°</b><span>coldest night last winter</span></div><div><b data-count="1206">1,206</b><span>stays, 4.9 on average</span></div></div>
+      <div class="facts"><div><b data-count="26" data-suf=" miles">26 miles</b><span>to the nearest shop</span></div><div><b>0</b><span>bars of signal</span></div><div><b data-count="22" data-pre="−" data-suf="°F">−22°F</b><span>coldest night last winter</span></div><div><b data-count="1206">1,206</b><span>stays, 4.9 on average</span></div></div>
     </section>
 
     <section id="getting-there" class="split">
-      <h2 class="display">The last 6 km are on foot or by sledge</h2>
+      <h2 class="display">The last 4 miles are on foot or by sled</h2>
       <ul class="list" data-reveal>
         <li style="--i:0"><b>By train</b><span>To Lindvik, then our van meets every train on arrival days.</span></li>
-        <li style="--i:1"><b>By car</b><span>Park at the gate. We pull your bags in on a sledge or a cart.</span></li>
+        <li style="--i:1"><b>By car</b><span>Park at the gate. We pull your bags in on a sled or a cart.</span></li>
         <li style="--i:2"><b>Arrive</b><span>From 3 pm. The stove is lit and the kettle is full.</span></li>
         <li style="--i:3"><b>Leave</b><span>By 11 am. Leave the dishes; we will do them.</span></li>
       </ul>
@@ -130,19 +130,19 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 20px; }
       <h2 class="display">Before you book</h2>
       <div>
         <details open><summary>No signal at all? What if something goes wrong?</summary><p>Each cabin has a radio to the farmhouse, answered day and night, and we are 15 minutes away on the snowmobile. The farmhouse has wifi if you need to check something.</p></details>
-        <details><summary>Is it warm enough in winter?</summary><p>Yes. The walls are 30 cm of insulation, the stove heats the room in twenty minutes, and there is underfloor heating in the bathroom.</p></details>
+        <details><summary>Is it warm enough in winter?</summary><p>Yes. The walls are 12 inches of insulation, the stove heats the room in twenty minutes, and there is underfloor heating in the bathroom.</p></details>
         <details><summary>What if we have to cancel?</summary><p>Full refund up to 14 days before. After that, we refund what we can rebook.</p></details>
       </div>
     </section>
   </div>
   <section class="end lightsrc"><div class="wrap"><h2 class="display">Book two nights. Stay three.</h2><p>The third night is free on every winter stay. Arrive on a Friday and leave on a Monday.</p><a class="btn" href="#book" data-jelly>Check dates</a></div></section>
 </main>
-<div class="wrap"><footer><a class="brand" href="#top">North<span>bound</span></a><span>Lindvik, 6 km past the gate</span><span>A made-up place: a Linework design, MIT</span></footer></div>
+<div class="wrap"><footer><a class="brand" href="#top">North<span>bound</span></a><span>Lindvik, Minnesota, 4 miles past the gate</span><span>A made-up place: a Linework design, MIT</span></footer></div>
 <script type="module">
-import { still } from "./kit.js?v=2";
+import { still } from "./kit.js?v=3";
 // Nights and price follow the dates
 const inp = document.getElementById("in"), out = document.getElementById("out");
-const sum = () => { const n = Math.max(1, Math.round((new Date(out.value) - new Date(inp.value)) / 864e5)) || 1; document.getElementById("n").textContent = n + (n === 1 ? " night" : " nights"); document.getElementById("cost").textContent = "$" + (190 * n).toLocaleString("en-GB"); };
+const sum = () => { const n = Math.max(1, Math.round((new Date(out.value) - new Date(inp.value)) / 864e5)) || 1; document.getElementById("n").textContent = n + (n === 1 ? " night" : " nights"); document.getElementById("cost").textContent = "$" + (190 * n).toLocaleString("en-US"); };
 inp.addEventListener("change", sum); out.addEventListener("change", sum);
 
 // The ridges also lean a little with the pointer

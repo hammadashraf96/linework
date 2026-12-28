@@ -40,7 +40,7 @@ Fifty-five play drawings, flat and freer, some in the three accent colors. They 
 | `ladder` | A ladder leaning on a wall whose rungs light from the bottom up as the pointer climbs | Fills along |
 | `monitor` | A monitor on its stand that turns toward the side the pointer is on, one long page on its screen | Tips over |
 | `toolbox` | A toolbox whose lid swings open as the pointer nears, and the tray of tools inside rises | Opens up |
-| `barrier` | A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights | Opens up |
+| `barrier` | A parking lot barrier whose striped arm lifts as the pointer nears, and its lamp lights | Opens up |
 | `magnet` | A tray of paper clips beside a horseshoe magnet: the clips near the pointer jump up, as if it carried one | Lifts near |
 | `traffic` | A traffic light: the pointer's height picks which lamp is lit, and at rest it waits on red | Picks one |
 | `archive` | Five archive boxes on a shelf: the one under the pointer slides out toward you | Picks one |
@@ -210,7 +210,7 @@ The kit also gives each page a few small motions by attribute: `data-reveal` (ch
 
 ## Effects and resources
 
-For one interaction rather than a whole page, start from an effect in `docs/effects/` (live at https://hammadashraf96.github.io/linework/effects.html): 58 standalone files, no library, grouped as Pointer (spotlight, magnetic, cursor label, lens, reveal, rubber slider, avatars that lean up, throwable marquee, list with a following picture), Cards (tilt and glare, focus, glowing border, stack, swipe deck, page peel), Text (words that arrive, scramble, flipping word, split-flap, wobble, rolling counter, shimmer, letters that shy away), Buttons (jelly, states, moving border, hold to confirm, delete into dust, button that becomes its menu, plus that splits into drops, confetti), Scroll (tracing beam, sticky steps, lit words, kinetic rows), Backgrounds (ripple grid, aurora, dot field, globe), AI chat (light round the prompt, thinking steps, streamed answer, files landing), Data (scrub chart, heatmap, money flow, uptime bars) and Details (sliding tab pill, copy feedback, floating label, shortcut hints, rows that glide when sorted, field that shakes no, progress rings, skeleton swap, shape-changing pill, slider with stops, keys that click). Copy the file's style and script into the page and keep its reduced-motion rule. For references, fonts, color and motion tools, point to https://hammadashraf96.github.io/linework/resources.html.
+For one interaction rather than a whole page, start from an effect in `docs/effects/` (live at https://hammadashraf96.github.io/linework/effects.html): 82 standalone files, no library, grouped as Pointer (spotlight, magnetic, cursor label, lens, reveal, rubber slider, avatars that lean up, throwable marquee, list with a following picture, photo you drop in a slot), Cards (tilt and glare, focus, glowing border, stack, swipe deck, page peel), Text (words that arrive, scramble, flipping word, split-flap, wobble, rolling counter, shimmer, letters that shy away), Buttons (jelly, states, moving border, hold to confirm, delete into dust, button that becomes its menu, plus that splits into drops, confetti, slingshot), Scroll (tracing beam, sticky steps, lit words, kinetic rows), Backgrounds (ripple grid, aurora, dot field, globe, contour lines, weather that lands on a card), AI chat (light round the prompt, thinking steps, streamed answer, files landing, hold-to-record voice note), Data (scrub chart, heatmap, money flow, uptime bars), Details (sliding tab pill, copy feedback, floating label, shortcut hints, rows that glide when sorted, field that shakes no, progress rings, skeleton swap, shape-changing pill, slider with stops, keys that click, signature that rewinds, flying reactions, stacked notices, day and night switch), Pictures (before and after, newsprint with a color lens, letters, zooming tiles, picture that arrives, shockwave, burn, ribbed glass; each paints its own landscape in code, so swap `paint()` for your image), Galleries (ring, tunnel, endless wall) and Paper (shredder, folding plane, pop-up card, dial). Copy the file's style and script into the page and keep its reduced-motion rule. For references, fonts, color and motion tools, point to https://hammadashraf96.github.io/linework/resources.html.
 
 ## Add one
 
@@ -224,7 +224,7 @@ For one interaction rather than a whole page, start from an effect in `docs/effe
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.12.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.13.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```

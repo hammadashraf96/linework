@@ -163,10 +163,10 @@ export const toolbox = (): Spec => {
   };
 };
 
-/* Barrier: a car park barrier whose striped arm lifts as the pointer nears; the lamp on the cabinet lights. */
+/* Barrier: a parking lot barrier whose striped arm lifts as the pointer nears; the lamp on the cabinet lights. */
 const boom = (v: number): Pose => ({ axis: "y", at: [8, 15, 27], deg: -80 * v });
 export const barrier = (): Spec => ({
-  id: "barrier", label: "A car park barrier whose striped arm lifts as the pointer nears, and its lamp lights.",
+  id: "barrier", label: "A parking lot barrier whose striped arm lifts as the pointer nears, and its lamp lights.",
   act: { k: "near", c: [34, 10, 26] },
   parts: [
     box([-5, -4, 0], [15, 16, 2], { r: 1.5 }),

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signature that rewinds · Linework effects</title><link rel="icon" href="data:,">
+<!-- Signature that rewinds: Ink thins as you write faster and pools as you slow down; Clear takes it back stroke by stroke. From Linework (MIT): https://hammadashraf96.github.io/linework/effects.html -->
+<style>
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{display:grid;place-items:center;font:16px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f5f1;color:#1c1d22;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+:root{--nib:4.5;--thin:1.4;--ink:#1b2a6b}
+.s{width:min(350px,92vw);background:#fff;border:1px solid #dedbd2;border-radius:14px;padding:14px;position:relative}canvas{width:100%;height:150px;display:block;touch-action:none;cursor:crosshair}.ln{position:absolute;left:26px;right:26px;top:126px;border-top:1.5px solid #d6d3ca;pointer-events:none}.ln::before{content:"×";position:absolute;left:0;bottom:2px;color:#a3a6ae;font-size:18px}
+.r{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:#5c5f69;min-height:36px}.r b{color:#2f7a4b}.r button{padding:8px 14px;border-radius:999px;border:1px solid #d6d3ca;background:#fff;font-weight:600;cursor:pointer}.r button:disabled{opacity:.4;cursor:default}
+</style></head><body>
+<div class="s"><canvas role="img" aria-label="Signature pad"></canvas><div class="ln"></div><div class="r"><span aria-live="polite">Sign with a finger or the mouse</span><button type="button" disabled>Clear</button></div></div>
+<script>
+const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const c = document.querySelector('canvas'), g = c.getContext('2d'), say = document.querySelector('.r span'), btn = document.querySelector('button'), D = devicePixelRatio || 1; let strokes = [], cur = null, timer, back = false;
+const fit = () => { c.width = c.clientWidth * D; c.height = 150 * D; all(); }, seg = (a, b) => { g.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--ink'); g.lineCap = 'round'; g.lineWidth = b[2]; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); };
+const all = () => { g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, c.width, c.height); for (const s of strokes) for (let i = 1; i < s.length; i++) seg(s[i - 1], s[i]); };
+const at = (e) => { const r = c.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+c.addEventListener('pointerdown', (e) => { if (back) return; clearTimeout(timer); const [x, y] = at(e); cur = [[x, y, tv('--nib'), e.timeStamp], [x + 0.1, y, tv('--nib') * 0.9, e.timeStamp]]; strokes.push(cur); seg(cur[0], cur[1]); c.setPointerCapture(e.pointerId); btn.disabled = false; say.textContent = 'Signing'; });
+c.addEventListener('pointermove', (e) => { if (!cur) return; for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const p = cur[cur.length - 1], [mx, my] = at(q), x = p[0] + (mx - p[0]) * 0.6, y = p[1] + (my - p[1]) * 0.6, d = Math.hypot(x - p[0], y - p[1]); if (d < 0.6) continue;
+  const speed = d / Math.max(1, q.timeStamp - p[3]), w = p[2] + (tv('--nib') / (1 + speed * tv('--thin')) - p[2]) * 0.3, n = [x, y, Math.max(0.8, w), q.timeStamp]; cur.push(n); seg(p, n); } }); // the width drifts toward what the speed asks for, so it never jumps
+const up = () => { if (!cur) return; cur = null; timer = setTimeout(() => (say.innerHTML = '<b>Signed</b>'), 900); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
+btn.addEventListener('click', () => { clearTimeout(timer); btn.disabled = true; back = true; const total = strokes.reduce((n, s) => n + s.length, 0), per = Math.max(1, Math.ceil(total / (still ? 1 : 36))); (function pop() { for (let i = 0; i < per && strokes.length; i++) { const s = strokes[strokes.length - 1]; s.pop(); if (s.length < 2) strokes.pop(); } all(); if (strokes.length) requestAnimationFrame(pop); else { back = false; say.textContent = 'Sign with a finger or the mouse'; } })(); });
+addEventListener('resize', fit); fit();
+</script>
+</body></html>
