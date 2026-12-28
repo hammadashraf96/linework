@@ -2,7 +2,7 @@
 
 ![Linework: drawings that answer the pointer](docs/og.png)
 
-A hundred and forty original drawings for web pages that move when you point at them. A hundred are isometric line drawings: point at the door and it swings open; point at the clock and its hands turn to you. Forty more play: creatures that follow you, words whose letters run, dot fields that part, and strings and toys you pluck and pull. No framework, 11 to 57 KB a drawing.
+A hundred and fifty-five original drawings for web pages that move when you point at them. A hundred are isometric line drawings: point at the door and it swings open; point at the clock and its hands turn to you. Fifty-five more play: creatures that follow you, words whose letters run, dot fields that part, and strings and toys you pluck and pull. No framework, 11 to 57 KB a drawing.
 
 **Gallery and docs:** https://hammadashraf96.github.io/linework/
 
@@ -148,20 +148,35 @@ A hundred and forty original drawings for web pages that move when you point at 
 | LW-138 | `cradle` | A Newton's cradle: pull an end ball out toward the pointer, move away, and it falls and knocks the far one out. |
 | LW-139 | `yoyo` | A yo-yo on its string from a finger: it runs down to the pointer's height, spinning, and climbs back when it leaves. |
 | LW-140 | `cord` | A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off. |
+| LW-141 | `koi` | A koi pond under lily pads: the koi wander on their own and dart away from the pointer; moving it drops ripples. |
+| LW-142 | `frog` | A frog on a lily pad: its eyes follow the pointer, a fly; hold still near it and its tongue snaps out and catches it. |
+| LW-143 | `drip` | A word in wet paint: the letters near the pointer start to drip, and the drips run down and dry where they stop. |
+| LW-144 | `stencil` | A stencil over a wall: the pointer sprays paint, and only what passes through the cut-out letters stays on the wall. |
+| LW-145 | `fog` | A fogged window at night: wipe it with the pointer to see the street, drops run down the clear streaks, and it slowly fogs over again. |
+| LW-146 | `rivets` | A riveted steel plate: the pointer is the light, and every rivet's shine and shadow turn with it. |
+| LW-147 | `ridges` | Ridge lines, one behind another: under the pointer they lift into a hill, and settle flat when it goes. |
+| LW-148 | `snow` | A cabin in falling snow: flakes settle on the roof and the ground; the pointer blows them about and sweeps the roof clear. |
+| LW-149 | `paint` | A landscape that paints itself as the pointer crosses it: sky first, then hills, the house and the small things last. |
+| LW-150 | `bell` | A bell under a wooden beam: sweep the pointer across it and it swings and rings, the sound spreading out in rings. |
+| LW-151 | `tear` | A cinema ticket: run the pointer down its dotted line and the stub tears away and falls; a fresh one slides in. |
+| LW-152 | `sand` | A sand pendulum seen from above: it swings on its own and lets out a line of sand; come near the cone and it follows you. |
+| LW-153 | `garden` | A garden bed: rest the pointer over the soil and a seed is planted there; it sprouts, leafs and flowers, and sways as you pass. |
+| LW-154 | `puzzle` | A six-piece jigsaw, scattered: the piece under the pointer slides home and clicks in; finish it and the picture lights. |
+| LW-155 | `lava` | A lava lamp: the wax drifts up when it warms and sinks when it cools; bring the pointer close and it heats up and quickens. |
 
 ## Use
 
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.5.1/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.6.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and forty (about 460 KB, 158 KB gzipped). Options: `label` (the accessible name; `""` makes the drawing decorative, hidden from screen readers), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`: `update` changes any of the three, and `destroy` puts the box's own attributes back.
+Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and fifty-five (about 490 KB, 167 KB gzipped). Options: `label` (the accessible name; `""` makes the drawing decorative, hidden from screen readers), `play` (moves on its own until pointed at; still under reduced motion) and `theme` (`"auto"`, `"light"` or `"dark"`). The call returns `{ update(options), destroy() }`: `update` changes any of the three, and `destroy` puts the box's own attributes back.
 
-Colours come from your page through six custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width. The forty play drawings also use three colours, `--hairline-c1`, `--hairline-c2` and `--hairline-c3` (tomato, cobalt and lime unless you set them), and `--hairline-font` for their letters.
+Colours come from your page through six custom properties: `--hairline-plate` (the colour behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width. The fifty-five play drawings also use three colours, `--hairline-c1`, `--hairline-c2` and `--hairline-c3` (tomato, cobalt and lime unless you set them), and `--hairline-font` for their letters.
 
 ## Claude skill
 
@@ -181,7 +196,7 @@ npm install
 npm run build
 ```
 
-`build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The hundred line drawings are scenes in `src/scenes/` (`originals.ts` holds the first seven, `batch1.ts` to `batch5.ts` the rest), each written as parts and one behaviour and drawn by `src/scene.ts`; `src/kit.ts` mounts them. `src/figures/` holds one small entry file per drawing, so that each gets its own file in `dist/`. The forty play drawings are in `src/play/`: `kit.ts` gives each one the pointer's place, speed and stillness every frame, with springs and Verlet ropes, and `creatures.ts`, `type.ts`, `dots.ts` and `strings.ts` hold ten each. `catalog.json` lists every drawing.
+`build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The hundred line drawings are scenes in `src/scenes/` (`originals.ts` holds the first seven, `batch1.ts` to `batch5.ts` the rest), each written as parts and one behaviour and drawn by `src/scene.ts`; `src/kit.ts` mounts them. `src/figures/` holds one small entry file per drawing, so that each gets its own file in `dist/`. The fifty-five play drawings are in `src/play/`: `kit.ts` gives each one the pointer's place, speed and stillness every frame, with springs and Verlet ropes, and `creatures.ts`, `type.ts`, `dots.ts` and `strings.ts` hold ten each. `catalog.json` lists every drawing.
 
 The rounded parts (a teapot, a rocket, the bowl of a mixer) are meshes: each `src/meshes/<name>.sculta` is a short [Sculta](https://github.com/wrong-nebula/sculta) script, and `tools/meshes.mjs` turns it into `src/meshes/<name>.ts`, which is committed, so building needs no Sculta. Only to change a mesh:
 

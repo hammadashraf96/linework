@@ -1,9 +1,12 @@
 /* The kit for Linework's play kinds: creatures, living type, dot fields and strings. Each is a flat drawing
    (no projection) that runs every frame from the pointer's place, speed and stillness. They share the
    isometric drawings' frame loop, pointer, tour and stylesheet, so they mix on one page with them. */
-import { define, mk, register, pointer, disposer, type Els, type Figure, type Options } from "../kit";
+import { define, mk, register, pointer, disposer, type Els, type Figure, type Options, type Tour } from "../kit";
 import { reducedMotion } from "../core/motion";
-export { mk, type Figure, type Options };
+export { mk, type Figure, type Options, type Tour };
+/** A fresh id for a clip path or filter, unique on the page. */
+let uid = 0;
+export const id = (p: string) => `lw-${p}-${++uid}`;
 
 /** The pointer, in viewBox units (400 × 320). */
 export type Ptr = {
@@ -25,7 +28,8 @@ export type Tick = (dt: number, now: number, rm: boolean) => boolean;
 export type Make = (c: Ctx) => Tick | { tick: Tick; down?: (x: number, y: number) => void; done?: () => void };
 
 /** A play drawing: draw(el, options) gives { update, destroy }, like every Linework drawing. */
-export function toy(id: string, label: string, make: Make) {
+/** `stops`: where the unseen pointer of play mode goes, if not the usual lap. */
+export function toy(id: string, label: string, make: Make, stops?: Tour) {
   return define(id, label, (els) => {
     els.stage.setAttribute("data-lw-play", id);
     const P: Ptr = { x: 200, y: 160, on: false, vx: 0, vy: 0, speed: 0, still: 99, over: 0, taps: 0 };
@@ -54,7 +58,7 @@ export function toy(id: string, label: string, make: Make) {
     }));
     bag.add(() => { t.done?.(); g.remove(); els.stage.removeAttribute("data-lw-play"); });
     return bag.dispose;
-  });
+  }, stops);
 }
 
 /* ---------- small helpers ---------- */

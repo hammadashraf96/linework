@@ -176,3 +176,20 @@ main { padding-block: var(--space-2xl) var(--section-gap-s); }
   .copy { position: static; display: block; margin: 0 var(--space-sm) var(--space-sm) auto; }
   .actions { gap: var(--space-md); }
 }
+
+/* The dock: search floats at the foot of the screen while the drawer is in view */
+.dock { position: sticky; bottom: max(var(--space-md), env(safe-area-inset-bottom)); z-index: var(--z-sticky); display: flex; align-items: center; gap: var(--space-xs); width: min(30rem, 100%); margin: var(--space-lg) auto 0; padding: 0 var(--space-sm); min-height: 52px; background: var(--color-ink); color: var(--color-paper); box-shadow: 0 10px 30px -12px oklch(20% 0.025 258 / 0.45); }
+.dock-icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; opacity: 0.8; }
+.dock input { flex: 1; min-width: 0; min-height: 44px; border: 0; background: none; color: inherit; font: inherit; font-size: max(16px, var(--text-md)); outline: none; }
+.dock input::placeholder { color: oklch(80% 0.01 250); }
+.dock:focus-within { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.dock-n { font-size: var(--text-xs); color: oklch(85% 0.01 250); font-variant-numeric: tabular-nums; }
+/* Colour sets on the bench */
+.swatches { display: flex; gap: 2px; padding: 3px; border-radius: 8px; background: var(--color-paper-2); }
+.swatch { display: flex; align-items: center; justify-content: center; gap: 0; min-width: 44px; min-height: 40px; padding: 0 6px; border: 0; border-radius: 5px; background: none; cursor: pointer; touch-action: manipulation; }
+.swatch i { width: 10px; height: 10px; border-radius: 50%; background: var(--a); margin-left: -3px; box-shadow: 0 0 0 1.5px var(--color-paper-2); }
+.swatch i:first-child { margin-left: 0; }
+.swatch[aria-pressed="true"] { background: var(--color-paper); box-shadow: 0 1px 2px oklch(20% 0.025 258 / 0.12), 0 0 0 1px var(--color-rule); }
+.bench-foot .swatches + .toggles { margin-left: auto; }
+.bench-foot > div:last-child, .bench-foot .swatches { flex: none; }
+.prose h3 { margin-top: var(--space-lg); font-size: var(--text-lg); letter-spacing: -0.015em; }

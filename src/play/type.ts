@@ -1,5 +1,5 @@
 /* Living type: words whose letters answer the pointer. Each letter is its own text element. */
-import { mk, at, clamp, lerp, ease, ss, rnd, spr, type Make, type Sp } from "./kit";
+import { mk, at, clamp, lerp, ease, ss, rnd, spr, r2, id, type Make, type Sp } from "./kit";
 
 type L = { ch: string; x: number; y: number; el: SVGTextElement; sx: Sp; sy: Sp; a: Sp; s: Sp };
 let cv: CanvasRenderingContext2D | null | undefined;
@@ -240,5 +240,64 @@ export const orbit: Make = ({ g, P }) => {
     });
     at(core, { cx: P.x, cy: P.y, r: 12 * k });
     return go || P.on || k > 0.01;
+  };
+};
+
+/* ---------- v0.6: wet paint, stencil ---------- */
+
+/** A word in wet paint: the letters near the pointer start to drip, and the drips run down and dry where they stop. */
+export const drip: Make = ({ g, P }) => {
+  const W = word(g, "WET PAINT", 140, 52, "k1 sil");
+  const dp = mk("path", { class: "k1 fo" }, g), heads = mk("path", { class: "k1 fo" }, g);
+  const R = rnd(27);
+  const D: { x: number; y: number; len: number; max: number; v: number; w: number }[] = [];
+  let quiet = 0;
+  return (dt, _n, rm) => {
+    quiet = P.on ? 0 : quiet + dt;
+    if (P.on && D.length < 26) for (const l of W) {
+      if (l.ch === " " || Math.hypot(l.x - P.x, l.y - P.y) > 44 || R() > dt * 3) continue;
+      D.push({ x: l.x + (R() - 0.5) * 24, y: l.y + 18, len: 0, max: 30 + R() * 110, v: 30 + R() * 30, w: 3 + R() * 3 });
+    }
+    let go = false;
+    for (const d of D) if (d.len < d.max) { d.len = rm ? d.max : Math.min(d.max, d.len + d.v * dt); d.v *= 1 - dt * 0.4; go = true; }
+    // after a long rest the paint is wiped clean
+    if (quiet > 8 && D.length) { D.length = 0; go = true; }
+    let a = "", b = "";
+    for (const d of D) { const w = d.w; a += `M${r2(d.x - w / 2)} ${d.y}h${r2(w)}v${r2(d.len)}h${r2(-w)}Z`; const r = w * 0.85; b += `M${r2(d.x - r)} ${r2(d.y + d.len)}a${r2(r)} ${r2(r)} 0 1 0 ${r2(2 * r)} 0a${r2(r)} ${r2(r)} 0 1 0 ${r2(-2 * r)} 0`; }
+    dp.setAttribute("d", a); heads.setAttribute("d", b);
+    return go || P.on || quiet < 8.1;
+  };
+};
+
+/** A stencil over a wall: the pointer sprays paint, and only what passes through the cut-out letters stays on the wall. */
+export const stencil: Make = ({ g, svg, P }) => {
+  const defs = mk("defs", {}, svg), cid = id("stencil");
+  const cp = mk("clipPath", { id: cid }, defs);
+  const ws = word(cp as unknown as SVGGElement, "SPRAY", 160, 78, "");
+  void ws;
+  mk("rect", { x: 30, y: 70, width: 340, height: 180, rx: 6, class: "sil" }, g);
+  const paintG = mk("g", { "clip-path": `url(#${cid})` }, g);
+  const coats = [mk("path", { class: "k1 fo" }, paintG), mk("path", { class: "k2 fo" }, paintG), mk("path", { class: "k3 fo" }, paintG)];
+  const over = mk("path", { class: "k1 fo", "fill-opacity": 0.18 }, g);
+  word(g, "SPRAY", 160, 78, "nf sil");
+  const R = rnd(3), parts: string[][] = [[], [], []], mist: string[] = [];
+  let t = 0, quiet = 0;
+  return (dt, _n, rm) => {
+    t += dt; quiet = P.on ? 0 : quiet + dt;
+    if (P.on) {
+      const c = Math.floor(t / 2.5) % 3, n = Math.round(dt * 600);
+      for (let i = 0; i < n; i++) {
+        const a = R() * Math.PI * 2, r = Math.sqrt(R()) * 26, x = P.x + Math.cos(a) * r, y = P.y + Math.sin(a) * r, s = 1.4 + R() * 2.2;
+        const d = `M${r2(x - s)} ${r2(y)}a${r2(s)} ${r2(s)} 0 1 0 ${r2(2 * s)} 0a${r2(s)} ${r2(s)} 0 1 0 ${r2(-2 * s)} 0`;
+        parts[c].push(d); if (i % 6 === 0) mist.push(d);
+      }
+      for (const p of parts) if (p.length > 2200) p.splice(0, p.length - 2200);
+      if (mist.length > 500) mist.splice(0, mist.length - 500);
+    }
+    if (quiet > 9 && (parts.some((p) => p.length) || mist.length)) { parts.forEach((p) => (p.length = 0)); mist.length = 0; }
+    coats.forEach((el, i) => el.setAttribute("d", parts[i].join("")));
+    over.setAttribute("d", mist.join(""));
+    void rm;
+    return P.on || quiet < 9.1;
   };
 };

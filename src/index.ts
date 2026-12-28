@@ -1,5 +1,5 @@
 /**
- * Linework: a hundred original isometric line drawings that answer the pointer, and forty play drawings
+ * Linework: a hundred original isometric line drawings that answer the pointer, and fifty-five play drawings
  * (creatures, living type, dot fields, strings and toys) that answer it in flat, freer ways.
  * One function per drawing: drawing(el, { theme, label, play }) draws into el and returns { update, destroy }.
  */
@@ -301,3 +301,35 @@ export const cradle = /* @__PURE__ */ toy("cradle", "A Newton's cradle: pull an 
 export const yoyo = /* @__PURE__ */ toy("yoyo", "A yo-yo on its string from a finger: it runs down to the pointer's height, spinning, and climbs back when it leaves.", St.yoyo);
 /** A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off. */
 export const cord = /* @__PURE__ */ toy("cord", "A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off.", St.cord);
+
+/* v0.6 play drawings */
+/** A koi pond under lily pads: the koi wander on their own and dart away from the pointer; moving it drops ripples. */
+export const koi = /* @__PURE__ */ toy("koi", "A koi pond under lily pads: the koi wander on their own and dart away from the pointer; moving it drops ripples.", C.koi);
+/** A frog on a lily pad: its eyes follow the pointer, a fly; hold still near it and its tongue snaps out and catches it. */
+export const frog = /* @__PURE__ */ toy("frog", "A frog on a lily pad: its eyes follow the pointer, a fly; hold still near it and its tongue snaps out and catches it.", C.frog);
+/** A word in wet paint: the letters near the pointer start to drip, and the drips run down and dry where they stop. */
+export const drip = /* @__PURE__ */ toy("drip", "A word in wet paint: the letters near the pointer start to drip, and the drips run down and dry where they stop.", T.drip);
+/** A stencil over a wall: the pointer sprays paint, and only what passes through the cut-out letters stays on the wall. */
+export const stencil = /* @__PURE__ */ toy("stencil", "A stencil over a wall: the pointer sprays paint, and only what passes through the cut-out letters stays on the wall.", T.stencil, [[110, 160], [200, 150], [300, 165], [150, 175], null]);
+/** A fogged window at night: wipe it with the pointer to see the street, drops run down the clear streaks, and it slowly fogs over again. */
+export const fog = /* @__PURE__ */ toy("fog", "A fogged window at night: wipe it with the pointer to see the street, drops run down the clear streaks, and it slowly fogs over again.", D.fog);
+/** A riveted steel plate: the pointer is the light, and every rivet's shine and shadow turn with it. */
+export const rivets = /* @__PURE__ */ toy("rivets", "A riveted steel plate: the pointer is the light, and every rivet's shine and shadow turn with it.", D.rivets);
+/** Ridge lines, one behind another: under the pointer they lift into a hill, and settle flat when it goes. */
+export const ridges = /* @__PURE__ */ toy("ridges", "Ridge lines, one behind another: under the pointer they lift into a hill, and settle flat when it goes.", D.ridges);
+/** A cabin in falling snow: flakes settle on the roof and the ground; the pointer blows them about and sweeps the roof clear. */
+export const snow = /* @__PURE__ */ toy("snow", "A cabin in falling snow: flakes settle on the roof and the ground; the pointer blows them about and sweeps the roof clear.", D.snow, [[150, 140], [250, 140], [200, 110], null]);
+/** A landscape that paints itself as the pointer crosses it: sky first, then hills, the house and the small things last. */
+export const paint = /* @__PURE__ */ toy("paint", "A landscape that paints itself as the pointer crosses it: sky first, then hills, the house and the small things last.", D.paint, [[60, 160], [200, 150], [345, 170], null]);
+/** A bell under a wooden beam: sweep the pointer across it and it swings and rings, the sound spreading out in rings. */
+export const bell = /* @__PURE__ */ toy("bell", "A bell under a wooden beam: sweep the pointer across it and it swings and rings, the sound spreading out in rings.", St.bell, [[120, 150], [290, 160], [110, 170], [300, 150], null]);
+/** A cinema ticket: run the pointer down its dotted line and the stub tears away and falls; a fresh one slides in. */
+export const tear = /* @__PURE__ */ toy("tear", "A cinema ticket: run the pointer down its dotted line and the stub tears away and falls; a fresh one slides in.", St.tear, [[270, 92], [270, 160], [270, 236], null]);
+/** A sand pendulum seen from above: it swings on its own and lets out a line of sand; come near the cone and it follows you. */
+export const sand = /* @__PURE__ */ toy("sand", "A sand pendulum seen from above: it swings on its own and lets out a line of sand; come near the cone and it follows you.", St.sand);
+/** A garden bed: rest the pointer over the soil and a seed is planted there; it sprouts, leafs and flowers, and sways as you pass. */
+export const garden = /* @__PURE__ */ toy("garden", "A garden bed: rest the pointer over the soil and a seed is planted there; it sprouts, leafs and flowers, and sways as you pass.", St.garden, [[90, 232], [200, 232], [310, 232], null]);
+/** A six-piece jigsaw, scattered: the piece under the pointer slides home and clicks in; finish it and the picture lights. */
+export const puzzle = /* @__PURE__ */ toy("puzzle", "A six-piece jigsaw, scattered: the piece under the pointer slides home and clicks in; finish it and the picture lights.", St.puzzle, [[120, 120], [200, 120], [280, 120], [120, 200], [200, 200], [280, 200], null]);
+/** A lava lamp: the wax drifts up when it warms and sinks when it cools; bring the pointer close and it heats up and quickens. */
+export const lava = /* @__PURE__ */ toy("lava", "A lava lamp: the wax drifts up when it warms and sinks when it cools; bring the pointer close and it heats up and quickens.", St.lava);

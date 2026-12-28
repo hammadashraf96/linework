@@ -1,0 +1,1 @@
+export { stencil } from "../index";

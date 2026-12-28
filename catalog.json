@@ -1258,5 +1258,140 @@
   "code": "LW-140",
   "name": "Pull cord",
   "how": "Strings and toys"
+ },
+ {
+  "id": "koi",
+  "label": "A koi pond under lily pads: the koi wander on their own and dart away from the pointer; moving it drops ripples.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-141",
+  "name": "Koi pond",
+  "how": "Lives there"
+ },
+ {
+  "id": "frog",
+  "label": "A frog on a lily pad: its eyes follow the pointer, a fly; hold still near it and its tongue snaps out and catches it.",
+  "kind": "creature",
+  "file": null,
+  "code": "LW-142",
+  "name": "Frog",
+  "how": "Lives there"
+ },
+ {
+  "id": "drip",
+  "label": "A word in wet paint: the letters near the pointer start to drip, and the drips run down and dry where they stop.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-143",
+  "name": "Wet paint",
+  "how": "Living type"
+ },
+ {
+  "id": "stencil",
+  "label": "A stencil over a wall: the pointer sprays paint, and only what passes through the cut-out letters stays on the wall.",
+  "kind": "type",
+  "file": null,
+  "code": "LW-144",
+  "name": "Stencil",
+  "how": "Living type"
+ },
+ {
+  "id": "fog",
+  "label": "A fogged window at night: wipe it with the pointer to see the street, drops run down the clear streaks, and it slowly fogs over again.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-145",
+  "name": "Fogged window",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "rivets",
+  "label": "A riveted steel plate: the pointer is the light, and every rivet's shine and shadow turn with it.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-146",
+  "name": "Rivet plate",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "ridges",
+  "label": "Ridge lines, one behind another: under the pointer they lift into a hill, and settle flat when it goes.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-147",
+  "name": "Ridge lines",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "snow",
+  "label": "A cabin in falling snow: flakes settle on the roof and the ground; the pointer blows them about and sweeps the roof clear.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-148",
+  "name": "Snowy cabin",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "paint",
+  "label": "A landscape that paints itself as the pointer crosses it: sky first, then hills, the house and the small things last.",
+  "kind": "dots",
+  "file": null,
+  "code": "LW-149",
+  "name": "Painting",
+  "how": "Dots and reveals"
+ },
+ {
+  "id": "bell",
+  "label": "A bell under a wooden beam: sweep the pointer across it and it swings and rings, the sound spreading out in rings.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-150",
+  "name": "Bell",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "tear",
+  "label": "A cinema ticket: run the pointer down its dotted line and the stub tears away and falls; a fresh one slides in.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-151",
+  "name": "Ticket",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "sand",
+  "label": "A sand pendulum seen from above: it swings on its own and lets out a line of sand; come near the cone and it follows you.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-152",
+  "name": "Sand pendulum",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "garden",
+  "label": "A garden bed: rest the pointer over the soil and a seed is planted there; it sprouts, leafs and flowers, and sways as you pass.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-153",
+  "name": "Garden bed",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "puzzle",
+  "label": "A six-piece jigsaw, scattered: the piece under the pointer slides home and clicks in; finish it and the picture lights.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-154",
+  "name": "Jigsaw",
+  "how": "Strings and toys"
+ },
+ {
+  "id": "lava",
+  "label": "A lava lamp: the wax drifts up when it warms and sinks when it cools; bring the pointer close and it heats up and quickens.",
+  "kind": "strings",
+  "file": null,
+  "code": "LW-155",
+  "name": "Lava lamp",
+  "how": "Strings and toys"
  }
 ]
