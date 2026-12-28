@@ -4,7 +4,7 @@ import { loop, trace, panel, disc, arcOn, strokes, screw, corners, handle, knob,
 /* Clock: a twin-bell alarm clock on two feet. Its minute hand points at the pointer, the hour hand follows. */
 const clockC: V3 = [24, 10, 32];
 const hand = (len: number, w: number, y: number, deg: (v: number) => number, cls: string): Part =>
-  face([[24 - 3, y, 32], [24, y, 32 + w], [24 + len, y, 32], [24, y, 32 - w]], { cls, pose: (v) => ({ axis: "y", at: clockC, deg: deg(v) }) });
+  face([[24 - 3, y, 32], [24, y, 32 + w], [24 + len, y, 32], [24, y, 32 - w]], { cls, paint: "#22262b", pose: (v) => ({ axis: "y", at: clockC, deg: deg(v) }) });
 export const clock = (): Spec => ({
   id: "clock", label: "A twin-bell alarm clock whose minute hand points at the pointer, the hour hand following.",
   act: { k: "aim", c: clockC }, rest: [60],
@@ -19,10 +19,10 @@ export const clock = (): Spec => ({
     line(arc([24, 4, 49], 11, 10, 170, "xz", 18)),
     box([23.2, 3.3, 50], [24.8, 4.7, 57], { r: 0.4 }), cyl([24, 2.6, 57.5], 1.6, 2.8, { axis: "y", n: 12 }),
     cyl([24, 0, 32], 20, 10, { axis: "y", n: 64 }),
-    disc("y", 10, 24, 32, 17.6, { n: 56, cls: "nf lo" }),
+    disc("y", 10, 24, 32, 17.6, { n: 56, cls: "nf lo", paint: "#f6f2e6", on: true }),
     ...Array.from({ length: 12 }, (_, i): Part => {
       const t = (i * 30 * Math.PI) / 180, a = Math.cos(t), b = Math.sin(t), big = i % 3 === 0, r0 = big ? 13 : 14.8;
-      return trace("y", 10, [[24 + 16.4 * a, 32 + 16.4 * b], [24 + r0 * a, 32 + r0 * b]], { cls: big ? "nf" : "nf lo" });
+      return trace("y", 10, [[24 + 16.4 * a, 32 + 16.4 * b], [24 + r0 * a, 32 + r0 * b]], { cls: big ? "nf" : "nf lo", on: true });
     }),
     hand(9.5, 1.4, 10.3, (v) => -v / 12 - 60, "nf"),
     hand(14.5, 0.9, 10.4, (v) => -v, "nf hi"),

@@ -127,11 +127,20 @@ export const hive = (): Spec => {
 /* Well: a brick well with a shingled roof and a winding handle; its handle turns and its bucket winds up out of it as the pointer nears. */
 export const well = (): Spec => {
   const crank = (v: number): Pose => ({ axis: "x", at: [0, 20, 46], deg: -540 * v });
+  const mouth: V3[] = [...arc([20, 20, 18], 15, -45, 135, "xy", 24), ...[[-1, 18], [-1, 110], [1, 110], [1, 18]].map(([d, z]): V3 => [20 + d * 60, 20 - d * 60, z])]; // seen above the front of the rim
   return {
     id: "well", label: "A stone well whose handle turns and whose bucket winds up out of it as the pointer nears.",
     act: { k: "near", c: [20, 20, 30] },
     parts: [
-      cyl([20, 20, 0], 18, 16, { n: 48 }), cyl([20, 20, 16], 19, 2, { n: 48 }), disc("z", 18, 20, 20, 15, { n: 40 }),
+      cyl([20, 20, 0], 18, 16, { n: 48 }), cyl([20, 20, 16], 19, 2, { n: 48 }),
+      disc("z", 18, 20, 20, 15, { n: 40, paint: "#1f262d" }),
+      // the rope pays in on the drum as the bucket comes up: its top end stays at the drum
+      line([[20, 20, 69.5], [20, 20, 16.6]], { cls: "nf", on: true, clip: mouth, pose: (v) => ({ t: [0, 0, 26 * v], zhi: 43.5 }) }),
+      ...all([
+        cyl([20, 20, 2], 5, 1, { n: 20 }), cyl([20, 20, 3], 5.6, 7, { n: 22, hi: on }), cyl([20, 20, 10], 6, 0.8, { n: 22 }),
+        ...[4.8, 8].map((z): Part => line(arc([20, 20, z], 5.75, -45, 135, "xy", 12), { cls: "nf lo" })),
+        line([[14, 20, 10.4], ...arc([20, 20, 10.4], 6, 180, 0, "xz", 10).slice(1, -1), [26, 20, 10.4]], { cls: "nf" }),
+      ], { on: true, clip: mouth, pose: lift(26) }),
       ...[4, 8, 12].map((z): Part => line(arc([20, 20, z], 18.05, -45, 135, "xy", 18), { cls: "nf lo" })),
       ...[0, 1, 2, 3].flatMap((k): Part[] => Array.from({ length: 5 }, (_, j): Part => { const a = ((-40 + j * 40 + (k % 2) * 20) * Math.PI) / 180;
         return line([[20 + 18.05 * Math.cos(a), 20 + 18.05 * Math.sin(a), k * 4], [20 + 18.05 * Math.cos(a), 20 + 18.05 * Math.sin(a), k * 4 + 4]], { cls: "nf lo" }); })),
@@ -144,13 +153,6 @@ export const well = (): Spec => {
       ...[16.6, 18.2, 19.8, 21.4].map((x): Part => line(arc([x, 20, 46], 2.6, -60, 120, "yz", 10), { cls: "nf lo" })),
       cyl([39, 20, 46], 1, 3, { axis: "x", n: 10, pose: crank }),
       box([41.4, 19, 38], [42.6, 21, 47], { r: 0.4, pose: crank, hi: on }), cyl([42.6, 20, 38.8], 0.9, 6, { axis: "x", n: 12, pose: crank, hi: on }),
-      // the rope pays in on the drum as the bucket comes up: its top end stays at the drum
-      line([[20, 20, 69.5], [20, 20, 16.6]], { cls: "nf", pose: (v) => ({ t: [0, 0, 26 * v], zhi: 43.5 }) }),
-      ...all([
-        cyl([20, 20, 2], 5, 1, { n: 20 }), cyl([20, 20, 3], 5.6, 7, { n: 22, hi: on }), cyl([20, 20, 10], 6, 0.8, { n: 22 }),
-        ...[4.8, 8].map((z): Part => line(arc([20, 20, z], 5.75, -45, 135, "xy", 12), { cls: "nf lo" })),
-        line([[14, 20, 10.4], ...arc([20, 20, 10.4], 6, 180, 0, "xz", 10).slice(1, -1), [26, 20, 10.4]], { cls: "nf" }),
-      ], { pose: lift(26) }),
     ],
   };
 };

@@ -12,10 +12,11 @@ export type Axis = "x" | "y" | "z";
     `axis` by `deg`, then moved by `t`. `zlo` and `zhi`: only what lies between these heights is drawn (see `above`); `ylo`: only what lies past this y, for a
     part sliding out of a slot (each point is moved to it; meshes are cut for real at zlo and zhi). */
 export type Pose = { t?: V3; axis?: Axis | V3; deg?: number; at?: V3; pre?: { axis: Axis; at: V3; deg: number }; zlo?: number; zhi?: number; ylo?: number };
-type Common = { paint?: string; lamp?: boolean; glow?: string; u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Axis | "-x" | "-y" | "-z"; above?: number; on?: boolean };
+type Common = { paint?: string; lamp?: boolean; glow?: string; u?: number; pose?: (v: number) => Pose; hi?: (v: number) => boolean; cls?: string; bias?: number; side?: Axis | "-x" | "-y" | "-z"; above?: number; on?: boolean; clip?: V3[] };
 /* side: a detail drawn on a face that looks toward +side (see scenes/_kit.ts). It is hidden while that face turns away,
    and it is drawn after anything wholly behind its face and before anything wholly in front of it.
    on: printed on the part listed before it (after any other `on` parts), so always drawn straight after that part.
+   clip: only what falls inside this loop on screen is drawn, for a part that stands in an open cup or jar.
    above: only what is above this height is drawn (each point is raised to it), for a part that rises out of a slot or a hole. */
 export type Part =
   | (Common & { k: "box"; a: V3; b: V3; r?: number })
@@ -192,6 +193,9 @@ export function cutMesh(v: V3[], f: number[], h: number, keep: 1 | -1, flip: boo
   return { v: V, f: F };
 }
 
+/** What was worked out about which triangles hide which, for parts that never move. */
+const layersOf = new WeakMap<Part, number[]>();
+let clips = 0;
 /** The outline and the sharp creases of a mesh at a pose, as path data, with every hidden stretch left out; and its fill. */
 function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3) => Vec2, L?: V3): { fill: string; line: string; crease: string; shade?: Map<number, string> } {
   let A = adjOf(p), f = p.f;
@@ -204,7 +208,7 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
     w = m.v; f = m.f; A = { ...adjFrom(w, f, p.crease), flip: A.flip };
   }
   const nT = f.length / 3, s = w.map(PV), dz = w.map(depth);
-  const front: boolean[] = new Array(nT), shade = L ? new Map<number, string>() : undefined;
+  const front: boolean[] = new Array(nT), tones: number[] = [], shade = L ? new Map<number, string>() : undefined;
   let fill = "";
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const q of s) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
@@ -220,7 +224,7 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
       const A3 = w[f[3 * t]], B3 = w[f[3 * t + 1]], C3 = w[f[3 * t + 2]], u: V3 = [B3[0] - A3[0], B3[1] - A3[1], B3[2] - A3[2]], v: V3 = [C3[0] - A3[0], C3[1] - A3[1], C3[2] - A3[2]];
       let nn: V3 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...nn) || 1; nn = [nn[0] / l, nn[1] / l, nn[2] / l];
       if (dot(nn, VIEW) < 0) nn = [-nn[0], -nn[1], -nn[2]];
-      const k = tone(nn, L!); shade.set(k, (shade.get(k) ?? "") + poly([a, b, c]));
+      tones[t] = tone(nn, L!);
     }
     const cx0 = cell(Math.min(a[0], b[0], c[0]), Math.min(a[1], b[1], c[1])), cx1 = cell(Math.max(a[0], b[0], c[0]), Math.max(a[1], b[1], c[1]));
     const i0 = cx0 % G, j0 = Math.floor(cx0 / G), i1 = cx1 % G, j1 = Math.floor(cx1 / G);
@@ -239,6 +243,18 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
     }
     return false;
   };
+  // a hollow shape overlaps itself on screen: paint what is hidden first, then what is partly hidden, then what is in full view
+  const still = !ps && layersOf.get(p), layers: number[] = still || [];
+  if (shade) for (let t = 0; t < nT; t++) {
+    if (!front[t]) continue;
+    const i3 = [f[3 * t], f[3 * t + 1], f[3 * t + 2]], pt = i3.map((i) => s[i]);
+    const sees = (u: number, v: number) => { const r = 1 - u - v; return !hid([pt[0][0] * u + pt[1][0] * v + pt[2][0] * r, pt[0][1] * u + pt[1][1] * v + pt[2][1] * r], dz[i3[0]] * u + dz[i3[1]] * v + dz[i3[2]] * r, t, t); };
+    const big = () => Math.abs((pt[1][0] - pt[0][0]) * (pt[2][1] - pt[0][1]) - (pt[1][1] - pt[0][1]) * (pt[2][0] - pt[0][0])) > 60; // the sides matter only on big ones
+    layers[t] ??= !sees(1 / 3, 1 / 3) ? 0 : sees(0.9, 0.05) && sees(0.05, 0.9) && sees(0.05, 0.05) && (!big() || (sees(0.47, 0.47) && sees(0.47, 0.06) && sees(0.06, 0.47))) ? 2 : 1;
+    const k = layers[t] * 100 + tones[t];
+    shade.set(k, (shade.get(k) ?? "") + poly(pt));
+  }
+  if (shade && !ps) layersOf.set(p, layers);
   let line = "", crease = "";
   for (const [i, j, t1, t2, sharp] of A.e) {
     const f1 = front[t1], f2 = t2 >= 0 && front[t2], outl = (f1 !== f2 && t2 >= 0) || (t2 < 0 && f1);
@@ -371,6 +387,7 @@ export function scene(id: string, label: string, make: () => Spec) {
       const pick = p.paint ?? own?.p?.[i] ?? (m === 2 && own?.cyc ? own.cyc[nth++ % own.cyc.length] : m === 4 && own?.cf && own.cyc ? own.cyc[(p.u ?? 0) % own.cyc.length] : null);
       const base = !m ? "" : pick ? (p.lamp ? `color-mix(in oklab,${pick} 28%,#15171a)` : pick) : `var(--lw-m${m},${pal[m - 1]})`;
       if (m) g.style.setProperty("--m", base);
+      if (p.clip) { const cid = "lw-cl-" + ++clips, c = mk("clipPath", { id: cid }, mk("defs", {}, g)); mk("path", { d: poly(p.clip.map(PV)) }, c); g.setAttribute("clip-path", `url(#${cid})`); }
       if (p.glow) g.style.setProperty("--hl-glow", p.glow); // a lamp that glows its own colour
       if (p.k === "mesh") {
         const lo = /\blo\b/.test(p.cls ?? ""), main = mk("path", { class: "fo" + (p.cls ? " " + p.cls.replace(/\b(lo|sil|nf)\b/g, "").trim() : "") }, g);
@@ -389,7 +406,10 @@ export function scene(id: string, label: string, make: () => Spec) {
     const shadeTo = (e: (typeof els)[number], by: Map<number, string>) => {
       for (const [k, d] of by) {
         let el = e.sh.get(k);
-        if (!el) { el = mk("path", { class: "fo" }); el.style.fill = el.style.stroke = paint(k); el.style.strokeWidth = "0.6"; e.g.insertBefore(el, e.main); e.sh.set(k, el); }
+        if (!el) { el = mk("path", { class: "fo" }); el.style.fill = el.style.stroke = paint(k - 100 * Math.round(k / 100)); el.style.strokeWidth = "0.6";
+          const layer = Math.round(k / 100), next = [...e.g.children].find((c) => c === e.main || Number((c as SVGElement).dataset.l) > layer)!;
+          el.dataset.l = String(layer);
+          e.g.insertBefore(el, next); e.sh.set(k, el); }
         el.setAttribute("d", d);
       }
       for (const [k, el] of e.sh) if (!by.has(k)) el.setAttribute("d", "");

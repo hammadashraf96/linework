@@ -72,6 +72,7 @@ export const microscope = (): Spec => {
 };
 
 /* Test tubes: a two-tier rack of six test tubes with their liquids standing through its holes; the one under the pointer lifts out. */
+const LIQUID = ["#d8352a", "#2f8fd8", "#4caf50", "#f2c230", "#8e44ad", "#f07a1c"];
 export const tubes = (): Spec => {
   const up = lift(18), seg = (lo: number, hi?: number) => (v: number): Pose => ({ ...up(v), zlo: lo, zhi: hi });
   return {
@@ -82,12 +83,12 @@ export const tubes = (): Spec => {
       ...Array.from({ length: 6 }, (_, i): Part => disc("z", 3, 7 + i * 11.6, 10, 3.6, { cls: "nf lo", n: 16 })),
       box([0, 2, 3], [3, 18, 21], { r: 0.5 }), box([69, 2, 3], [72, 18, 21], { r: 0.5 }),
       // each tube in two pieces: below the top board, drawn before it, and above it, drawn after
-      ...Array.from({ length: 6 }, (_, i): Part[] => { const x = 7 + i * 11.6, fill = 8 + (i % 3) * 5, u = { u: i };
+      ...Array.from({ length: 6 }, (_, i): Part[] => { const x = 7 + i * 11.6, fill = 20 + (i % 3) * 2, u = { u: i };
         return [3, 21].flatMap((lo): Part[] => { const o = { ...u, pose: seg(lo, lo === 3 ? 18 : undefined) };
           return [
-            cyl([x, 10, 2], 3.2, 30, { n: 20, ...o, hi: on }), cyl([x, 10, 32], 3.6, 0.8, { n: 20, ...o }),
-            cyl([x, 10, 2], 3.25, fill, { n: 20, cls: "nf lo", ...o }),
-            ...(i % 2 ? [cyl([x, 10, 31], 2.8, 4.4, { n: 16, ...o })] : []),
+            cyl([x, 10, 2], 3.2, 30, { n: 20, paint: "#dfe9ec", ...o, hi: on }),
+            cyl([x, 10, 2], 3.25, fill, { n: 20, cls: "lo", on: true, paint: LIQUID[i], ...o }), cyl([x, 10, 32], 3.6, 0.8, { n: 20, paint: "#dfe9ec", ...o }),
+            ...(i % 2 ? [cyl([x, 10, 32.8], 2.8, 2.8, { n: 16, paint: "#a8743f", ...o })] : []),
           ]; }); }).flat(),
       box([0, 2, 18], [72, 18, 21], { r: 1 }),
       ...Array.from({ length: 6 }, (_, i): Part => disc("z", 21, 7 + i * 11.6, 10, 3.6, { n: 16, cls: "nf lo" })),
@@ -280,20 +281,27 @@ export const bulbs = (): Spec => ({
   ],
 });
 
-/* Pencils: hexagonal sharpened pencils standing in an open cup; the pencil under the pointer rises out of it. */
+/* Pencils: painted hexagonal pencils, sharpened to bare wood and a graphite point, leaning on the rim of an open cup; the pencil under the pointer rises out of it. */
+const PENCILS: [number, number, number, string][] = [ // where each crosses the rim (across the view, then toward it), how long it is, and its paint
+  [-1, -9, 52, "#2f6fb0"], [-9, -3, 47, "#f2b71f"], [8.6, -3, 50, "#c8322a"], [4, 4, 44, "#f2b71f"], [-4.6, 5.5, 41, "#3a8a4c"],
+];
 export const pencils = (): Spec => ({
   id: "pencils", label: "A pencil cup: the pencil under the pointer rises out of it.",
-  act: { k: "pick", from: [2, 16, 40], to: [34, 16, 40], n: 5 },
+  act: { k: "pick", from: [10, 24, 44], to: [26, 8, 44], n: 5 },
   parts: [
     mesh(PC.cup, { at: [18, 16, 0], crease: 50 }),
-    line(arc([18, 16, 8], 15.25, -40, 130, "xy", 16), { cls: "nf lo", bias: 1 }), line(arc([18, 16, 22], 15.25, -40, 130, "xy", 16), { cls: "nf lo", bias: 1 }),
-    // only what stands above the rim is drawn, over the cup
-    ...Array.from({ length: 5 }, (_, i): Part[] => { const x = 9 + i * 4.6, y = 15 + ((i * 5) % 7) - 3, h = 40 + ((i * 7) % 9), o = { u: i, pose: (v: number): Pose => ({ t: [0, 0, 16 * v], zlo: 30 }), bias: 40 };
+    line(arc([18, 16, 26], 15.25, -44, 134, "xy", 16), { cls: "nf lo", on: true }), line(arc([18, 16, 3], 15.25, -44, 134, "xy", 16), { cls: "nf lo", on: true }),
+    // in the mouth of the cup, far ones first: each is seen only above the front of the rim
+    ...PENCILS.flatMap(([u, w, h, paint], i): Part[] => {
+      const k = Math.SQRT1_2, dx = (u + w) * k, dy = (w - u) * k, r = Math.hypot(dx, dy), foot: V3 = [18 - dx * 0.2, 16 - dy * 0.2, 2];
+      const clip = [...arc([18, 16, 30], 14.2, -45, 135, "xy", 24), ...[[-1, 30], [-1, 120], [1, 120], [1, 30]].map(([d, z]): V3 => [18 + d * 60, 16 - d * 60, z])];
+      const o = { on: true, clip, u: PENCILS.filter((q) => q[0] < u).length, pose: (v: number): Pose => ({ axis: [-dy / r, dx / r, 0], at: foot, deg: (Math.atan2(r * 1.2, 28) * 180) / Math.PI, t: [0, 0, 11 * v] }) };
       return [
-        cyl([x, y, 4], 1.8, h - 4, { n: 6, ...o, hi: on }),
-        mesh(PC.tip, { at: [x, y, h], crease: 35, ...o }),
-        line([[x + 1.8 * Math.cos(0.5), y + 1.8 * Math.sin(0.5), h - 10], [x + 1.8 * Math.cos(0.5), y + 1.8 * Math.sin(0.5), h - 4]], { cls: "nf lo", ...o }),
-      ]; }).flat(),
+        cyl([foot[0], foot[1], 2], 1.8, h, { n: 6, paint, ...o, hi: on }),
+        mesh(PC.wood, { at: [foot[0], foot[1], 2 + h], crease: 60, paint: "#e6c190", ...o }),
+        mesh(PC.lead, { at: [foot[0], foot[1], 7.6 + h], crease: 60, paint: "#2b2d31", ...o }),
+      ];
+    }),
   ],
 });
 
