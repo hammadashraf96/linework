@@ -28,7 +28,7 @@ header nav { display: flex; gap: 22px; margin-left: auto; font-size: 15px; } hea
 .hero { text-align: center; padding-block: 72px 40px; }
 .pill { display: inline-flex; gap: 8px; align-items: center; padding: 6px 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-size: 13px; color: var(--ink2); }
 .pill b { color: var(--good); font-weight: 600; }
-h1 { font-size: clamp(44px, 6.6vw, 88px); line-height: 1.02; letter-spacing: -.045em; font-weight: 600; margin: 20px auto 0; max-width: 14ch; }
+h1 { font-size: clamp(44px, 6.6vw, 88px); line-height: 1.02; letter-spacing: -.045em; font-weight: 600; margin: 0 auto; max-width: 14ch; }
 .lead { font-size: 19px; color: var(--ink2); max-width: 46ch; margin: 22px auto 0; }
 .acts { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 30px; }
 .risk { font-size: 13px; color: var(--ink2); margin-top: 14px; }
@@ -84,11 +84,10 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 17px; }
 <header><div class="wrap"><a class="brand" href="#top"><i></i>Tally</a><nav aria-label="Sections"><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#questions">Questions</a></nav><a class="btn" href="#pricing">Start free</a></div></header>
 <main id="top" class="wrap">
   <div class="hero">
-    <span class="pill"><b>9 days</b> average time to get paid</span>
     <h1>Invoices that chase themselves.</h1>
     <p class="lead">Send an invoice in a minute. Tally sends the polite reminders, the firmer one, and the thank-you, so you never write "just following up" again.</p>
     <div class="acts"><a class="btn" href="#pricing">Start free</a><a class="btn btn--ghost" href="#how">See it chase one</a></div>
-    <p class="risk">Free for your first 3 clients · no card · cancel in one click</p>
+    <p class="risk">Clients pay in 9 days on average · free for your first 3 clients · no card</p>
     <div class="app" id="how">
       <div class="inv">
         <div class="top"><div><h3 class="mono">INV-0042</h3><p class="to">To Halden Studio · due 3 March</p></div><span class="status" id="status">Overdue 2 days</span></div>
@@ -106,7 +105,6 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 17px; }
   </div>
 
   <section>
-    <p class="kick">What it does</p>
     <h2>The dull half of freelancing, done for you.</h2>
     <div class="feats">
       <article class="feat"><div class="lw-ink" data-lw="envelope" data-label=""></div><div><h3>Reminders in your voice</h3><p>Three tones, written once by you. Tally picks the right one by how late it is.</p></div></article>
@@ -116,7 +114,6 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 17px; }
   </section>
 
   <section id="pricing">
-    <p class="kick">Pricing</p>
     <h2>Free until it pays for itself.</h2>
     <div class="toggle" role="group" aria-label="Billing"><button type="button" aria-pressed="true" data-b="m">Monthly</button><button type="button" aria-pressed="false" data-b="y">Yearly, 2 months free</button></div>
     <div class="prices">
