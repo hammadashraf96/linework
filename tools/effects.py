@@ -92,6 +92,7 @@ TUNES = {
  "weather": [("--rain", "Rain", 20, 300, 10, 130, ""), ("--pile", "Snow sticks", 0.1, 3, 0.1, 0.8, "")],
  "voice-note": [("--throw", "Slide to delete", 30, 160, 5, 80, "px"), ("--wave", "Wave", 0, 0, 0, "#ff8a5b", "color")],
 }
+PACED = "const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast"
 TV = "const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live"
 
 def fx(id, name, cat, what, css, html, js="", dark=False):
@@ -99,6 +100,7 @@ def fx(id, name, cat, what, css, html, js="", dark=False):
     FX.append(dict(id=id, name=name, cat=cat, what=what, tune=[dict(v=v, label=l, min=a, max=b, step=st, value=d, unit=u) for v, l, a, b, st, d, u in tune]))
     root = (":root{" + ";".join(f"{v}:{d}{'' if u == 'color' else u}" for v, _, _, _, _, d, u in tune) + "}\n") if tune else ""
     if "tv(" in js: js = TV + "\n" + js
+    if "requestAnimationFrame(" in js and "cancelAnimationFrame" not in js: js = PACED + "\n" + js.replace("requestAnimationFrame(", "paced(") # the two that cancel frames already go by the clock
     css = root + css.lstrip("\n")
     bg = "body{background:#0f1014;color:#e8e9ee}\n" if dark else ""
     doc = f"""<!doctype html>
@@ -1049,7 +1051,7 @@ const layer = () => { const x = document.createElement('canvas'); x.width = mw; 
 const rnd = Array.from({ length: 1024 }, (_, i) => ((Math.sin(i * 127.1) * 43758.5) % 1 + 1) % 1), n1 = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), u = x - X, v = y - Y, q = (a, b) => rnd[(a + b * 57) & 1023], s = (t) => t * t * (3 - 2 * t), U = s(u); return (q(X, Y) * (1 - U) + q(X + 1, Y) * U) * (1 - s(v)) + (q(X, Y + 1) * (1 - U) + q(X + 1, Y + 1) * U) * s(v); };
 const rough = Float32Array.from({ length: mw * mh }, (_, i) => { const x = i % mw, y = Math.floor(i / mw); return n1(x / 14, y / 14) * 26 + n1(x / 5, y / 5) * 11 + n1(x / 2, y / 2) * 4; }), names = ['Lighthouse at dusk', 'Mesas at noon', 'Pines under the moon', 'Misty lake', 'Boat at sunset', 'Sail in gold light'], pics = names.map((_, i) => paint(W, H, i)), sheet = document.createElement('canvas'); sheet.width = W * D; sheet.height = H * D; const sg = sheet.getContext('2d');
 let k = 0, fire = null; const show = () => { g.drawImage(pics[k], 0, 0, W, H); }; show();
-const next = () => { k = (k + 1) % 6; say.textContent = names[k]; }, step = () => { fire.r += 1.1 * tv('--speed') * (1 + fire.r / 90); let left = 0; const [gr, gg, gb] = fire.glow;
+const next = () => { k = (k + 1) % 6; say.textContent = names[k]; }, step = (t = performance.now()) => { fire.r += 1.1 * Math.min(4, (t - (fire.t || t - 17)) / 16.7) * tv('--speed') * (1 + fire.r / 90); fire.t = t; let left = 0; const [gr, gg, gb] = fire.glow;
   for (let i = 0; i < mw * mh; i++) { const x = i % mw, y = (i - x) / mw, d = Math.hypot(x - fire.x, y - fire.y) + rough[i] - fire.r, j = i * 4; hi.data[j + 3] = d > 0 ? 255 : 0; if (d > 0) left++; // d is how far this spot is from the fire
     const e = ei.data; if (d > 0 && d < 9) { const hot = d < 2.4; e[j] = hot ? gr : 28; e[j + 1] = hot ? gg : 16; e[j + 2] = hot ? gb : 10; e[j + 3] = hot ? 255 : 235 * (1 - (d - 2.4) / 6.6); } else e[j + 3] = 0; }
   hg.putImageData(hi, 0, 0); eg.putImageData(ei, 0, 0); sg.globalCompositeOperation = 'copy'; sg.drawImage(pics[k], 0, 0); sg.globalCompositeOperation = 'destination-in'; sg.drawImage(hole, 0, 0, sheet.width, sheet.height);

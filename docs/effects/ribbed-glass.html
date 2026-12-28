@@ -11,6 +11,7 @@ button{font:inherit;color:inherit}
 </style></head><body>
 <div><div class="f"><canvas role="img" aria-label="A misty forest lake behind ribbed glass"></canvas></div><p class="say">Press the glass flat to look in</p></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const D = Math.min(2, devicePixelRatio || 1), PAL = [['#43357c', '#ff9d5c', '#ffe9b8', '#b5628a', '#6f3c68', '#2a1d3d'], ['#6fbbe6', '#fbe6c0', '#fffbe6', '#dd9465', '#b4532f', '#54261c'], ['#0c1534', '#345a96', '#f4f1de', '#2d4a7c', '#1b3059', '#091228'], ['#9fd3e4', '#f3f8ee', '#ffffff', '#92b8c4', '#4f8277', '#1d4139'], ['#ee9ab4', '#fff0d6', '#fff8e0', '#dc86a0', '#8f4a74', '#3d2147'], ['#e9a21f', '#fff0c4', '#ffffff', '#cf9234', '#805b1c', '#30240d']];
 const paint = (w, h, k = 0) => { const c = document.createElement('canvas'); c.width = w * D; c.height = h * D; const g = c.getContext('2d', { willReadFrequently: true }); g.scale(D, D);
@@ -36,6 +37,6 @@ const draw = () => { const R = tv('--rib'), B = tv('--bend'), k = still ? 1 : 0.
   for (let s = 0; s < W; s += R) { const mid = s + R / 2, near = open * Math.max(0, 1 - ((mid - x) / 78) ** 2), a = (1 - near); if (a < 0.02) continue;
     for (let i = 0; i < R; i++) { const u = (i + 0.5) / R - 0.5, src = mid + (i + 0.5 - R / 2) * (1 - a) + Math.asin(u * 1.98) * R * B * a * 0.9; g.drawImage(pic, Math.max(0, Math.min(W - 1, src)) * D, 0, D, H * D, s + i, 0, 1.4, H); } // one pixel column at a time: a half-cylinder squeezes the view at its edges
     const l = g.createLinearGradient(s, 0, s + R, 0); l.addColorStop(0, `rgba(20,12,4,${0.4 * a})`); l.addColorStop(0.25, `rgba(255,255,255,${0.32 * a})`); l.addColorStop(0.5, 'rgba(255,255,255,0)'); l.addColorStop(1, `rgba(20,12,4,${0.3 * a})`); g.fillStyle = l; g.fillRect(s, 0, R, H); }
-  requestAnimationFrame(draw); }; draw();
+  paced(draw); }; draw();
 </script>
 </body></html>

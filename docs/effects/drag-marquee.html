@@ -13,6 +13,7 @@ p{text-align:center;color:#6b6e78;font-size:13px;margin:0}
 </style></head><body>
 <div><div class="belt" aria-label="Cities we ship to"><div class="strip"></div></div><p>Grab the row and throw it</p></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const belt = document.querySelector('.belt'), strip = belt.querySelector('.strip'), names = ['Seattle', 'Austin', 'Miami', 'Denver', 'Boston', 'Phoenix', 'Chicago', 'Portland', 'Atlanta', 'San Diego'];
@@ -23,6 +24,6 @@ belt.addEventListener('pointermove', (e) => { if (!drag) return; const d = e.cli
 const up = () => (drag = false); belt.addEventListener('pointerup', up); belt.addEventListener('pointercancel', up);
 (function step() { const rest = still ? 0 : -tv('--speed'), half = strip.scrollWidth / 2;
   if (!drag) { vel += (rest - vel) * 0.04; x += vel; } // the throw decays back to the drift
-  x = ((x % half) - half) % half; strip.style.transform = `translateX(${x}px)`; requestAnimationFrame(step); })();
+  x = ((x % half) - half) % half; strip.style.transform = `translateX(${x}px)`; paced(step); })();
 </script>
 </body></html>

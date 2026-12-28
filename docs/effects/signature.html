@@ -12,6 +12,7 @@ button{font:inherit;color:inherit}
 </style></head><body>
 <div class="s"><canvas role="img" aria-label="Signature pad"></canvas><div class="ln"></div><div class="r"><span aria-live="polite">Sign with a finger or the mouse</span><button type="button" disabled>Clear</button></div></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const c = document.querySelector('canvas'), g = c.getContext('2d'), say = document.querySelector('.r span'), btn = document.querySelector('button'), D = devicePixelRatio || 1; let strokes = [], cur = null, timer, back = false;
@@ -22,7 +23,7 @@ c.addEventListener('pointerdown', (e) => { if (back) return; clearTimeout(timer)
 c.addEventListener('pointermove', (e) => { if (!cur) return; for (const q of e.getCoalescedEvents?.().length ? e.getCoalescedEvents() : [e]) { const p = cur[cur.length - 1], [mx, my] = at(q), x = p[0] + (mx - p[0]) * 0.6, y = p[1] + (my - p[1]) * 0.6, d = Math.hypot(x - p[0], y - p[1]); if (d < 0.6) continue;
   const speed = d / Math.max(1, q.timeStamp - p[3]), w = p[2] + (tv('--nib') / (1 + speed * tv('--thin')) - p[2]) * 0.3, n = [x, y, Math.max(0.8, w), q.timeStamp]; cur.push(n); seg(p, n); } }); // the width drifts toward what the speed asks for, so it never jumps
 const up = () => { if (!cur) return; cur = null; timer = setTimeout(() => (say.innerHTML = '<b>Signed</b>'), 900); }; c.addEventListener('pointerup', up); c.addEventListener('pointercancel', up);
-btn.addEventListener('click', () => { clearTimeout(timer); btn.disabled = true; back = true; const total = strokes.reduce((n, s) => n + s.length, 0), per = Math.max(1, Math.ceil(total / (still ? 1 : 36))); (function pop() { for (let i = 0; i < per && strokes.length; i++) { const s = strokes[strokes.length - 1]; s.pop(); if (s.length < 2) strokes.pop(); } all(); if (strokes.length) requestAnimationFrame(pop); else { back = false; say.textContent = 'Sign with a finger or the mouse'; } })(); });
+btn.addEventListener('click', () => { clearTimeout(timer); btn.disabled = true; back = true; const total = strokes.reduce((n, s) => n + s.length, 0), per = Math.max(1, Math.ceil(total / (still ? 1 : 36))); (function pop() { for (let i = 0; i < per && strokes.length; i++) { const s = strokes[strokes.length - 1]; s.pop(); if (s.length < 2) strokes.pop(); } all(); if (strokes.length) paced(pop); else { back = false; say.textContent = 'Sign with a finger or the mouse'; } })(); });
 addEventListener('resize', fit); fit();
 </script>
 </body></html>

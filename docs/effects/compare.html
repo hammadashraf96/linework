@@ -14,6 +14,7 @@ button{font:inherit;color:inherit}
 </style></head><body>
 <div class="f" role="slider" tabindex="0" aria-label="Show more of the old print" aria-valuemin="0" aria-valuemax="100"><div class="new"></div><div class="cut"></div><svg viewBox="0 0 320 200" preserveAspectRatio="none" aria-hidden="true"><path fill="none" stroke="#fff" stroke-width="2.5"/></svg><span class="t l">1962 print</span><span class="t r">Restored</span><span class="k" aria-hidden="true"><svg style="position:static;width:16px;height:16px" viewBox="0 0 16 16" fill="none" stroke="#1c1d22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 4 2 8l3.5 4M10.5 4 14 8l-3.5 4"/></svg></span></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const D = Math.min(2, devicePixelRatio || 1), PAL = [['#43357c', '#ff9d5c', '#ffe9b8', '#b5628a', '#6f3c68', '#2a1d3d'], ['#6fbbe6', '#fbe6c0', '#fffbe6', '#dd9465', '#b4532f', '#54261c'], ['#0c1534', '#345a96', '#f4f1de', '#2d4a7c', '#1b3059', '#091228'], ['#9fd3e4', '#f3f8ee', '#ffffff', '#92b8c4', '#4f8277', '#1d4139'], ['#ee9ab4', '#fff0d6', '#fff8e0', '#dc86a0', '#8f4a74', '#3d2147'], ['#e9a21f', '#fff0c4', '#ffffff', '#cf9234', '#805b1c', '#30240d']];
 const paint = (w, h, k = 0) => { const c = document.createElement('canvas'); c.width = w * D; c.height = h * D; const g = c.getContext('2d', { willReadFrequently: true }); g.scale(D, D);
@@ -37,8 +38,8 @@ let x = 0.5, goal = 0.5, bend = 0, vel = 0, drag = false, raf = 0;
 const draw = () => { const w = f.clientWidth, h = f.clientHeight, X = x * w, q = (c, sx, sy) => `M${X * sx} 0Q${(X + c) * sx} ${(h / 2) * sy} ${X * sx} ${h * sy}`;
   cut.style.clipPath = `path('${q(bend * 2, 1, 1)}L0 ${h}L0 0Z')`; line.setAttribute('d', q(bend * 2, 320 / w, 200 / h)); k.style.transform = `translateX(${X + bend}px)`; f.setAttribute('aria-valuenow', Math.round(goal * 100)); };
 const run = () => { const was = x; x += (goal - x) * (still ? 1 : 0.28); const pull = still ? 0 : -(x - was) * f.clientWidth * tv('--bend'); vel = (vel + (pull - bend) * 0.22) * 0.8; bend = Math.max(-46, Math.min(46, bend + vel)); draw(); // the middle lags behind, then springs straight
-  raf = drag || Math.abs(goal - x) > 0.0005 || Math.abs(bend) > 0.2 || Math.abs(vel) > 0.1 ? requestAnimationFrame(run) : 0; };
-const to = (v) => { goal = Math.max(0.02, Math.min(0.98, v)); if (!raf) raf = requestAnimationFrame(run); };
+  raf = drag || Math.abs(goal - x) > 0.0005 || Math.abs(bend) > 0.2 || Math.abs(vel) > 0.1 ? paced(run) : 0; };
+const to = (v) => { goal = Math.max(0.02, Math.min(0.98, v)); if (!raf) raf = paced(run); };
 f.addEventListener('pointerdown', (e) => { drag = true; f.setPointerCapture(e.pointerId); move(e); });
 const move = (e) => { if (!drag) return; const r = f.getBoundingClientRect(); to((e.clientX - r.left) / r.width); }; f.addEventListener('pointermove', move);
 const up = () => (drag = false); f.addEventListener('pointerup', up); f.addEventListener('pointercancel', up);

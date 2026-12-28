@@ -12,6 +12,7 @@ svg{display:block;width:100%;height:150px;overflow:visible;touch-action:pan-y;cu
 </style></head><body>
 <div class="c"><small id="d"></small><b id="n"></b><svg viewBox="0 0 340 150" preserveAspectRatio="none" role="slider" tabindex="0" aria-label="Day" aria-valuemin="0" aria-valuemax="29"><defs><linearGradient id="f" x2="0" y2="1"><stop stop-color="var(--line)" stop-opacity=".28"/><stop offset="1" stop-color="var(--line)" stop-opacity="0"/></linearGradient></defs><path class="ar"/><path class="ln" vector-effect="non-scaling-stroke"/><line class="v" y1="0" y2="150" vector-effect="non-scaling-stroke"/><circle class="d" r="6"/></svg></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const svg = document.querySelector('svg'), dEl = document.getElementById('d'), nEl = document.getElementById('n'), dot = svg.querySelector('.d'), v = svg.querySelector('.v');
@@ -20,8 +21,8 @@ const X = (i) => (i / 29) * 340, Y = (n) => 150 - ((n - lo) / (hi - lo)) * 150, 
 svg.querySelector('.ln').setAttribute('d', 'M' + pts); svg.querySelector('.ar').setAttribute('d', `M${pts}L340,150L0,150Z`);
 let at = 29, x = 29, n = data[29], raf = 0;
 const paint = () => { const k = still ? 1 : tv('--follow'); x += (at - x) * k; if (Math.abs(at - x) < 0.01) x = at; const a = Math.floor(x), f = x - a; n = data[a] + ((data[a + 1] ?? data[a]) - data[a]) * f; // the dot stays on the line between two days
-  const px = X(x); dot.setAttribute('cx', px); dot.setAttribute('cy', Y(n)); v.setAttribute('x1', px); v.setAttribute('x2', px); nEl.textContent = '$' + Math.round(n).toLocaleString('en-US'); raf = x === at ? 0 : requestAnimationFrame(paint); };
-const go = (i) => { at = Math.max(0, Math.min(29, i)); dEl.textContent = at === 29 ? 'Sales today, Nov 30' : `Sales on Nov ${at + 1}`; svg.setAttribute('aria-valuenow', at); svg.setAttribute('aria-valuetext', `Nov ${at + 1}, $${data[at].toLocaleString('en-US')}`); if (!raf) raf = requestAnimationFrame(paint); };
+  const px = X(x); dot.setAttribute('cx', px); dot.setAttribute('cy', Y(n)); v.setAttribute('x1', px); v.setAttribute('x2', px); nEl.textContent = '$' + Math.round(n).toLocaleString('en-US'); raf = x === at ? 0 : paced(paint); };
+const go = (i) => { at = Math.max(0, Math.min(29, i)); dEl.textContent = at === 29 ? 'Sales today, Nov 30' : `Sales on Nov ${at + 1}`; svg.setAttribute('aria-valuenow', at); svg.setAttribute('aria-valuetext', `Nov ${at + 1}, $${data[at].toLocaleString('en-US')}`); if (!raf) raf = paced(paint); };
 const move = (e) => { const r = svg.getBoundingClientRect(); go(Math.round(((e.clientX - r.left) / r.width) * 29)); };
 svg.addEventListener('pointermove', move); svg.addEventListener('pointerdown', move); svg.addEventListener('pointerleave', () => go(29));
 svg.addEventListener('keydown', (e) => { const i = { ArrowRight: at + 1, ArrowUp: at + 1, ArrowLeft: at - 1, ArrowDown: at - 1, Home: 0, End: 29 }[e.key]; if (i !== undefined) { e.preventDefault(); go(i); } }); go(29);

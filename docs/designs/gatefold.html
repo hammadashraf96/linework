@@ -136,7 +136,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--ink2)
   <footer><p class="huge" aria-hidden="true">Gatefold</p><div class="row"><span>12 Wharf Lane, open 11 am to late</span><span>A made-up venue: a Linework design, MIT</span></div></footer>
 </div>
 <script type="module">
-import { still } from "./kit.js?v=3";
+import { still } from "./kit.js?v=4";
 // Filter the gig list
 const fs = [...document.querySelectorAll("[data-f]")];
 fs.forEach((b) => b.addEventListener("click", () => { fs.forEach((x) => x.setAttribute("aria-pressed", x === b)); document.querySelectorAll(".gigs li").forEach((li) => (li.hidden = b.dataset.f !== "all" && li.dataset.k !== b.dataset.f)); }));

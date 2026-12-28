@@ -13,6 +13,7 @@ body{overflow:hidden}.v{position:fixed;inset:0;perspective:240px;overflow:hidden
 </style></head><body>
 <div class="v" role="img" aria-label="A tunnel with landscapes on its walls"><div class="w"></div><p>Hold to go faster</p></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const D = Math.min(2, devicePixelRatio || 1), PAL = [['#43357c', '#ff9d5c', '#ffe9b8', '#b5628a', '#6f3c68', '#2a1d3d'], ['#6fbbe6', '#fbe6c0', '#fffbe6', '#dd9465', '#b4532f', '#54261c'], ['#0c1534', '#345a96', '#f4f1de', '#2d4a7c', '#1b3059', '#091228'], ['#9fd3e4', '#f3f8ee', '#ffffff', '#92b8c4', '#4f8277', '#1d4139'], ['#ee9ab4', '#fff0d6', '#fff8e0', '#dc86a0', '#8f4a74', '#3d2147'], ['#e9a21f', '#fff0c4', '#ffffff', '#cf9234', '#805b1c', '#30240d']];
 const paint = (w, h, k = 0) => { const c = document.createElement('canvas'); c.width = w * D; c.height = h * D; const g = c.getContext('2d', { willReadFrequently: true }); g.scale(D, D);
@@ -37,6 +38,6 @@ let x = 0, y = 0, gx = 0, gy = 0, sp = 0, fast = false; const steer = (e) => { g
 v.addEventListener('pointermove', steer); v.addEventListener('pointerdown', (e) => { fast = true; steer(e); }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) v.addEventListener(n, () => { fast = false; if (n === 'pointerleave') gx = gy = 0; });
 const draw = () => { sp += ((still ? 0 : tv('--speed') * (fast ? 7 : 1)) - sp) * 0.06; x += (gx - x) * 0.07; y += (gy - y) * 0.07; w.style.transform = `rotateX(${y * -14}deg) rotateY(${x * 18}deg)`;
   for (const t of items) { t.z = (t.z - sp + DEEP) % DEEP; const z = 200 - t.z, far = t.z / DEEP; t.e.style.opacity = Math.min(1, (1 - far) * 1.5, (t.z + 20) / 60); // fades in from the dark, and out as it passes you
-    t.e.style.transform = [`translate3d(-170px,${t.off}px,${z}px) rotateY(90deg)`, `translate3d(${t.off}px,-120px,${z}px) rotateX(-90deg)`, `translate3d(170px,${t.off}px,${z}px) rotateY(-90deg)`, `translate3d(${t.off}px,120px,${z}px) rotateX(90deg)`][t.side]; } requestAnimationFrame(draw); }; draw();
+    t.e.style.transform = [`translate3d(-170px,${t.off}px,${z}px) rotateY(90deg)`, `translate3d(${t.off}px,-120px,${z}px) rotateX(-90deg)`, `translate3d(170px,${t.off}px,${z}px) rotateY(-90deg)`, `translate3d(${t.off}px,120px,${z}px) rotateX(90deg)`][t.side]; } paced(draw); }; draw();
 </script>
 </body></html>

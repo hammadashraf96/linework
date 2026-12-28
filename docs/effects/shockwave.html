@@ -12,6 +12,7 @@ canvas{width:min(360px,94vw);aspect-ratio:9/6;display:block;touch-action:pan-y;c
 </style></head><body>
 <canvas tabindex="0" role="button" aria-label="A boat at sunset. Press to blow it apart"></canvas>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const D = Math.min(2, devicePixelRatio || 1), PAL = [['#43357c', '#ff9d5c', '#ffe9b8', '#b5628a', '#6f3c68', '#2a1d3d'], ['#6fbbe6', '#fbe6c0', '#fffbe6', '#dd9465', '#b4532f', '#54261c'], ['#0c1534', '#345a96', '#f4f1de', '#2d4a7c', '#1b3059', '#091228'], ['#9fd3e4', '#f3f8ee', '#ffffff', '#92b8c4', '#4f8277', '#1d4139'], ['#ee9ab4', '#fff0d6', '#fff8e0', '#dc86a0', '#8f4a74', '#3d2147'], ['#e9a21f', '#fff0c4', '#ffffff', '#cf9234', '#805b1c', '#30240d']];
 const paint = (w, h, k = 0) => { const c = document.createElement('canvas'); c.width = w * D; c.height = h * D; const g = c.getContext('2d', { willReadFrequently: true }); g.scale(D, D);
@@ -40,6 +41,6 @@ const draw = () => { g.clearRect(0, 0, W, H); const home = tv('--home'), pow = s
   for (const b of bits) { b.vx += (b.hx - b.x) * home; b.vy += (b.hy - b.y) * home;
     if (p && !still) { const dx = b.x - p[0], dy = b.y - p[1], d = Math.hypot(dx, dy) || 1; if (d < 38) { const f = (1 - d / 38) * 2.4; b.vx += (dx / d) * f; b.vy += (dy / d) * f; } }
     if (wave) { const dx = b.hx - wave.x, dy = b.hy - wave.y, d = Math.hypot(dx, dy) || 1; if (Math.abs(d - wave.r) < 9) { const f = pow * Math.max(0.15, 1 - d / 330); b.vx += (dx / d) * f + (Math.random() - 0.5) * f * 0.7; b.vy += (dy / d) * f + (Math.random() - 0.5) * f * 0.7; } }
-    b.vx *= 0.88; b.vy *= 0.88; b.x += b.vx; b.y += b.vy; const z = Math.max(2, S + 0.4 - Math.hypot(b.vx, b.vy) * 0.25); g.fillStyle = b.c; g.fillRect(b.x, b.y, z, z); } requestAnimationFrame(draw); }; draw();
+    b.vx *= 0.88; b.vy *= 0.88; b.x += b.vx; b.y += b.vy; const z = Math.max(2, S + 0.4 - Math.hypot(b.vx, b.vy) * 0.25); g.fillStyle = b.c; g.fillRect(b.x, b.y, z, z); } paced(draw); }; draw();
 </script>
 </body></html>

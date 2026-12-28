@@ -14,11 +14,12 @@ button{font:inherit;color:inherit}
 </style></head><body>
 <div class="area" role="link" tabindex="0" aria-label="Open the case study"><p>Greenhouse, 2026</p><span class="tag" aria-hidden="true">Open case study →</span></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const tv = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n)); // reads a knob from :root, so the values stay live
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const area = document.querySelector('.area'), tag = area.querySelector('.tag');
 let x = 0, y = 0, tx = 0, ty = 0;
 area.addEventListener('pointermove', (e) => { const r = area.getBoundingClientRect(); tx = e.clientX - r.left + 14; ty = e.clientY - r.top + 14; if (still) { x = tx; y = ty; } });
-(function tick() { const k = tv('--lag'); x += (tx - x) * k; y += (ty - y) * k; tag.style.transform = `translate(${Math.min(x, area.clientWidth - tag.offsetWidth - 8)}px, ${Math.min(y, area.clientHeight - tag.offsetHeight - 8)}px)`; requestAnimationFrame(tick); })();
+(function tick() { const k = tv('--lag'); x += (tx - x) * k; y += (ty - y) * k; tag.style.transform = `translate(${Math.min(x, area.clientWidth - tag.offsetWidth - 8)}px, ${Math.min(y, area.clientHeight - tag.offsetHeight - 8)}px)`; paced(tick); })();
 </script>
 </body></html>

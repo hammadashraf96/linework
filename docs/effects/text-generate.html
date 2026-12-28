@@ -15,9 +15,10 @@ button{border:1px solid #d6d3c8;background:#fff;border-radius:8px;padding:6px 12
 </style></head><body>
 <div><p id="t">Good software feels like it was made for you, on purpose, by people who care.</p><button type="button" id="again">Play again</button></div>
 <script>
+const paced = (f) => { const t0 = document.timeline.currentTime, go = (t) => (t - t0 < 12 ? requestAnimationFrame(go) : f(t)); return requestAnimationFrame(go); }; // about 60 steps a second, so a 120 Hz screen doesn't run it twice as fast
 const p = document.getElementById('t');
 p.innerHTML = p.textContent.split(' ').map((w, i) => `<span style="transition-delay:calc(${i} * var(--stagger))">${w}</span>`).join(' ');
 const play = () => { p.classList.remove('in'); void p.offsetWidth; p.classList.add('in'); };
-document.getElementById('again').addEventListener('click', play); requestAnimationFrame(play);
+document.getElementById('again').addEventListener('click', play); paced(play);
 </script>
 </body></html>
