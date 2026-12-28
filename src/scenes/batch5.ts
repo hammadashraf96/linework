@@ -1,5 +1,5 @@
 import { box, cyl, face, line, lift, slide, hinge, on, shell, mesh, type Spec, type V3, type Part, type Pose } from "../scene";
-import { trace, panel, disc, strokes, screw, knob, arc, crook } from "./_kit";
+import { trace, panel, disc, strokes, screw, knob, arc, crook, rod } from "./_kit";
 import * as BH from "../meshes/birdhouse";
 import * as SL from "../meshes/stools";
 import * as CN from "../meshes/cones";
@@ -239,7 +239,7 @@ export const laundry = (): Spec => {
     id: "laundry", label: "Washing on a line: the piece under the pointer billows out in the wind.",
     act: { k: "pick", from: [0, 10, 40], to: [100, 10, 40], n: 5 },
     parts: [
-      ...[-2, 102].flatMap((x): Part[] => [box([x - 2, 8, 0], [x + 2, 12, 56], { r: 0.5 }), box([x - 2, 2, 54], [x + 2, 18, 57], { r: 0.5 }), box([x - 3, 7, -0.6], [x + 3, 13, 0.6], { r: 0.4 })]),
+      ...[-2, 102].flatMap((x): Part[] => [box([x - 2, 8, 0], [x + 2, 12, 56], { r: 0.5 }), box([x - 2, 2, 54], [x + 2, 18, 57], { r: 0.5, paint: "#8a5f3a" }), box([x - 3, 7, -0.6], [x + 3, 13, 0.6], { r: 0.4, paint: "#9aa0a6" })]),
       ...[4, 16].map((y): Part => line(Array.from({ length: 11 }, (_, i): V3 => [-2 + i * 10.4, y, 55 - 2.4 * Math.sin((Math.PI * i) / 10)]), { cls: "nf lo" })),
       line([[-2, 10, 52], [102, 10, 52]]),
       ...Array.from({ length: 5 }, (_, i): Part[] => {
@@ -398,7 +398,7 @@ export const projector = (): Spec => {
       disc("y", 42.55, 13, 6, 2.7, { cls: "glow", n: 16, ...lit }),
       knob("x", 26, 60, 6, 1.6, 1.4, { n: 12 }),
       ...[[2, 52], [24, 52], [2, 68], [24, 68]].map(([x, y]): Part => cyl([x, y, -1], 1.2, 1, { n: 10 })),
-      line([[14, 0, 14], [-13, -8, 0]], { cls: "nf sil" }), line([[14, 0, 14], [41, -8, 0]], { cls: "nf sil" }), line([[14, 0, 14], [14, 8, 0]], { cls: "nf sil" }),
+      ...([[-13, -8], [41, -8], [14, 8]] as const).map(([x, y]): Part => rod([14, 0, 14], [x, y, 0], 0.7, "#3a3d42")),
       box([13, -1, 14], [15, 1, 56], { r: 0.5 }), box([-14, -1.5, 52], [42, 1.5, 54], { r: 0.8 }), box([-14, -1.5, 15], [42, 1.5, 17], { r: 0.8 }),
       face([[-12, 1.5, 17], [40, 1.5, 17], [40, 1.5, 52], [-12, 1.5, 52]]),
       // the beam: four faint planes from the lens to the picture's corners, seen only while it is on; and the lit picture
@@ -507,14 +507,15 @@ export const book = (): Spec => ({
     ...[0, 1, 2, 3].map((k): Part => line([[2, 1, 1.9 + k * 0.4], [36, 1, 2.4 + k * 0.5]], { cls: "nf lo" })),
     ...[0, 1, 2, 3].map((k): Part => line([[44, 1, 2.4 + k * 0.5], [78, 1, 1.9 + k * 0.4]], { cls: "nf lo" })),
     face([[2, 1, 3.4], [20, 1, 4.6], [36, 1, 4.6], [40, 1, 3], [40, 43, 3], [36, 43, 4.6], [20, 43, 4.6], [2, 43, 3.4]]),
+    ...Array.from({ length: 7 }, (_, k): Part => line([[6, 36 - k * 4, 4.6], [17, 36 - k * 4, 4.65]], { on: true, cls: "nf lo" })),
+    ...Array.from({ length: 7 }, (_, k): Part => line([[21, 36 - k * 4, 4.65], [k === 6 ? 28 : 34, 36 - k * 4, 4.5]], { on: true, cls: "nf lo" })),
+    line([[39, 24, 3.4], [37, 18, 3.6], [38, 6, 3.8], [36, -3, 1.6]], { on: true, cls: "nf hi" }),
     face([[40, 1, 3], [44, 1, 4.6], [60, 1, 4.6], [78, 1, 3.4], [78, 43, 3.4], [60, 43, 4.6], [44, 43, 4.6], [40, 43, 3]]),
-    ...Array.from({ length: 7 }, (_, k): Part => line([[6, 36 - k * 4, 4.6], [17, 36 - k * 4, 4.65]], { cls: "nf lo" })),
-    ...Array.from({ length: 7 }, (_, k): Part => line([[21, 36 - k * 4, 4.65], [k === 6 ? 28 : 34, 36 - k * 4, 4.5]], { cls: "nf lo" })),
-    line([[39, 24, 3.4], [37, 18, 3.6], [38, 6, 3.8], [36, -3, 1.6]], { cls: "nf hi" }),
-    ...Array.from({ length: 6 }, (_, i): Part[] => { const z = 3.2 + i * 0.12, o = { u: i, pose: (v: number): Pose => ({ axis: "y", at: [40, 22, z], deg: -176 * v + i * 0.3 }) };
+    ...Array.from({ length: 6 }, (_, i): Part[] => { const z = 3.2 + i * 0.12, o = { u: 5 - i, pose: (v: number): Pose => ({ axis: "y", at: [40, 22, 3.5], deg: (-176 + (5 - i) * 0.4) * v }) }; // the top page turns first
       return [
         face([[40, 2, z], [44, 2, z + 1.4], [60, 2, z + 1.4], [76, 2, z + 0.3], [76, 42, z + 0.3], [60, 42, z + 1.4], [44, 42, z + 1.4], [40, 42, z]], { ...o, hi: on }),
-        ...(i === 5 ? Array.from({ length: 7 }, (_, k): Part => line([[46, 36 - k * 4, z + 1.45], [k === 6 ? 60 : 72, 36 - k * 4, z + 1.2]], { cls: "nf lo", ...o })) : []),
+        // print on both sides; each side's lines hide while it faces away
+        ...[1, -1].flatMap((s) => Array.from({ length: 7 }, (_, k): Part => line([[46, 36 - k * 4, z + 1.4 + s * 0.05], [60, 36 - k * 4, z + 1.4 + s * 0.05], ...(k === 6 ? [] : [[72, 36 - k * 4, z + 0.58 + s * 0.05] as V3])], { cls: "nf lo", ...o, side: s > 0 ? "z" : "-z", on: true }))),
       ]; }).flat(),
   ],
 });

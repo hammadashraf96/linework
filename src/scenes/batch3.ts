@@ -1,5 +1,5 @@
 import { box, cyl, face, line, lift, slide, hinge, on, mesh, type Spec, type V3, type Part, type Pose } from "../scene";
-import { trace, panel, disc, strokes, screw, corners, knob, arc } from "./_kit";
+import { trace, panel, disc, arcOn, strokes, screw, corners, knob, rod, arc } from "./_kit";
 import * as LH from "../meshes/lighthouse";
 import * as HG from "../meshes/hourglass";
 import * as FN from "../meshes/fan";
@@ -269,21 +269,25 @@ export const dominoes = (): Spec => ({
   ],
 });
 
-/* Telescope: a refractor with dew shield, focuser and finder on a braced tripod; it turns to look toward the pointer. */
+/* Telescope: a refractor with dew shield, lens, focuser and finder on a braced tripod; it turns to look toward the pointer.
+   Its tube is cut where a ring or the dew shield goes round it: parts that run through each other can't be drawn in a right order. */
 export const telescope = (): Spec => ({
   id: "telescope", label: "A telescope on a tripod that turns to look toward the pointer.",
   act: { k: "aim", c: [20, 20, 40] }, rest: [-20],
   parts: [
-    ...[[4, 10], [34, 8], [22, 38]].flatMap(([x, y]): Part[] => [line([[20, 20, 36], [x, y, 0]], { cls: "nf sil" }), line([[20 + (x - 20) * 0.02, 20 + (y - 20) * 0.02, 36], [x + 1, y + 1, 0]], { cls: "nf" }), cyl([x, y, -0.5], 1.4, 1, { n: 10 })]),
-    face([[14.4, 16.5, 16], [26.2, 15.6, 16], [20.8, 26.3, 16]], { cls: "nf" }), disc("z", 16, 20, 19.5, 1.6, { cls: "nf lo", n: 10 }),
-    cyl([20, 20, 34], 3.2, 3, { n: 18 }), cyl([20, 20, 37], 2, 3, { n: 14 }),
+    ...[[4, 10], [34, 8], [22, 38]].flatMap(([x, y]): Part[] => [cyl([x, y, -0.6], 1.5, 1.2, { n: 14 }), rod([20, 20, 35], [x, y, 0.4], 0.8, "#3a3d42")]),
+    face([[12.4, 15.2, 16], [28.1, 13.9, 16], [21.2, 29.6, 16]], { paint: "#8d949b", bias: -6 }), disc("z", 16, 20.4, 19.4, 1.6, { cls: "nf", n: 14, bias: -5 }),
+    cyl([20, 20, 34], 3.2, 3, { n: 18, bias: 20 }), cyl([20, 20, 37], 2, 2, { n: 14, bias: 20 }),
     ...all([
-      box([17, 18, 39], [23, 22, 42], { r: 0.6 }),
-      cyl([4, 20, 44], 3.6, 36, { axis: "x", n: 28 }), cyl([28, 20, 44], 5, 16, { axis: "x", n: 28 }), cyl([40, 20, 44], 5.4, 0.8, { axis: "x", n: 28 }),
-      cyl([-3, 20, 44], 2.4, 7, { axis: "x", n: 16 }), cyl([-6, 20, 44], 1.4, 3, { axis: "x", n: 12 }), cyl([-1, 17, 44], 1, 6, { axis: "y", n: 10 }),
-      cyl([-5.5, 20, 46], 1.2, 5, { n: 10 }), cyl([-5.5, 20, 51], 1.6, 1.6, { n: 12 }),
-      box([8, 19.3, 47.6], [9, 20.7, 50], { r: 0.2 }), box([20, 19.3, 47.6], [21, 20.7, 50], { r: 0.2 }), cyl([6, 20, 50.5], 1.3, 17, { axis: "x", n: 12 }),
-      ...[12, 18].map((x): Part => cyl([x, 20, 44], 3.8, 1, { axis: "x", n: 28 })),
+      box([17, 18, 39], [23, 22, 40.4], { r: 0.6 }),
+      cyl([4, 20, 44], 3.6, 8, { axis: "x", n: 28, paint: "#f2f2f0" }), cyl([12, 20, 44], 4, 1, { axis: "x", n: 28, paint: "#2b2e33" }), cyl([13, 20, 44], 3.6, 5, { axis: "x", n: 28, paint: "#f2f2f0" }),
+      cyl([18, 20, 44], 4, 1, { axis: "x", n: 28, paint: "#2b2e33" }), cyl([19, 20, 44], 3.6, 9, { axis: "x", n: 28, paint: "#f2f2f0" }),
+      cyl([28, 20, 44], 5, 15, { axis: "x", n: 28, paint: "#f2f2f0" }), cyl([43, 20, 44], 5.3, 1, { axis: "x", n: 28, paint: "#2b2e33" }),
+      disc("x", 44, 20, 44, 4.3, { paint: "#2c4a63", side: "x" }), arcOn("x", 44.1, 20, 44, 3, 100, 165, { cls: "nf", side: "x" }),
+      cyl([-3, 20, 44], 2.4, 7, { axis: "x", n: 16, paint: "#2b2e33" }), cyl([-7, 20, 44], 1.4, 4, { axis: "x", n: 12, paint: "#aab0b6" }),
+      cyl([0, 16.6, 44], 1, 1, { axis: "y", n: 10 }), cyl([0, 22.4, 44], 1, 1, { axis: "y", n: 10 }),
+      cyl([-5.6, 20, 45.4], 1.2, 5.6, { n: 12, paint: "#aab0b6" }), cyl([-5.6, 20, 51], 1.6, 1.6, { n: 14, paint: "#aab0b6" }),
+      box([8, 19.3, 47.6], [9, 20.7, 49.2], { r: 0.2 }), box([20, 19.3, 47.6], [21, 20.7, 49.2], { r: 0.2 }), cyl([6, 20, 50.5], 1.3, 17, { axis: "x", n: 14, paint: "#2b2e33" }),
     ], { pose: turnZ([20, 20, 0]) }),
   ],
 });
@@ -338,7 +342,7 @@ export const vane = (): Spec => ({
       ...strokes.map((s): Part => line(s.map(([u, w]): V3 => [20 + a * 12 + (b ? (u - 0.5) * 2.8 : 0), 20 + b * 12 + (a ? -(u - 0.5) * 2.8 : 0), 36 + w * 2.2]), { cls: "nf" })),
     ]),
     ...all([
-      line([[0, 20, 46], [40, 20, 46]], { cls: "nf sil" }),
+      rod([-2, 20, 46], [34, 20, 46], 0.5, "#3a3d42"),
       face([[42, 20, 46], [33, 20, 51], [35, 20, 46], [33, 20, 41]]),
       face([[0, 20, 46], [-5, 20, 53], [7, 20, 53], [12, 20, 46], [7, 20, 39], [-5, 20, 39]]),
       ...[0, 3, 6].map((d): Part => line([[d - 3, 20.1, 51], [d + 2, 20.1, 46], [d - 3, 20.1, 41]], { cls: "nf lo" })),
@@ -402,7 +406,7 @@ export const abacus = (): Spec => ({
   id: "abacus", label: "An abacus whose beads slide across, row by row, as far as the pointer.",
   act: { k: "sweep", from: [8, 4, 54], to: [8, 4, 6], n: 5 },
   parts: [
-    box([-3, -4, 0], [7, 12, 2], { r: 0.6, bias: -3 }), box([81, -4, 0], [91, 12, 2], { r: 0.6, bias: -3 }),
+    box([-3, -4, 0], [7, 12, 2], { r: 0.6, bias: -3, paint: "#6f4529" }), box([81, -4, 0], [91, 12, 2], { r: 0.6, bias: -3, paint: "#6f4529" }),
     box([0, 2, 2], [4, 6, 62], { r: 0.8 }), box([84, 2, 2], [88, 6, 62], { r: 0.8 }), box([-1, 1.5, 58], [89, 6.5, 62], { r: 0.8 }), box([-1, 1.5, 2], [89, 6.5, 6], { r: 0.8 }),
     ...corners("y", 6.5, -1, 2, 89, 62, 2.5, 0.5),
     ...[0, 1, 2, 3, 4].flatMap((r): Part[] => { const z = 51 - r * 10.5, o = { u: r, pose: slide(40, 0) };
@@ -421,7 +425,7 @@ export const forklift = (): Spec => ({
     box([0, 4, 6], [30, 32, 20], { r: 2 }), trace("y", 32, [[3, 16], [28, 16]], { cls: "nf lo" }),
     cyl([4, 10, 22], 4, 12, { axis: "y", n: 20 }),
     box([8, 10, 20], [18, 26, 25], { r: 1.5 }), box([8, 10, 25], [11, 26, 34], { r: 1.2 }),
-    line([[22, 18, 20], [20, 18, 30]], { cls: "nf sil" }), cyl([19.6, 18, 30], 3.2, 0.8, { n: 18 }),
+    rod([22, 18, 20], [20, 18, 30], 0.7, "#2b2e33"), cyl([19.6, 18, 30], 3.2, 0.8, { n: 18 }),
     ...[[2, 6], [26, 6], [2, 29], [26, 29]].map(([x, y]): Part => box([x, y, 20], [x + 1.6, y + 1.6, 46], { r: 0.4 })),
     box([1, 5, 46], [28.6, 31.6, 47.4], { r: 0.6 }), ...strokes("z", 47.4, 4, 7, 26, 30, 4, "b"),
     ...[[9, 2], [24, 2], [9, 34], [24, 34]].flatMap(([x, y]): Part[] => [cyl([x, y, 6], 6, 2.6, { axis: "y", n: 26 }), disc("y", y + 2.6, x, 6, 3, { cls: "nf lo", n: 16 })]),
