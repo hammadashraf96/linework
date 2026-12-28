@@ -24,3 +24,25 @@ button { cursor: pointer; touch-action: manipulation; }
 .kit-themes button::before { content: ""; width: 20px; height: 20px; border-radius: 50%; background: var(--sw); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25); }
 .kit-themes button[aria-pressed="true"] { background: rgb(255 255 255 / 0.14); }
 @media (max-width: 560px) { .kit-note { display: none; } }
+
+/* Shared motions (kit.js) */
+[data-reveal] > * { opacity: 0; transform: translateY(18px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 70ms); }
+[data-reveal].in > * { opacity: 1; transform: none; }
+[data-lit] span { opacity: .22; transition: opacity .25s; } [data-lit] span.on { opacity: 1; }
+[data-lift] span span { display: inline-block; transition: transform .35s cubic-bezier(.2,.8,.2,1.4); will-change: transform; }
+[data-par] { will-change: transform; }
+/* Floating pill nav: a header.float turns into a pill once the page scrolls */
+header.float { position: sticky; top: 10px; z-index: 50; transition: padding .3s, background-color .3s, box-shadow .3s, border-radius .3s, max-width .4s; margin-inline: auto; max-width: 100%; }
+[data-scrolled] header.float { border-color: transparent; max-width: 860px; padding: 8px 8px 8px 22px; border-radius: 999px; background: color-mix(in oklab, var(--bg) 82%, transparent); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 8px 30px -12px rgb(0 0 0 / .35), inset 0 0 0 1px color-mix(in oklab, var(--ink) 10%, transparent); }
+/* Stretchy slider: the thumb widens with the speed of the drag (--s), the fill follows (--p) */
+.stretch { position: relative; display: block; height: 44px; --p: .5; --s: 0; }
+.stretch input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.stretch::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 8px; margin-top: -4px; border-radius: 99px; background: color-mix(in oklab, var(--ink) 14%, transparent); pointer-events: none; }
+.stretch::after { content: ""; position: absolute; top: 50%; left: calc(var(--p) * (100% - 28px) + 14px); width: calc(28px + abs(var(--s)) * 26px); width: calc(28px + max(var(--s), -1 * var(--s)) * 26px); height: calc(28px - max(var(--s), -1 * var(--s)) * 8px); border-radius: 99px; background: var(--acc); transform: translate(-50%, -50%); box-shadow: 0 2px 6px rgb(0 0 0 / .25); pointer-events: none; }
+.stretch i { position: absolute; left: 0; top: 50%; height: 8px; margin-top: -4px; width: calc(var(--p) * (100% - 28px) + 14px); border-radius: 99px; background: var(--acc); pointer-events: none; }
+.stretch:focus-within::after { outline: 2px solid var(--ink); outline-offset: 3px; }
+/* A real light source: a horizon glow from below and a film of grain */
+.lightsrc { position: relative; isolation: isolate; }
+.lightsrc::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(120% 70% at 50% 108%, var(--glow, transparent) 0%, transparent 62%); }
+.lightsrc::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .14; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+@media (prefers-reduced-motion: reduce) { [data-reveal] > * { opacity: 1; transform: none; } [data-lit] span { opacity: 1; } }

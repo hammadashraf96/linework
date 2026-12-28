@@ -7,7 +7,7 @@
 <meta name="description" content="A Linework website design for a made-up invoicing app, with the product shown as working UI.">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@400,500,600&display=swap">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: "Commit Mono"; src: url(https://cdn.jsdelivr.net/fontsource/fonts/commit-mono@latest/latin-400-normal.woff2) format("woff2"); font-display: swap; }
 :root { --bg: #fbfbf9; --bg2: #f1f1ec; --card: #fff; --ink: #121417; --ink2: #5c626b; --line: #e2e2dc; --acc: #2b4bf2; --on-acc: #fff; --good: #0e7a4f; --warn: #a14e09; color-scheme: light; }
@@ -47,6 +47,43 @@ h1 { font-size: clamp(44px, 6.6vw, 88px); line-height: 1.02; letter-spacing: -.0
 .step i { width: 10px; height: 10px; border-radius: 50%; margin: 6px; background: var(--line); }
 .step.done i { background: var(--good); } .step small { color: var(--ink2); }
 .step[aria-pressed] { cursor: pointer; } .step[aria-pressed="false"]:hover { border-color: var(--acc); }
+/* Scene: the invoice is pinned while the page scrolls, and the scroll is the calendar */
+.scene { height: 260vh; margin-top: 40px; }
+.stage { position: sticky; top: 84px; }
+.days { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; text-align: left; }
+.days b { font: 600 15px "Commit Mono", monospace; min-width: 9ch; font-variant-numeric: tabular-nums; }
+.days .track { position: relative; flex: 1; height: 28px; }
+.days .track i { position: absolute; top: 12px; width: 1px; height: 8px; background: var(--line); }
+.days .track i.big { height: 14px; top: 9px; background: var(--ink2); }
+.days .track em { position: absolute; top: 4px; width: 14px; height: 20px; margin-left: -7px; border-radius: 4px; background: var(--acc); transition: left .15s; }
+.days small { color: var(--ink2); font-size: 13px; }
+.app { margin-top: 0; }
+.step { transition: border-color .3s, transform .3s cubic-bezier(.2,.8,.2,1); }
+.step.done { border-color: color-mix(in oklab, var(--good) 40%, var(--line)); }
+.step.now { transform: translateX(-6px); border-color: var(--acc); }
+@media (prefers-reduced-motion: reduce) { .scene { height: auto; } .stage { position: static; } }
+/* Dashboard: a one-line answer first, then the numbers behind it */
+.dash { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 16px; margin-top: 36px; }
+.tile { border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 22px; }
+.tile h3 { font-size: 14px; font-weight: 600; color: var(--ink2); }
+.answer { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.3; letter-spacing: -.03em; font-weight: 500; max-width: 30ch; margin-top: 8px; }
+.answer b { color: var(--acc); font-weight: 600; }
+.gauge { display: grid; place-items: center; margin-top: 10px; position: relative; }
+.gauge svg { width: 100%; max-width: 240px; }
+.gauge .arc { stroke-dasharray: 0 999; transition: stroke-dasharray 1.4s cubic-bezier(.2,.7,.2,1); }
+.gauge.in .arc { stroke-dasharray: var(--len) 999; }
+.gauge b { position: absolute; bottom: 8%; font: 600 40px/1 Switzer, sans-serif; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.big2 { font-size: 44px; font-weight: 600; letter-spacing: -.04em; font-variant-numeric: tabular-nums; line-height: 1.1; margin-top: 10px; }
+.late { margin-top: 10px; position: relative; }
+.late li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; background: var(--card); }
+.late li span:nth-child(2) { font-variant-numeric: tabular-nums; } .late li em { font-style: normal; font-size: 12px; font-weight: 600; padding: 3px 8px; border-radius: 99px; background: color-mix(in oklab, var(--warn) 15%, transparent); color: var(--warn); min-width: 7ch; text-align: center; }
+.late li.paid em { background: color-mix(in oklab, var(--good) 16%, transparent); color: var(--good); }
+.year { grid-column: 1 / -1; }
+.pix { display: grid; grid-template-rows: repeat(7, 1fr); grid-auto-flow: column; grid-auto-columns: 1fr; gap: 3px; margin-top: 14px; }
+.pix i { aspect-ratio: 1; border-radius: 2px; background: var(--bg2); }
+.pix i.p1 { background: color-mix(in oklab, var(--good) 45%, var(--bg2)); } .pix i.p2 { background: var(--good); } .pix i.l { background: var(--warn); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font-size: 13px; color: var(--ink2); } .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+@media (max-width: 860px) { .dash { grid-template-columns: 1fr; } .scene { height: 220vh; } .stage { top: 72px; } }
 .logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 36px; margin-top: 40px; color: var(--ink2); font-size: 14px; }
 .logos b { color: var(--ink); font-weight: 600; }
 section { padding-block: 96px; }
@@ -88,21 +125,39 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 17px; }
     <p class="lead">Send an invoice in a minute. Tally sends the polite reminders, the firmer one, and the thank-you, so you never write "just following up" again.</p>
     <div class="acts"><a class="btn" href="#pricing">Start free</a><a class="btn btn--ghost" href="#how">See it chase one</a></div>
     <p class="risk">Clients pay in 9 days on average · free for your first 3 clients · no card</p>
-    <div class="app" id="how">
+    <div class="scene" id="how"><div class="stage">
+    <div class="days"><b id="day">24 Feb</b><div class="track" id="track" aria-hidden="true"><em></em></div><small>Scroll to move the days</small></div>
+    <div class="app">
       <div class="inv">
         <div class="top"><div><p class="mono inv-id">INV-0042</p><p class="to">To Halden Studio · due 3 March</p></div><span class="status" id="status">Overdue 2 days</span></div>
         <table><tbody><tr><td>Brand identity, round 2</td><td class="mono">£1,800.00</td></tr><tr><td>Type licence (passed on)</td><td class="mono">£240.00</td></tr><tr><td>Print files</td><td class="mono">£160.00</td></tr></tbody><tfoot><tr><td>Total</td><td class="mono">£2,200.00</td></tr></tfoot></table>
       </div>
       <div class="chase" aria-live="polite">
         <p class="chase-h">What Tally sends</p>
-        <div class="step done"><i></i><span>Invoice sent<br><small>with a pay-by-card link</small></span><small class="mono">24 Feb</small></div>
-        <div class="step done"><i></i><span>Friendly nudge<br><small>“Just in case it got buried”</small></span><small class="mono">4 Mar</small></div>
-        <button class="step" type="button" aria-pressed="false" id="firm"><i></i><span>Firmer note<br><small>Tap to send it and see what happens</small></span><small class="mono">7 Mar</small></button>
-        <div class="step" id="thanks"><i></i><span>Thank-you<br><small>sent when it is paid</small></span><small class="mono">–</small></div>
+        <div class="step" data-on="0"><i></i><span>Invoice sent<br><small>with a pay-by-card link</small></span><small class="mono">24 Feb</small></div>
+        <div class="step" data-on="8"><i></i><span>Friendly nudge<br><small>“Just in case it got buried”</small></span><small class="mono">4 Mar</small></div>
+        <div class="step" id="firm" data-on="11"><i></i><span>Firmer note<br><small>“This is now a week late”</small></span><small class="mono">7 Mar</small></div>
+        <div class="step" id="thanks" data-on="12"><i></i><span>Thank-you<br><small>sent when it is paid</small></span><small class="mono">8 Mar</small></div>
       </div>
     </div>
+    </div></div>
     <p class="logos"><span>Used by <b>3,140</b> freelancers</span><span><b>£41m</b> invoiced last year</span><span><b>4.8</b> from 612 reviews</span></p>
   </div>
+
+  <section>
+    <h2>Open it on a Monday and know where you stand.</h2>
+    <div class="dash">
+      <div class="tile" style="grid-column: span 2"><h3>This week</h3><p class="answer">You're owed <b>£3,140</b>. Halden Studio usually pays on Fridays, so expect <b>£2,200</b> of it this week.</p></div>
+      <div class="tile"><h3>Paid on time this year</h3><div class="gauge" id="gauge"><svg viewBox="0 0 200 116" aria-hidden="true"><path d="M16 104 A84 84 0 0 1 184 104" fill="none" stroke="var(--bg2)" stroke-width="16" stroke-linecap="round"/><path class="arc" d="M16 104 A84 84 0 0 1 184 104" fill="none" stroke="var(--good)" stroke-width="16" stroke-linecap="round" style="--len: 227"/></svg><b data-count="86" data-suf="%">86%</b></div></div>
+      <div class="tile"><h3>Invoiced this year</h3><p class="big2" data-count="48260" data-pre="£">£48,260</p><p class="risk">across 61 invoices, 14 clients</p></div>
+      <div class="tile" style="grid-column: span 2"><h3>Still to come in</h3><ul class="late" id="late">
+        <li data-d="9"><span>Halden Studio</span><span class="mono">£2,200</span><em>9 days</em></li>
+        <li data-d="4"><span>Parcel &amp; Co</span><span class="mono">£640</span><em>4 days</em></li>
+        <li data-d="2"><span>Mira Ost</span><span class="mono">£300</span><em>2 days</em></li>
+      </ul></div>
+      <div class="tile year"><h3>Your year in pixels: each square is a day you were paid</h3><div class="pix" id="pix" aria-hidden="true"></div><p class="legend"><span><i style="background:var(--bg2)"></i>Nothing in</span><span><i style="background:color-mix(in oklab, var(--good) 45%, var(--bg2))"></i>One payment</span><span><i style="background:var(--good)"></i>Two or more</span><span><i style="background:var(--warn)"></i>A late one</span></p></div>
+    </div>
+  </section>
 
   <section>
     <h2>The dull half of freelancing, done for you.</h2>
@@ -134,17 +189,38 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 17px; }
   <section><div class="end"><h2>Send your next invoice with Tally.</h2><p>It takes about a minute, and the first three clients are free.</p><a class="btn" href="#pricing">Start free</a></div></section>
 </main>
 <footer class="wrap"><a class="brand" href="#top"><i></i>Tally</a><span>A made-up app: a Linework design, MIT</span></footer>
-<script>
-// The firmer note gets the invoice paid; the price follows the billing toggle
-const firm = document.getElementById("firm");
-firm.addEventListener("click", () => {
-  if (firm.getAttribute("aria-pressed") === "true") return;
-  firm.setAttribute("aria-pressed", "true"); firm.classList.add("done"); firm.querySelector("small").textContent = "Sent";
-  setTimeout(() => { const s = document.getElementById("status"); s.textContent = "Paid"; s.classList.add("paid"); const t = document.getElementById("thanks"); t.classList.add("done"); t.querySelector("small.mono").textContent = "8 Mar"; }, 900);
-});
+<script type="module">
+import { still } from "./kit.js?v=2";
+// The scene: scroll through the scene moves the calendar from 24 Feb (day 0) to 8 Mar (day 12)
+const scene = document.querySelector(".scene"), track = document.getElementById("track"), mark = track.querySelector("em"), dayOut = document.getElementById("day"), status = document.getElementById("status"), steps = [...document.querySelectorAll(".step[data-on]")];
+const DAYS = 13, start = new Date(2027, 1, 24);
+for (let d = 0; d < DAYS; d++) { const t = document.createElement("i"); t.style.left = (d / (DAYS - 1) * 100) + "%"; if (d === 0 || d === 8 || d === 11 || d === 12) t.className = "big"; track.insertBefore(t, mark); }
+let lastDay = -1;
+const at = (day) => { if (day === lastDay) return; lastDay = day; const dt = new Date(start); dt.setDate(dt.getDate() + day);
+  dayOut.textContent = dt.toLocaleDateString("en-GB", { day: "numeric", month: "short" }); mark.style.left = (day / (DAYS - 1) * 100) + "%";
+  steps.forEach((s) => { s.classList.toggle("done", day >= +s.dataset.on); s.classList.toggle("now", day === +s.dataset.on); });
+  const late = day - 7; status.classList.toggle("paid", day >= 12); status.textContent = day >= 12 ? "Paid" : late > 0 ? `Overdue ${late} day${late > 1 ? "s" : ""}` : `Due in ${7 - day} day${7 - day === 1 ? "" : "s"}`; };
+const onScroll = () => { const r = scene.getBoundingClientRect(), k = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); at(Math.round(k * (DAYS - 1))); };
+if (still) at(DAYS - 1); else { addEventListener("scroll", onScroll, { passive: true }); onScroll(); }
+
+// The gauge sweeps in once seen
+const gauge = document.getElementById("gauge");
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { gauge.classList.add("in"); o.disconnect(); } }, { threshold: .6 }).observe(gauge);
+if (still) gauge.classList.add("in");
+// The late list: every few seconds someone pays, and the list reorders with a slide (FLIP: measure, change, animate the difference)
+const late = document.getElementById("late");
+const reorder = () => { const items = [...late.children], first = new Map(items.map((li) => [li, li.getBoundingClientRect().top]));
+  const unpaid = items.filter((li) => !li.classList.contains("paid")); if (!unpaid.length) { items.forEach((li) => { li.classList.remove("paid"); li.querySelector("em").textContent = li.dataset.d + " days"; }); }
+  else { const li = unpaid[unpaid.length - 1]; li.classList.add("paid"); li.querySelector("em").textContent = "Paid"; }
+  [...late.children].sort((a, b) => a.classList.contains("paid") - b.classList.contains("paid") || b.dataset.d - a.dataset.d).forEach((li) => late.append(li));
+  items.forEach((li) => { const d = first.get(li) - li.getBoundingClientRect().top; if (d) li.animate([{ transform: `translateY(${d}px)` }, { transform: "none" }], { duration: 280, easing: "cubic-bezier(.2,.8,.2,1)" }); }); };
+let seen = false; new IntersectionObserver(([e]) => (seen = e.isIntersecting)).observe(late);
+if (!still) setInterval(() => seen && reorder(), 2600);
+// Year in pixels, from a fixed seed so it looks the same for everyone
+const pix = document.getElementById("pix"); let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+pix.innerHTML = Array.from({ length: 364 }, (_, i) => { const r = rnd(), wk = i % 7 > 4; return `<i class="${wk ? "" : r > .93 ? "l" : r > .8 ? "p2" : r > .6 ? "p1" : ""}"></i>`; }).join("");
 const bs = [...document.querySelectorAll("[data-b]")];
 bs.forEach((b) => b.addEventListener("click", () => { bs.forEach((x) => x.setAttribute("aria-pressed", x === b)); const y = b.dataset.b === "y"; document.getElementById("pro").textContent = y ? "£120" : "£12"; document.getElementById("per").textContent = y ? " a year" : " a month"; }));
 </script>
-<script type="module" src="kit.js"></script>
 </body>
 </html>

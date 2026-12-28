@@ -169,7 +169,7 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.7.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.8.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
@@ -180,22 +180,24 @@ Colours come from your page through six custom properties: `--hairline-plate` (t
 
 ## Designs
 
-Twelve website designs built around the drawings, on the [Designs](https://hammadashraf96.github.io/linework/designs.html) page: six whole sites and six sections, each one HTML file for a made-up business in three themes. Colours are custom properties at the top of each file, fonts are free (SIL Open Font License), and `docs/designs/kit.js` loads the drawings and adds the theme bar (`?theme=` picks one, `?bare` hides the bar).
+Twelve website designs that move with the pointer and the scroll, on the [Designs](https://hammadashraf96.github.io/linework/designs.html) page: six whole sites and six sections, each one HTML file for a made-up business in three themes. Colours are custom properties at the top of each file, fonts are free (SIL Open Font License), and `docs/designs/kit.js` loads the drawings and adds the theme bar (`?theme=` picks one, `?bare` hides the bar).
+
+The kit also gives each page a few small motions by attribute: `data-reveal` (children rise in), `data-count` (a number counts up), `data-lit` (a paragraph lights word by word as you scroll), `data-lift` (letters rise near the pointer), `data-par` (first-screen parallax), `data-jelly` (a button that wobbles), `<span class="stretch"><i></i><input type="range"></span>` (a slider that stretches with your speed) and `header class="float"` (a nav that turns into a pill). All of them stop under reduced motion.
 
 | File | Kind | For | What is in it |
 |---|---|---|---|
-| `docs/designs/fernhouse.html` | Website | Plant nursery by post | garden hero, counts, steps, three boxes, quote, questions |
-| `docs/designs/northbound.html` | Website | Cabin stays | booking bar that prices nights, cabin cards, facts, questions |
-| `docs/designs/gatefold.html` | Website | Record shop and gig room | poster type, ticket to tear, filterable gig list, giant wordmark |
-| `docs/designs/tally.html` | Website | Invoicing app | product shown as working UI, billing switch, questions |
-| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero, menu with basket, class timetable, hours |
-| `docs/designs/two-coats.html` | Website | House painters | self-painting hero, wall colours, quote calculator |
-| `docs/designs/relay.html` | Hero | Developer tool launch | install command, terminal that runs a deploy, bell |
-| `docs/designs/hopper.html` | Pricing | Task app | monthly/yearly, team-size slider, three plans, frog |
-| `docs/designs/keyway.html` | Questions | Locksmith | the real doubt first, search and topics, door |
-| `docs/designs/workbench.html` | Feature grid | Tool library | bento of six tiles with drawings and one number |
-| `docs/designs/clearpane.html` | Proof | Window cleaners | fogged window, rating bars, filterable reviews |
-| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | email call to action, lava lamp, footer columns, wordmark |
+| `docs/designs/fernhouse.html` | Website | Plant nursery by post | plants on ropes you swing, a picture in the headline, a vine that grows as you scroll, counts, boxes, questions |
+| `docs/designs/northbound.html` | Website | Cabin stays | snow over the page that settles on the headline, parallax ridges, booking bar that prices nights, floating nav pill |
+| `docs/designs/gatefold.html` | Website | Record shop and gig room | a record to grab and scratch, giant 33⅓ behind it, rows that race with the scroll, filterable gigs, ticket to tear |
+| `docs/designs/tally.html` | Website | Invoicing app | scroll-driven invoice that chases itself, dashboard with gauge, counters, reordering list, year in pixels |
+| `docs/designs/stillwater.html` | Website | Tea house | koi pond hero shown layer by layer, teas that recolour the room, scroll-lit paragraph, timetable |
+| `docs/designs/two-coats.html` | Website | House painters | the pointer is a roller and the hero is the wall (two coats), wall colours, quote calculator |
+| `docs/designs/relay.html` | Hero | Developer tool launch | named cursors that build the page, terminal that runs a deploy, pull-request diff |
+| `docs/designs/hopper.html` | Pricing | Task app | a frog that hops to the plan you point at, stretchy team-size slider, jelly buttons, prices that roll |
+| `docs/designs/keyway.html` | Questions | Locksmith | a key to turn a quarter turn, letters that lift, the real doubt first, search and topics |
+| `docs/designs/workbench.html` | Feature grid | Tool library | pick a job and tools drop onto a 3D stack with a receipt, tiles that lean to the pointer |
+| `docs/designs/clearpane.html` | Proof | Window cleaners | a fogged window onto a code-drawn street to wipe, rating bars that sweep in, filterable reviews |
+| `docs/designs/glowworks.html` | Closing and footer | Lamp shop | metaball lava that follows the pointer, a wordmark filled with lava, OKLCH colours, email call to action |
 
 ## Claude skill
 

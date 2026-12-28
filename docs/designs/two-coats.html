@@ -6,12 +6,12 @@
 <title>Two Coats: house painters (a Linework design)</title>
 <meta name="description" content="A Linework website design for made-up house painters, with a painting that paints itself and a quote calculator.">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: Darker; src: url(https://cdn.jsdelivr.net/fontsource/fonts/darker-grotesque@latest/latin-800-normal.woff2) format("woff2"); font-weight: 800; font-display: swap; }
 @font-face { font-family: Epilogue; src: url(https://cdn.jsdelivr.net/fontsource/fonts/epilogue@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Epilogue; src: url(https://cdn.jsdelivr.net/fontsource/fonts/epilogue@latest/latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
-:root { --bg: #fbf7ec; --bg2: #f3ecd8; --ink: #1b1a17; --ink2: #5d584d; --line: #1b1a17; --acc: #ffcf3a; --on-acc: #1b1a17; --wall: #ffcf3a; --c2: #2c55c9; --c3: #e2573b; color-scheme: light; }
+:root { --bg: #f6f6f1; --bg2: #ecebe2; --ink: #1b1a17; --ink2: #5d584d; --line: #1b1a17; --acc: #ffcf3a; --on-acc: #1b1a17; --wall: #ffcf3a; --c2: #2c55c9; --c3: #e2573b; color-scheme: light; }
 [data-theme="sky"] { --bg: #f1f5fb; --bg2: #e2eaf6; --ink: #0f1b2e; --ink2: #4c5a70; --line: #0f1b2e; --acc: #3b78d8; --on-acc: #fff; --wall: #9cc1f2; --c2: #0f1b2e; --c3: #f29e4c; }
 [data-theme="charcoal"] { --bg: #1b1c1e; --bg2: #26272a; --ink: #f2efe8; --ink2: #aaa69d; --line: #f2efe8; --acc: #ff6a3d; --on-acc: #1b1c1e; --wall: #ff6a3d; --c2: #7fb3a4; --c3: #f2d16b; color-scheme: dark; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Epilogue, system-ui, sans-serif; transition: background-color .4s, color .4s; }
@@ -25,7 +25,18 @@ header nav { display: flex; gap: 24px; margin-left: auto; font-weight: 600; font
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 12px; background: var(--acc); color: var(--on-acc); border: 2px solid var(--ink); text-decoration: none; font-weight: 600; white-space: nowrap; box-shadow: 0 4px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
 .btn:hover { transform: translateY(-1px); box-shadow: 0 5px 0 var(--ink); } .btn:active { transform: translateY(4px); box-shadow: 0 0 0 var(--ink); }
 .btn--plain { background: var(--bg); color: var(--ink); }
-.hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; padding-block: 32px 64px; }
+.wall { position: relative; isolation: isolate; background: var(--bg2); border-block: 2px solid var(--ink); overflow: hidden; touch-action: pan-y; }
+.wall canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+.hero { display: grid; grid-template-columns: 1fr .8fr; gap: 48px; align-items: center; padding-block: 64px 88px; min-height: min(86dvh, 820px); }
+@media (pointer: fine) { .wall { cursor: none; } .wall a, .wall button { cursor: pointer; } }
+.roller { position: absolute; z-index: 5; left: 0; top: 0; pointer-events: none; width: 120px; height: 30px; margin: -15px 0 0 -60px; border: 2px solid var(--ink); border-radius: 8px; background: var(--wall); opacity: 0; transition: opacity .2s; }
+.roller::after { content: ""; position: absolute; left: 50%; top: 100%; width: 34px; height: 46px; border: 2px solid var(--ink); border-top: 0; border-left: 0; border-radius: 0 0 8px 0; }
+.wall:hover .roller, .roller.on { opacity: 1; }
+.wall a:hover ~ .roller, .wall button:hover ~ .roller { opacity: 0; }
+.done { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 26px; font-weight: 600; font-size: 15px; }
+.done i { flex: 0 1 160px; min-width: 100px; height: 10px; border: 2px solid var(--ink); border-radius: 99px; background: var(--bg); overflow: hidden; }
+.done i::before { content: ""; display: block; height: 100%; width: calc(var(--p, 0) * 1%); background: var(--wall); transition: width .3s; }
+.done button { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--bg); font-weight: 600; }
 h1 { font-size: clamp(68px, 9.6vw, 148px); }
 h1 mark { background: linear-gradient(transparent 58%, var(--wall) 58% 92%, transparent 92%); color: inherit; padding: 0 .05em; transition: background .4s; }
 .lead { font-size: 19px; color: var(--ink2); max-width: 36ch; margin: 22px 0 28px; }
@@ -71,14 +82,14 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 26px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><a class="brand" href="#top"><i></i>Two Coats</a><nav aria-label="Sections"><a href="#work">What we paint</a><a href="#quote">Quote</a><a href="#questions">Questions</a></nav><a class="btn" href="#quote">Get a price</a></header>
-  <main id="top">
-    <div class="hero">
+<header class="float wrap"><a class="brand" href="#top"><i></i>Two Coats</a><nav aria-label="Sections"><a href="#work">What we paint</a><a href="#quote">Quote</a><a href="#questions">Questions</a></nav><a class="btn" href="#quote">Get a price</a></header>
+  <main id="top" class="wall"><canvas aria-hidden="true"></canvas>
+    <div class="hero wrap">
       <div>
         <h1 class="d">Painted <mark>properly</mark>, the first time.</h1>
         <p class="lead">Two coats, clean edges, and the furniture back where it was. Rooms, stairs, front doors and the outside of the house, in Leeds and around it.</p>
         <div class="acts"><a class="btn" href="#quote">Price my room</a><a class="btn btn--plain" href="#work">See what we do</a></div>
+        <p class="done"><i aria-hidden="true"></i><span id="done" aria-live="polite">Paint the wall: 0% has two coats</span><button type="button" id="strip">Strip it</button></p>
       </div>
       <div>
         <div class="frame lw-ink" id="art" data-lw="paint" data-play data-label="A painting that paints itself as the pointer crosses it."></div>
@@ -90,8 +101,8 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 26px; }
         </div>
       </div>
     </div>
+    <div class="roller" aria-hidden="true"></div>
   </main>
-</div>
 <div class="band"><ul class="wrap"><li><b>2,300</b>rooms painted</li><li><b>14 yrs</b>in business</li><li><b>2</b>coats, always</li><li><b>0</b>deposit</li></ul></div>
 <div class="wrap">
   <section id="work">
@@ -125,7 +136,8 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 26px; }
   </section>
 </div>
 <footer class="wrap"><a class="brand" href="#top"><i></i>Two Coats</a><span>Leeds and 20 miles around</span><span>A made-up firm: a Linework design, MIT</span></footer>
-<script>
+<script type="module">
+import { still } from "./kit.js?v=2";
 // Wall colour chips recolour the painting's wall; the quote follows the choices
 const root = document.documentElement;
 const chips = [...document.querySelectorAll("[data-c]")];
@@ -141,7 +153,39 @@ const seg = (k, set) => { const bs = [...document.querySelectorAll(`[data-${k}]`
 seg("ceil", (v) => (ceil = v)); seg("paint", (v) => (paint = v));
 // a theme change resets the wall to that theme's own colour
 new MutationObserver(() => { root.style.removeProperty("--wall"); chips.forEach((x, i) => x.setAttribute("aria-pressed", i === 0)); }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+
+// The wall: the pointer is a roller. Each stroke is laid wet, then dries at 55%, so one pass is a first coat and a second pass covers it.
+const wall = document.querySelector(".wall"), cv = wall.querySelector("canvas"), x = cv.getContext("2d"), roller = wall.querySelector(".roller");
+const dry = document.createElement("canvas"), dx = dry.getContext("2d"), wet = document.createElement("canvas"), wx = wet.getContext("2d");
+const CELL = 24, RW = 120; let W, H, cols, rows, coats, seen, stroke = 0, last = null, idle = 0;
+const size = () => { const keep = W && dry.width ? (() => { const k = document.createElement("canvas"); k.width = dry.width; k.height = dry.height; k.getContext("2d").drawImage(dry, 0, 0); return k; })() : null;
+  W = wall.clientWidth; H = wall.clientHeight; for (const c of [cv, dry, wet]) { c.width = W; c.height = H; } if (keep) dx.drawImage(keep, 0, 0);
+  cols = Math.ceil(W / CELL); rows = Math.ceil(H / CELL); if (!coats || coats.length !== cols * rows) { coats = new Uint8Array(cols * rows); seen = new Int32Array(cols * rows).fill(-1); } render(); };
+// the roller's nap: a strip of uneven streaks, made once per colour
+let nap, napColour;
+const makeNap = (c) => { nap = document.createElement("canvas"); nap.width = RW; nap.height = 8; const n = nap.getContext("2d"); n.fillStyle = c; n.fillRect(0, 0, RW, 8);
+  n.globalCompositeOperation = "destination-out"; for (let i = 0; i < RW; i++) { n.globalAlpha = Math.random() * .35; n.fillRect(i, 0, 1, 8); } n.globalAlpha = 1; n.clearRect(0, 0, 2, 8); n.clearRect(RW - 2, 0, 2, 8); napColour = c; };
+const colour = () => getComputedStyle(root).getPropertyValue("--wall").trim();
+const roll = (px, py) => { const c = colour(); if (c !== napColour) makeNap(c);
+  const from = last || [px, py], steps = Math.max(1, Math.ceil(Math.hypot(px - from[0], py - from[1]) / 3));
+  for (let i = 1; i <= steps; i++) { const qx = from[0] + (px - from[0]) * i / steps, qy = from[1] + (py - from[1]) * i / steps; wx.drawImage(nap, qx - RW / 2, qy - 4);
+    for (let cx = Math.floor((qx - RW / 2) / CELL); cx <= Math.floor((qx + RW / 2) / CELL); cx++) { const cy = Math.floor(qy / CELL), k = cy * cols + cx; if (cx < 0 || cx >= cols || cy < 0 || cy >= rows) continue; if (seen[k] !== stroke) { seen[k] = stroke; coats[k] = Math.min(2, coats[k] + 1); } } }
+  last = [px, py]; render(); report(); };
+const setDry = () => { if (!last) return; dx.globalAlpha = .55; dx.drawImage(wet, 0, 0); dx.globalAlpha = 1; wx.clearRect(0, 0, W, H); last = null; stroke++; render(); };
+function render() { x.clearRect(0, 0, W, H); x.drawImage(dry, 0, 0); x.globalAlpha = .55; x.drawImage(wet, 0, 0); x.globalAlpha = 1; }
+const out = document.getElementById("done"), bar = document.querySelector(".done i"); let rt = 0;
+const report = () => { if (rt) return; rt = setTimeout(() => { rt = 0; let two = 0; for (const c of coats) two += c === 2; const p = Math.round(two / coats.length * 100); bar.style.setProperty("--p", p); out.textContent = `Paint the wall: ${p}% has two coats`; }, 250); };
+const pos = (e) => { const r = wall.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+wall.addEventListener("pointermove", (e) => { const [px, py] = pos(e); roller.style.transform = `translate(${px}px, ${py}px)`; if (e.target.closest("a, button, .frame")) { setDry(); return; }
+  if (e.pointerType === "mouse" || e.buttons) { roll(px, py); clearTimeout(idle); idle = setTimeout(setDry, 350); } });
+wall.addEventListener("pointerdown", (e) => { if (e.target.closest("a, button")) return; roller.classList.add("on"); setDry(); const [px, py] = pos(e); roller.style.transform = `translate(${px}px, ${py}px)`; roll(px, py); });
+["pointerup", "pointercancel", "pointerleave"].forEach((t) => wall.addEventListener(t, () => { roller.classList.remove("on"); setDry(); }));
+document.getElementById("strip").addEventListener("click", () => { dx.clearRect(0, 0, W, H); wx.clearRect(0, 0, W, H); coats.fill(0); seen.fill(-1); render(); report(); });
+addEventListener("resize", () => { clearTimeout(size.t); size.t = setTimeout(size, 150); });
+new MutationObserver(() => document.getElementById("strip").click()).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
+size();
+// one first coat already on, so the idea reads before anyone touches it
+for (let t = 0; t <= 1; t += .01) roll(W * (.5 + t * .45), H * (.18 + Math.sin(t * 9) * .05 + t * .6)); setDry();
 </script>
-<script type="module" src="kit.js"></script>
 </body>
 </html>

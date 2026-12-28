@@ -6,17 +6,17 @@
 <title>Clearpane: a proof section (a Linework design)</title>
 <meta name="description" content="A Linework proof section for made-up window cleaners: a fogged window you wipe, ratings and reviews.">
 <link rel="icon" href="../favicon.svg">
-<link rel="stylesheet" href="kit.css">
+<link rel="stylesheet" href="kit.css?v=2">
 <style>
 @font-face { font-family: Gloock; src: url(https://cdn.jsdelivr.net/fontsource/fonts/gloock@latest/latin-400-normal.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Jost; src: url(https://cdn.jsdelivr.net/fontsource/fonts/jost@latest/latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-:root { --bg: #f2f6fa; --card: #fff; --ink: #0f1c2b; --ink2: #4e5d6e; --line: #d8e1ea; --acc: #1a62bd; --on-acc: #fff; --star: #e3a008; --fog: #dfe8f1; color-scheme: light; }
-[data-theme="sunset"] { --bg: #fbf1ea; --card: #fffaf6; --ink: #2a150d; --ink2: #6e5245; --line: #ecd8ca; --acc: #c2461f; --on-acc: #fff; --star: #c2461f; --fog: #f3e2d6; }
-[data-theme="slate"] { --bg: #12171d; --card: #1a2129; --ink: #eef3f8; --ink2: #9fadbb; --line: #2b3542; --acc: #8fd3ff; --on-acc: #12171d; --star: #ffd166; --fog: #232c37; color-scheme: dark; }
+:root { --sky1: #9cc6ea; --sky2: #e8f1f8; --brick: #b5654a; --brick2: #9b5440; --lamp: #ffd98a; --leaf: #5d8c52; --wood: #f4f1ea; --bg: #f2f6fa; --card: #fff; --ink: #0f1c2b; --ink2: #4e5d6e; --line: #d8e1ea; --acc: #1a62bd; --on-acc: #fff; --star: #e3a008; --fog: #dfe8f1; color-scheme: light; }
+[data-theme="sunset"] { --sky1: #f08a5d; --sky2: #fde2c8; --brick: #8c4a3a; --brick2: #6f3a2e; --lamp: #ffe2a0; --leaf: #6c7b3c; --wood: #fff6ee; --bg: #fbf1ea; --card: #fffaf6; --ink: #2a150d; --ink2: #6e5245; --line: #ecd8ca; --acc: #c2461f; --on-acc: #fff; --star: #c2461f; --fog: #f3e2d6; }
+[data-theme="slate"] { --sky1: #0b1526; --sky2: #24344d; --brick: #3e3a44; --brick2: #2f2c35; --lamp: #ffc861; --leaf: #2d4434; --wood: #1d242c; --bg: #12171d; --card: #1a2129; --ink: #eef3f8; --ink2: #9fadbb; --line: #2b3542; --acc: #8fd3ff; --on-acc: #12171d; --star: #ffd166; --fog: #232c37; color-scheme: dark; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Jost, system-ui, sans-serif; transition: background-color .4s, color .4s; }
 .lw-ink { --hairline-plate: var(--card); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--fog); --hairline-c1: var(--star); --hairline-c2: var(--acc); --hairline-c3: var(--fog); }
-.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; padding-block: 72px 96px; }
+.wrap { width: min(1180px, 100% - 40px); margin-inline: auto; padding-block: 56px 96px; }
 .kick { font-weight: 500; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--acc); }
 h1 { font: 400 clamp(40px, 5vw, 66px)/1.05 Gloock, Georgia, serif; letter-spacing: -.02em; margin-top: 12px; max-width: 18ch; }
 .top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; margin-top: 40px; }
@@ -44,24 +44,51 @@ h1 { font: 400 clamp(40px, 5vw, 66px)/1.05 Gloock, Georgia, serif; letter-spacin
 .rev footer b { display: block; color: var(--ink); font-weight: 500; }
 .rev .tag { justify-self: start; font-size: 12px; font-weight: 500; padding: 4px 10px; border-radius: 99px; background: var(--fog); }
 .src { margin-top: 18px; font-size: 13px; color: var(--ink2); }
-@media (max-width: 900px) { .top, .reviews { grid-template-columns: 1fr; } }
+/* Hero: the first screen is a fogged window onto a street drawn in code; the pointer wipes it and it fogs back */
+.pane { position: relative; height: min(100dvh, 940px); min-height: 600px; overflow: hidden; background: var(--sky2); touch-action: pan-y; cursor: crosshair; }
+.pane .street, .pane canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pane .street svg { width: 100%; height: 100%; display: block; }
+.frame { position: absolute; inset: 0; pointer-events: none; border: clamp(14px, 2vw, 26px) solid var(--wood); box-shadow: inset 0 0 0 2px rgb(0 0 0 / .12), inset 0 10px 30px rgb(0 0 0 / .18); }
+.frame::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: clamp(10px, 1.2vw, 18px); transform: translateX(-50%); background: var(--wood); }
+.frame::after { content: ""; position: absolute; left: 0; right: 0; top: 58%; height: clamp(10px, 1.2vw, 18px); background: var(--wood); }
+.say { position: absolute; z-index: 2; left: clamp(36px, 6vw, 96px); top: clamp(36px, 8vh, 96px); max-width: min(40%, 520px); pointer-events: none; }
+.say .brand { font: 400 22px/1 Gloock, Georgia, serif; color: var(--ink); }
+.say h1 { margin-top: 28px; font-size: clamp(42px, 5.6vw, 84px); }
+.say p { margin-top: 16px; color: var(--ink2); font-size: 18px; max-width: 30ch; }
+.say .btn { pointer-events: auto; margin-top: 24px; }
+.say small { display: block; margin-top: 10px; font-size: 14px; color: var(--ink2); }
+.btn { display: inline-flex; align-items: center; min-height: 50px; padding: 0 24px; border-radius: 99px; background: var(--acc); color: var(--on-acc); text-decoration: none; font-weight: 500; }
+.clear { position: absolute; z-index: 2; right: clamp(36px, 6vw, 96px); bottom: clamp(36px, 6vh, 72px); font: 400 15px Jost, sans-serif; color: var(--ink); background: color-mix(in oklab, var(--fog) 80%, transparent); padding: 8px 14px; border-radius: 99px; font-variant-numeric: tabular-nums; }
+.score { grid-template-columns: auto 1.3fr 1fr; align-items: center; gap: 40px; }
+.bars i::before { transform-origin: left; transform: scaleX(0); transition: transform 1s cubic-bezier(.2,.7,.2,1) calc(var(--i, 0) * 90ms); }
+.bars.in i::before { transform: none; }
+@media (max-width: 900px) { .top, .reviews, .score { grid-template-columns: 1fr; } .say { max-width: none; right: 36px; } .frame::before { display: none; } }
 </style>
 </head>
 <body>
-<main class="wrap" id="top">
-  <h1>Don't take our word for it. Wipe the glass.</h1>
-  <div class="top">
-    <figure class="window"><div class="lw-ink" data-lw="fog" data-play data-label="A fogged window. Wipe the pointer across it to see the street; it fogs back over."></div><p>This is what a window looks like after three months. It looks like the clear part after we've been.</p></figure>
-    <div class="score">
-      <div class="big"><b>4.9</b><div><span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span><small>from 2,318 reviews</small></div></div>
-      <div class="bars" aria-label="Reviews by stars">
-        <div><span>5 ★</span><i style="--w:92%"></i><span>92%</span></div>
-        <div><span>4 ★</span><i style="--w:6%"></i><span>6%</span></div>
-        <div><span>3 ★</span><i style="--w:1%"></i><span>1%</span></div>
-        <div><span>1–2</span><i style="--w:1%"></i><span>1%</span></div>
-      </div>
-      <div class="counts"><div><b>11,400</b><span>homes on a round</span></div><div><b>6 wks</b><span>between visits</span></div><div><b>£0</b><span>if it rains in 48 h</span></div></div>
+<div class="pane" id="top">
+  <div class="street" aria-hidden="true"></div>
+  <canvas aria-hidden="true"></canvas>
+  <div class="frame" aria-hidden="true"></div>
+  <div class="say">
+    <span class="brand">Clearpane</span>
+    <h1>Don't take our word for it. Wipe the glass.</h1>
+    <p>This is a window after three months. Run the pointer, or a finger, over it.</p>
+    <a class="btn" href="#reviews" data-jelly>Get a price for your house</a>
+    <small>No contract · £0 if it rains within 48 hours</small>
+  </div>
+  <p class="clear" aria-live="polite"><span id="pct">0</span>% clear</p>
+</div>
+<main class="wrap" id="reviews">
+  <div class="score">
+    <div class="big"><b>4.9</b><div><span class="stars" aria-label="4.9 out of 5 stars">★★★★★</span><small>from <span data-count="2318">2,318</span> reviews</small></div></div>
+    <div class="bars" data-bars aria-label="Reviews by stars">
+      <div style="--i:0"><span>5 ★</span><i style="--w:92%"></i><span>92%</span></div>
+      <div style="--i:1"><span>4 ★</span><i style="--w:6%"></i><span>6%</span></div>
+      <div style="--i:2"><span>3 ★</span><i style="--w:1%"></i><span>1%</span></div>
+      <div style="--i:3"><span>1–2</span><i style="--w:1%"></i><span>1%</span></div>
     </div>
+    <div class="counts"><div><b data-count="11400">11,400</b><span>homes on a round</span></div><div><b>6 wks</b><span>between visits</span></div><div><b>£0</b><span>if it rains in 48 h</span></div></div>
   </div>
   <div class="filters" role="group" aria-label="Show reviews about"><button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="homes">Homes</button><button type="button" aria-pressed="false" data-f="shops">Shops</button><button type="button" aria-pressed="false" data-f="gutters">Gutters</button></div>
   <div class="reviews">
@@ -72,11 +99,59 @@ h1 { font: 400 clamp(40px, 5vw, 66px)/1.05 Gloock, Georgia, serif; letter-spacin
   </div>
   <p class="src">These are made-up reviews for a made-up firm, to show the layout.</p>
 </main>
-<script>
+<script type="module">
+import { still } from "./kit.js?v=2";
 // Filter the reviews; "All" shows the first three
 const fs = [...document.querySelectorAll("[data-f]")], rs = [...document.querySelectorAll(".rev")];
 fs.forEach((b) => b.addEventListener("click", () => { fs.forEach((x) => x.setAttribute("aria-pressed", x === b)); const f = b.dataset.f; rs.forEach((r, i) => (r.hidden = f === "all" ? i > 2 : r.dataset.k !== f)); }));
+// The bars sweep in once they are seen
+const bars = document.querySelector("[data-bars]");
+new IntersectionObserver(([e], o) => { if (e.isIntersecting) { bars.classList.add("in"); o.disconnect(); } }, { threshold: .5 }).observe(bars);
+
+// The street, drawn in code from the theme's colours. The same picture is drawn sharp behind the glass and blurred into the fog.
+const pane = document.querySelector(".pane"), street = pane.querySelector(".street"), cv = pane.querySelector("canvas"), x = cv.getContext("2d");
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const scene = (W, H) => { const c = Object.fromEntries(["sky1", "sky2", "brick", "brick2", "lamp", "leaf", "fog", "ink"].map((k) => [k, css("--" + k)]));
+  let houses = "", n = Math.ceil(W / 220) + 1, base = H * .9;
+  for (let i = 0; i < n; i++) { const x0 = i * 220 - 40, h = H * (.42 + ((i * 37) % 9) / 100), y = base - h, b = i % 2 ? c.brick : c.brick2;
+    houses += `<path d="M${x0} ${y + 40} L${x0 + 110} ${y - 30} L${x0 + 220} ${y + 40} V${base} H${x0}Z" fill="${b}"/><rect x="${x0 + 150}" y="${y - 52}" width="22" height="50" fill="${b}"/>`;
+    for (const [wx, wy] of [[30, 70], [130, 70], [30, 70 + h * .32], [130, 70 + h * .32]]) { const lit = (i * 7 + wx + wy) % 3 === 0; houses += `<rect x="${x0 + wx}" y="${y + wy}" width="60" height="${h * .2}" rx="3" fill="${lit ? c.lamp : c.sky2}" opacity="${lit ? .95 : .55}"/>`; }
+    houses += `<rect x="${x0 + 92}" y="${base - h * .26}" width="36" height="${h * .26}" fill="${c.ink}" opacity=".6"/>`; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky1}"/><stop offset="1" stop-color="${c.sky2}"/></linearGradient></defs><rect width="${W}" height="${H}" fill="url(#s)"/><circle cx="${W * .78}" cy="${H * .2}" r="${H * .07}" fill="${c.lamp}" opacity=".85"/>${houses}<circle cx="${W * .62}" cy="${base - H * .34}" r="${H * .16}" fill="${c.leaf}"/><rect x="${W * .615}" y="${base - H * .2}" width="12" height="${H * .2}" fill="${c.brick2}"/><rect y="${base}" width="${W}" height="${H - base}" fill="${c.brick2}" opacity=".7"/></svg>`; };
+let W, H, S = 2, blur, mask, mx, total = 0;
+const build = () => { W = pane.clientWidth; H = pane.clientHeight; const svg = scene(W, H); street.innerHTML = svg;
+  cv.width = W / S; cv.height = H / S; // the fog is drawn at half size: it is soft anyway
+  if (!mask) { mask = document.createElement("canvas"); mx = mask.getContext("2d"); }
+  const old = mask.width ? mask : null, keep = old && document.createElement("canvas"); if (keep) { keep.width = mask.width; keep.height = mask.height; keep.getContext("2d").drawImage(mask, 0, 0); }
+  mask.width = cv.width; mask.height = cv.height; mx.fillStyle = "#000"; mx.fillRect(0, 0, mask.width, mask.height);
+  if (keep) mx.drawImage(keep, 0, 0, mask.width, mask.height); else { // a first wiped streak, so the idea reads before anyone touches it
+    mx.globalCompositeOperation = "destination-out"; for (let t = 0; t <= 1; t += .02) dab(W * (.56 + t * .34), H * (.72 - Math.sin(t * 3) * .1), 46); mx.globalCompositeOperation = "source-over"; }
+  const img = new Image(); img.onload = () => { // blur by drawing tiny and scaling up: works in every browser
+    const t = document.createElement("canvas"); t.width = Math.max(1, W / 24); t.height = Math.max(1, H / 24); t.getContext("2d").drawImage(img, 0, 0, t.width, t.height);
+    blur = document.createElement("canvas"); blur.width = cv.width; blur.height = cv.height; const b = blur.getContext("2d"); b.imageSmoothingQuality = "high"; b.drawImage(t, 0, 0, blur.width, blur.height);
+    b.fillStyle = css("--fog"); b.globalAlpha = .72; b.fillRect(0, 0, blur.width, blur.height);
+    // fine grain of droplets on the fog
+    b.globalAlpha = .18; for (let i = 0; i < blur.width * blur.height / 40; i++) { b.fillStyle = i % 2 ? "#fff" : "#000"; b.fillRect(Math.random() * blur.width, Math.random() * blur.height, 1, 1); }
+    draw(); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); };
+function dab(px, py, r) { const g = mx.createRadialGradient(px / S, py / S, 0, px / S, py / S, r / S); g.addColorStop(0, "rgba(0,0,0,1)"); g.addColorStop(.6, "rgba(0,0,0,.9)"); g.addColorStop(1, "rgba(0,0,0,0)"); mx.fillStyle = g; mx.beginPath(); mx.arc(px / S, py / S, r / S, 0, 7); mx.fill(); }
+const draw = () => { if (!blur) return; x.globalCompositeOperation = "copy"; x.drawImage(blur, 0, 0); x.globalCompositeOperation = "destination-in"; x.drawImage(mask, 0, 0); x.globalCompositeOperation = "source-over"; };
+const drips = []; let last = null;
+const wipe = (e) => { const r = pane.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top; mx.globalCompositeOperation = "destination-out";
+  const steps = last ? Math.ceil(Math.hypot(px - last[0], py - last[1]) / 8) : 1; for (let i = 1; i <= steps; i++) dab(last ? last[0] + (px - last[0]) * i / steps : px, last ? last[1] + (py - last[1]) * i / steps : py, 56);
+  mx.globalCompositeOperation = "source-over"; last = [px, py]; total += steps;
+  if (!still && Math.random() < .08 && drips.length < 30) drips.push({ x: px + (Math.random() - .5) * 60, y: py + 30, v: .6 + Math.random(), r: 3 + Math.random() * 3 }); if (still) draw(); };
+pane.addEventListener("pointermove", wipe); pane.addEventListener("pointerdown", (e) => { last = null; wipe(e); }); pane.addEventListener("pointerleave", () => (last = null));
+const pct = document.getElementById("pct"); let fr = 0;
+const measure = () => { const d = mx.getImageData(0, 0, mask.width, mask.height).data; let a = 0; for (let i = 3; i < d.length; i += 64) a += d[i]; pct.textContent = Math.round(100 - a / (d.length / 64) / 2.55); };
+let vis = true; new IntersectionObserver(([e]) => (vis = e.isIntersecting)).observe(pane);
+const tick = () => { requestAnimationFrame(tick); if (!vis || !mask) return;
+  // the glass fogs back over, slowly; drips run down and leave clear trails
+  mx.globalAlpha = .006; mx.fillStyle = "#000"; mx.fillRect(0, 0, mask.width, mask.height); mx.globalAlpha = 1;
+  mx.globalCompositeOperation = "destination-out"; for (let i = drips.length - 1; i >= 0; i--) { const d = drips[i]; d.y += d.v; d.x += Math.sin(d.y * .05) * .3; mx.fillStyle = "#000"; mx.beginPath(); mx.arc(d.x / S, d.y / S, d.r / S, 0, 7); mx.fill(); if (d.y > H) drips.splice(i, 1); } mx.globalCompositeOperation = "source-over";
+  draw(); if (++fr % 20 === 0) measure(); };
+build(); measure(); addEventListener("resize", () => { clearTimeout(build.t); build.t = setTimeout(build, 150); }); addEventListener("themechange", build);
+if (!still) requestAnimationFrame(tick); else setInterval(measure, 500);
 </script>
-<script type="module" src="kit.js"></script>
 </body>
 </html>
