@@ -1,6 +1,6 @@
 {
   "name": "linework",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "private": true,
   "description": "Original isometric line drawings for web pages that answer the pointer. No framework, no build step to use them.",
   "license": "MIT",
