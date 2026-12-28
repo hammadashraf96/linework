@@ -1,0 +1,1 @@
+export { tear } from "../index";

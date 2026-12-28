@@ -1,5 +1,5 @@
 /* Creatures: small animals that live in the drawing and answer the pointer. */
-import { mk, at, pl, smooth, clamp, lerp, ease, ss, rnd, spr, rope, stepRope, rest, type Make, type Sp } from "./kit";
+import { mk, at, pl, smooth, clamp, lerp, ease, ss, rnd, spr, rope, stepRope, rest, r2, type Make, type Sp } from "./kit";
 
 const TAU = Math.PI * 2;
 const ground = (g: SVGGElement, y = 262) => mk("path", { d: `M24 ${y}H376`, class: "nf" }, g);
@@ -371,5 +371,102 @@ export const spider: Make = ({ g, P }) => {
     }).join("")).join(""));
     at(sp, { transform: `translate(${x.x.toFixed(1)} ${y.x.toFixed(1)}) rotate(${sw.x.toFixed(1)})` });
     return go || moving;
+  };
+};
+
+/* ---------- v0.6: koi, frog ---------- */
+
+/** A koi pond under lily pads: the koi wander on their own and dart away from the pointer; moving it drops ripples. */
+export const koi: Make = ({ g, P }) => {
+  mk("path", { d: "M40 160C40 70 120 40 200 40S360 70 360 160 280 280 200 280 40 250 40 160Z", class: "k3 sil" }, g);
+  const ripples = mk("g", {}, g), fishG = mk("g", {}, g), padG = mk("g", {}, g);
+  const R = rnd(17);
+  type K = { x: number; y: number; a: number; sp: number; sp0: number; t: number; spine: [number, number][]; len: number; body: SVGPathElement; spots: SVGPathElement };
+  const K: K[] = Array.from({ length: 4 }, (_, i) => {
+    const x = 120 + R() * 160, y = 110 + R() * 100, len = 52 + i * 6;
+    return { x, y, a: R() * TAU, sp: 26, sp0: 24 + R() * 10, t: R() * 9, len, spine: Array.from({ length: 9 }, () => [x, y] as [number, number]),
+      body: mk("path", { class: i % 2 ? "paper sil" : "k1 sil" }, fishG), spots: mk("path", { class: i % 2 ? "k1 fo" : "ink" }, fishG) };
+  });
+  const pads = [[110, 100, 24], [280, 96, 20], [300, 210, 28], [150, 226, 22], [214, 152, 16]].map(([x, y, r], i) => {
+    const el = mk("g", {}, padG);
+    mk("path", { d: `M0 0L${r * Math.cos(0.3)} ${r * Math.sin(0.3)}A${r} ${r} 0 1 1 ${r} 0Z`, class: "k2 sil" }, el);
+    mk("path", { d: `M0 0l${-r * 0.7} ${-r * 0.4}M0 0l${-r * 0.2} ${r * 0.8}M0 0l${r * 0.5} ${-r * 0.7}`, class: "nf lo" }, el);
+    return { x, y, el, dx: { x: 0, v: 0 } as Sp, dy: { x: 0, v: 0 } as Sp, rot: i * 70 };
+  });
+  const Rg: { el: SVGEllipseElement; t: number }[] = [];
+  let last = 0;
+  const inPond = (x: number, y: number) => ((x - 200) / 150) ** 2 + ((y - 160) / 112) ** 2 < 1;
+  return (dt, now, rm) => {
+    const h = Math.min(dt, 1 / 30) * (rm ? 0 : 1);
+    if (P.on && P.speed > 80 && now - last > 220 && inPond(P.x, P.y) && !rm) {
+      last = now; Rg.push({ el: mk("ellipse", { cx: P.x, cy: P.y, class: "nf hi" }, ripples) as SVGEllipseElement, t: 0 });
+    }
+    for (const r of Rg) { r.t += dt; at(r.el, { rx: 4 + r.t * 50, ry: 2 + r.t * 30, opacity: Math.max(0, 1 - r.t / 1.4) }); }
+    while (Rg.length && Rg[0].t > 1.4) Rg.shift()!.el.remove();
+    for (const k of K) {
+      k.t += h;
+      let turn = Math.sin(k.t * 0.5) * 0.6 + Math.sin(k.t * 0.17) * 0.4;
+      if (!inPond(k.x + Math.cos(k.a) * 30, k.y + Math.sin(k.a) * 30)) turn += Math.sin(Math.atan2(160 - k.y, 200 - k.x) - k.a) * 3;
+      let target = k.sp0;
+      if (P.on) { const dx = k.x - P.x, dy = k.y - P.y, d = Math.hypot(dx, dy); if (d < 80) { turn += Math.sin(Math.atan2(dy, dx) - k.a) * 6; target = 150; } }
+      k.sp += (target - k.sp) * Math.min(1, h * 3);
+      k.a += turn * h; k.x += Math.cos(k.a) * k.sp * h; k.y += Math.sin(k.a) * k.sp * h;
+      k.spine[0] = [k.x, k.y];
+      const seg = k.len / 8;
+      for (let i = 1; i < 9; i++) { const p = k.spine[i], q = k.spine[i - 1], an = Math.atan2(p[1] - q[1], p[0] - q[0]); k.spine[i] = [q[0] + Math.cos(an) * seg, q[1] + Math.sin(an) * seg]; }
+      const Ls: [number, number][] = [], Rs: [number, number][] = [];
+      k.spine.forEach((p, i) => { const q = k.spine[Math.min(8, i + 1)], o = k.spine[Math.max(0, i - 1)], an = Math.atan2(q[1] - o[1], q[0] - o[0]) + Math.PI / 2, w = Math.sin(((i + 0.6) / 9) * Math.PI) * k.len * 0.14 * (i > 6 ? 0.5 : 1); Ls.push([p[0] + Math.cos(an) * w, p[1] + Math.sin(an) * w]); Rs.push([p[0] - Math.cos(an) * w, p[1] - Math.sin(an) * w]); });
+      const tl = k.spine[8], tp = k.spine[7], ta = Math.atan2(tl[1] - tp[1], tl[0] - tp[0]) + Math.sin(k.t * 6) * 0.35, fl = k.len * 0.22;
+      k.body.setAttribute("d", smooth([...Ls, [tl[0] + Math.cos(ta + 0.5) * fl, tl[1] + Math.sin(ta + 0.5) * fl], [tl[0] + Math.cos(ta) * fl * 0.6, tl[1] + Math.sin(ta) * fl * 0.6], [tl[0] + Math.cos(ta - 0.5) * fl, tl[1] + Math.sin(ta - 0.5) * fl], ...Rs.reverse()], true));
+      k.spots.setAttribute("d", [2, 4, 6].map((i) => { const p = k.spine[i], r = k.len * 0.05; return `M${r2(p[0] - r)} ${r2(p[1])}a${r2(r)} ${r2(r)} 0 1 0 ${r2(2 * r)} 0a${r2(r)} ${r2(r)} 0 1 0 ${r2(-2 * r)} 0`; }).join(""));
+    }
+    for (const p of pads) {
+      let fx = 0, fy = 0;
+      if (P.on) { const dx = p.x - P.x, dy = p.y - P.y, d = Math.hypot(dx, dy) || 1; if (d < 60) { fx = (dx / d) * (60 - d) * 0.4; fy = (dy / d) * (60 - d) * 0.4; } }
+      spr(p.dx, fx, dt, rm, 20, 5); spr(p.dy, fy, dt, rm, 20, 5);
+      p.el.setAttribute("transform", `translate(${r2(p.x + p.dx.x)} ${r2(p.y + p.dy.x)}) rotate(${p.rot + Math.sin(now / 3000 + p.rot) * 6})`);
+    }
+    return !rm || P.on || Rg.length > 0;
+  };
+};
+
+/** A frog on a lily pad: its eyes follow the pointer, a fly; hold still near it and its tongue snaps out and catches it. */
+export const frog: Make = ({ g, P }) => {
+  mk("path", { d: "M40 250C40 210 360 210 360 250C360 290 40 290 40 250Z", class: "k3 sil" }, g);
+  mk("path", { d: "M80 252C80 226 320 226 320 252C320 278 80 278 80 252ZM200 252L320 246", class: "k2 sil" }, g);
+  mk("path", { d: "M120 252C110 230 130 214 150 222M280 252C290 230 270 214 250 222", class: "k1 sil" }, g);
+  const throat = mk("ellipse", { cx: 200, cy: 222, rx: 30, ry: 12, class: "paper sil" }, g);
+  mk("path", { d: "M136 230C130 170 160 140 200 140S270 170 264 230C250 248 150 248 136 230Z", class: "k1 sil" }, g);
+  const eyes = [168, 232].map((x) => { mk("circle", { cx: x, cy: 146, r: 18, class: "k1 sil" }, g); mk("circle", { cx: x, cy: 146, r: 12, class: "paper sil" }, g); return { x, pu: mk("circle", { r: 6, class: "ink" }, g), lid: mk("path", { class: "k1 sil" }, g) }; });
+  mk("path", { d: "M164 196Q200 212 236 196", class: "nf sil", style: "stroke-width:1.6px" }, g);
+  const tongue = mk("path", { class: "nf s1", style: "stroke-width:6px;stroke-linecap:round" }, g);
+  const fly = mk("g", {}, g);
+  mk("circle", { r: 3.5, class: "ink" }, fly);
+  const wings = mk("path", { class: "paper sil", style: "stroke-width:.8px" }, fly);
+  let t = 0, snap = -1, gone = 0, blink = 3, lx = 200, ly = 80;
+  return (dt, _n, rm) => {
+    t += dt; blink -= dt; gone = Math.max(0, gone - dt);
+    const fx = P.on ? P.x : 200 + Math.cos(t * 0.9) * 120, fy = P.on ? P.y : 80 + Math.sin(t * 1.7) * 30;
+    lx += (fx - lx) * ease(10, dt, rm); ly += (fy - ly) * ease(10, dt, rm);
+    const near = Math.hypot(lx - 200, ly - 200) < 170;
+    if (snap < 0 && gone === 0 && near && P.on && P.still > 0.6) snap = 0;
+    let reach = 0;
+    if (snap >= 0) { snap += dt * (rm ? 4 : 1); reach = snap < 0.12 ? snap / 0.12 : Math.max(0, 1 - (snap - 0.12) / 0.18); if (snap > 0.12 && gone === 0) gone = 1.6; if (snap > 0.3) snap = -1; }
+    const mx = 200, my = 204, tx = lerp(mx, lx, reach), ty = lerp(my, ly, reach);
+    tongue.setAttribute("d", reach > 0.02 ? `M${mx} ${my}Q${r2((mx + tx) / 2)} ${r2(Math.min(my, ty) - 20 * reach)} ${r2(tx)} ${r2(ty)}` : "");
+    for (const e of eyes) {
+      const dx = lx - e.x, dy = ly - 146, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 40) * 5;
+      at(e.pu, { cx: e.x + (dx / d) * k, cy: 146 + (dy / d) * k });
+      const shut = blink < 0 ? Math.max(0, 1 - Math.abs(blink + 0.08) / 0.08) : 0;
+      if (blink < -0.16) blink = 2 + Math.random() * 3;
+      e.lid.setAttribute("d", shut > 0.05 ? `M${e.x - 18} 146A18 18 0 0 1 ${e.x + 18} 146Q${e.x} ${r2(146 - 18 + 36 * shut)} ${e.x - 18} 146Z` : "");
+    }
+    // the throat swells as it breathes, and after a catch it gulps
+    at(throat, { ry: 10 + Math.sin(t * 3) * 2 + (gone > 1 ? 6 : 0) });
+    fly.setAttribute("opacity", gone > 0 ? "0" : "1");
+    fly.setAttribute("transform", `translate(${r2(lx)} ${r2(ly)})`);
+    const fw = Math.sin(t * 60) * 3;
+    wings.setAttribute("d", `M0 -2c-6 -8 -12 ${-4 + fw} -8 0ZM0 -2c6 -8 12 ${-4 + fw} 8 0Z`);
+    return !rm || P.on || snap >= 0;
   };
 };

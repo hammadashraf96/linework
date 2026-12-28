@@ -5,7 +5,7 @@ description: Add an interactive drawing from Linework to a web page: an isometri
 
 # Linework
 
-Linework is a set of a hundred and forty original drawings for web pages: a hundred isometric line drawings and forty play drawings. Each drawing answers the pointer (mouse, touch or a pen), can play on its own, rests under reduced motion, and needs no framework. Gallery and docs: https://hammadashraf96.github.io/linework/
+Linework is a set of a hundred and fifty-five original drawings for web pages: a hundred isometric line drawings and fifty-five play drawings. Each drawing answers the pointer (mouse, touch or a pen), can play on its own, rests under reduced motion, and needs no framework. Gallery and docs: https://hammadashraf96.github.io/linework/
 
 ## The drawings
 
@@ -18,7 +18,7 @@ A hundred line drawings, each a scene with one way of answering the pointer:
 - Tips over: tips or slides toward the pointer's side.
 - Lifts near: the parts nearest the pointer rise.
 
-Forty play drawings, flat and freer, some in the three accent colours. They run every frame from the pointer's place, speed and stillness:
+Fifty-five play drawings, flat and freer, some in the three accent colours. They run every frame from the pointer's place, speed and stillness:
 
 - Lives there: a small animal that follows, watches or hides from the pointer (some change when it holds still: the inchworm spins a cocoon, then a moth comes out).
 - Living type: letters that run, swing or change with the pointer. The words are fixed; pick the one whose motion fits.
@@ -167,6 +167,21 @@ Forty play drawings, flat and freer, some in the three accent colours. They run 
 | `cradle` | A Newton's cradle: pull an end ball out toward the pointer, move away, and it falls and knocks the far one out | Strings and toys |
 | `yoyo` | A yo-yo on its string from a finger: it runs down to the pointer's height, spinning, and climbs back when it leaves | Strings and toys |
 | `cord` | A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off | Strings and toys |
+| `koi` | A koi pond under lily pads: the koi wander on their own and dart away from the pointer; moving it drops ripples | Lives there |
+| `frog` | A frog on a lily pad: its eyes follow the pointer, a fly; hold still near it and its tongue snaps out and catches it | Lives there |
+| `drip` | A word in wet paint: the letters near the pointer start to drip, and the drips run down and dry where they stop | Living type |
+| `stencil` | A stencil over a wall: the pointer sprays paint, and only what passes through the cut-out letters stays on the wall | Living type |
+| `fog` | A fogged window at night: wipe it with the pointer to see the street, drops run down the clear streaks, and it slowly fogs over again | Dots and reveals |
+| `rivets` | A riveted steel plate: the pointer is the light, and every rivet's shine and shadow turn with it | Dots and reveals |
+| `ridges` | Ridge lines, one behind another: under the pointer they lift into a hill, and settle flat when it goes | Dots and reveals |
+| `snow` | A cabin in falling snow: flakes settle on the roof and the ground; the pointer blows them about and sweeps the roof clear | Dots and reveals |
+| `paint` | A landscape that paints itself as the pointer crosses it: sky first, then hills, the house and the small things last | Dots and reveals |
+| `bell` | A bell under a wooden beam: sweep the pointer across it and it swings and rings, the sound spreading out in rings | Strings and toys |
+| `tear` | A cinema ticket: run the pointer down its dotted line and the stub tears away and falls; a fresh one slides in | Strings and toys |
+| `sand` | A sand pendulum seen from above: it swings on its own and lets out a line of sand; come near the cone and it follows you | Strings and toys |
+| `garden` | A garden bed: rest the pointer over the soil and a seed is planted there; it sprouts, leafs and flowers, and sways as you pass | Strings and toys |
+| `puzzle` | A six-piece jigsaw, scattered: the piece under the pointer slides home and clicks in; finish it and the picture lights | Strings and toys |
+| `lava` | A lava lamp: the wax drifts up when it warms and sinks when it cools; bring the pointer close and it heats up and quickens | Strings and toys |
 
 Pick the one whose subject matches the section it sits in: a door for sign-in, an envelope for messages, a calendar for scheduling, a printer for exports. Choose the way it moves to suit the section too: "Fills along" and "Picks one" suit steps and lists, "Opens up" suits a call to action. Use each drawing once per site. If nothing fits, say so instead of forcing one.
 
@@ -182,12 +197,12 @@ Pick the one whose subject matches the section it sits in: a door for sign-in, a
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.5.1/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.6.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing has its own file (`dist/<name>.js`, 11 to 57 KB; the play drawings are the small ones). `dist/linework.js` has all hundred and forty (about 460 KB, 158 KB gzipped); use it only for a gallery. To host it yourself, copy the file into the site (for example `vendor/linework-door.js`), import it from there, and keep `LICENSE` and `LICENSE-hairline` beside it.
+Each drawing has its own file (`dist/<name>.js`, 11 to 58 KB; the play drawings are the small ones). `dist/linework.js` has all hundred and fifty-five (about 490 KB, 167 KB gzipped); use it only for a gallery. To host it yourself, copy the file into the site (for example `vendor/linework-door.js`), import it from there, and keep `LICENSE` and `LICENSE-hairline` beside it.
 
 3. Options, all optional:
 

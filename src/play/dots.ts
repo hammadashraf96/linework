@@ -1,6 +1,6 @@
 /* Dot and reveal fields: drawings made of many small marks that part, change or uncover round the pointer.
    Where there are hundreds of marks they are written into one path per frame, which stays fast. */
-import { mk, at, clamp, lerp, ease, ss, rnd, spr, r2, type Make, type Sp } from "./kit";
+import { mk, at, clamp, lerp, ease, ss, rnd, spr, r2, pl, smooth, type Make, type Sp } from "./kit";
 
 const dot = (x: number, y: number, r: number) => (r < 0.2 ? "" : `M${r2(x - r)} ${r2(y)}a${r2(r)} ${r2(r)} 0 1 0 ${r2(2 * r)} 0a${r2(r)} ${r2(r)} 0 1 0 ${r2(-2 * r)} 0`);
 type D = { x: number; y: number; r: number; dx: number; dy: number; vx: number; vy: number };
@@ -302,5 +302,169 @@ export const lens: Make = ({ g, P }) => {
     at(glass, { cx: x.x, cy: y.x, r: R });
     handle.setAttribute("d", R < 2 ? "" : `M${r2(x.x + R * 0.72)} ${r2(y.x + R * 0.72)}l${r2(R * 0.55)} ${r2(R * 0.55)}`);
     return go || P.on;
+  };
+};
+
+/* ---------- v0.6: fogged window, rivet plate, ridge lines, snow, painting ---------- */
+
+/** A fogged window at night: wipe it with the pointer to see the street, drops run down the clear streaks, and it slowly fogs over again. */
+export const fog: Make = ({ g, P }) => {
+  mk("rect", { x: 70, y: 40, width: 260, height: 240, class: "sil" }, g);
+  const st = mk("g", {}, g);
+  mk("circle", { cx: 280, cy: 90, r: 18, class: "k3 sil" }, st);
+  mk("path", { d: "M74 230V170L110 140L146 170V230ZM146 230V120H210V230ZM210 230V160L250 130L290 160V180H326V230Z", class: "k2 sil" }, st);
+  mk("path", { d: "M120 180h14v14h-14ZM164 140h12v12h-12ZM188 140h12v12h-12ZM164 170h12v12h-12ZM236 184h14v14h-14Z", class: "k1 sil" }, st);
+  mk("path", { d: "M74 230H326V276H74Z", class: "sil" }, st);
+  mk("path", { d: "M90 254h40M170 254h40M250 254h40", class: "nf lo dash" }, st);
+  const cw = 10, cols = 26, rows = 24, x0 = 70, y0 = 40, cov = new Float32Array(cols * rows).fill(1);
+  const mist = mk("path", { class: "paper", "fill-opacity": 0.9 }, g);
+  const drops: { x: number; y: number; v: number; left: number }[] = [], dropP = mk("path", { class: "paper" }, g);
+  mk("path", { d: "M200 40V280M70 160H330", class: "nf sil", style: "stroke-width:6px" }, g);
+  const R = rnd(31);
+  // one swipe already wiped across it, so the street shows before anyone points
+  for (let k = 0; k < cov.length; k++) { const x = (k % cols) / cols, y = Math.floor(k / cols) / rows; if (Math.abs(y - (0.62 - 0.35 * x + 0.06 * Math.sin(x * 9))) < 0.07) cov[k] = 0; }
+  const draw = () => {
+    let d = "";
+    for (let k = 0; k < cov.length; k++) { const c = cov[k]; if (c < 0.08) continue; d += dot(x0 + (k % cols) * cw + cw / 2, y0 + Math.floor(k / cols) * cw + cw / 2, (cw * 0.75) * Math.sqrt(c)); }
+    mist.setAttribute("d", d);
+    dropP.setAttribute("d", drops.map((q) => dot(q.x, q.y, 2.2)).join(""));
+  };
+  draw();
+  return (dt, _n, rm) => {
+    let go = false;
+    for (let k = 0; k < cov.length; k++) {
+      const x = x0 + (k % cols) * cw + cw / 2, y = y0 + Math.floor(k / cols) * cw + cw / 2;
+      if (P.on && Math.hypot(x - P.x, y - P.y) < 26) {
+        if (cov[k] > 0.6 && R() < 0.02 && drops.length < 14 && !rm) drops.push({ x, y, v: 0, left: 40 + R() * 80 });
+        cov[k] = Math.max(0, cov[k] - dt * 7); go = true;
+      } else if (P.still > 2.5 && cov[k] < 1) { cov[k] = Math.min(1, cov[k] + dt * 0.08); go = true; }
+    }
+    // a drop runs down, clearing a thin line, until its water is spent
+    for (const q of drops) {
+      q.v = Math.min(60, q.v + dt * 80); const dy = q.v * dt; q.y += dy; q.left -= dy;
+      const i = Math.floor((q.x - x0) / cw), j = Math.floor((q.y - y0) / cw);
+      if (j >= 0 && j < rows) cov[j * cols + i] = Math.min(cov[j * cols + i], 0.15);
+    }
+    for (let i = drops.length - 1; i >= 0; i--) if (drops[i].left < 0 || drops[i].y > 276) drops.splice(i, 1);
+    draw();
+    return go || drops.length > 0 || P.on || P.still < 3;
+  };
+};
+
+/** A riveted steel plate: the pointer is the light, and every rivet's shine and shadow turn with it. */
+export const rivets: Make = ({ g, P }) => {
+  mk("rect", { x: 50, y: 40, width: 300, height: 240, rx: 10, class: "k2 sil" }, g);
+  mk("path", { d: "M200 40V280M50 160H350", class: "nf lo" }, g);
+  const pts: [number, number, number][] = [];
+  for (let x = 66; x <= 334; x += 22) { pts.push([x, 56, 4.5], [x, 264, 4.5]); }
+  for (let y = 78; y <= 242; y += 22) { pts.push([66, y, 4.5], [334, y, 4.5]); }
+  for (let x = 72; x <= 328; x += 22) pts.push([x, 160, 4], [200, 0, 0]);
+  // a bolt of lightning picked out in larger rivets
+  const bolt: [number, number][] = [[216, 72], [168, 164], [206, 164], [176, 250], [240, 140], [200, 140], [232, 72]];
+  for (let k = 0; k < bolt.length - 1; k++) { const [ax, ay] = bolt[k], [bx, by] = bolt[k + 1], n = Math.ceil(Math.hypot(bx - ax, by - ay) / 14); for (let i = 0; i < n; i++) pts.push([lerp(ax, bx, i / n), lerp(ay, by, i / n), 6]); }
+  const P2 = pts.filter((p) => p[2] > 0);
+  const sh = mk("path", { class: "fo", style: "fill:var(--hl-edge);opacity:.35" }, g), body = mk("path", { class: "sil" }, g), shine = mk("path", { class: "k3 fo" }, g);
+  const L = { x: 120, y: 80 };
+  return (dt, now, rm) => {
+    const tx = P.on ? P.x : 200 + Math.cos(now / 2400) * 140, ty = P.on ? P.y : 120 + Math.sin(now / 2400) * 60, k = ease(8, dt, rm);
+    L.x += (tx - L.x) * k; L.y += (ty - L.y) * k;
+    let a = "", b = "", c = "";
+    for (const [x, y, r] of P2) {
+      const dx = L.x - x, dy = L.y - y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d, near = clamp(1 - d / 220, 0.15, 1);
+      a += dot(x - ux * r * 0.45, y - uy * r * 0.45, r * 1.05);
+      b += dot(x, y, r);
+      c += dot(x + ux * r * 0.42, y + uy * r * 0.42, r * 0.38 * (0.5 + near));
+    }
+    sh.setAttribute("d", a); body.setAttribute("d", b); shine.setAttribute("d", c);
+    return !rm || P.on;
+  };
+};
+
+/** Ridge lines, one behind another: under the pointer they lift into a hill, and settle flat when it goes. */
+export const ridges: Make = ({ g, P }) => {
+  const N = 18, S = 41, xs = Array.from({ length: S }, (_, i) => 30 + (i * 340) / (S - 1));
+  const H = Array.from({ length: N }, () => new Float32Array(S));
+  const els = Array.from({ length: N }, (_, j) => mk("path", { class: j % 6 === 5 ? "sil" : "" }, g));
+  const R = rnd(14), bumps = Array.from({ length: N }, () => Array.from({ length: S }, () => R() * 4));
+  return (dt, now, rm) => {
+    const k = ease(5, dt, rm);
+    let go = false;
+    for (let j = 0; j < N; j++) {
+      const y = 70 + j * 12, row = H[j];
+      for (let i = 0; i < S; i++) {
+        const px = P.on ? P.x : 200 + Math.sin(now / 3000) * 60, py = P.on ? P.y : 180, amp = P.on ? 70 : 26;
+        const target = amp * Math.exp(-((xs[i] - px) ** 2) / 1800 - ((y - py) ** 2) / 2600) * (0.8 + 0.2 * Math.sin(i * 0.9 + j)) + bumps[j][i];
+        const v = row[i] + (target - row[i]) * k; if (Math.abs(v - row[i]) > 0.05) go = true; row[i] = v;
+      }
+      // closed and filled with the plate, so each ridge hides the ones behind it
+      const top = xs.map((x, i) => [x, y - row[i]] as [number, number]);
+      els[j].setAttribute("d", smooth(top) + `L370 ${y + 40}L30 ${y + 40}Z`);
+    }
+    return go || !rm || P.on;
+  };
+};
+
+/** A cabin in falling snow: flakes settle on the roof and the ground; the pointer blows them about and sweeps the roof clear. */
+export const snow: Make = ({ g, P }) => {
+  mk("path", { d: "M130 270V170H270V270Z", class: "k2 sil" }, g);
+  mk("path", { d: "M182 270V214H218V270ZM146 190h24v22h-24ZM230 190h24v22h-24Z", class: "k1 sil" }, g);
+  mk("path", { d: "M244 140V104H262V152", class: "sil" }, g);
+  mk("path", { d: "M114 176L200 112L286 176", class: "nf sil", style: "stroke-width:4px" }, g);
+  mk("path", { d: "M20 272H380", class: "nf sil" }, g);
+  const roofY = (x: number) => (x < 200 ? 176 - ((x - 114) / 86) * 64 : 112 + ((x - 200) / 86) * 64);
+  const RB = 30, roof = new Float32Array(RB).fill(10), GB = 40, ground = new Float32Array(GB).fill(12);
+  const roofP = mk("path", { class: "paper", style: "stroke:var(--hl-edge)" }, g), groundP = mk("path", { class: "paper", style: "stroke:var(--hl-edge)" }, g);
+  const R = rnd(9), F = Array.from({ length: 70 }, () => ({ x: R() * 400, y: R() * 320, vx: 0, vy: 20 + R() * 20, r: 1.2 + R() * 1.6, ph: R() * 6 }));
+  const flakes = mk("path", { class: "paper", style: "stroke:var(--hl-mid);stroke-width:.6px" }, g);
+  let t = 0;
+  return (dt, _n, rm) => {
+    t += dt;
+    const h = Math.min(dt, 1 / 30) * (rm ? 0 : 1);
+    let fd = "";
+    for (const f of F) {
+      if (P.on) { const dx = f.x - P.x, dy = f.y - P.y, d = Math.hypot(dx, dy) || 1; if (d < 50) { f.vx += (dx / d) * 900 * h; f.vy += (dy / d) * 600 * h; } }
+      f.vx *= 0.96; f.vy += (24 - f.vy) * 2 * h;
+      f.x += (f.vx + Math.sin(t + f.ph) * 8) * h; f.y += f.vy * h;
+      let land = false;
+      if (f.x > 114 && f.x < 286) { const i = Math.floor(((f.x - 114) / 172) * RB); if (f.y > roofY(f.x) - roof[i] - 2 && f.y < roofY(f.x) + 6) { roof[i] = Math.min(14, roof[i] + 0.9); land = true; } }
+      if (!land && f.y > 270 - ground[Math.floor(clamp(f.x / 10, 0, GB - 1))]) { const i = Math.floor(clamp(f.x / 10, 0, GB - 1)); ground[i] = Math.min(18, ground[i] + 0.5); land = true; }
+      if (land || f.y > 330 || f.x < -20 || f.x > 420) { f.y = -10 - R() * 60; f.x = R() * 400; f.vx = 0; f.vy = 20; }
+      fd += dot(f.x, f.y, f.r);
+    }
+    // the pointer sweeps snow off the roof
+    if (P.on) for (let i = 0; i < RB; i++) { const x = 114 + ((i + 0.5) / RB) * 172; if (Math.abs(x - P.x) < 18 && Math.abs(roofY(x) - roof[i] - P.y) < 26) roof[i] = Math.max(0, roof[i] - dt * 40); }
+    const rt = Array.from({ length: RB + 1 }, (_, i) => { const x = 114 + (i / RB) * 172, k = Math.min(RB - 1, i); return [x, roofY(x) - (roof[k] + roof[Math.max(0, k - 1)]) / 2] as [number, number]; });
+    roofP.setAttribute("d", smooth(rt) + `L286 ${roofY(286)}L200 112L114 176Z`);
+    const gt = Array.from({ length: GB + 1 }, (_, i) => [i * 10, 272 - ground[Math.min(GB - 1, i)]] as [number, number]);
+    groundP.setAttribute("d", smooth(gt) + "L400 280L0 280Z");
+    flakes.setAttribute("d", fd);
+    return !rm || P.on;
+  };
+};
+
+/** A landscape that paints itself as the pointer crosses it: sky first, then hills, the house and the small things last. */
+export const paint: Make = ({ g, P }) => {
+  mk("rect", { x: 40, y: 40, width: 320, height: 240, class: "sil" }, g);
+  const R = rnd(42), wob = (pts: [number, number][]) => smooth(pts.map(([x, y]) => [x + (R() - 0.5) * 3, y + (R() - 0.5) * 3] as [number, number]));
+  const S: [string, string, number][] = [];
+  for (let k = 0; k < 6; k++) { const y = 56 + k * 18; S.push([wob([[48, y], [140, y + 3], [250, y - 2], [352, y + 2]]), "s2", 16]); }
+  S.push([wob(Array.from({ length: 13 }, (_, i) => [270 + Math.cos((i / 12) * 6.3) * 20, 92 + Math.sin((i / 12) * 6.3) * 20] as [number, number])), "s1", 12]);
+  for (let k = 0; k < 4; k++) { const y = 186 + k * 12; S.push([wob([[48, y + 10], [110, y - 26 + k * 4], [190, y + 4], [270, y - 20], [352, y]]), "s3", 14]); }
+  for (let k = 0; k < 4; k++) { const y = 232 + k * 12; S.push([wob([[48, y], [150, y - 10], [250, y + 4], [352, y - 6]]), "s1", 14]); }
+  S.push([wob([[120, 236], [120, 196], [170, 196], [170, 236]]), "hi", 6], [wob([[114, 198], [145, 172], [176, 198]]), "s1", 7], [wob([[138, 236], [138, 216], [152, 216], [152, 236]]), "s3", 5]);
+  S.push([wob([[270, 250], [272, 200]]), "hi", 6], [wob(Array.from({ length: 10 }, (_, i) => [272 + Math.cos(i * 1.9) * 18, 190 + Math.sin(i * 1.9) * 16] as [number, number])), "s2", 11]);
+  S.push([wob([[90, 90], [96, 84], [102, 90]]), "hi", 2], [wob([[112, 80], [118, 74], [124, 80]]), "hi", 2], [wob([[300, 240], [304, 232], [308, 240]]), "s3", 3]);
+  const els = S.map(([d, c, w]) => mk("path", { d, class: `nf ${c}`, pathLength: 1, style: `stroke-width:${w}px;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;stroke-opacity:.92` }, g));
+  // at rest it stays half painted, so it reads as a painting before anyone points at it
+  const REST = 0.42;
+  let reach = REST, shown = REST, dry = 0;
+  return (dt, _n, rm) => {
+    if (P.on) { reach = Math.max(reach, clamp((P.x - 50) / 290, 0, 1)); dry = 0; } else dry += dt;
+    if (dry > 5) reach = Math.max(REST, reach - dt * 0.5);
+    const k = ease(3, dt, rm), before = shown;
+    shown += (reach - shown) * k;
+    // the strokes go down one after another, each over its own share of the way
+    els.forEach((el, i) => { const t = clamp(shown * els.length - i, 0, 1); el.style.strokeDashoffset = String(r2(1 - ss(t))); });
+    return Math.abs(shown - before) > 0.0005 || P.on || (dry > 5 && reach > REST) || dry < 5.1;
   };
 };

@@ -1,5 +1,5 @@
 /* Strings and toys: things on threads the pointer brushes, plucks and pulls, and small machines it works. */
-import { mk, at, pl, smooth, clamp, lerp, ease, ss, rnd, spr, rope, stepRope, push, rest, r2, type Make, type Sp, type Rope } from "./kit";
+import { mk, at, pl, smooth, clamp, lerp, ease, ss, rnd, spr, rope, stepRope, push, rest, r2, id, type Make, type Sp, type Rope } from "./kit";
 
 const TAU = Math.PI * 2;
 
@@ -287,5 +287,226 @@ export const cord: Make = ({ g, P }) => {
     for (const el of [beam, pool]) el.setAttribute("class", el.getAttribute("class")!.replace(/ hi$/, "") + (on ? " hi" : ""));
     bulb.setAttribute("class", on ? "glow solid hi" : "sil");
     return go || grab;
+  };
+};
+
+/* ---------- v0.6: bell, ticket, sand, garden, puzzle, lava lamp ---------- */
+
+/** A bell under a wooden beam: sweep the pointer across it and it swings and rings, the sound spreading out in rings. */
+export const bell: Make = ({ g, P }) => {
+  mk("path", { d: "M70 60H330M90 60V290M310 60V290M70 290H330", class: "sil nf", style: "stroke-width:3px" }, g);
+  mk("path", { d: "M70 52H330V68H70Z", class: "k2 sil" }, g);
+  const rings = mk("g", {}, g), B = mk("g", {}, g);
+  mk("path", { d: "M-8 0H8V14H-8Z", class: "sil" }, B);
+  mk("path", { d: "M0 14C-26 16 -34 40 -38 80C-40 104 -52 112 -62 118H62C52 112 40 104 38 80C34 40 26 16 0 14Z", class: "k1 sil" }, B);
+  mk("path", { d: "M-58 112H58M-36 70H36M-30 50C-24 40 -14 36 -6 34", class: "nf hi" }, B);
+  const clap = mk("g", {}, B);
+  mk("path", { d: "M0 30V104", class: "nf sil", style: "stroke-width:2px" }, clap);
+  mk("circle", { cy: 110, r: 9, class: "ink" }, clap);
+  const a: Sp = { x: 0, v: 0 }, c: Sp = { x: 0, v: 0 };
+  const R: { el: SVGCircleElement; t: number }[] = [];
+  let lastX = P.x, cool = 0;
+  return (dt, _n, rm) => {
+    cool -= dt;
+    const inside = P.on && Math.abs(P.y - 160) < 70;
+    // crossing the bell's middle with some speed strikes it
+    if (inside && (lastX - 200) * (P.x - 200) <= 0 && P.speed > 60 && cool <= 0 && !rm) {
+      a.v += clamp(P.vx / 300, -2.4, 2.4); cool = 0.35;
+      const el = mk("circle", { cx: 200, cy: 150, r: 60, class: "nf s1", style: "stroke-width:2px" }, rings) as SVGCircleElement;
+      R.push({ el, t: 0 });
+    }
+    lastX = P.x;
+    let go = spr(a, 0, dt, rm, 14, 1.1);
+    // the clapper lags behind the bell, and knocks when they part far enough
+    go = spr(c, a.x * 0.4, dt, rm, 40, 3) || go;
+    for (const r of R) { r.t += dt; at(r.el, { r: 60 + r.t * 140, opacity: Math.max(0, 1 - r.t / 1.2) }); }
+    while (R.length && R[0].t > 1.2) R.shift()!.el.remove();
+    B.setAttribute("transform", `translate(200 60) rotate(${r2(a.x * 28)})`);
+    clap.setAttribute("transform", `rotate(${r2((c.x - a.x) * 40)} 0 30)`);
+    return go || R.length > 0 || P.on;
+  };
+};
+
+/** A cinema ticket: run the pointer down its dotted line and the stub tears away and falls; a fresh one slides in. */
+export const tear: Make = ({ g, P }) => {
+  const X = 270, T = 90, H = 140;
+  mk("path", { d: `M70 ${T}H${X}V${T + H}H70Z`, class: "k3 sil" }, g);
+  mk("path", { d: `M92 ${T + 30}h120M92 ${T + 56}h86M92 ${T + 104}h60`, class: "nf hi", style: "stroke-width:2.5px" }, g);
+  mk("text", { x: 150, y: T + 80, "font-size": 18, class: "ink" }, g).textContent = "ADMIT ONE";
+  const perf = mk("path", { d: `M${X} ${T}V${T + H}`, class: "nf dash sil", style: "stroke-width:2px" }, g);
+  const S = mk("g", {}, g);
+  mk("path", { d: `M0 0H60V${H}H0Z`, class: "k1 sil" }, S);
+  mk("path", { d: `M14 24h32M14 40h20M14 ${H - 30}h32`, class: "nf hi" }, S);
+  mk("text", { x: 30, y: H / 2, "font-size": 22, class: "ink" }, S).textContent = "7";
+  const torn = mk("path", { class: "nf sil" }, g);
+  let t = 0, fall = 0, fy = 0, fv = 0, slide = 1;
+  return (dt, _n, rm) => {
+    if (fall === 0 && slide >= 1 && P.on && Math.abs(P.x - X) < 22) t = Math.max(t, clamp((P.y - T) / H, 0, 1));
+    if (fall === 0 && t > 0.96) { fall = 1; fy = 0; fv = 0; }
+    let ang = t * 7, ox = X, oy = T;
+    if (fall) { fall += dt; fv += 900 * dt; fy += fv * dt; ang = 7 + fall * 80; if (rm || fy > 320) { fall = 0; t = 0; slide = 0; } }
+    else if (slide < 1) slide = rm ? 1 : Math.min(1, slide + dt * 1.6);
+    const sx = fall ? ox + fy * 0.25 : ox + (1 - ss(slide)) * 140;
+    S.setAttribute("transform", `translate(${r2(sx)} ${r2(oy + fy)}) rotate(${r2(ang)} 0 ${fall ? 0 : H})`);
+    S.setAttribute("opacity", fall ? String(r2(Math.max(0, 1 - fy / 300))) : String(r2(ss(slide))));
+    // the torn length shows as a ragged edge on the ticket
+    let d = "";
+    const n = Math.floor(t * 14);
+    for (let i = 0; i < n; i++) d += `M${X} ${T + (i * H) / 14}l${i % 2 ? -3 : 3} ${H / 28}l${i % 2 ? 3 : -3} ${H / 28}`;
+    torn.setAttribute("d", fall || slide < 1 ? "" : d);
+    perf.setAttribute("opacity", fall ? "0.4" : "1");
+    return fall > 0 || slide < 1 || P.on;
+  };
+};
+
+/** A sand pendulum seen from above: it swings on its own and lets out a line of sand; come near the cone and it follows you. */
+export const sand: Make = ({ g, P }) => {
+  mk("circle", { cx: 200, cy: 160, r: 136, class: "k2 sil" }, g);
+  mk("circle", { cx: 200, cy: 160, r: 128, class: "nf lo" }, g);
+  const trails = [0, 1, 2].map((i) => mk("path", { class: "nf hi", style: `stroke-width:${1.6 - i * 0.3}px`, opacity: String(1 - i * 0.3) }, g));
+  const str = mk("path", { class: "nf lo" }, g);
+  const shadow = mk("circle", { r: 12, class: "fo", style: "fill:var(--hl-edge);opacity:.18" }, g);
+  const cone = mk("circle", { r: 11, class: "k1 sil" }, g);
+  const pts: [number, number][][] = [[], [], []];
+  let x = 290, y = 150, vx = 0, vy = 90, t = 0;
+  return (dt, _n, rm) => {
+    t += dt;
+    const h = Math.min(dt, 1 / 30);
+    const near = P.on && Math.hypot(P.x - x, P.y - y) < 60;
+    if (rm) { x = 200 + Math.cos(t) * 80; y = 160 + Math.sin(t * 1.5) * 60; }
+    else if (near) { vx += (P.x - x) * 30 * h; vy += (P.y - y) * 30 * h; vx *= 0.9; vy *= 0.9; x += vx * h; y += vy * h; }
+    else { vx += -(x - 200) * 2.1 * h; vy += -(y - 160) * 2.9 * h; vx *= 1 - h * 0.05; vy *= 1 - h * 0.05; x += vx * h; y += vy * h; }
+    const d = Math.hypot(x - 200, y - 160); if (d > 124) { x = 200 + ((x - 200) * 124) / d; y = 160 + ((y - 160) * 124) / d; }
+    // the newest sand is the brightest; older lines step back and the oldest blows away
+    pts[0].push([x, y]);
+    if (pts[0].length > 260) { pts[2] = pts[1]; pts[1] = pts[0].slice(0, -1); pts[0] = [pts[0][pts[0].length - 1]]; }
+    trails.forEach((tr, i) => tr.setAttribute("d", pl(pts[i])));
+    at(cone, { cx: x, cy: y }); at(shadow, { cx: x + 5, cy: y + 7 });
+    str.setAttribute("d", pl([[200, 160], [x, y]]));
+    return !rm || P.on;
+  };
+};
+
+/** A garden bed: rest the pointer over the soil and a seed is planted there; it sprouts, leafs and flowers, and sways as you pass. */
+export const garden: Make = ({ g, P }) => {
+  mk("path", { d: "M40 250C120 238 280 238 360 250L350 290H50Z", class: "k2 sil" }, g);
+  mk("path", { d: "M70 262h20M130 270h14M220 264h22M300 272h16", class: "nf lo" }, g);
+  const bed = mk("g", {}, g);
+  type Pl = { x: number; t: number; kind: number; g: SVGGElement; stem: SVGPathElement; leaf: SVGPathElement; head: SVGGElement; sway: Sp; dead: number };
+  const Ps: Pl[] = [];
+  const plant = (x: number, t0 = 0) => {
+    const pg = mk("g", {}, bed), stem = mk("path", { class: "nf sil", style: "stroke-width:2px" }, pg), leaf = mk("path", { class: "k1 sil" }, pg), head = mk("g", {}, pg);
+    const kind = Ps.length % 3;
+    for (let i = 0; i < 6; i++) mk("ellipse", { cx: Math.cos((i / 6) * Math.PI * 2) * 9, cy: Math.sin((i / 6) * Math.PI * 2) * 9, rx: 7, ry: 5, transform: `rotate(${i * 60})`, class: kind === 1 ? "k3 sil" : "k1 sil" }, head);
+    mk("circle", { r: 5, class: kind === 2 ? "k1 sil" : "k3 sil" }, head);
+    Ps.push({ x, t: t0, kind, g: pg, stem, leaf, head, sway: { x: 0, v: 0 }, dead: 0 });
+    if (Ps.filter((p) => !p.dead).length > 7) Ps.find((p) => !p.dead)!.dead = 0.001;
+  };
+  plant(120, 0.55); plant(280, 1.4);
+  let wait = 0;
+  return (dt, _n, rm) => {
+    const over = P.on && P.y > 150 && P.y < 280 && P.x > 50 && P.x < 350;
+    wait = over && P.still > 0.45 ? wait + dt : 0;
+    if (wait > 0 && wait < dt * 1.5 && !Ps.some((p) => !p.dead && Math.abs(p.x - P.x) < 32)) plant(P.x);
+    let go = false;
+    for (const p of Ps) {
+      if (p.t < 3) { p.t = rm ? 3 : p.t + dt; go = true; }
+      if (p.dead) { p.dead += dt; go = true; }
+      const push = P.on && Math.abs(P.x - p.x) < 50 && P.y > 120 ? clamp(P.vx / 400, -1, 1) * (1 - Math.abs(P.x - p.x) / 50) : 0;
+      go = spr(p.sway, push * 14, dt, rm, 30, 3) || go;
+      const grow = ss(p.t / 1.6), leafs = ss((p.t - 0.8) / 0.8), bloom = ss((p.t - 1.6) / 1.2), wilt = 1 - ss(p.dead / 1.2);
+      const hgt = (30 + 60 * grow) * wilt, tx = p.x + p.sway.x, top: [number, number] = [tx, 252 - hgt];
+      p.stem.setAttribute("d", smooth([[p.x, 252], [p.x + p.sway.x * 0.4, 252 - hgt * 0.5], top]));
+      const ly = 252 - hgt * 0.45, lx = p.x + p.sway.x * 0.35, L = 16 * leafs * wilt;
+      p.leaf.setAttribute("d", L < 1 ? "" : `M${r2(lx)} ${r2(ly)}q${r2(L)} ${r2(-L * 0.9)} ${r2(L * 1.4)} ${r2(-L * 0.2)}q${r2(-L * 0.6)} ${r2(L * 0.8)} ${r2(-L * 1.4)} ${r2(L * 0.2)}Zm0 0q${r2(-L)} ${r2(-L * 0.9)} ${r2(-L * 1.4)} ${r2(-L * 0.2)}q${r2(L * 0.6)} ${r2(L * 0.8)} ${r2(L * 1.4)} ${r2(L * 0.2)}Z`);
+      p.head.setAttribute("transform", `translate(${r2(top[0])} ${r2(top[1])}) scale(${r2(Math.max(0.01, 1.6 * (0.25 + 0.75 * bloom) * (bloom > 0 ? 1 : 0.6) * wilt))})`);
+      p.head.setAttribute("opacity", p.t < 1.2 ? "0.0" : "1");
+    }
+    for (let i = Ps.length - 1; i >= 0; i--) if (Ps[i].dead > 1.3) { Ps[i].g.remove(); Ps.splice(i, 1); }
+    return go || P.on;
+  };
+};
+
+/** A six-piece jigsaw, scattered: the piece under the pointer slides home and clicks in; finish it and the picture lights. */
+export const puzzle: Make = ({ g, svg, P }) => {
+  const defs = mk("defs", {}, svg), cols = 3, rows = 2, w = 80, hh = 80, x0 = 80, y0 = 80;
+  mk("path", { d: `M${x0} ${y0}h${w * cols}v${hh * rows}h${-w * cols}Z`, class: "nf lo dash" }, g);
+  // one tab or socket per inside edge, so the pieces lock together: dir +1 bumps into the piece, -1 out of it
+  const seg = (ax: number, ay: number, bx: number, by: number, dir: number) => {
+    if (!dir) return `L${bx} ${by}`;
+    const L = Math.hypot(bx - ax, by - ay), ux = (bx - ax) / L, uy = (by - ay) / L, nx = -uy * dir * 22, ny = ux * dir * 22;
+    const p1 = [ax + ux * L * 0.36, ay + uy * L * 0.36], p2 = [ax + ux * L * 0.64, ay + uy * L * 0.64];
+    return `L${r2(p1[0])} ${r2(p1[1])}C${r2(p1[0] + nx - ux * 10)} ${r2(p1[1] + ny - uy * 10)} ${r2(p2[0] + nx + ux * 10)} ${r2(p2[1] + ny + uy * 10)} ${r2(p2[0])} ${r2(p2[1])}L${bx} ${by}`;
+  };
+  const sh = (i: number, j: number) => ((i * 5 + j * 3) % 2 ? 1 : -1), sv = (i: number, j: number) => ((i * 3 + j * 7 + 1) % 2 ? 1 : -1);
+  const outline = (i: number, j: number) => "M0 0" +
+    seg(0, 0, w, 0, j > 0 ? sh(i, j - 1) : 0) + seg(w, 0, w, hh, i < cols - 1 ? -sv(i, j) : 0) +
+    seg(w, hh, 0, hh, j < rows - 1 ? -sh(i, j) : 0) + seg(0, hh, 0, 0, i > 0 ? sv(i - 1, j) : 0) + "Z";
+  const art = (parent: Element) => {
+    mk("path", { d: `M${x0 - 20} ${y0 - 20}h280v200h-280Z`, class: "k3 fo" }, parent);
+    mk("circle", { cx: 250, cy: 120, r: 26, class: "k1 sil" }, parent);
+    mk("path", { d: "M60 210C120 150 170 160 220 200S320 170 340 190V260H60Z", class: "k2 sil" }, parent);
+    mk("path", { d: "M120 210l18 -24 18 24ZM132 210v14", class: "sil" }, parent);
+  };
+  const R = rnd(21);
+  type Pc = { i: number; j: number; el: SVGGElement; edge: SVGPathElement; x: Sp; y: Sp; a: Sp; tx: number; ty: number; ta: number; home: boolean };
+  const Pcs: Pc[] = [];
+  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
+    const cid = id("pz"), cp = mk("clipPath", { id: cid }, defs);
+    const d = outline(i, j);
+    mk("path", { d, transform: `translate(${x0 + i * w} ${y0 + j * hh})` }, cp);
+    const el = mk("g", {}, g), inner = mk("g", { "clip-path": `url(#${cid})` }, el);
+    art(inner);
+    const edge = mk("path", { d, transform: `translate(${x0 + i * w} ${y0 + j * hh})`, class: "nf sil", style: "stroke-width:1.5px" }, el);
+    Pcs.push({ i, j, el, edge, x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, a: { x: 0, v: 0 }, tx: 0, ty: 0, ta: 0, home: false });
+  }
+  const scatter = () => Pcs.forEach((p) => { p.home = false; p.tx = (R() - 0.5) * 70 + (p.i - 1) * 22; p.ty = (R() - 0.5) * 40 + (p.j ? 26 : -26); p.ta = (R() - 0.5) * 40; p.x.x = p.tx; p.y.x = p.ty; p.a.x = p.ta; });
+  scatter();
+  let done = 0;
+  return (dt, _n, rm) => {
+    let go = false;
+    for (const p of Pcs) {
+      const cx = x0 + p.i * w + w / 2 + p.x.x, cy = y0 + p.j * hh + hh / 2 + p.y.x;
+      if (!p.home && P.on && Math.hypot(P.x - cx, P.y - cy) < 46) { p.tx = 0; p.ty = 0; p.ta = 0; }
+      go = spr(p.x, p.tx, dt, rm, 60, 11) || go; go = spr(p.y, p.ty, dt, rm, 60, 11) || go; go = spr(p.a, p.ta, dt, rm, 60, 11) || go;
+      if (!p.home && p.tx === 0 && Math.abs(p.x.x) + Math.abs(p.y.x) < 1.2) { p.home = true; p.x.x = p.y.x = p.a.x = 0; p.edge.classList.add("hi"); }
+      p.el.setAttribute("transform", `translate(${r2(p.x.x)} ${r2(p.y.x)}) rotate(${r2(p.a.x)} ${x0 + p.i * w + w / 2} ${y0 + p.j * hh + hh / 2})`);
+      if (p.home && done === 0) p.edge.classList.toggle("hi", true);
+    }
+    if (Pcs.every((p) => p.home)) { done += dt; Pcs.forEach((p) => p.edge.classList.toggle("lo", done > 0.6)); if (done > 5 && !P.on) { done = 0; Pcs.forEach((p) => p.edge.classList.remove("hi", "lo")); scatter(); go = true; } }
+    return go || P.on || done > 0;
+  };
+};
+
+/** A lava lamp: the wax drifts up when it warms and sinks when it cools; bring the pointer close and it heats up and quickens. */
+export const lava: Make = ({ g, svg, P }) => {
+  const defs = mk("defs", {}, svg), fid = id("goo"), cid = id("lamp");
+  const f = mk("filter", { id: fid, x: "-20%", y: "-20%", width: "140%", height: "140%" }, defs);
+  mk("feGaussianBlur", { stdDeviation: 7 }, f);
+  mk("feColorMatrix", { values: "1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8" }, f);
+  const glass = "M178 70H222L262 230H138Z";
+  mk("path", { d: glass, id: cid + "g", class: "k3 sil" }, g);
+  const cp = mk("clipPath", { id: cid }, defs); mk("path", { d: glass }, cp);
+  const wax = mk("g", { "clip-path": `url(#${cid})` }, g), blobs = mk("g", { filter: `url(#${fid})` }, wax);
+  mk("path", { d: "M138 230H262L276 286H124Z", class: "k2 sil" }, g);
+  mk("path", { d: "M170 70L182 40H218L230 70Z", class: "k2 sil" }, g);
+  mk("path", { d: "M188 82L156 214", class: "nf paper", style: "stroke:var(--hl-plate);stroke-width:3px;opacity:.7" }, g);
+  const R = rnd(5);
+  const B = Array.from({ length: 7 }, (_, i) => ({ x: 170 + R() * 60, y: 140 + R() * 80, vy: 0, heat: R(), r: 12 + R() * 12, el: mk("circle", { class: "k1 fo" }, blobs) as SVGCircleElement, ph: i }));
+  mk("ellipse", { cx: 200, cy: 228, rx: 60, ry: 10, class: "k1 fo" }, blobs);
+  let t = 0;
+  return (dt, _n, rm) => {
+    t += dt;
+    const near = P.on ? clamp(1 - Math.hypot(P.x - 200, P.y - 200) / 160, 0, 1) : 0, h = Math.min(dt, 1 / 30) * (rm ? 0.2 : 1);
+    for (const b of B) {
+      if (b.y > 205) b.heat = Math.min(1, b.heat + h * (0.25 + near));
+      if (b.y < 100) b.heat = Math.max(0, b.heat - h * 0.35);
+      b.vy += ((0.5 - b.heat) * 60 - b.vy * 0.8) * h;
+      b.y = clamp(b.y + b.vy * h * (1 + near * 2), 88, 222);
+      const half = 22 + ((b.y - 70) / 160) * 40;
+      b.x = clamp(b.x + Math.sin(t * 0.6 + b.ph) * h * 6, 200 - half + b.r * 0.6, 200 + half - b.r * 0.6);
+      at(b.el, { cx: b.x, cy: b.y, r: b.r * (0.9 + near * 0.2) });
+    }
+    return !rm || P.on;
   };
 };

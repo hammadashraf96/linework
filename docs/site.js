@@ -1,8 +1,8 @@
 import { stage } from "./swap.js?v=1";
 
-const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.5.1/dist";
+const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.6.0/dist";
 let lib = null;
-const load = () => (lib ||= import("./lib/linework.js?v=10"));
+const load = () => (lib ||= import("./lib/linework.js?v=11"));
 
 // Drawings in the drawer load when they come near the screen; inside a button they are decoration, the caption names them
 const lazy = new IntersectionObserver((entries) => {
@@ -42,6 +42,17 @@ if (bench) {
     if (matchMedia("(max-width: 60rem)").matches) bench.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
   }));
   playBtn.addEventListener("click", () => { playing = !playing; playBtn.setAttribute("aria-pressed", playing); current?.update({ play: playing }); });
+  // Colour sets: two calm colours and one loud one, tried on the drawing on the bench
+  const INKS = {
+    ember: ["oklch(60% 0.21 33)", "oklch(40% 0.06 40)", "oklch(86% 0.06 75)"],
+    sea: ["oklch(66% 0.19 25)", "oklch(45% 0.08 210)", "oklch(88% 0.05 85)"],
+    orchard: ["oklch(62% 0.22 350)", "oklch(42% 0.08 150)", "oklch(82% 0.06 140)"],
+    night: ["oklch(68% 0.19 45)", "oklch(30% 0.04 280)", "oklch(80% 0.07 300)"],
+  };
+  choose(".swatch", "ink", (k) => {
+    const c = INKS[k];
+    ["--hairline-c1", "--hairline-c2", "--hairline-c3", "--hairline-hi"].forEach((v, i) => (c ? box.style.setProperty(v, c[i % 3]) : box.style.removeProperty(v)));
+  });
   darkBtn.addEventListener("click", () => { const on = !bench.classList.contains("on-ink"); bench.classList.toggle("on-ink", on); darkBtn.setAttribute("aria-pressed", on); });
   put(name);
 
@@ -59,14 +70,21 @@ if (bench) {
     if (to === null) b.disabled = true; else b.addEventListener("click", () => { page = to; render(true); pager.querySelector('[aria-current="page"]').focus(); });
     return b;
   };
+  // The dock's search narrows the drawer by name and by what the drawing does
+  const find = document.getElementById("find"), dockN = document.getElementById("dock-n");
+  const text = (li) => (li._t ||= (li.querySelector("[data-pick]").dataset.name + " " + li.querySelector("[data-pick]").dataset.what + " " + li.querySelector(".code").textContent).toLowerCase());
+  let query = (q.get("q") || "").trim().toLowerCase();
+  if (find) { find.value = query; find.addEventListener("input", () => { query = find.value.trim().toLowerCase(); page = 1; render(false); }); }
   const render = (moved) => {
-    const list = items.filter((li) => kind === "all" || li.dataset.kind === kind), pages = Math.max(1, Math.ceil(list.length / PER));
+    const list = items.filter((li) => (kind === "all" || li.dataset.kind === kind) && (!query || query.split(/\s+/).every((w) => text(li).includes(w)))), pages = Math.max(1, Math.ceil(list.length / PER));
     page = Math.min(page, pages);
     const from = (page - 1) * PER;
     items.forEach((li) => { li.hidden = true; });
     list.slice(from, from + PER).forEach((li) => { li.hidden = false; });
     const to = Math.min(from + PER, list.length);
-    shown.textContent = `Showing ${from + 1}–${to} of ${list.length}${kind === "all" ? "" : ` (${document.querySelector(`.filters [data-kind="${kind}"]`).firstChild.textContent.trim()})`}`;
+    const where = kind === "all" ? "" : ` (${document.querySelector(`.filters [data-kind="${kind}"]`).firstChild.textContent.trim()})`;
+    shown.textContent = list.length ? `Showing ${from + 1}–${to} of ${list.length}${where}${query ? ` for “${find.value.trim()}”` : ""}` : `No drawing matches “${find.value.trim()}”${where}. Try a thing, like door or bell, or a motion, like swing.`;
+    if (dockN) dockN.textContent = query ? String(list.length) : "";
     pager.replaceChildren(
       btn("Previous", page > 1 ? page - 1 : null, { cls: "step" }),
       ...Array.from({ length: pages }, (_, i) => btn(String(i + 1), i + 1 === page ? null : i + 1, { label: `Page ${i + 1}`, current: i + 1 === page })),
@@ -75,6 +93,7 @@ if (bench) {
     const u = new URL(location.href);
     kind === "all" ? u.searchParams.delete("kind") : u.searchParams.set("kind", kind);
     page === 1 ? u.searchParams.delete("page") : u.searchParams.set("page", page);
+    query ? u.searchParams.set("q", query) : u.searchParams.delete("q");
     history.replaceState(null, "", u);
     if (moved) document.getElementById("drawer-h").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
   };
