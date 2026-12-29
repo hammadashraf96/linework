@@ -1,0 +1,5 @@
+# Speaker drivers, in Linework units, facing +y from the baffle at y 0: a cone with its surround and dust cap, and a dome tweeter.
+fn hoop(r, n) = [for i in 0..n: [r * cos(360 * i / n), r * sin(360 * i / n), 0]]
+part woofer = lathe([[0, -0.4], [1.8, -0.7], [3, -1.4], [3.6, -2.3], [6, -1.3], [8.8, 0.2], [9.2, 0.8], [9.8, 1], [10.3, 0.6], [10.4, 0], [10.4, -3.5], [0, -3.5]], sides: 48).turn(-90, 0, 0)
+part tweeter = lathe([[0, 1.6], [1.1, 1.45], [1.9, 1], [2.3, 0.5], [2.5, 0.1], [3.4, 0.2], [3.6, 0], [3.6, -1], [0, -1]], sides: 28).turn(-90, 0, 0)
+part frame = tube(hoop(11.4, 48), 0.9, closed: true).turn(x: 90)

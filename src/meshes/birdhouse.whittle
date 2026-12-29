@@ -1,0 +1,7 @@
+# A small songbird facing +y, its body along the y axis and resting at z = 0 under its belly; in Linework units.
+let body = lathe([[0, 0], [1.3, 0.4], [2.2, 1.6], [2.6, 3.2], [2.5, 4.8], [2, 6], [1.2, 6.8], [0, 7.1]], sides: 28).turn(-90, 0, 0).move(0, 0, 2.6)
+let head = sphere(1.9, sides: 24).move(0, 6.3, 5.1)
+let beak = cone(0.6, 1.6, sides: 12).turn(-90, 0, 0).move(0, 7.1, 5)
+let tail = extrude([[-1.7, -4.2], [0, -3.6], [1.7, -4.2], [1.1, 0], [-1.1, 0]], 0.5).move(z: -0.25).turn(-14, 0, 0).move(0, 0.9, 3.4)
+let wing = sphere(1, sides: 18).scale(0.45, 2.8, 1.25).turn(-12, 0, 0)
+part bird = group(body, head, beak, tail, wing.move(2.25, 3.4, 3.4), wing.move(-2.25, 3.4, 3.4))

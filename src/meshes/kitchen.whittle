@@ -1,0 +1,6 @@
+# Toaster body with two slots, and a slice of bread for them, in Linework units.
+# a slab with rounded corners (c) and a softened top edge (b), centred on x and y, standing on z = 0
+fn slab(w, d, h, c, b) = loft([[0, rect(w, d, c)], [h - b, rect(w, d, c)], [h - b * 0.3, rect(w - b * 0.6, d - b * 0.6, c - b * 0.3)], [h, rect(w - 2 * b, d - 2 * b, c - b)]])
+let slot = box(30, 2.8, 36)
+part toaster = slab(44, 28, 24, 4.6, 1.4).move(22, 14, 1.2).cut(slot.move(22, 10.5, 7), slot.move(22, 19.5, 7))
+part bread = extrude([[0.6, 0], [25.4, 0], [26, 13.6], [26.259, 15.624], [25.253, 16.596], [23.633, 17.468], [21.479, 18.196], [18.901, 18.744], [16.026, 19.085], [13, 19.2], [9.974, 19.085], [7.099, 18.744], [4.521, 18.196], [2.367, 17.468], [0.747, 16.596], [-0.259, 15.624], [0, 13.6]], 2).turn(90, 0, 0).move(0, 2, 0)

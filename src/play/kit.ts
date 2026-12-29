@@ -1,17 +1,16 @@
 /* The kit for Linework's play kinds: creatures, living type, dot fields and strings. Each is a flat drawing
    (no projection) that runs every frame from the pointer's place, speed and stillness. They share the
-   isometric drawings' frame loop, pointer, tour and stylesheet, so they mix on one page with them. */
-import { define, mk, register, pointer, disposer, type Els, type Figure, type Options, type Tour } from "../kit";
-import { reducedMotion } from "../core/motion";
-export { mk, type Figure, type Options, type Tour };
+   isometric drawings' frames, pointer, play mode and stylesheet, so they mix on one page with them. */
+import { define, mk, animate, listen, undoList, calm, clamp, type Els, type Figure, type Options, type Route } from "../kit";
+export { mk, clamp, type Figure, type Options, type Route };
 /** A fresh id for a clip path or filter, unique on the page. */
 let uid = 0;
 export const id = (p: string) => `lw-${p}-${++uid}`;
 
-/** The pointer, in viewBox units (400 × 320). */
+/** The pointer, on the drawing's page (400 by 320 units). */
 export type Ptr = {
   x: number; y: number;
-  /** Over the drawing (or the tour is). */
+  /** Over the drawing (or the unseen hand of play mode is). */
   on: boolean;
   /** Speed in units per second, smoothed. */
   vx: number; vy: number; speed: number;
@@ -29,41 +28,40 @@ export type Make = (c: Ctx) => Tick | { tick: Tick; down?: (x: number, y: number
 
 /** A play drawing: draw(el, options) gives { update, destroy }, like every Linework drawing. */
 /** `stops`: where the unseen pointer of play mode goes, if not the usual lap. */
-export function toy(id: string, label: string, make: Make, stops?: Tour) {
+export function toy(id: string, label: string, make: Make, stops?: Route) {
   return define(id, label, (els) => {
-    els.stage.setAttribute("data-lw-play", id);
+    els.box.setAttribute("data-lw-play", id);
     const P: Ptr = { x: 200, y: 160, on: false, vx: 0, vy: 0, speed: 0, still: 99, over: 0, taps: 0 };
     const g = mk("g", {}, els.svg);
-    const bag = disposer();
+    const bag = undoList();
     const m = make({ ...els, P, g });
     const t = typeof m === "function" ? { tick: m } : m;
     let lt = 0;
-    const L = register(els.stage, (dt, now) => {
+    const L = animate(els.box, (dt, now) => {
       P.still += dt;
       P.over = P.on ? P.over + dt : 0;
       const k = Math.min(1, dt * 6);
       P.vx *= 1 - k; P.vy *= 1 - k; P.speed = Math.hypot(P.vx, P.vy);
-      return t.tick(dt, now, reducedMotion()) !== false || P.speed > 1;
+      return t.tick(dt, now, calm()) !== false || P.speed > 1;
     });
-    bag.add(L.unregister);
+    bag.add(L.stop);
     const at = (p: [number, number]) => {
       const now = performance.now(), dt = Math.max(0.008, (now - lt) / 1000);
       if (P.on && dt < 0.25) { P.vx = P.vx * 0.5 + ((p[0] - P.x) / dt) * 0.5; P.vy = P.vy * 0.5 + ((p[1] - P.y) / dt) * 0.5; }
       lt = now; P.x = p[0]; P.y = p[1]; P.on = true; P.still = 0; L.wake();
     };
-    bag.add(pointer(els.stage, {
+    bag.add(listen(els.box, {
       move: (p) => at(p),
-      down: (p) => { at(p); P.taps++; t.down?.(p[0], p[1]); },
+      press: (p) => { at(p); P.taps++; t.down?.(p[0], p[1]); },
       leave: () => { P.on = false; P.still = 0; P.vx = P.vy = 0; L.wake(); },
     }));
-    bag.add(() => { t.done?.(); g.remove(); els.stage.removeAttribute("data-lw-play"); });
-    return bag.dispose;
+    bag.add(() => { t.done?.(); g.remove(); els.box.removeAttribute("data-lw-play"); });
+    return bag.run;
   }, stops);
 }
 
 /* ---------- small helpers ---------- */
 
-export const clamp = (v: number, a: number, b: number) => (v < a ? a : v > b ? b : v);
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 export const ss = (t: number) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
 /** The share of the way to close this frame, for a smooth follow at `rate` per second; 1 under reduced motion. */

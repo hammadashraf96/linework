@@ -3,10 +3,10 @@ import { COLOURS } from "./colours";
    Parts are blocks, cylinders, flat faces and lines in world units (z up). A behaviour turns the pointer
    into one value per unit (0..1, or degrees for aim); each part reads its unit's value to lift, slide,
    turn about a hinge, or light. The scene sorts the parts back to front every frame, fits itself to the
-   frame and plays with Hairline's tour. */
-import { Cam, proj, fit, unproj, clamp, hull, poly, open, rrect, circ, mk, register, pointer, disposer, spring, stepS, define, type Els, type Vec3, type Vec2, type Ring, type Spring } from "./kit";
+   frame and plays on its own when asked. */
+import { View, EYE, dot, clamp, bounds2, around, trail, loop, roundedRect, mk, animate, listen, undoList, spring, advance, define, type Els, type P2, type P3, type Rim, type Spring } from "./kit";
 
-export type V3 = Vec3;
+export type V3 = P3;
 export type Axis = "x" | "y" | "z";
 /** Where a part goes for its unit's value (an axis is x, y, z or any direction): turned about `pre.at` on `pre.axis` (a spin inside the turn), then about `at` on
     `axis` by `deg`, then moved by `t`. `zlo` and `zhi`: only what lies between these heights is drawn (see `above`); `ylo`: only what lies past this y, for a
@@ -24,7 +24,7 @@ export type Part =
   | (Common & { k: "face"; pts: V3[] })
   | (Common & { k: "line"; pts: V3[] })
   | (Common & { k: "mesh"; v: V3[]; f: number[]; crease?: number; adj?: MeshAdj });
-/* mesh: a triangle mesh built with Sculta (src/meshes). It is drawn as one filled shape with its outline and its sharp
+/* mesh: a triangle mesh made by our own shape maker (src/meshes). It is drawn as one filled shape with its outline and its sharp
    creases on top, each line cut where a nearer part of the same mesh hides it, so a smooth surface shows no facets. */
 type MeshAdj = { e: [number, number, number, number, boolean][]; flip: boolean }; // a, b, tri 1, tri 2 (-1 at a border), sharp; wound inward
 
@@ -38,7 +38,6 @@ export type Behaviour =
 
 export type Spec = { id: string; label: string; parts: Part[]; act: Behaviour; rest?: number[]; units?: number; stiff?: number };
 
-const ZF = Math.sqrt(1 - 0.25);
 const rot = (p: V3, axis: Axis | V3, deg: number, at: V3): V3 => {
   const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
   const x = p[0] - at[0], y = p[1] - at[1], z = p[2] - at[2];
@@ -56,7 +55,7 @@ const place = (p: V3, ps: Pose | null): V3 => {
   if (ps.t) q = [q[0] + ps.t[0], q[1] + ps.t[1], q[2] + ps.t[2]];
   return q;
 };
-const ringPts = (ring: Ring, z: number): V3[] => ring.map((q) => [q.u, q.v, z]);
+const ringPts = (ring: Rim[], z: number): V3[] => ring.map((q) => [q.x, q.y, z]);
 /** Points of a circle of radius r about c, in the plane across `axis`, at offset h along it. */
 const circle = (c: V3, r: number, axis: Axis, h: number, n: number): V3[] => {
   const out: V3[] = [];
@@ -66,14 +65,11 @@ const circle = (c: V3, r: number, axis: Axis, h: number, n: number): V3[] => {
   }
   return out;
 };
-const depth = (p: V3) => 0.866 * (p[0] + p[1]) * Math.SQRT1_2 + 0.5 * p[2];
+const depth = (p: V3) => dot(p, EYE);
 const mean = (ps: V3[]): V3 => { const s: V3 = [0, 0, 0]; for (const p of ps) { s[0] += p[0]; s[1] += p[1]; s[2] += p[2]; } return [s[0] / ps.length, s[1] / ps.length, s[2] / ps.length]; };
 
-/* The camera looks along -VIEW: a face whose normal has a positive dot with VIEW is seen. */
-const VIEW: V3 = [0.866 * Math.SQRT1_2, 0.866 * Math.SQRT1_2, 0.5];
-const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-/** VIEW in the part's own frame, so that tipped and turned parts find their own seen faces. */
-const viewIn = (ps: Pose | null): V3 => (ps?.deg && ps.axis ? rot(VIEW, ps.axis, -ps.deg, [0, 0, 0]) : VIEW);
+/** EYE in the part's own frame, so that tipped and turned parts find their own seen faces. */
+const viewIn = (ps: Pose | null): V3 => (ps?.deg && ps.axis ? rot(EYE, ps.axis, -ps.deg, [0, 0, 0]) : EYE);
 /** The longest circular run of indexes where ok holds, in order. */
 const runOf = (ok: boolean[]): number[] => {
   const n = ok.length, out: number[] = [];
@@ -96,14 +92,14 @@ function geom(p: Part, ps: Pose | null): Geom {
 function geom0(p: Part, ps: Pose | null): Geom {
   if (p.k === "box") {
     const r = p.r ?? 1.5, [x0, y0, z0] = p.a, [x1, y1, z1] = p.b, b = Math.min(1.2, (x1 - x0) / 4, (y1 - y0) / 4, (z1 - z0) / 2);
-    const ring = rrect(x0, y0, x1, y1, r), inner = rrect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.3, r - b));
+    const ring = roundedRect(x0, y0, x1, y1, r), inner = roundedRect(x0 + b, y0 + b, x1 - b, y1 - b, Math.max(0.3, r - b));
     const sil = ringPts(ring, z0).concat(ringPts(ring, z1)).map((q) => place(q, ps));
     const V = viewIn(ps), lid = V[2] >= 0 ? z1 : z0, E = 0.02;
     const seen = (nu: number, nv: number) => nu * V[0] + nv * V[1] > E;
     const edges: V3[][] = [];
     if (Math.abs(V[2]) > E) {
-      const run = runOf(ring.map((q) => seen(q.nu, q.nv)));
-      if (run.length > 1) edges.push(run.map((i) => place([ring[i].u, ring[i].v, lid], ps)));
+      const run = runOf(ring.map((q) => seen(q.nx, q.ny)));
+      if (run.length > 1) edges.push(run.map((i) => place([ring[i].x, ring[i].y, lid], ps)));
     }
     const rr = Math.max(0, Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2)), k = rr * (1 - Math.SQRT1_2);
     for (const [su, sv] of [[1, 1], [-1, 1], [-1, -1], [1, -1]]) {
@@ -113,8 +109,8 @@ function geom0(p: Part, ps: Pose | null): Geom {
     }
     let crease: V3[] | null = null;
     if (b >= 0.5 && Math.abs(V[2]) > 0.2) {
-      const run = runOf(inner.map((q) => seen(q.nu, q.nv)));
-      if (run.length > 1) crease = run.map((i) => place([inner[i].u, inner[i].v, lid], ps));
+      const run = runOf(inner.map((q) => seen(q.nx, q.ny)));
+      if (run.length > 1) crease = run.map((i) => place([inner[i].x, inner[i].y, lid], ps));
     }
     return { sil, edges, crease, closed: true, solid: true };
   }
@@ -197,7 +193,7 @@ export function cutMesh(v: V3[], f: number[], h: number, keep: 1 | -1, flip: boo
 const layersOf = new WeakMap<Part, number[]>();
 let clips = 0;
 /** The outline and the sharp creases of a mesh at a pose, as path data, with every hidden stretch left out; and its fill. */
-function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3) => Vec2, L?: V3): { fill: string; line: string; crease: string; shade?: Map<number, string> } {
+function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3) => P2, L?: V3): { fill: string; line: string; crease: string; shade?: Map<number, string> } {
   let A = adjOf(p), f = p.f;
   const z0 = p.above ?? -1e9;
   let w = p.v.map((q) => { const r = place(q, ps); return r[2] < z0 ? ([r[0], r[1], z0] as V3) : r; });
@@ -219,11 +215,11 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
     const ar = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
     front[t] = A.flip ? ar < 0 : ar > 0;
     if (!front[t]) continue;
-    fill += poly([a, b, c]);
+    fill += loop([a, b, c]);
     if (shade) {
       const A3 = w[f[3 * t]], B3 = w[f[3 * t + 1]], C3 = w[f[3 * t + 2]], u: V3 = [B3[0] - A3[0], B3[1] - A3[1], B3[2] - A3[2]], v: V3 = [C3[0] - A3[0], C3[1] - A3[1], C3[2] - A3[2]];
       let nn: V3 = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; const l = Math.hypot(...nn) || 1; nn = [nn[0] / l, nn[1] / l, nn[2] / l];
-      if (dot(nn, VIEW) < 0) nn = [-nn[0], -nn[1], -nn[2]];
+      if (dot(nn, EYE) < 0) nn = [-nn[0], -nn[1], -nn[2]];
       tones[t] = tone(nn, L!);
     }
     const cx0 = cell(Math.min(a[0], b[0], c[0]), Math.min(a[1], b[1], c[1])), cx1 = cell(Math.max(a[0], b[0], c[0]), Math.max(a[1], b[1], c[1]));
@@ -231,7 +227,7 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
     for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) grid[i + G * j].push(t);
   }
   // is the point q (depth d) behind a seen triangle other than t1 and t2?
-  const hid = (q: Vec2, d: number, t1: number, t2: number) => {
+  const hid = (q: P2, d: number, t1: number, t2: number) => {
     for (const t of grid[cell(q[0], q[1])]) {
       if (t === t1 || t === t2) continue;
       const ia = f[3 * t], ib = f[3 * t + 1], ic = f[3 * t + 2], a = s[ia], b = s[ib], c = s[ic];
@@ -252,7 +248,7 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
     const big = () => Math.abs((pt[1][0] - pt[0][0]) * (pt[2][1] - pt[0][1]) - (pt[1][1] - pt[0][1]) * (pt[2][0] - pt[0][0])) > 60; // the sides matter only on big ones
     layers[t] ??= !sees(1 / 3, 1 / 3) ? 0 : sees(0.9, 0.05) && sees(0.05, 0.9) && sees(0.05, 0.05) && (!big() || (sees(0.47, 0.47) && sees(0.47, 0.06) && sees(0.06, 0.47))) ? 2 : 1;
     const k = layers[t] * 100 + tones[t];
-    shade.set(k, (shade.get(k) ?? "") + poly(pt));
+    shade.set(k, (shade.get(k) ?? "") + loop(pt));
   }
   if (shade && !ps) layersOf.set(p, layers);
   let line = "", crease = "";
@@ -261,13 +257,13 @@ function meshPaths(p: Extract<Part, { k: "mesh" }>, ps: Pose | null, PV: (q: V3)
     if (!outl && !(sharp && f1 && f2)) continue;
     let out = "";
     const a = s[i], b = s[j], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2.5));
-    let run: Vec2[] = [];
+    let run: P2[] = [];
     for (let k = 0; k <= n; k++) {
-      const u = k / n, q: Vec2 = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
+      const u = k / n, q: P2 = [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u];
       if (!hid(q, dz[i] + (dz[j] - dz[i]) * u, t1, t2)) run.push(q);
-      else { if (run.length > 1) out += open(run); run = []; }
+      else { if (run.length > 1) out += trail(run); run = []; }
     }
-    if (run.length > 1) out += open(run);
+    if (run.length > 1) out += trail(run);
     if (outl) line += out; else crease += out;
   }
   return { fill, line, crease, shade };
@@ -314,12 +310,12 @@ function facesOf(p: Part, ps: Pose | null): Face[] {
   const c = (q: V3): V3 => [q[0], Math.max(q[1], y0), Math.min(Math.max(q[2], z), z1)];
   const add = (pts: V3[], n: V3) => out.push({ pts: pts.map((q) => c(place(q, ps))), n: turnN(n, ps) });
   if (p.k === "box") {
-    const [x0, ya, za] = p.a, [x1, yb, zb] = p.b, ring = rrect(x0, ya, x1, yb, p.r ?? 1.5);
+    const [x0, ya, za] = p.a, [x1, yb, zb] = p.b, ring = roundedRect(x0, ya, x1, yb, p.r ?? 1.5);
     for (let i = 0; i < ring.length; i++) {
-      const a = ring[i], b = ring[(i + 1) % ring.length], nu = a.nu + b.nu, nv = a.nv + b.nv, l = Math.hypot(nu, nv) || 1;
-      if (Math.hypot(b.u - a.u, b.v - a.v) > 1e-6) add([[a.u, a.v, za], [b.u, b.v, za], [b.u, b.v, zb], [a.u, a.v, zb]], [nu / l, nv / l, 0]);
+      const a = ring[i], b = ring[(i + 1) % ring.length], nu = a.nx + b.nx, nv = a.ny + b.ny, l = Math.hypot(nu, nv) || 1;
+      if (Math.hypot(b.x - a.x, b.y - a.y) > 1e-6) add([[a.x, a.y, za], [b.x, b.y, za], [b.x, b.y, zb], [a.x, a.y, zb]], [nu / l, nv / l, 0]);
     }
-    add(ring.map((q): V3 => [q.u, q.v, zb]), [0, 0, 1]); add(ring.map((q): V3 => [q.u, q.v, za]), [0, 0, -1]);
+    add(ring.map((q): V3 => [q.x, q.y, zb]), [0, 0, 1]); add(ring.map((q): V3 => [q.x, q.y, za]), [0, 0, -1]);
   } else if (p.k === "cyl") {
     const ax = p.axis ?? "z", n = smooth(p.n ?? 40, p.r), lo = circle(p.c, p.r, ax, 0, n), hi = circle(p.c, p.r, ax, p.h, n);
     const k = ax === "z" ? 2 : ax === "x" ? 0 : 1, A: V3 = [0, 0, 0]; A[k] = p.h >= 0 ? 1 : -1;
@@ -343,25 +339,21 @@ const paint = (k: number) => (k === 0 ? "var(--m)" : k > 0 ? `color-mix(in oklab
 /** A drawing from a spec, built when first drawn: draw(el, { theme, label, play }). */
 export function scene(id: string, label: string, make: () => Spec) {
   let made: Spec | null = null;
-  const engine = ({ stage, svg }: Els) => {
+  const engine = ({ box: stage, svg }: Els) => {
     const s = (made ||= make());
-    const bag = disposer();
+    const bag = undoList();
     const nU = s.units ?? (s.act.k === "field" ? s.act.at.length : s.act.k === "sweep" || s.act.k === "pick" ? s.act.n : 1);
     const rest = s.rest ?? new Array(nU).fill(0);
-    const sp: Spring[] = rest.map((v) => spring(v, { eps: s.act.k === "aim" ? 0.2 : 0.002, ...(s.stiff ? { k: s.stiff } : {}) }));
+    const sp: Spring[] = rest.map((v) => spring(v, { near: s.act.k === "aim" ? 0.2 : 0.002, ...(s.stiff ? { pull: s.stiff } : {}) }));
     const poseOf = (p: Part, vals: number[]) => (p.pose ? p.pose(vals[p.u ?? 0] ?? 0) : null);
 
     // Fit: the parts at rest and at the far ends of their motion, scaled into the frame
-    const C = Cam(45, 0.5, 1);
+    const view = new View(), PV = view.at;
     const samples = s.act.k === "aim" ? [0, 90, 180, 270] : s.act.k === "side" ? [-1, 0, 1] : [0, 1];
     const pts: V3[] = [];
     for (const v of samples) for (const p of s.parts) pts.push(...geom(p, poseOf(p, new Array(nU).fill(v))).sil);
     for (const p of s.parts) pts.push(...geom(p, poseOf(p, rest)).sil);
-    const P1 = proj(C); let a = 1e9, b = -1e9, c = 1e9, d = -1e9;
-    for (const q of pts) { const r = P1(q[0], q[1], q[2]); a = Math.min(a, r[0]); b = Math.max(b, r[0]); c = Math.min(c, r[1]); d = Math.max(d, r[1]); }
-    C.S = Math.min(300 / (b - a || 1), 236 / (d - c || 1));
-    fit(C, pts, 200, 162);
-    const P = proj(C), PV = (q: V3): Vec2 => P(q[0], q[1], q[2]);
+    view.frame(pts, 300, 236, [200, 162]);
 
     const colour = stage.hasAttribute("data-lw-color");
     const pal = materials(id, label);
@@ -370,7 +362,7 @@ export function scene(id: string, label: string, make: () => Spec) {
       return Math.max(0.5, w[3] - w[0]) * Math.max(0.5, w[4] - w[1]) * Math.max(0.5, w[5] - w[2]); };
     const vmax = Math.max(1, ...s.parts.filter((p) => p.k === "box" || p.k === "cyl" || (p.k === "mesh" && !p.paint)).map(vol));
     const matOf = (p: Part) => {
-      if (p.k === "line" || /\b(nf|glass|glow)\b/.test(p.cls ?? "")) return 0;
+      if (p.k === "line" || /\b(wire|glass|glow)\b/.test(p.cls ?? "")) return 0;
       if (p.k === "face") return 4;
       const v = vol(p) / vmax; return v >= 0.25 ? 1 : v >= 0.03 ? 2 : 3;
     };
@@ -378,7 +370,7 @@ export function scene(id: string, label: string, make: () => Spec) {
     if (colour) {
       const f = mk("filter", { id: "lw-sh-" + id, x: "-20%", y: "-20%", width: "140%", height: "140%" }, mk("defs", {}, svg));
       mk("feGaussianBlur", { stdDeviation: 5 }, f);
-      shadow = mk("path", { class: "fo lw-shadow", filter: `url(#lw-sh-${id})` }, mk("g", {}, svg));
+      shadow = mk("path", { class: "flat lw-shadow", filter: `url(#lw-sh-${id})` }, mk("g", {}, svg));
       z0 = Math.min(...s.parts.flatMap((p) => geom(p, poseOf(p, rest)).sil.map((q) => q[2])));
     }
     const own = COLOURS[id]; let nth = 0;
@@ -387,26 +379,26 @@ export function scene(id: string, label: string, make: () => Spec) {
       const pick = p.paint ?? own?.p?.[i] ?? (m === 2 && own?.cyc ? own.cyc[nth++ % own.cyc.length] : m === 4 && own?.cf && own.cyc ? own.cyc[(p.u ?? 0) % own.cyc.length] : null);
       const base = !m ? "" : pick ? (p.lamp ? `color-mix(in oklab,${pick} 28%,#15171a)` : pick) : `var(--lw-m${m},${pal[m - 1]})`;
       if (m) g.style.setProperty("--m", base);
-      if (p.clip) { const cid = "lw-cl-" + ++clips, c = mk("clipPath", { id: cid }, mk("defs", {}, g)); mk("path", { d: poly(p.clip.map(PV)) }, c); g.setAttribute("clip-path", `url(#${cid})`); }
-      if (p.glow) g.style.setProperty("--hl-glow", p.glow); // a lamp that glows its own colour
+      if (p.clip) { const cid = "lw-cl-" + ++clips, c = mk("clipPath", { id: cid }, mk("defs", {}, g)); mk("path", { d: loop(p.clip.map(PV)) }, c); g.setAttribute("clip-path", `url(#${cid})`); }
+      if (p.glow) g.style.setProperty("--l-glow", p.glow); // a lamp that glows its own colour
       if (p.k === "mesh") {
-        const lo = /\blo\b/.test(p.cls ?? ""), main = mk("path", { class: "fo" + (p.cls ? " " + p.cls.replace(/\b(lo|sil|nf)\b/g, "").trim() : "") }, g);
-        const cr = mk("path", { class: "nf lo" }, g), ed = mk("path", { class: lo ? "nf lo" : "nf sil" }, g);
+        const lo = /\bfaint\b/.test(p.cls ?? ""), main = mk("path", { class: "flat" + (p.cls ? " " + p.cls.replace(/\b(faint|rim|wire)\b/g, "").trim() : "") }, g);
+        const cr = mk("path", { class: "wire faint" }, g), ed = mk("path", { class: lo ? "wire faint" : "wire rim" }, g);
         return { p, g, main, ed, cr, base: p.cls ?? "", lit: false, m, mat: base, sh: new Map<number, SVGPathElement>() };
       }
       const solid = p.k === "box" || p.k === "cyl";
-      const main = mk("path", { class: p.cls ?? (p.k === "line" ? "nf" : "sil") }, g);
-      const faint = /\blo\b/.test(p.cls ?? "");
-      const ed = solid ? mk("path", { class: faint ? "nf lo" : "nf" }, g) : null;
-      const cr = solid ? mk("path", { class: "nf lo" }, g) : null;
-      return { p, g, main, ed, cr, base: p.cls ?? (p.k === "line" ? "nf" : "sil"), lit: false, m, mat: base, sh: new Map<number, SVGPathElement>() };
+      const main = mk("path", { class: p.cls ?? (p.k === "line" ? "wire" : "rim") }, g);
+      const faint = /\bfaint\b/.test(p.cls ?? "");
+      const ed = solid ? mk("path", { class: faint ? "wire faint" : "wire" }, g) : null;
+      const cr = solid ? mk("path", { class: "wire faint" }, g) : null;
+      return { p, g, main, ed, cr, base: p.cls ?? (p.k === "line" ? "wire" : "rim"), lit: false, m, mat: base, sh: new Map<number, SVGPathElement>() };
     });
     for (const e of els) if (e.m) e.main.style.fill = "none"; // the shaded faces fill the part; its outline stays on top
     /** Writes a part's faces, by tone, into its shade paths (made as needed, just under its outline). */
     const shadeTo = (e: (typeof els)[number], by: Map<number, string>) => {
       for (const [k, d] of by) {
         let el = e.sh.get(k);
-        if (!el) { el = mk("path", { class: "fo" }); el.style.fill = el.style.stroke = paint(k - 100 * Math.round(k / 100)); el.style.strokeWidth = "0.6";
+        if (!el) { el = mk("path", { class: "flat" }); el.style.fill = el.style.stroke = paint(k - 100 * Math.round(k / 100)); el.style.strokeWidth = "0.6";
           const layer = Math.round(k / 100), next = [...e.g.children].find((c) => c === e.main || Number((c as SVGElement).dataset.l) > layer)!;
           el.dataset.l = String(layer);
           e.g.insertBefore(el, next); e.sh.set(k, el); }
@@ -415,51 +407,51 @@ export function scene(id: string, label: string, make: () => Spec) {
       for (const [k, el] of e.sh) if (!by.has(k)) el.setAttribute("d", "");
     };
     // the light: a point on screen the pointer carries, springing back to the top left when it leaves
-    const LREST: Vec2 = [70, 20], lx = spring(LREST[0], { eps: 0.5 }), ly = spring(LREST[1], { eps: 0.5 });
+    const LREST: P2 = [70, 20], lx = spring(LREST[0], { near: 0.5 }), ly = spring(LREST[1], { near: 0.5 });
     let order = "";
     type Box6 = [number, number, number, number, number, number];
     const E = 0.05;
     /** a is wholly behind b: on the far side along x or y, or under it. */
     const behind = (a: Box6, b: Box6) => a[3] <= b[0] + E || a[4] <= b[1] + E || a[5] <= b[2] + E;
     const lightAt = (): V3 => {
-      const [cx, cy] = unproj(C, 200, 162, z0), [wx, wy] = unproj(C, lx.x, ly.x, z0), az = Math.atan2(wy - cy, wx - cx);
-      const el = 1.3 - 0.32 * clamp(Math.hypot(lx.x - 200, ly.x - 162) / 220, 0, 1);
-      const L: V3 = [Math.cos(el) * Math.cos(az) + 0.3 * VIEW[0], Math.cos(el) * Math.sin(az) + 0.3 * VIEW[1], Math.sin(el) + 0.3 * VIEW[2]], l = Math.hypot(...L);
+      const [cx, cy] = view.under(200, 162, z0), [wx, wy] = view.under(lx.now, ly.now, z0), az = Math.atan2(wy - cy, wx - cx);
+      const el = 1.3 - 0.32 * clamp(Math.hypot(lx.now - 200, ly.now - 162) / 220, 0, 1);
+      const L: V3 = [Math.cos(el) * Math.cos(az) + 0.3 * EYE[0], Math.cos(el) * Math.sin(az) + 0.3 * EYE[1], Math.sin(el) + 0.3 * EYE[2]], l = Math.hypot(...L);
       return [L[0] / l, L[1] / l, L[2] / l];
     };
     const draw = () => {
-      const vals = sp.map((x) => x.x), n = els.length, L = colour ? lightAt() : null, cast: Vec2[] = [];
+      const vals = sp.map((x) => x.now), n = els.length, L = colour ? lightAt() : null, cast: P2[] = [];
       const wb: Box6[] = [], sb: number[][] = [], dep: number[] = [], sl: V3[][] = [], nm: (V3 | null)[] = [], p0: V3[] = [], turned: V3[][] = [];
       els.forEach((e, i) => {
         const ps = poseOf(e.p, vals), g = geom(e.p, ps);
         const sc = g.sil.map(PV);
         if (e.p.k === "mesh") { const m = meshPaths(e.p, ps, PV, e.m ? L! : undefined); e.main.setAttribute("d", m.fill); e.ed!.setAttribute("d", m.line); e.cr!.setAttribute("d", m.crease); if (m.shade) shadeTo(e, m.shade); }
         else {
-        e.main.setAttribute("d", g.solid ? poly(hull(sc)) : g.closed ? poly(sc) : open(sc));
-        if (e.ed) e.ed.setAttribute("d", g.edges.map((l) => open(l.map(PV))).join(""));
+        e.main.setAttribute("d", g.solid ? loop(around(sc)) : g.closed ? loop(sc) : trail(sc));
+        if (e.ed) e.ed.setAttribute("d", g.edges.map((l) => trail(l.map(PV))).join(""));
         if (e.m) {
           const by = new Map<number, string>();
           for (const f of facesOf(e.p, ps)) {
-            let nn = f.n; const sees = dot(nn, VIEW);
+            let nn = f.n; const sees = dot(nn, EYE);
             if (e.p.k === "face") { if (sees < 0) nn = [-nn[0], -nn[1], -nn[2]]; } else if (sees <= 0.01) continue;
             const k = e.p.k === "face" ? Math.max(-7, tone(nn, L!)) : tone(nn, L!); // a sheet (paper, a panel) never goes as dark as a solid
-            by.set(k, (by.get(k) ?? "") + poly(f.pts.map(PV)));
+            by.set(k, (by.get(k) ?? "") + loop(f.pts.map(PV)));
           }
           shadeTo(e, by);
         }
         }
         // the shadow: every solid's outline, thrown down along the light onto the floor
         if (L && e.m && e.p.k !== "face") for (const q of g.sil) { const t = (q[2] - z0) / L[2]; cast.push(PV([q[0] - L[0] * t, q[1] - L[1] * t, z0])); }
-        if (e.cr) e.cr.setAttribute("d", g.crease && g.crease.length > 1 ? open(g.crease.map(PV)) : "");
-        const lit = e.p.hi ? e.p.hi(sp[e.p.u ?? 0]?.t ?? 0) : false;
+        if (e.cr) e.cr.setAttribute("d", g.crease && g.crease.length > 1 ? trail(g.crease.map(PV)) : "");
+        const lit = e.p.hi ? e.p.hi(sp[e.p.u ?? 0]?.goal ?? 0) : false;
         // a faint line that lights loses its faintness, or the lit colour would not show
-        if (lit !== e.lit && e.m) e.g.style.setProperty("--m", lit ? (e.p.lamp ? e.p.paint! : e.p.paint ? `color-mix(in oklab,${e.mat},#fff 24%)` : `color-mix(in oklab,var(--hl-c1) 14%,color-mix(in oklab,${e.mat},#fff 24%))`) : e.mat);
-        if (lit !== e.lit) { e.lit = lit; if (e.p.k !== "mesh" || /\bglow\b/.test(e.base)) e.main.classList.toggle("hi", lit); if (!(e.p.k === "mesh" && /\bglow\b/.test(e.base))) e.ed?.classList.toggle("hi", lit); if (/\blo\b/.test(e.base)) { e.main.classList.toggle("lo", !lit); if (e.p.k === "mesh") e.ed?.classList.toggle("lo", !lit); } }
+        if (lit !== e.lit && e.m) e.g.style.setProperty("--m", lit ? (e.p.lamp ? e.p.paint! : e.p.paint ? `color-mix(in oklab,${e.mat},#fff 24%)` : `color-mix(in oklab,var(--l-c1) 14%,color-mix(in oklab,${e.mat},#fff 24%))`) : e.mat);
+        if (lit !== e.lit) { e.lit = lit; if (e.p.k !== "mesh" || /\bglow\b/.test(e.base)) e.main.classList.toggle("bright", lit); if (!(e.p.k === "mesh" && /\bglow\b/.test(e.base))) e.ed?.classList.toggle("bright", lit); if (/\bfaint\b/.test(e.base)) { e.main.classList.toggle("faint", !lit); if (e.p.k === "mesh") e.ed?.classList.toggle("faint", !lit); } }
         sl[i] = g.sil; nm[i] = null;
         turned[i] = (ps?.deg && ps.axis) || ps?.pre?.deg ? ([[1, 0, 0], [0, 1, 0], [0, 0, 1]] as V3[]).map((a) => turnN(a, ps)) : [];
         if (e.p.side) {
           const ax = e.p.side.slice(-1), sg = e.p.side[0] === "-" ? -1 : 1, n0: V3 = [ax === "x" ? sg : 0, ax === "y" ? sg : 0, ax === "z" ? sg : 0];
-          const nv = ps?.deg && ps.axis ? rot(n0, ps.axis, ps.deg, [0, 0, 0]) : n0, away = dot(nv, VIEW) < 0.03;
+          const nv = ps?.deg && ps.axis ? rot(n0, ps.axis, ps.deg, [0, 0, 0]) : n0, away = dot(nv, EYE) < 0.03;
           e.g.style.display = away ? "none" : "";
           if (!away) { nm[i] = nv; p0[i] = mean(g.sil); }
           else { wb[i] = [1e9, 1e9, 1e9, 1e9, 1e9, 1e9]; sb[i] = [1e9, 1e9, 1e9, 1e9]; dep[i] = 0; return; }
@@ -467,11 +459,10 @@ export function scene(id: string, label: string, make: () => Spec) {
         const w: Box6 = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9];
         for (const q of g.sil) for (let k = 0; k < 3; k++) { w[k] = Math.min(w[k], q[k]); w[k + 3] = Math.max(w[k + 3], q[k]); }
         wb[i] = w;
-        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const q of sc) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
-        sb[i] = [x0, y0, x1, y1];
+        sb[i] = bounds2(sc);
         dep[i] = depth(mean(g.sil)) + (e.p.bias ?? 0);
       });
-      if (shadow) shadow.setAttribute("d", cast.length > 2 ? poly(hull(cast)) : "");
+      if (shadow) shadow.setAttribute("d", cast.length > 2 ? loop(around(cast)) : "");
       // a part is drawn after every part it overlaps on screen that is wholly behind it; ties go by depth
       const spans = new Map<string, [number, number]>();
       const span = (i: number, a: V3): [number, number] => { const key = i + "|" + a.map((k) => k.toFixed(3)); let r = spans.get(key);
@@ -480,7 +471,7 @@ export function scene(id: string, label: string, make: () => Spec) {
       const apart = (i: number, j: number): boolean | null => {
         let r: boolean | null = null;
         for (const a of turned[i].concat(turned[j])) {
-          const d = dot(a, VIEW); if (Math.abs(d) < 0.02) continue;
+          const d = dot(a, EYE); if (Math.abs(d) < 0.02) continue;
           const [i0, i1] = span(i, a), [j0, j1] = span(j, a), low = i1 <= j0 + E, high = j1 <= i0 + E;
           if (low === high) continue;
           if (r !== null && r !== (low === d > 0)) return null;
@@ -518,35 +509,35 @@ export function scene(id: string, label: string, make: () => Spec) {
       if (key !== order) { order = key; for (const i of idx) svg.appendChild(els[i].g); }
     };
 
-    const loop = register(stage, (dt) => { let m = false; for (const x of sp) m = stepS(x, dt) || m; if (colour) { m = stepS(lx, dt) || m; m = stepS(ly, dt) || m; } draw(); return m; });
-    bag.add(loop.unregister);
+    const frames = animate(stage, (dt) => { let m = false; for (const x of sp) m = advance(x, dt) || m; if (colour) { m = advance(lx, dt) || m; m = advance(ly, dt) || m; } draw(); return m; });
+    bag.add(frames.stop);
     const A = s.act;
-    const aimUnwrap = (deg: number) => { const cur = sp[0].t; let d = deg - cur; d = ((d + 540) % 360) - 180; return cur + d; };
-    const move = (q: Vec2) => {
-      lx.t = q[0]; ly.t = q[1];
+    const aimUnwrap = (deg: number) => { const cur = sp[0].goal; let d = deg - cur; d = ((d + 540) % 360) - 180; return cur + d; };
+    const move = (q: P2) => {
+      lx.goal = q[0]; ly.goal = q[1];
       if (A.k === "field") {
-        const [wx, wy] = unproj(C, q[0], q[1], A.z ?? 0), R = A.R ?? 30;
-        A.at.forEach((p, i) => { sp[i].t = clamp(1 - Math.hypot(p[0] - wx, p[1] - wy) / R, 0, 1) ** 1.3; });
+        const [wx, wy] = view.under(q[0], q[1], A.z ?? 0), R = A.R ?? 30;
+        A.at.forEach((p, i) => { sp[i].goal = clamp(1 - Math.hypot(p[0] - wx, p[1] - wy) / R, 0, 1) ** 1.3; });
       } else if (A.k === "near") {
         const c = PV(A.c), r0 = A.r0 ?? 50, r1 = A.r1 ?? 190;
-        sp[0].t = clamp((r1 - Math.hypot(q[0] - c[0], q[1] - c[1])) / (r1 - r0), 0, 1);
+        sp[0].goal = clamp((r1 - Math.hypot(q[0] - c[0], q[1] - c[1])) / (r1 - r0), 0, 1);
       } else if (A.k === "side") {
-        const c = PV(A.c); sp[0].t = clamp((q[0] - c[0]) / (A.span ?? 110), -1, 1);
+        const c = PV(A.c); sp[0].goal = clamp((q[0] - c[0]) / (A.span ?? 110), -1, 1);
       } else if (A.k === "sweep" || A.k === "pick") {
         const f = PV(A.from), t = PV(A.to), dx = t[0] - f[0], dy = t[1] - f[1];
         const along = clamp(((q[0] - f[0]) * dx + (q[1] - f[1]) * dy) / (dx * dx + dy * dy || 1), 0, 1);
-        if (A.k === "sweep") { const k = Math.round(along * A.n); sp.forEach((x, i) => { x.t = i < k ? 1 : 0; }); }
-        else { const k = Math.min(A.n - 1, Math.floor(along * A.n)); sp.forEach((x, i) => { x.t = i === k ? 1 : 0; }); }
+        if (A.k === "sweep") { const k = Math.round(along * A.n); sp.forEach((x, i) => { x.goal = i < k ? 1 : 0; }); }
+        else { const k = Math.min(A.n - 1, Math.floor(along * A.n)); sp.forEach((x, i) => { x.goal = i === k ? 1 : 0; }); }
       } else if (A.k === "aim") {
-        const c = PV(A.c), [wx, wy] = unproj(C, q[0], q[1], A.c[2]);
-        if (Math.hypot(q[0] - c[0], q[1] - c[1]) > 8) sp[0].t = aimUnwrap((Math.atan2(wy - A.c[1], wx - A.c[0]) * 180) / Math.PI);
+        const c = PV(A.c), [wx, wy] = view.under(q[0], q[1], A.c[2]);
+        if (Math.hypot(q[0] - c[0], q[1] - c[1]) > 8) sp[0].goal = aimUnwrap((Math.atan2(wy - A.c[1], wx - A.c[0]) * 180) / Math.PI);
       }
-      loop.wake();
+      frames.wake();
     };
-    bag.add(pointer(stage, { move, leave: () => { lx.t = LREST[0]; ly.t = LREST[1]; sp.forEach((x, i) => { x.t = s.act.k === "aim" ? x.t : rest[i]; }); loop.wake(); } }));
+    bag.add(listen(stage, { move, leave: () => { lx.goal = LREST[0]; ly.goal = LREST[1]; sp.forEach((x, i) => { x.goal = s.act.k === "aim" ? x.goal : rest[i]; }); frames.wake(); } }));
     draw();
     bag.add(() => svg.replaceChildren());
-    return bag.dispose;
+    return bag.run;
   };
   return define(id, label, Object.assign(engine, { paints: true }));
 }
@@ -557,8 +548,8 @@ export const box = (a: V3, b: V3, o: Partial<Common> & { r?: number } = {}): Par
 export const smooth = (n: number, r: number): number => (n < 8 ? n : Math.max(n, Math.min(72, Math.round(10 + 4.5 * r))));
 export const cyl = (c: V3, r: number, h: number, o: Partial<Common> & { axis?: Axis; n?: number } = {}): Part => ({ k: "cyl", c, r, h, ...o });
 export const face = (pts: V3[], o: Partial<Common> = {}): Part => ({ k: "face", pts, ...o });
-export const line = (pts: V3[], o: Partial<Common> = {}): Part => ({ k: "line", cls: "nf", ...o, pts });
-/** A Sculta mesh (see src/meshes) placed at `at`, scaled by `s` and turned `rz` degrees about z, then posed like any part.
+export const line = (pts: V3[], o: Partial<Common> = {}): Part => ({ k: "line", cls: "wire", ...o, pts });
+/** A rounded shape (see src/meshes) placed at `at`, scaled by `s` and turned `rz` degrees about z, then posed like any part.
     `crease`: the angle in degrees between faces above which their shared edge is drawn (default 38). */
 /** Unpacks a mesh as tools/meshes.mjs packs it (see there); a mesh given as { v, f } is used as it is. */
 const unpacked = new WeakMap<object, { v: number[]; f: number[] }>();

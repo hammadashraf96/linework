@@ -1,20 +1,20 @@
 /* Creatures: small animals that live in the drawing and answer the pointer. */
-import { mk, at, pl, smooth, clamp, lerp, ease, ss, rnd, spr, rope, stepRope, rest, r2, type Make, type Sp } from "./kit";
+import { mk, at, smooth, clamp, lerp, ease, ss, rnd, spr, rope, stepRope, rest, r2, type Make, type Sp } from "./kit";
 
 const TAU = Math.PI * 2;
-const ground = (g: SVGGElement, y = 262) => mk("path", { d: `M24 ${y}H376`, class: "nf" }, g);
+const ground = (g: SVGGElement, y = 262) => mk("path", { d: `M24 ${y}H376`, class: "wire" }, g);
 
 /** An inchworm crawls after the pointer. Stop, and it spins a cocoon; wait, and a moth comes out and flies to the pointer. */
 export const inchworm: Make = ({ g, P }) => {
   ground(g, 250);
   const N = 13, GAP = 12;
   const pts: [number, number][] = Array.from({ length: N }, (_, i) => [250 - i * GAP, 240]);
-  const legs = mk("path", { class: "nf hi" }, g);
-  const segs = pts.map((_, i) => mk("circle", { r: i === 0 ? 13 : 12 - i * 0.25, class: "k3 sil" }, g)).reverse();
+  const legs = mk("path", { class: "wire bright" }, g);
+  const segs = pts.map((_, i) => mk("circle", { r: i === 0 ? 13 : 12 - i * 0.25, class: "k3 rim" }, g)).reverse();
   const eyes = [0, 1].map(() => mk("circle", { r: 1.6, class: "ink" }, g));
-  const coc = mk("path", { class: "sil", opacity: 0 }, g), cocL = mk("path", { class: "nf lo", opacity: 0 }, g);
+  const coc = mk("path", { class: "rim", opacity: 0 }, g), cocL = mk("path", { class: "wire faint", opacity: 0 }, g);
   const moth = mk("g", { opacity: 0 }, g);
-  const wings = [0, 1].map((s) => mk("path", { class: s ? "k1 sil" : "k1 sil" }, moth));
+  const wings = [0, 1].map((s) => mk("path", { class: s ? "k1 rim" : "k1 rim" }, moth));
   const spots = [0, 1].map(() => mk("circle", { r: 5, class: "paper" }, moth));
   const mb = mk("path", { class: "ink", d: "M-3 -15Q0 -19 3 -15L2.2 15Q0 18 -2.2 15Z" }, moth);
   void mb;
@@ -71,23 +71,23 @@ export const inchworm: Make = ({ g, P }) => {
 
 /** Five owls on a branch: their eyes follow the pointer, they blink, and when it goes they fall asleep. */
 export const owls: Make = ({ g, P }) => {
-  mk("path", { d: "M18 214C120 204 280 222 382 206", class: "sil nf" }, g);
-  mk("path", { d: "M300 214l26 22m-6-6l14-4M90 210l-18 26", class: "nf" }, g);
+  mk("path", { d: "M18 214C120 204 280 222 382 206", class: "rim wire" }, g);
+  mk("path", { d: "M300 214l26 22m-6-6l14-4M90 210l-18 26", class: "wire" }, g);
   const R = rnd(7);
   const owl = [70, 135, 200, 265, 330].map((x, i) => {
     const s = 0.85 + R() * 0.3, y = 212 - i % 2 * 4;
     const o = mk("g", { transform: `translate(${x} ${y}) scale(${s.toFixed(2)})` }, g);
-    mk("path", { d: "M-24 0C-28 -40 -22 -66 0 -68C22 -66 28 -40 24 0Z", class: "sil" }, o);
-    mk("path", { d: "M-24 -60l6 -14 8 9M24 -60l-6 -14 -8 9", class: "sil" }, o);
-    mk("path", { d: "M-12 -22q12 7 24 0M-10 -12q10 6 20 0M-7 -3q7 4 14 0", class: "nf lo" }, o);
-    mk("path", { d: "M-10 0l-3 6M-2 0v7M6 0l3 6", class: "nf" }, o);
+    mk("path", { d: "M-24 0C-28 -40 -22 -66 0 -68C22 -66 28 -40 24 0Z", class: "rim" }, o);
+    mk("path", { d: "M-24 -60l6 -14 8 9M24 -60l-6 -14 -8 9", class: "rim" }, o);
+    mk("path", { d: "M-12 -22q12 7 24 0M-10 -12q10 6 20 0M-7 -3q7 4 14 0", class: "wire faint" }, o);
+    mk("path", { d: "M-10 0l-3 6M-2 0v7M6 0l3 6", class: "wire" }, o);
     const eyes = [-10, 10].map((ex) => {
-      const ring = mk("circle", { cx: ex, cy: -44, r: 9, class: "sil" }, o);
+      const ring = mk("circle", { cx: ex, cy: -44, r: 9, class: "rim" }, o);
       const pup = mk("circle", { r: 3.6, class: "ink" }, o);
-      const lid = mk("path", { class: "k1 sil" }, o);
+      const lid = mk("path", { class: "k1 rim" }, o);
       return { ex, ring, pup, lid };
     });
-    mk("path", { d: "M-3 -37l3 7 3 -7Z", class: "k1 sil" }, o);
+    mk("path", { d: "M-3 -37l3 7 3 -7Z", class: "k1 rim" }, o);
     return { x, y: y - 44 * s, s, eyes, lid: { x: 0, v: 0 } as Sp, blink: 1 + R() * 4, px: { x: 0, v: 0 } as Sp, py: { x: 0, v: 0 } as Sp };
   });
   return (dt, _n, rm) => {
@@ -116,14 +116,14 @@ export const owls: Make = ({ g, P }) => {
 /** A snail slides after the pointer and leaves a shining trail. Move fast and it pulls into its shell. */
 export const snail: Make = ({ g, P }) => {
   ground(g, 246);
-  const trail = mk("path", { class: "nf s2", "stroke-opacity": 0.5, style: "stroke-width:3px" }, g);
+  const trail = mk("path", { class: "wire s2", "stroke-opacity": 0.5, style: "stroke-width:3px" }, g);
   const sn = mk("g", {}, g);
-  const foot = mk("path", { class: "k2 sil" }, sn);
-  const stalks = mk("path", { class: "nf hi" }, sn);
+  const foot = mk("path", { class: "k2 rim" }, sn);
+  const stalks = mk("path", { class: "wire bright" }, sn);
   const tips = [0, 1].map(() => mk("circle", { r: 2.6, class: "ink" }, sn));
   const shell = mk("g", {}, sn);
-  mk("path", { d: "M-30 -2C-36 -34 -4 -52 18 -36C34 -24 26 0 8 -4C-6 -8 -6 -26 6 -26", class: "k1 sil" }, shell);
-  mk("path", { d: "M-30 -2C-36 -34 -4 -52 18 -36C34 -24 26 0 8 -4C-6 -8 -6 -26 6 -26C14 -26 14 -16 8 -16", class: "nf hi" }, shell);
+  mk("path", { d: "M-30 -2C-36 -34 -4 -52 18 -36C34 -24 26 0 8 -4C-6 -8 -6 -26 6 -26", class: "k1 rim" }, shell);
+  mk("path", { d: "M-30 -2C-36 -34 -4 -52 18 -36C34 -24 26 0 8 -4C-6 -8 -6 -26 6 -26C14 -26 14 -16 8 -16", class: "wire bright" }, shell);
   const x: Sp = { x: 120, v: 0 }, hide: Sp = { x: 0, v: 0 };
   let dir = 1, scared = 0, t = 0;
   const marks: number[] = [];
@@ -132,7 +132,7 @@ export const snail: Make = ({ g, P }) => {
     if (P.on && P.speed > 700) scared = 1.8;
     scared = Math.max(0, scared - dt);
     const tx = P.on && !scared ? clamp(P.x, 50, 350) : x.x;
-    const step = clamp(tx - x.x, -22 * dt, 22 * dt) * (rm ? 40 : 1);
+    const step = rm ? tx - x.x : clamp(tx - x.x, -22 * dt, 22 * dt);
     if (Math.abs(tx - x.x) > 4) { x.x += step; dir = Math.sign(step) || dir; if (!marks.length || Math.abs(marks[marks.length - 1] - x.x) > 3) marks.push(x.x); }
     if (marks.length > 90) marks.shift();
     const go = spr(hide, scared ? 1 : 0, dt, rm, 120, 18);
@@ -152,10 +152,10 @@ export const snail: Make = ({ g, P }) => {
 
 /** A school of fish swims after the pointer. Dash through them and they scatter. */
 export const fish: Make = ({ g, P }) => {
-  mk("path", { d: "M20 60Q100 50 200 60T380 58M20 280H380", class: "nf lo" }, g);
-  const weed = mk("path", { class: "nf s3", style: "stroke-width:2px" }, g);
+  mk("path", { d: "M20 60Q100 50 200 60T380 58M20 280H380", class: "wire faint" }, g);
+  const weed = mk("path", { class: "wire s3", style: "stroke-width:2px" }, g);
   const R = rnd(11), N = 18;
-  const F = Array.from({ length: N }, () => ({ x: 120 + R() * 160, y: 110 + R() * 110, vx: R() * 40 - 20, vy: R() * 20 - 10, s: 0.7 + R() * 0.6, el: mk("path", { class: R() < 0.2 ? "k1 sil" : "k2 sil" }, g), ph: R() * TAU }));
+  const F = Array.from({ length: N }, () => ({ x: 120 + R() * 160, y: 110 + R() * 110, vx: R() * 40 - 20, vy: R() * 20 - 10, s: 0.7 + R() * 0.6, el: mk("path", { class: R() < 0.2 ? "k1 rim" : "k2 rim" }, g), ph: R() * TAU }));
   let t = 0;
   return (dt, _n, rm) => {
     t += dt;
@@ -183,18 +183,18 @@ export const fish: Make = ({ g, P }) => {
 
 /** A cat on a cushion watches the pointer; its pupils widen as it comes near and its tail swishes faster. Press, and it purrs. */
 export const cat: Make = ({ g, P }) => {
-  mk("path", { d: "M110 262C110 240 290 240 290 262C290 276 110 276 110 262Z", class: "k1 sil" }, g);
-  mk("path", { d: "M130 262h140", class: "nf lo" }, g);
-  const tail = mk("path", { class: "nf sil", style: "stroke-width:7px" }, g);
-  mk("path", { d: "M160 256C150 200 168 156 200 150C232 156 250 200 240 256Z", class: "sil" }, g);
-  mk("path", { d: "M178 254v-14M222 254v-14", class: "nf lo" }, g);
+  mk("path", { d: "M110 262C110 240 290 240 290 262C290 276 110 276 110 262Z", class: "k1 rim" }, g);
+  mk("path", { d: "M130 262h140", class: "wire faint" }, g);
+  const tail = mk("path", { class: "wire rim", style: "stroke-width:7px" }, g);
+  mk("path", { d: "M160 256C150 200 168 156 200 150C232 156 250 200 240 256Z", class: "rim" }, g);
+  mk("path", { d: "M178 254v-14M222 254v-14", class: "wire faint" }, g);
   const head = mk("g", {}, g);
-  mk("path", { d: "M-34 0C-36 -26 -18 -40 0 -40C18 -40 36 -26 34 0C32 20 -32 20 -34 0Z", class: "sil" }, head);
-  mk("path", { d: "M-30 -20L-28 -52L-8 -36M30 -20L28 -52L8 -36", class: "sil" }, head);
-  mk("path", { d: "M-24 -30l2 -14 6 8M24 -30l-2 -14 -6 8", class: "nf lo" }, head);
-  const eyes = [-13, 13].map((ex) => ({ ex, w: mk("path", { class: "k3 sil" }, head), p: mk("path", { class: "ink" }, head) }));
-  mk("path", { d: "M-3 4h6l-3 3Z", class: "k1 sil" }, head);
-  mk("path", { d: "M0 7v3m0 0q-4 4 -8 1m8 -1q4 4 8 1M-10 6l-20 -2M-10 9l-19 4M10 6l20 -2M10 9l19 4", class: "nf" }, head);
+  mk("path", { d: "M-34 0C-36 -26 -18 -40 0 -40C18 -40 36 -26 34 0C32 20 -32 20 -34 0Z", class: "rim" }, head);
+  mk("path", { d: "M-30 -20L-28 -52L-8 -36M30 -20L28 -52L8 -36", class: "rim" }, head);
+  mk("path", { d: "M-24 -30l2 -14 6 8M24 -30l-2 -14 -6 8", class: "wire faint" }, head);
+  const eyes = [-13, 13].map((ex) => ({ ex, w: mk("path", { class: "k3 rim" }, head), p: mk("path", { class: "ink" }, head) }));
+  mk("path", { d: "M-3 4h6l-3 3Z", class: "k1 rim" }, head);
+  mk("path", { d: "M0 7v3m0 0q-4 4 -8 1m8 -1q4 4 8 1M-10 6l-20 -2M-10 9l-19 4M10 6l20 -2M10 9l19 4", class: "wire" }, head);
   const look: Sp = { x: 0, v: 0 }, tilt: Sp = { x: 0, v: 0 }, dil: Sp = { x: 0.3, v: 0 };
   let t = 0, purr = 0, taps = 0;
   return (dt, _n, rm) => {
@@ -221,7 +221,7 @@ export const cat: Make = ({ g, P }) => {
 
 /** Fireflies drift over long grass. Point, and they gather round and glow brighter; leave, and they wander home. */
 export const fireflies: Make = ({ g, P }) => {
-  const grass = mk("path", { class: "nf lo" }, g);
+  const grass = mk("path", { class: "wire faint" }, g);
   const R = rnd(3), N = 26, gr: number[] = Array.from({ length: 46 }, () => R());
   grass.setAttribute("d", gr.map((r, i) => { const x = 14 + i * 8, h = 30 + r * 46; return `M${x} 290q${(r * 8 - 4).toFixed(1)} ${(-h / 2).toFixed(1)} ${(r * 14 - 7).toFixed(1)} ${(-h).toFixed(1)}`; }).join(""));
   const B = Array.from({ length: N }, () => {
@@ -248,16 +248,16 @@ export const fireflies: Make = ({ g, P }) => {
 
 /** Four birds on a wire: come near one and it flies up; move away and it lands again. */
 export const birds: Make = ({ g, P }) => {
-  mk("path", { d: "M30 120V290M370 120V290M22 120h16M362 120h16", class: "sil nf" }, g);
-  const wire = mk("path", { class: "nf hi" }, g);
+  mk("path", { d: "M30 120V290M370 120V290M22 120h16M362 120h16", class: "rim wire" }, g);
+  const wire = mk("path", { class: "wire bright" }, g);
   const X = [96, 160, 236, 300];
   const sag = (x: number, load: number) => 126 + Math.sin(((x - 30) / 340) * Math.PI) * (14 + load * 6);
   const B = X.map((x, i) => {
     const el = mk("g", {}, g);
-    const body = mk("path", { d: "M-12 -6C-12 -18 6 -22 10 -12L16 -11L10 -8C10 2 -6 4 -12 -6L-22 -2Z", class: i === 2 ? "k1 sil" : "sil" }, el);
-    const wing = mk("path", { class: "sil" }, el);
+    const body = mk("path", { d: "M-12 -6C-12 -18 6 -22 10 -12L16 -11L10 -8C10 2 -6 4 -12 -6L-22 -2Z", class: i === 2 ? "k1 rim" : "rim" }, el);
+    const wing = mk("path", { class: "rim" }, el);
     mk("circle", { cx: 6, cy: -13, r: 1.4, class: "ink" }, el);
-    const legs = mk("path", { d: "M-2 0v6M3 0v6", class: "nf" }, el);
+    const legs = mk("path", { d: "M-2 0v6M3 0v6", class: "wire" }, el);
     void body;
     return { x, el, wing, legs, f: { x: 0, v: 0 } as Sp, away: 0, dir: i % 2 ? 1 : -1 };
   });
@@ -286,10 +286,10 @@ export const birds: Make = ({ g, P }) => {
 /** A jellyfish pulses after the pointer, its tentacles trailing in the water behind it. */
 export const jellyfish: Make = ({ g, P }) => {
   const R = rnd(5);
-  const bubbles = Array.from({ length: 9 }, () => ({ x: 30 + R() * 340, y: R() * 320, s: 10 + R() * 20, el: mk("circle", { r: 1.5 + R() * 2.5, class: "nf lo" }, g) }));
-  const T = [-16, -8, 0, 8, 16].map((dx) => ({ dx, r: rope(200 + dx, 160, 0, 90, 12), el: mk("path", { class: dx % 16 ? "nf s2" : "nf hi" }, g) }));
-  const bell = mk("path", { class: "k2 sil", "fill-opacity": 0.55 }, g);
-  const rim = mk("path", { class: "nf hi" }, g);
+  const bubbles = Array.from({ length: 9 }, () => ({ x: 30 + R() * 340, y: R() * 320, s: 10 + R() * 20, el: mk("circle", { r: 1.5 + R() * 2.5, class: "wire faint" }, g) }));
+  const T = [-16, -8, 0, 8, 16].map((dx) => ({ dx, r: rope(200 + dx, 160, 0, 90, 12), el: mk("path", { class: dx % 16 ? "wire s2" : "wire bright" }, g) }));
+  const bell = mk("path", { class: "k2 rim", "fill-opacity": 0.55 }, g);
+  const rim = mk("path", { class: "wire bright" }, g);
   const x: Sp = { x: 200, v: 0 }, y: Sp = { x: 150, v: 0 };
   let t = 0;
   return (dt, _n, rm) => {
@@ -315,7 +315,7 @@ export const jellyfish: Make = ({ g, P }) => {
 export const moles: Make = ({ g, P, svg }) => {
   const H = [[90, 150], [200, 140], [310, 150], [110, 250], [220, 260], [320, 248]] as const;
   const defs = mk("defs", {}, svg);
-  mk("path", { d: "M14 200C80 170 320 170 386 200", class: "nf lo" }, g);
+  mk("path", { d: "M14 200C80 170 320 170 386 200", class: "wire faint" }, g);
   const M = H.map(([x, y], i) => {
     const id = `lw-mole-${Math.random().toString(36).slice(2, 8)}-${i}`;
     const cp = mk("clipPath", { id }, defs);
@@ -323,11 +323,11 @@ export const moles: Make = ({ g, P, svg }) => {
     mk("ellipse", { cx: x, cy: y, rx: 32, ry: 9, class: "ink" }, g);
     const m = mk("g", { "clip-path": `url(#${id})` }, g);
     const body = mk("g", {}, m);
-    mk("path", { d: "M-22 20V-14C-22 -34 22 -34 22 -14V20Z", class: "k1 sil" }, body);
+    mk("path", { d: "M-22 20V-14C-22 -34 22 -34 22 -14V20Z", class: "k1 rim" }, body);
     mk("circle", { cx: -8, cy: -16, r: 2, class: "ink" }, body); mk("circle", { cx: 8, cy: -16, r: 2, class: "ink" }, body);
-    mk("ellipse", { cx: 0, cy: -8, rx: 5, ry: 3.6, class: "k3 sil" }, body);
-    mk("path", { d: "M-6 -5l-14 -2M-6 -3l-13 3M6 -5l14 -2M6 -3l13 3M-14 18l-4 -10M14 18l4 -10", class: "nf" }, body);
-    mk("path", { d: `M${x - 32} ${y}A32 9 0 0 0 ${x + 32} ${y}`, class: "nf sil" }, g);
+    mk("ellipse", { cx: 0, cy: -8, rx: 5, ry: 3.6, class: "k3 rim" }, body);
+    mk("path", { d: "M-6 -5l-14 -2M-6 -3l-13 3M6 -5l14 -2M6 -3l13 3M-14 18l-4 -10M14 18l4 -10", class: "wire" }, body);
+    mk("path", { d: `M${x - 32} ${y}A32 9 0 0 0 ${x + 32} ${y}`, class: "wire rim" }, g);
     return { x, y, body, up: { x: 0, v: 0 } as Sp, wait: 0.3 + i * 0.25 };
   });
   return (dt, _n, rm) => {
@@ -345,14 +345,14 @@ export const moles: Make = ({ g, P, svg }) => {
 
 /** A spider on its thread: it lets itself down toward the pointer and climbs back up when it leaves. */
 export const spider: Make = ({ g, P }) => {
-  mk("path", { d: "M20 22H380", class: "sil nf" }, g);
-  mk("path", { d: "M20 22l40 30M20 22l30 46M20 22l60 18M45 41l10 -15M33 50l18 -20", class: "nf lo" }, g);
-  const thread = mk("path", { class: "nf" }, g);
+  mk("path", { d: "M20 22H380", class: "rim wire" }, g);
+  mk("path", { d: "M20 22l40 30M20 22l30 46M20 22l60 18M45 41l10 -15M33 50l18 -20", class: "wire faint" }, g);
+  const thread = mk("path", { class: "wire" }, g);
   const sp = mk("g", {}, g);
-  const legs = mk("path", { class: "nf hi" }, sp);
+  const legs = mk("path", { class: "wire bright" }, sp);
   mk("ellipse", { cx: 0, cy: 6, rx: 11, ry: 13, class: "ink" }, sp);
   mk("ellipse", { cx: 0, cy: -9, rx: 7, ry: 6, class: "ink" }, sp);
-  mk("path", { d: "M-5 6h10M-3 12h6", class: "nf k1 s1", style: "stroke-width:2px" }, sp);
+  mk("path", { d: "M-5 6h10M-3 12h6", class: "wire k1 s1", style: "stroke-width:2px" }, sp);
   const ey = [mk("circle", { cx: -3, cy: -11, r: 1.6, class: "paper" }, sp), mk("circle", { cx: 3, cy: -11, r: 1.6, class: "paper" }, sp)];
   void ey;
   const x: Sp = { x: 200, v: 0 }, y: Sp = { x: 60, v: 0 }, sw: Sp = { x: 0, v: 0 };
@@ -378,19 +378,19 @@ export const spider: Make = ({ g, P }) => {
 
 /** A koi pond under lily pads: the koi wander on their own and dart away from the pointer; moving it drops ripples. */
 export const koi: Make = ({ g, P }) => {
-  mk("path", { d: "M40 160C40 70 120 40 200 40S360 70 360 160 280 280 200 280 40 250 40 160Z", class: "k3 sil" }, g);
+  mk("path", { d: "M40 160C40 70 120 40 200 40S360 70 360 160 280 280 200 280 40 250 40 160Z", class: "k3 rim" }, g);
   const ripples = mk("g", {}, g), fishG = mk("g", {}, g), padG = mk("g", {}, g);
   const R = rnd(17);
   type K = { x: number; y: number; a: number; sp: number; sp0: number; t: number; spine: [number, number][]; len: number; body: SVGPathElement; spots: SVGPathElement };
   const K: K[] = Array.from({ length: 4 }, (_, i) => {
     const x = 120 + R() * 160, y = 110 + R() * 100, len = 52 + i * 6;
     return { x, y, a: R() * TAU, sp: 26, sp0: 24 + R() * 10, t: R() * 9, len, spine: Array.from({ length: 9 }, () => [x, y] as [number, number]),
-      body: mk("path", { class: i % 2 ? "paper sil" : "k1 sil" }, fishG), spots: mk("path", { class: i % 2 ? "k1 fo" : "ink" }, fishG) };
+      body: mk("path", { class: i % 2 ? "paper rim" : "k1 rim" }, fishG), spots: mk("path", { class: i % 2 ? "k1 flat" : "ink" }, fishG) };
   });
   const pads = [[110, 100, 24], [280, 96, 20], [300, 210, 28], [150, 226, 22], [214, 152, 16]].map(([x, y, r], i) => {
     const el = mk("g", {}, padG);
-    mk("path", { d: `M0 0L${r * Math.cos(0.3)} ${r * Math.sin(0.3)}A${r} ${r} 0 1 1 ${r} 0Z`, class: "k2 sil" }, el);
-    mk("path", { d: `M0 0l${-r * 0.7} ${-r * 0.4}M0 0l${-r * 0.2} ${r * 0.8}M0 0l${r * 0.5} ${-r * 0.7}`, class: "nf lo" }, el);
+    mk("path", { d: `M0 0L${r * Math.cos(0.3)} ${r * Math.sin(0.3)}A${r} ${r} 0 1 1 ${r} 0Z`, class: "k2 rim" }, el);
+    mk("path", { d: `M0 0l${-r * 0.7} ${-r * 0.4}M0 0l${-r * 0.2} ${r * 0.8}M0 0l${r * 0.5} ${-r * 0.7}`, class: "wire faint" }, el);
     return { x, y, el, dx: { x: 0, v: 0 } as Sp, dy: { x: 0, v: 0 } as Sp, rot: i * 70 };
   });
   const Rg: { el: SVGEllipseElement; t: number }[] = [];
@@ -399,7 +399,7 @@ export const koi: Make = ({ g, P }) => {
   return (dt, now, rm) => {
     const h = Math.min(dt, 1 / 30) * (rm ? 0 : 1);
     if (P.on && P.speed > 80 && now - last > 220 && inPond(P.x, P.y) && !rm) {
-      last = now; Rg.push({ el: mk("ellipse", { cx: P.x, cy: P.y, class: "nf hi" }, ripples) as SVGEllipseElement, t: 0 });
+      last = now; Rg.push({ el: mk("ellipse", { cx: P.x, cy: P.y, class: "wire bright" }, ripples) as SVGEllipseElement, t: 0 });
     }
     for (const r of Rg) { r.t += dt; at(r.el, { rx: 4 + r.t * 50, ry: 2 + r.t * 30, opacity: Math.max(0, 1 - r.t / 1.4) }); }
     while (Rg.length && Rg[0].t > 1.4) Rg.shift()!.el.remove();
@@ -432,17 +432,17 @@ export const koi: Make = ({ g, P }) => {
 
 /** A frog on a lily pad: its eyes follow the pointer, a fly; hold still near it and its tongue snaps out and catches it. */
 export const frog: Make = ({ g, P }) => {
-  mk("path", { d: "M40 250C40 210 360 210 360 250C360 290 40 290 40 250Z", class: "k3 sil" }, g);
-  mk("path", { d: "M80 252C80 226 320 226 320 252C320 278 80 278 80 252ZM200 252L320 246", class: "k2 sil" }, g);
-  mk("path", { d: "M120 252C110 230 130 214 150 222M280 252C290 230 270 214 250 222", class: "k1 sil" }, g);
-  const throat = mk("ellipse", { cx: 200, cy: 222, rx: 30, ry: 12, class: "paper sil" }, g);
-  mk("path", { d: "M136 230C130 170 160 140 200 140S270 170 264 230C250 248 150 248 136 230Z", class: "k1 sil" }, g);
-  const eyes = [168, 232].map((x) => { mk("circle", { cx: x, cy: 146, r: 18, class: "k1 sil" }, g); mk("circle", { cx: x, cy: 146, r: 12, class: "paper sil" }, g); return { x, pu: mk("circle", { r: 6, class: "ink" }, g), lid: mk("path", { class: "k1 sil" }, g) }; });
-  mk("path", { d: "M164 196Q200 212 236 196", class: "nf sil", style: "stroke-width:1.6px" }, g);
-  const tongue = mk("path", { class: "nf s1", style: "stroke-width:6px;stroke-linecap:round" }, g);
+  mk("path", { d: "M40 250C40 210 360 210 360 250C360 290 40 290 40 250Z", class: "k3 rim" }, g);
+  mk("path", { d: "M80 252C80 226 320 226 320 252C320 278 80 278 80 252ZM200 252L320 246", class: "k2 rim" }, g);
+  mk("path", { d: "M120 252C110 230 130 214 150 222M280 252C290 230 270 214 250 222", class: "k1 rim" }, g);
+  const throat = mk("ellipse", { cx: 200, cy: 222, rx: 30, ry: 12, class: "paper rim" }, g);
+  mk("path", { d: "M136 230C130 170 160 140 200 140S270 170 264 230C250 248 150 248 136 230Z", class: "k1 rim" }, g);
+  const eyes = [168, 232].map((x) => { mk("circle", { cx: x, cy: 146, r: 18, class: "k1 rim" }, g); mk("circle", { cx: x, cy: 146, r: 12, class: "paper rim" }, g); return { x, pu: mk("circle", { r: 6, class: "ink" }, g), lid: mk("path", { class: "k1 rim" }, g) }; });
+  mk("path", { d: "M164 196Q200 212 236 196", class: "wire rim", style: "stroke-width:1.6px" }, g);
+  const tongue = mk("path", { class: "wire s1", style: "stroke-width:6px;stroke-linecap:round" }, g);
   const fly = mk("g", {}, g);
   mk("circle", { r: 3.5, class: "ink" }, fly);
-  const wings = mk("path", { class: "paper sil", style: "stroke-width:.8px" }, fly);
+  const wings = mk("path", { class: "paper rim", style: "stroke-width:.8px" }, fly);
   let t = 0, snap = -1, gone = 0, blink = 3, lx = 200, ly = 80;
   return (dt, _n, rm) => {
     t += dt; blink -= dt; gone = Math.max(0, gone - dt);

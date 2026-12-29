@@ -1,6 +1,6 @@
 /* Dot and reveal fields: drawings made of many small marks that part, change or uncover round the pointer.
    Where there are hundreds of marks they are written into one path per frame, which stays fast. */
-import { mk, at, clamp, lerp, ease, ss, rnd, spr, r2, pl, smooth, type Make, type Sp } from "./kit";
+import { mk, at, clamp, lerp, ease, ss, rnd, spr, r2, smooth, type Make, type Sp } from "./kit";
 
 const dot = (x: number, y: number, r: number) => (r < 0.2 ? "" : `M${r2(x - r)} ${r2(y)}a${r2(r)} ${r2(r)} 0 1 0 ${r2(2 * r)} 0a${r2(r)} ${r2(r)} 0 1 0 ${r2(-2 * r)} 0`);
 type D = { x: number; y: number; r: number; dx: number; dy: number; vx: number; vy: number };
@@ -70,13 +70,13 @@ export const ascii: Make = ({ g, P }) => {
 
 /** A scratch card: rub it and the silver comes off, showing the drawing underneath. Leave it, and it slowly covers over again. */
 export const scratch: Make = ({ g, P }) => {
-  mk("rect", { x: 60, y: 50, width: 280, height: 220, rx: 14, class: "sil" }, g);
+  mk("rect", { x: 60, y: 50, width: 280, height: 220, rx: 14, class: "rim" }, g);
   const art = mk("g", {}, g);
-  mk("path", { d: "M200 82L222 136L280 140L236 176L250 232L200 202L150 232L164 176L120 140L178 136Z", class: "k1 sil" }, art);
-  mk("path", { d: "M186 160q14 12 28 0M188 146h2M210 146h2", class: "nf hi", style: "stroke-width:2.5px" }, art);
+  mk("path", { d: "M200 82L222 136L280 140L236 176L250 232L200 202L150 232L164 176L120 140L178 136Z", class: "k1 rim" }, art);
+  mk("path", { d: "M186 160q14 12 28 0M188 146h2M210 146h2", class: "wire bright", style: "stroke-width:2.5px" }, art);
   const cw = 14, cols = 18, rows = 14, x0 = 74, y0 = 62;
   const cov = new Float32Array(cols * rows).fill(1);
-  const foil = mk("path", { class: "fo", style: "fill:var(--hl-edge)" }, g), grain = mk("path", { class: "paper", "fill-opacity": 0.45 }, g);
+  const foil = mk("path", { class: "flat", style: "fill:var(--l-edge)" }, g), grain = mk("path", { class: "paper", "fill-opacity": 0.45 }, g);
   const R = rnd(4), specks = Array.from({ length: cov.length }, () => [R() * cw, R() * cw] as const);
   const draw = () => {
     let a = "", b = "";
@@ -105,14 +105,14 @@ export const scratch: Make = ({ g, P }) => {
 /** A dark room: the pointer is a torch, and only what its beam falls on can be seen. */
 export const torch: Make = ({ g, P, svg }) => {
   const room = mk("g", {}, g);
-  mk("path", { d: "M40 260H360M40 260V40M360 260V40", class: "nf" }, room);
-  mk("path", { d: "M70 120H170M70 160H170M80 120v-26h12v26M98 120v-34h10v34M114 120v-22h16v22M140 120l8 -30 9 3 -8 27M80 160v-18h40v18M128 160v-30h10v30", class: "nf hi" }, room);
-  mk("path", { d: "M220 80h90v70h-90ZM265 80v70M220 115h90", class: "nf hi" }, room);
-  mk("path", { d: "M230 260v-60h70v60M226 200h78M245 200v-14h40v14", class: "nf hi" }, room);
-  mk("path", { d: "M90 260c0 -40 60 -40 60 0M100 230l-8 -30M140 230l8 -30M86 196h28", class: "nf hi" }, room);
+  mk("path", { d: "M40 260H360M40 260V40M360 260V40", class: "wire" }, room);
+  mk("path", { d: "M70 120H170M70 160H170M80 120v-26h12v26M98 120v-34h10v34M114 120v-22h16v22M140 120l8 -30 9 3 -8 27M80 160v-18h40v18M128 160v-30h10v30", class: "wire bright" }, room);
+  mk("path", { d: "M220 80h90v70h-90ZM265 80v70M220 115h90", class: "wire bright" }, room);
+  mk("path", { d: "M230 260v-60h70v60M226 200h78M245 200v-14h40v14", class: "wire bright" }, room);
+  mk("path", { d: "M90 260c0 -40 60 -40 60 0M100 230l-8 -30M140 230l8 -30M86 196h28", class: "wire bright" }, room);
   const cat = mk("g", { transform: "translate(320 252)" }, room);
-  mk("path", { d: "M-16 0c0 -20 32 -20 32 0ZM-12 -16l2 -10 5 6M12 -16l-2 -10 -5 6", class: "k1 sil" }, cat);
-  mk("path", { d: "M16 -4q14 2 10 -16", class: "nf sil" }, cat);
+  mk("path", { d: "M-16 0c0 -20 32 -20 32 0ZM-12 -16l2 -10 5 6M12 -16l-2 -10 -5 6", class: "k1 rim" }, cat);
+  mk("path", { d: "M16 -4q14 2 10 -16", class: "wire rim" }, cat);
   const id = "lw-torch-" + Math.random().toString(36).slice(2, 8);
   const defs = mk("defs", {}, svg);
   const rg = mk("radialGradient", { id: id + "g" }, defs);
@@ -121,7 +121,7 @@ export const torch: Make = ({ g, P, svg }) => {
   mk("rect", { x: 0, y: 0, width: 400, height: 320, style: "fill:#fff;stroke:none" }, m);
   const spot = mk("circle", { r: 0, style: `fill:url(#${id}g);stroke:none` }, m);
   mk("rect", { x: 0, y: 0, width: 400, height: 320, class: "ink", mask: `url(#${id})`, "fill-opacity": 0.94 }, g);
-  const beam = mk("circle", { r: 0, class: "nf s3", "stroke-opacity": 0.6 }, g);
+  const beam = mk("circle", { r: 0, class: "wire s3", "stroke-opacity": 0.6 }, g);
   const r: Sp = { x: 0, v: 0 }, x: Sp = { x: 200, v: 0 }, y: Sp = { x: 160, v: 0 };
   return (dt, _n, rm) => {
     let go = spr(r, P.on ? 70 : 0, dt, rm, 90, 12);
@@ -132,9 +132,9 @@ export const torch: Make = ({ g, P, svg }) => {
 };
 
 /** A word made of dots: the pointer blows them apart, and they drift back into their letters. */
-export const dotword: Make = ({ g, P, stage }) => {
+export const dotword: Make = ({ g, P, box }) => {
   const ds: D[] = [];
-  const cv = stage.ownerDocument.createElement("canvas"); cv.width = 400; cv.height = 320;
+  const cv = box.ownerDocument.createElement("canvas"); cv.width = 400; cv.height = 320;
   const cx = cv.getContext("2d");
   if (cx) {
     cx.font = "900 118px ui-sans-serif, system-ui, sans-serif"; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("DOTS", 200, 166);
@@ -184,10 +184,10 @@ export const ripple: Make = ({ g, P }) => {
 
 /** A pin-art board: the pins under the pointer are pushed up into a dome, and slide back when it lifts. */
 export const pinart: Make = ({ g, P }) => {
-  mk("path", { d: "M40 250L200 290L360 250L200 210Z", class: "sil" }, g);
+  mk("path", { d: "M40 250L200 290L360 250L200 210Z", class: "rim" }, g);
   const cols = 15, rows = 15, ps: { u: number; v: number; h: Sp }[] = [];
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) ps.push({ u: i / (cols - 1), v: j / (rows - 1), h: { x: 0, v: 0 } });
-  const shaft = mk("path", { class: "nf" }, g), heads = mk("path", { class: "ink" }, g), hot = mk("path", { class: "k1" }, g);
+  const shaft = mk("path", { class: "wire" }, g), heads = mk("path", { class: "ink" }, g), hot = mk("path", { class: "k1" }, g);
   const iso = (u: number, v: number): [number, number] => [200 + (u - v) * 152, 214 + (u + v) * 38];
   ps.sort((a, b) => a.u + a.v - (b.u + b.v));
   return (dt, _n, rm) => {
@@ -211,7 +211,7 @@ export const dither: Make = ({ g, P }) => {
   const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
   const c = 8, cols = 44, rows = 32, x0 = 24, y0 = 32;
   const sky = mk("path", { class: "ink" }, g), sun = mk("path", { class: "k1" }, g);
-  mk("path", { d: `M${x0} ${y0 + 22 * c}H${x0 + cols * c}`, class: "nf hi" }, g);
+  mk("path", { d: `M${x0} ${y0 + 22 * c}H${x0 + cols * c}`, class: "wire bright" }, g);
   const sx: Sp = { x: 200, v: 0 }, sy: Sp = { x: 150, v: 0 };
   return (dt, _n, rm) => {
     let go = spr(sx, P.on ? P.x : 200, dt, rm, 40, 12);
@@ -244,9 +244,9 @@ export const bite: Make = ({ g, P, svg }) => {
   mk("rect", { x: 0, y: 0, width: 400, height: 320, style: "fill:#fff;stroke:none" }, m);
   const holes = mk("g", {}, m);
   const leaf = mk("g", { mask: `url(#${id})` }, g);
-  mk("path", { d: "M70 250C70 140 170 60 330 60C330 200 240 270 110 260Z", class: "k3 sil" }, leaf);
-  mk("path", { d: "M84 248C160 180 240 120 320 70M140 200l-6 -50M180 166l-4 -60M220 136l0 -50M150 194l60 10M190 160l70 6M232 128l64 0", class: "nf sil" }, leaf);
-  mk("path", { d: "M84 248L58 280", class: "nf sil", style: "stroke-width:3px" }, g);
+  mk("path", { d: "M70 250C70 140 170 60 330 60C330 200 240 270 110 260Z", class: "k3 rim" }, leaf);
+  mk("path", { d: "M84 248C160 180 240 120 320 70M140 200l-6 -50M180 166l-4 -60M220 136l0 -50M150 194l60 10M190 160l70 6M232 128l64 0", class: "wire rim" }, leaf);
+  mk("path", { d: "M84 248L58 280", class: "wire rim", style: "stroke-width:3px" }, g);
   const B: { x: number; y: number; r: number; el: SVGCircleElement }[] = [];
   const crumbs = mk("path", { class: "k3" }, g);
   let last = 0, cr: { x: number; y: number; vy: number; vx: number }[] = [];
@@ -279,9 +279,9 @@ export const bite: Make = ({ g, P, svg }) => {
 
 /** Graph paper under a magnifying glass: the lines swell inside the lens wherever the pointer holds it. */
 export const lens: Make = ({ g, P }) => {
-  const grid = mk("path", { class: "nf" }, g), fine = mk("path", { class: "nf lo" }, g);
-  const glass = mk("circle", { r: 0, class: "nf hi", style: "stroke-width:3px" }, g);
-  const handle = mk("path", { class: "nf k1 s1", style: "stroke-width:9px" }, g);
+  const grid = mk("path", { class: "wire" }, g), fine = mk("path", { class: "wire faint" }, g);
+  const glass = mk("circle", { r: 0, class: "wire bright", style: "stroke-width:3px" }, g);
+  const handle = mk("path", { class: "wire k1 s1", style: "stroke-width:9px" }, g);
   const x: Sp = { x: 200, v: 0 }, y: Sp = { x: 160, v: 0 }, r: Sp = { x: 0, v: 0 };
   const warp = (px: number, py: number): [number, number] => {
     const dx = px - x.x, dy = py - y.x, d = Math.hypot(dx, dy), R = Math.max(1, r.x);
@@ -309,17 +309,17 @@ export const lens: Make = ({ g, P }) => {
 
 /** A fogged window at night: wipe it with the pointer to see the street, drops run down the clear streaks, and it slowly fogs over again. */
 export const fog: Make = ({ g, P }) => {
-  mk("rect", { x: 70, y: 40, width: 260, height: 240, class: "sil" }, g);
+  mk("rect", { x: 70, y: 40, width: 260, height: 240, class: "rim" }, g);
   const st = mk("g", {}, g);
-  mk("circle", { cx: 280, cy: 90, r: 18, class: "k3 sil" }, st);
-  mk("path", { d: "M74 230V170L110 140L146 170V230ZM146 230V120H210V230ZM210 230V160L250 130L290 160V180H326V230Z", class: "k2 sil" }, st);
-  mk("path", { d: "M120 180h14v14h-14ZM164 140h12v12h-12ZM188 140h12v12h-12ZM164 170h12v12h-12ZM236 184h14v14h-14Z", class: "k1 sil" }, st);
-  mk("path", { d: "M74 230H326V276H74Z", class: "sil" }, st);
-  mk("path", { d: "M90 254h40M170 254h40M250 254h40", class: "nf lo dash" }, st);
+  mk("circle", { cx: 280, cy: 90, r: 18, class: "k3 rim" }, st);
+  mk("path", { d: "M74 230V170L110 140L146 170V230ZM146 230V120H210V230ZM210 230V160L250 130L290 160V180H326V230Z", class: "k2 rim" }, st);
+  mk("path", { d: "M120 180h14v14h-14ZM164 140h12v12h-12ZM188 140h12v12h-12ZM164 170h12v12h-12ZM236 184h14v14h-14Z", class: "k1 rim" }, st);
+  mk("path", { d: "M74 230H326V276H74Z", class: "rim" }, st);
+  mk("path", { d: "M90 254h40M170 254h40M250 254h40", class: "wire faint dash" }, st);
   const cw = 10, cols = 26, rows = 24, x0 = 70, y0 = 40, cov = new Float32Array(cols * rows).fill(1);
   const mist = mk("path", { class: "paper", "fill-opacity": 0.9 }, g);
   const drops: { x: number; y: number; v: number; left: number }[] = [], dropP = mk("path", { class: "paper" }, g);
-  mk("path", { d: "M200 40V280M70 160H330", class: "nf sil", style: "stroke-width:6px" }, g);
+  mk("path", { d: "M200 40V280M70 160H330", class: "wire rim", style: "stroke-width:6px" }, g);
   const R = rnd(31);
   // one swipe already wiped across it, so the street shows before anyone points
   for (let k = 0; k < cov.length; k++) { const x = (k % cols) / cols, y = Math.floor(k / cols) / rows; if (Math.abs(y - (0.62 - 0.35 * x + 0.06 * Math.sin(x * 9))) < 0.07) cov[k] = 0; }
@@ -353,8 +353,8 @@ export const fog: Make = ({ g, P }) => {
 
 /** A riveted steel plate: the pointer is the light, and every rivet's shine and shadow turn with it. */
 export const rivets: Make = ({ g, P }) => {
-  mk("rect", { x: 50, y: 40, width: 300, height: 240, rx: 10, class: "k2 sil" }, g);
-  mk("path", { d: "M200 40V280M50 160H350", class: "nf lo" }, g);
+  mk("rect", { x: 50, y: 40, width: 300, height: 240, rx: 10, class: "k2 rim" }, g);
+  mk("path", { d: "M200 40V280M50 160H350", class: "wire faint" }, g);
   const pts: [number, number, number][] = [];
   for (let x = 66; x <= 334; x += 22) { pts.push([x, 56, 4.5], [x, 264, 4.5]); }
   for (let y = 78; y <= 242; y += 22) { pts.push([66, y, 4.5], [334, y, 4.5]); }
@@ -363,7 +363,7 @@ export const rivets: Make = ({ g, P }) => {
   const bolt: [number, number][] = [[216, 72], [168, 164], [206, 164], [176, 250], [240, 140], [200, 140], [232, 72]];
   for (let k = 0; k < bolt.length - 1; k++) { const [ax, ay] = bolt[k], [bx, by] = bolt[k + 1], n = Math.ceil(Math.hypot(bx - ax, by - ay) / 14); for (let i = 0; i < n; i++) pts.push([lerp(ax, bx, i / n), lerp(ay, by, i / n), 6]); }
   const P2 = pts.filter((p) => p[2] > 0);
-  const sh = mk("path", { class: "fo", style: "fill:var(--hl-edge);opacity:.35" }, g), body = mk("path", { class: "sil" }, g), shine = mk("path", { class: "k3 fo" }, g);
+  const sh = mk("path", { class: "flat", style: "fill:var(--l-edge);opacity:.35" }, g), body = mk("path", { class: "rim" }, g), shine = mk("path", { class: "k3 flat" }, g);
   const L = { x: 120, y: 80 };
   return (dt, now, rm) => {
     const tx = P.on ? P.x : 200 + Math.cos(now / 2400) * 140, ty = P.on ? P.y : 120 + Math.sin(now / 2400) * 60, k = ease(8, dt, rm);
@@ -384,7 +384,7 @@ export const rivets: Make = ({ g, P }) => {
 export const ridges: Make = ({ g, P }) => {
   const N = 18, S = 41, xs = Array.from({ length: S }, (_, i) => 30 + (i * 340) / (S - 1));
   const H = Array.from({ length: N }, () => new Float32Array(S));
-  const els = Array.from({ length: N }, (_, j) => mk("path", { class: j % 6 === 5 ? "sil" : "" }, g));
+  const els = Array.from({ length: N }, (_, j) => mk("path", { class: j % 6 === 5 ? "rim" : "" }, g));
   const R = rnd(14), bumps = Array.from({ length: N }, () => Array.from({ length: S }, () => R() * 4));
   return (dt, now, rm) => {
     const k = ease(5, dt, rm);
@@ -406,16 +406,16 @@ export const ridges: Make = ({ g, P }) => {
 
 /** A cabin in falling snow: flakes settle on the roof and the ground; the pointer blows them about and sweeps the roof clear. */
 export const snow: Make = ({ g, P }) => {
-  mk("path", { d: "M130 270V170H270V270Z", class: "k2 sil" }, g);
-  mk("path", { d: "M182 270V214H218V270ZM146 190h24v22h-24ZM230 190h24v22h-24Z", class: "k1 sil" }, g);
-  mk("path", { d: "M244 140V104H262V152", class: "sil" }, g);
-  mk("path", { d: "M114 176L200 112L286 176", class: "nf sil", style: "stroke-width:4px" }, g);
-  mk("path", { d: "M20 272H380", class: "nf sil" }, g);
+  mk("path", { d: "M130 270V170H270V270Z", class: "k2 rim" }, g);
+  mk("path", { d: "M182 270V214H218V270ZM146 190h24v22h-24ZM230 190h24v22h-24Z", class: "k1 rim" }, g);
+  mk("path", { d: "M244 140V104H262V152", class: "rim" }, g);
+  mk("path", { d: "M114 176L200 112L286 176", class: "wire rim", style: "stroke-width:4px" }, g);
+  mk("path", { d: "M20 272H380", class: "wire rim" }, g);
   const roofY = (x: number) => (x < 200 ? 176 - ((x - 114) / 86) * 64 : 112 + ((x - 200) / 86) * 64);
   const RB = 30, roof = new Float32Array(RB).fill(10), GB = 40, ground = new Float32Array(GB).fill(12);
-  const roofP = mk("path", { class: "paper", style: "stroke:var(--hl-edge)" }, g), groundP = mk("path", { class: "paper", style: "stroke:var(--hl-edge)" }, g);
+  const roofP = mk("path", { class: "paper", style: "stroke:var(--l-edge)" }, g), groundP = mk("path", { class: "paper", style: "stroke:var(--l-edge)" }, g);
   const R = rnd(9), F = Array.from({ length: 70 }, () => ({ x: R() * 400, y: R() * 320, vx: 0, vy: 20 + R() * 20, r: 1.2 + R() * 1.6, ph: R() * 6 }));
-  const flakes = mk("path", { class: "paper", style: "stroke:var(--hl-mid);stroke-width:.6px" }, g);
+  const flakes = mk("path", { class: "paper", style: "stroke:var(--l-line);stroke-width:.6px" }, g);
   let t = 0;
   return (dt, _n, rm) => {
     t += dt;
@@ -444,17 +444,17 @@ export const snow: Make = ({ g, P }) => {
 
 /** A landscape that paints itself as the pointer crosses it: sky first, then hills, the house and the small things last. */
 export const paint: Make = ({ g, P }) => {
-  mk("rect", { x: 40, y: 40, width: 320, height: 240, class: "sil" }, g);
+  mk("rect", { x: 40, y: 40, width: 320, height: 240, class: "rim" }, g);
   const R = rnd(42), wob = (pts: [number, number][]) => smooth(pts.map(([x, y]) => [x + (R() - 0.5) * 3, y + (R() - 0.5) * 3] as [number, number]));
   const S: [string, string, number][] = [];
   for (let k = 0; k < 6; k++) { const y = 56 + k * 18; S.push([wob([[48, y], [140, y + 3], [250, y - 2], [352, y + 2]]), "s2", 16]); }
   S.push([wob(Array.from({ length: 13 }, (_, i) => [270 + Math.cos((i / 12) * 6.3) * 20, 92 + Math.sin((i / 12) * 6.3) * 20] as [number, number])), "s1", 12]);
   for (let k = 0; k < 4; k++) { const y = 186 + k * 12; S.push([wob([[48, y + 10], [110, y - 26 + k * 4], [190, y + 4], [270, y - 20], [352, y]]), "s3", 14]); }
   for (let k = 0; k < 4; k++) { const y = 232 + k * 12; S.push([wob([[48, y], [150, y - 10], [250, y + 4], [352, y - 6]]), "s1", 14]); }
-  S.push([wob([[120, 236], [120, 196], [170, 196], [170, 236]]), "hi", 6], [wob([[114, 198], [145, 172], [176, 198]]), "s1", 7], [wob([[138, 236], [138, 216], [152, 216], [152, 236]]), "s3", 5]);
-  S.push([wob([[270, 250], [272, 200]]), "hi", 6], [wob(Array.from({ length: 10 }, (_, i) => [272 + Math.cos(i * 1.9) * 18, 190 + Math.sin(i * 1.9) * 16] as [number, number])), "s2", 11]);
-  S.push([wob([[90, 90], [96, 84], [102, 90]]), "hi", 2], [wob([[112, 80], [118, 74], [124, 80]]), "hi", 2], [wob([[300, 240], [304, 232], [308, 240]]), "s3", 3]);
-  const els = S.map(([d, c, w]) => mk("path", { d, class: `nf ${c}`, pathLength: 1, style: `stroke-width:${w}px;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;stroke-opacity:.92` }, g));
+  S.push([wob([[120, 236], [120, 196], [170, 196], [170, 236]]), "bright", 6], [wob([[114, 198], [145, 172], [176, 198]]), "s1", 7], [wob([[138, 236], [138, 216], [152, 216], [152, 236]]), "s3", 5]);
+  S.push([wob([[270, 250], [272, 200]]), "bright", 6], [wob(Array.from({ length: 10 }, (_, i) => [272 + Math.cos(i * 1.9) * 18, 190 + Math.sin(i * 1.9) * 16] as [number, number])), "s2", 11]);
+  S.push([wob([[90, 90], [96, 84], [102, 90]]), "bright", 2], [wob([[112, 80], [118, 74], [124, 80]]), "bright", 2], [wob([[300, 240], [304, 232], [308, 240]]), "s3", 3]);
+  const els = S.map(([d, c, w]) => mk("path", { d, class: `wire ${c}`, pathLength: 1, style: `stroke-width:${w}px;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;stroke-opacity:.92` }, g));
   // at rest it stays half painted, so it reads as a painting before anyone points at it
   const REST = 0.42;
   let reach = REST, shown = REST, dry = 0;

@@ -1,11 +1,11 @@
 /* Strings and toys: things on threads the pointer brushes, plucks and pulls, and small machines it works. */
-import { mk, at, pl, smooth, clamp, lerp, ease, ss, rnd, spr, rope, stepRope, push, rest, r2, id, type Make, type Sp, type Rope } from "./kit";
+import { mk, at, pl, smooth, clamp, lerp, ss, rnd, spr, rope, stepRope, push, rest, r2, id, type Make, type Sp, type Rope } from "./kit";
 
 const TAU = Math.PI * 2;
 
 /** A spider's web between two twigs: the pointer pushes the threads aside and they spring back, trembling. */
 export const web: Make = ({ g, P }) => {
-  mk("path", { d: "M30 20C120 40 280 30 370 14M34 300C60 220 50 120 30 20", class: "sil nf", style: "stroke-width:2.5px" }, g);
+  mk("path", { d: "M30 20C120 40 280 30 370 14M34 300C60 220 50 120 30 20", class: "rim wire", style: "stroke-width:2.5px" }, g);
   const S = 10, Rn = 7, cx = 200, cy = 150;
   type N = { x: number; y: number; hx: number; hy: number; vx: number; vy: number };
   const nodes: N[][] = [];
@@ -14,7 +14,7 @@ export const web: Make = ({ g, P }) => {
     for (let r = 1; r <= Rn; r++) { const k = r / Rn, x = cx + Math.cos(a) * 130 * k * (1 + 0.08 * Math.sin(s * 3)), y = cy + Math.sin(a) * 118 * k; row.push({ x, y, hx: x, hy: y, vx: 0, vy: 0 }); }
     nodes.push(row);
   }
-  const spokes = mk("path", { class: "nf hi" }, g), rings = mk("path", { class: "nf" }, g);
+  const spokes = mk("path", { class: "wire bright" }, g), rings = mk("path", { class: "wire" }, g);
   const dew = mk("path", { class: "k2" }, g);
   const R = rnd(8), drops = Array.from({ length: 9 }, () => [Math.floor(R() * S), 2 + Math.floor(R() * (Rn - 2))] as const);
   return (dt, _n, rm) => {
@@ -38,14 +38,14 @@ export const web: Make = ({ g, P }) => {
 
 /** Paper tags hanging on strings from a rail: brush through them and they swing and twist. */
 export const tags: Make = ({ g, P }) => {
-  mk("path", { d: "M30 40H370", class: "sil nf", style: "stroke-width:3px" }, g);
+  mk("path", { d: "M30 40H370", class: "rim wire", style: "stroke-width:3px" }, g);
   const X = [70, 125, 180, 235, 290, 340], cls = ["k1", "", "k2", "k3", "", "k1"];
   const T = X.map((x, i) => {
     const len = 70 + (i % 3) * 26, r = rope(x, 40, 0, len, 8), el = mk("g", {}, g);
-    const str = mk("path", { class: "nf" }, g);
-    mk("path", { d: "M-16 0L-6 -10H6L16 0V44H-16Z", class: `${cls[i]} sil` }, el);
-    mk("circle", { cy: -3, r: 2.6, class: "sil" }, el);
-    mk("path", { d: "M-9 14h18M-9 22h12M-9 30h15", class: "nf hi" }, el);
+    const str = mk("path", { class: "wire" }, g);
+    mk("path", { d: "M-16 0L-6 -10H6L16 0V44H-16Z", class: `${cls[i]} rim` }, el);
+    mk("circle", { cy: -3, r: 2.6, class: "rim" }, el);
+    mk("path", { d: "M-9 14h18M-9 22h12M-9 30h15", class: "wire bright" }, el);
     g.appendChild(el);
     return { r, el, str };
   });
@@ -65,9 +65,9 @@ export const tags: Make = ({ g, P }) => {
 
 /** A bead curtain in a doorway: the strands part round the pointer and swing shut behind it. */
 export const beads: Make = ({ g, P }) => {
-  mk("path", { d: "M70 300V30H330V300M64 30H336", class: "sil nf", style: "stroke-width:3px" }, g);
+  mk("path", { d: "M70 300V30H330V300M64 30H336", class: "rim wire", style: "stroke-width:3px" }, g);
   const N = 13, S: Rope[] = Array.from({ length: N }, (_, i) => rope(84 + i * 19.3, 34, 0, 250, 16));
-  const lines = mk("path", { class: "nf lo" }, g), b1 = mk("path", { class: "k1" }, g), b2 = mk("path", { class: "k2" }, g), b3 = mk("path", { class: "ink" }, g);
+  const lines = mk("path", { class: "wire faint" }, g), b1 = mk("path", { class: "k1" }, g), b2 = mk("path", { class: "k2" }, g), b3 = mk("path", { class: "ink" }, g);
   const dot = (x: number, y: number, r: number) => `M${r2(x - r)} ${r2(y)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`;
   return (dt, _n, rm) => {
     let go = false, a = "", b = "", c = "";
@@ -86,12 +86,12 @@ export const beads: Make = ({ g, P }) => {
 export const gift: Make = ({ g, P }) => {
   const confetti = mk("path", { class: "k2" }, g), conf2 = mk("path", { class: "k3" }, g);
   const box = mk("g", {}, g);
-  mk("rect", { x: 120, y: 160, width: 160, height: 120, rx: 4, class: "k1 sil" }, box);
-  mk("rect", { x: 188, y: 160, width: 24, height: 120, class: "sil" }, box);
+  mk("rect", { x: 120, y: 160, width: 160, height: 120, rx: 4, class: "k1 rim" }, box);
+  mk("rect", { x: 188, y: 160, width: 24, height: 120, class: "rim" }, box);
   const lid = mk("g", {}, g);
-  mk("rect", { x: 110, y: 136, width: 180, height: 30, rx: 4, class: "k1 sil" }, lid);
-  mk("rect", { x: 188, y: 136, width: 24, height: 30, class: "sil" }, lid);
-  const bow = mk("path", { class: "sil" }, lid), tails = mk("path", { class: "nf sil", style: "stroke-width:5px" }, lid);
+  mk("rect", { x: 110, y: 136, width: 180, height: 30, rx: 4, class: "k1 rim" }, lid);
+  mk("rect", { x: 188, y: 136, width: 24, height: 30, class: "rim" }, lid);
+  const bow = mk("path", { class: "rim" }, lid), tails = mk("path", { class: "wire rim", style: "stroke-width:5px" }, lid);
   const open: Sp = { x: 0, v: 0 };
   const R = rnd(6);
   const bits = Array.from({ length: 34 }, () => ({ x: 200, y: 160, vx: 0, vy: 0, a: R() * TAU, live: false, c: R() < 0.5 }));
@@ -121,16 +121,16 @@ export const gift: Make = ({ g, P }) => {
 
 /** A copier: come near and the light runs under the glass, then a copy slides out with its lines on it. */
 export const copier: Make = ({ g, P }) => {
-  mk("path", { d: "M100 280V150H300V280Z", class: "sil" }, g);
-  mk("path", { d: "M92 150V128H308V150Z", class: "sil" }, g);
-  mk("path", { d: "M110 128l10 -10H280l10 10", class: "sil" }, g);
-  mk("path", { d: "M120 200H280M120 240H280M190 220h20M190 260h20", class: "nf" }, g);
+  mk("path", { d: "M100 280V150H300V280Z", class: "rim" }, g);
+  mk("path", { d: "M92 150V128H308V150Z", class: "rim" }, g);
+  mk("path", { d: "M110 128l10 -10H280l10 10", class: "rim" }, g);
+  mk("path", { d: "M120 200H280M120 240H280M190 220h20M190 260h20", class: "wire" }, g);
   const lamp = mk("circle", { cx: 276, cy: 170, r: 4, class: "glow" }, g);
   const light = mk("rect", { y: 130, width: 10, height: 16, class: "glow lit-only" }, g);
   const sheet = mk("g", {}, g);
-  mk("path", { d: "M0 0H120L128 40H-8Z", class: "sil" }, sheet);
-  const lines = mk("path", { class: "nf hi" }, sheet);
-  mk("path", { d: "M300 186h46v12h-46", class: "sil" }, g);
+  mk("path", { d: "M0 0H120L128 40H-8Z", class: "rim" }, sheet);
+  const lines = mk("path", { class: "wire bright" }, sheet);
+  mk("path", { d: "M300 186h46v12h-46", class: "rim" }, g);
   mk("text", { x: 138, y: 170, "font-size": 11, class: "ink", style: "font-weight:700;letter-spacing:.08em" }, g).textContent = "COPY";
   const scan: Sp = { x: 0, v: 0 }, out: Sp = { x: 0, v: 0 };
   let t = 0;
@@ -141,8 +141,8 @@ export const copier: Make = ({ g, P }) => {
     go = spr(out, near && t > 1.1 ? 1 : 0, dt, rm, 26, 8) || go;
     const s = clamp(scan.x, 0, 1);
     at(light, { x: 104 + s * 182 });
-    light.setAttribute("class", near && t < 1.3 ? "glow lit-only hi" : "glow lit-only");
-    lamp.setAttribute("class", near ? "glow hi" : "glow");
+    light.setAttribute("class", near && t < 1.3 ? "glow lit-only bright" : "glow lit-only");
+    lamp.setAttribute("class", near ? "glow bright" : "glow");
     const o = clamp(out.x, 0, 1.1);
     sheet.setAttribute("transform", `translate(${r2(296 + o * 0)} ${r2(188 + o * 66)}) rotate(${r2(-o * 4)}) translate(-60 0)`);
     sheet.setAttribute("opacity", o < 0.02 ? "0" : "1");
@@ -154,11 +154,11 @@ export const copier: Make = ({ g, P }) => {
 
 /** Bunting strung between two posts: run the pointer along it and the flags flutter and bounce. */
 export const bunting: Make = ({ g, P }) => {
-  mk("path", { d: "M30 300V60M370 300V60M24 60h12M364 60h12", class: "sil nf", style: "stroke-width:3px" }, g);
+  mk("path", { d: "M30 300V60M370 300V60M24 60h12M364 60h12", class: "rim wire", style: "stroke-width:3px" }, g);
   const r = rope(30, 60, 340, 0, 22);
   r.len *= 1.06;
-  const line = mk("path", { class: "nf hi" }, g);
-  const F = r.p.map((_, i) => (i > 0 && i < r.p.length - 1 && i % 2 === 0 ? mk("path", { class: ["k1", "k2", "k3", "paper"][(i / 2) % 4] + " sil" }, g) : null));
+  const line = mk("path", { class: "wire bright" }, g);
+  const F = r.p.map((_, i) => (i > 0 && i < r.p.length - 1 && i % 2 === 0 ? mk("path", { class: ["k1", "k2", "k3", "paper"][(i / 2) % 4] + " rim" }, g) : null));
   return (dt, _n, rm) => {
     let go = false;
     if (rm) { r.p.forEach((q, i) => { q[0] = 30 + (340 * i) / (r.p.length - 1); q[1] = 60 + Math.sin((i / (r.p.length - 1)) * Math.PI) * 40; }); }
@@ -176,13 +176,13 @@ export const bunting: Make = ({ g, P }) => {
 /** A harp of eight strings: sweep across them and each one you cross rings, shaking and lighting up. */
 export const harp: Make = ({ g, P }) => {
   const neck = (x: number) => 64 - Math.sin(((x - 96) / 236) * Math.PI) * 30 + (x - 96) * 0.05, box = (x: number) => 292 - (x - 100) * 1.02;
-  mk("path", { d: "M84 296V58C84 40 104 36 114 46", class: "nf sil", style: "stroke-width:7px" }, g);
-  mk("path", { d: `M96 ${neck(96)}` + Array.from({ length: 24 }, (_, i) => { const x = 96 + ((i + 1) / 24) * 236; return `L${x.toFixed(1)} ${neck(x).toFixed(1)}`; }).join(""), class: "nf sil", style: "stroke-width:6px" }, g);
-  mk("path", { d: "M92 300L104 288L336 50L346 60L116 300Z", class: "k1 sil" }, g);
-  mk("path", { d: "M70 300H130", class: "nf sil", style: "stroke-width:4px" }, g);
+  mk("path", { d: "M84 296V58C84 40 104 36 114 46", class: "wire rim", style: "stroke-width:7px" }, g);
+  mk("path", { d: `M96 ${neck(96)}` + Array.from({ length: 24 }, (_, i) => { const x = 96 + ((i + 1) / 24) * 236; return `L${x.toFixed(1)} ${neck(x).toFixed(1)}`; }).join(""), class: "wire rim", style: "stroke-width:6px" }, g);
+  mk("path", { d: "M92 300L104 288L336 50L346 60L116 300Z", class: "k1 rim" }, g);
+  mk("path", { d: "M70 300H130", class: "wire rim", style: "stroke-width:4px" }, g);
   const N = 9, X = Array.from({ length: N }, (_, i) => 120 + i * 24);
   const top = neck, bot = box;
-  const S = X.map((x, i) => ({ x, a: 0, ph: 0, el: mk("path", { class: i % 3 === 1 ? "nf s1" : "nf" }, g) }));
+  const S = X.map((x, i) => ({ x, a: 0, ph: 0, el: mk("path", { class: i % 3 === 1 ? "wire s1" : "wire" }, g) }));
   let lx = -1;
   return (dt, _n, rm) => {
     let go = false;
@@ -194,7 +194,7 @@ export const harp: Make = ({ g, P }) => {
       let d = `M${s.x} ${r2(y0)}`;
       for (let k = 1; k <= 12; k++) { const f = k / 12, y = lerp(y0, y1, f); d += `L${r2(s.x + Math.sin(f * Math.PI) * Math.sin(s.ph) * A)} ${r2(y)}`; }
       s.el.setAttribute("d", d);
-      s.el.setAttribute("class", (s.a > 1 ? "nf hi" : "nf") + (S.indexOf(s) % 3 === 1 ? " s1" : ""));
+      s.el.setAttribute("class", (s.a > 1 ? "wire bright" : "wire") + (S.indexOf(s) % 3 === 1 ? " s1" : ""));
     }
     lx = P.on ? P.x : -1;
     return go || P.on;
@@ -203,10 +203,10 @@ export const harp: Make = ({ g, P }) => {
 
 /** A Newton's cradle: pull an end ball out toward the pointer, move away, and it falls and knocks the far one out. */
 export const cradle: Make = ({ g, P }) => {
-  mk("path", { d: "M80 70H320M90 70V280M310 70V280M70 280H330", class: "sil nf", style: "stroke-width:3px" }, g);
+  mk("path", { d: "M80 70H320M90 70V280M310 70V280M70 280H330", class: "rim wire", style: "stroke-width:3px" }, g);
   const N = 5, Rb = 20, L = 150, X = Array.from({ length: N }, (_, i) => 200 + (i - 2) * Rb * 2);
-  const str = mk("path", { class: "nf" }, g);
-  const balls = X.map((_, i) => mk("circle", { r: Rb, class: i === 2 ? "k1 sil" : "sil" }, g));
+  const str = mk("path", { class: "wire" }, g);
+  const balls = X.map((_, i) => mk("circle", { r: Rb, class: i === 2 ? "k1 rim" : "rim" }, g));
   const shine = X.map(() => mk("circle", { r: 4, class: "paper" }, g));
   let a = 0, v = 0, side = 0, held = false;
   void side;
@@ -239,13 +239,13 @@ export const cradle: Make = ({ g, P }) => {
 /** A yo-yo on its string from a finger: it runs down to the pointer's height, spinning, and climbs back when it leaves. */
 export const yoyo: Make = ({ g, P }) => {
   const hand = mk("g", {}, g);
-  mk("path", { d: "M-14 -40C-14 -10 -8 0 0 4C8 0 14 -10 14 -40", class: "sil" }, hand);
-  mk("path", { d: "M-6 -2q6 4 12 0", class: "nf lo" }, hand);
-  const str = mk("path", { class: "nf hi" }, g);
+  mk("path", { d: "M-14 -40C-14 -10 -8 0 0 4C8 0 14 -10 14 -40", class: "rim" }, hand);
+  mk("path", { d: "M-6 -2q6 4 12 0", class: "wire faint" }, hand);
+  const str = mk("path", { class: "wire bright" }, g);
   const yo = mk("g", {}, g);
-  mk("circle", { r: 26, class: "k2 sil" }, yo);
-  mk("circle", { r: 9, class: "sil" }, yo);
-  const spokes = mk("path", { class: "nf", style: "stroke:var(--hl-plate);stroke-width:3px" }, yo);
+  mk("circle", { r: 26, class: "k2 rim" }, yo);
+  mk("circle", { r: 9, class: "rim" }, yo);
+  const spokes = mk("path", { class: "wire", style: "stroke:var(--l-page);stroke-width:3px" }, yo);
   const len: Sp = { x: 40, v: 0 }, hx: Sp = { x: 200, v: 0 }, sw: Sp = { x: 0, v: 0 };
   let spin = 0;
   return (dt, _n, rm) => {
@@ -264,14 +264,14 @@ export const yoyo: Make = ({ g, P }) => {
 
 /** A pendant lamp with a pull cord: catch the bead and pull it down to switch the light on or off. */
 export const cord: Make = ({ g, P }) => {
-  mk("path", { d: "M200 0V60", class: "nf" }, g);
+  mk("path", { d: "M200 0V60", class: "wire" }, g);
   const beam = mk("path", { d: "M150 118L40 300H360L250 118Z", class: "glow lit-only beam" }, g);
-  mk("path", { d: "M186 60H214L250 118H150Z", class: "k3 sil" }, g);
+  mk("path", { d: "M186 60H214L250 118H150Z", class: "k3 rim" }, g);
   const bulb = mk("circle", { cx: 200, cy: 122, r: 12, class: "glow solid" }, g);
-  const pull = mk("path", { class: "nf" }, g);
-  const bead = mk("circle", { r: 7, class: "k1 sil" }, g);
+  const pull = mk("path", { class: "wire" }, g);
+  const bead = mk("circle", { r: 7, class: "k1 rim" }, g);
   const pool = mk("ellipse", { cx: 200, cy: 296, rx: 150, ry: 12, class: "glow lit-only" }, g);
-  mk("path", { d: "M30 300H370", class: "nf" }, g);
+  mk("path", { d: "M30 300H370", class: "wire" }, g);
   const y: Sp = { x: 200, v: 0 };
   let on = false, grab = false, armed = true;
   return (dt, _n, rm) => {
@@ -284,8 +284,8 @@ export const cord: Make = ({ g, P }) => {
     if (y.x < 214) armed = true;
     pull.setAttribute("d", `M236 100L236 ${r2(y.x - 7)}`);
     at(bead, { cx: 236, cy: y.x });
-    for (const el of [beam, pool]) el.setAttribute("class", el.getAttribute("class")!.replace(/ hi$/, "") + (on ? " hi" : ""));
-    bulb.setAttribute("class", on ? "glow solid hi" : "sil");
+    for (const el of [beam, pool]) el.setAttribute("class", el.getAttribute("class")!.replace(/ hi$/, "") + (on ? " bright" : ""));
+    bulb.setAttribute("class", on ? "glow solid bright" : "rim");
     return go || grab;
   };
 };
@@ -294,14 +294,14 @@ export const cord: Make = ({ g, P }) => {
 
 /** A bell under a wooden beam: sweep the pointer across it and it swings and rings, the sound spreading out in rings. */
 export const bell: Make = ({ g, P }) => {
-  mk("path", { d: "M70 60H330M90 60V290M310 60V290M70 290H330", class: "sil nf", style: "stroke-width:3px" }, g);
-  mk("path", { d: "M70 52H330V68H70Z", class: "k2 sil" }, g);
+  mk("path", { d: "M70 60H330M90 60V290M310 60V290M70 290H330", class: "rim wire", style: "stroke-width:3px" }, g);
+  mk("path", { d: "M70 52H330V68H70Z", class: "k2 rim" }, g);
   const rings = mk("g", {}, g), B = mk("g", {}, g);
-  mk("path", { d: "M-8 0H8V14H-8Z", class: "sil" }, B);
-  mk("path", { d: "M0 14C-26 16 -34 40 -38 80C-40 104 -52 112 -62 118H62C52 112 40 104 38 80C34 40 26 16 0 14Z", class: "k1 sil" }, B);
-  mk("path", { d: "M-58 112H58M-36 70H36M-30 50C-24 40 -14 36 -6 34", class: "nf hi" }, B);
+  mk("path", { d: "M-8 0H8V14H-8Z", class: "rim" }, B);
+  mk("path", { d: "M0 14C-26 16 -34 40 -38 80C-40 104 -52 112 -62 118H62C52 112 40 104 38 80C34 40 26 16 0 14Z", class: "k1 rim" }, B);
+  mk("path", { d: "M-58 112H58M-36 70H36M-30 50C-24 40 -14 36 -6 34", class: "wire bright" }, B);
   const clap = mk("g", {}, B);
-  mk("path", { d: "M0 30V104", class: "nf sil", style: "stroke-width:2px" }, clap);
+  mk("path", { d: "M0 30V104", class: "wire rim", style: "stroke-width:2px" }, clap);
   mk("circle", { cy: 110, r: 9, class: "ink" }, clap);
   const a: Sp = { x: 0, v: 0 }, c: Sp = { x: 0, v: 0 };
   const R: { el: SVGCircleElement; t: number }[] = [];
@@ -312,7 +312,7 @@ export const bell: Make = ({ g, P }) => {
     // crossing the bell's middle with some speed strikes it
     if (inside && (lastX - 200) * (P.x - 200) <= 0 && P.speed > 60 && cool <= 0 && !rm) {
       a.v += clamp(P.vx / 300, -2.4, 2.4); cool = 0.35;
-      const el = mk("circle", { cx: 200, cy: 150, r: 60, class: "nf s1", style: "stroke-width:2px" }, rings) as SVGCircleElement;
+      const el = mk("circle", { cx: 200, cy: 150, r: 60, class: "wire s1", style: "stroke-width:2px" }, rings) as SVGCircleElement;
       R.push({ el, t: 0 });
     }
     lastX = P.x;
@@ -330,15 +330,15 @@ export const bell: Make = ({ g, P }) => {
 /** A cinema ticket: run the pointer down its dotted line and the stub tears away and falls; a fresh one slides in. */
 export const tear: Make = ({ g, P }) => {
   const X = 270, T = 90, H = 140;
-  mk("path", { d: `M70 ${T}H${X}V${T + H}H70Z`, class: "k3 sil" }, g);
-  mk("path", { d: `M92 ${T + 30}h120M92 ${T + 56}h86M92 ${T + 104}h60`, class: "nf hi", style: "stroke-width:2.5px" }, g);
+  mk("path", { d: `M70 ${T}H${X}V${T + H}H70Z`, class: "k3 rim" }, g);
+  mk("path", { d: `M92 ${T + 30}h120M92 ${T + 56}h86M92 ${T + 104}h60`, class: "wire bright", style: "stroke-width:2.5px" }, g);
   mk("text", { x: 150, y: T + 80, "font-size": 18, class: "ink" }, g).textContent = "ADMIT ONE";
-  const perf = mk("path", { d: `M${X} ${T}V${T + H}`, class: "nf dash sil", style: "stroke-width:2px" }, g);
+  const perf = mk("path", { d: `M${X} ${T}V${T + H}`, class: "wire dash rim", style: "stroke-width:2px" }, g);
   const S = mk("g", {}, g);
-  mk("path", { d: `M0 0H60V${H}H0Z`, class: "k1 sil" }, S);
-  mk("path", { d: `M14 24h32M14 40h20M14 ${H - 30}h32`, class: "nf hi" }, S);
+  mk("path", { d: `M0 0H60V${H}H0Z`, class: "k1 rim" }, S);
+  mk("path", { d: `M14 24h32M14 40h20M14 ${H - 30}h32`, class: "wire bright" }, S);
   mk("text", { x: 30, y: H / 2, "font-size": 22, class: "ink" }, S).textContent = "7";
-  const torn = mk("path", { class: "nf sil" }, g);
+  const torn = mk("path", { class: "wire rim" }, g);
   let t = 0, fall = 0, fy = 0, fv = 0, slide = 1;
   return (dt, _n, rm) => {
     if (fall === 0 && slide >= 1 && P.on && Math.abs(P.x - X) < 22) t = Math.max(t, clamp((P.y - T) / H, 0, 1));
@@ -361,12 +361,12 @@ export const tear: Make = ({ g, P }) => {
 
 /** A sand pendulum seen from above: it swings on its own and lets out a line of sand; come near the cone and it follows you. */
 export const sand: Make = ({ g, P }) => {
-  mk("circle", { cx: 200, cy: 160, r: 136, class: "k2 sil" }, g);
-  mk("circle", { cx: 200, cy: 160, r: 128, class: "nf lo" }, g);
-  const trails = [0, 1, 2].map((i) => mk("path", { class: "nf hi", style: `stroke-width:${1.6 - i * 0.3}px`, opacity: String(1 - i * 0.3) }, g));
-  const str = mk("path", { class: "nf lo" }, g);
-  const shadow = mk("circle", { r: 12, class: "fo", style: "fill:var(--hl-edge);opacity:.18" }, g);
-  const cone = mk("circle", { r: 11, class: "k1 sil" }, g);
+  mk("circle", { cx: 200, cy: 160, r: 136, class: "k2 rim" }, g);
+  mk("circle", { cx: 200, cy: 160, r: 128, class: "wire faint" }, g);
+  const trails = [0, 1, 2].map((i) => mk("path", { class: "wire bright", style: `stroke-width:${1.6 - i * 0.3}px`, opacity: String(1 - i * 0.3) }, g));
+  const str = mk("path", { class: "wire faint" }, g);
+  const shadow = mk("circle", { r: 12, class: "flat", style: "fill:var(--l-edge);opacity:.18" }, g);
+  const cone = mk("circle", { r: 11, class: "k1 rim" }, g);
   const pts: [number, number][][] = [[], [], []];
   let x = 290, y = 150, vx = 0, vy = 90, t = 0;
   return (dt, _n, rm) => {
@@ -389,16 +389,16 @@ export const sand: Make = ({ g, P }) => {
 
 /** A garden bed: rest the pointer over the soil and a seed is planted there; it sprouts, leafs and flowers, and sways as you pass. */
 export const garden: Make = ({ g, P }) => {
-  mk("path", { d: "M40 250C120 238 280 238 360 250L350 290H50Z", class: "k2 sil" }, g);
-  mk("path", { d: "M70 262h20M130 270h14M220 264h22M300 272h16", class: "nf lo" }, g);
+  mk("path", { d: "M40 250C120 238 280 238 360 250L350 290H50Z", class: "k2 rim" }, g);
+  mk("path", { d: "M70 262h20M130 270h14M220 264h22M300 272h16", class: "wire faint" }, g);
   const bed = mk("g", {}, g);
   type Pl = { x: number; t: number; kind: number; g: SVGGElement; stem: SVGPathElement; leaf: SVGPathElement; head: SVGGElement; sway: Sp; dead: number };
   const Ps: Pl[] = [];
   const plant = (x: number, t0 = 0) => {
-    const pg = mk("g", {}, bed), stem = mk("path", { class: "nf sil", style: "stroke-width:2px" }, pg), leaf = mk("path", { class: "k1 sil" }, pg), head = mk("g", {}, pg);
+    const pg = mk("g", {}, bed), stem = mk("path", { class: "wire rim", style: "stroke-width:2px" }, pg), leaf = mk("path", { class: "k1 rim" }, pg), head = mk("g", {}, pg);
     const kind = Ps.length % 3;
-    for (let i = 0; i < 6; i++) mk("ellipse", { cx: Math.cos((i / 6) * Math.PI * 2) * 9, cy: Math.sin((i / 6) * Math.PI * 2) * 9, rx: 7, ry: 5, transform: `rotate(${i * 60})`, class: kind === 1 ? "k3 sil" : "k1 sil" }, head);
-    mk("circle", { r: 5, class: kind === 2 ? "k1 sil" : "k3 sil" }, head);
+    for (let i = 0; i < 6; i++) mk("ellipse", { cx: Math.cos((i / 6) * Math.PI * 2) * 9, cy: Math.sin((i / 6) * Math.PI * 2) * 9, rx: 7, ry: 5, transform: `rotate(${i * 60})`, class: kind === 1 ? "k3 rim" : "k1 rim" }, head);
+    mk("circle", { r: 5, class: kind === 2 ? "k1 rim" : "k3 rim" }, head);
     Ps.push({ x, t: t0, kind, g: pg, stem, leaf, head, sway: { x: 0, v: 0 }, dead: 0 });
     if (Ps.filter((p) => !p.dead).length > 7) Ps.find((p) => !p.dead)!.dead = 0.001;
   };
@@ -430,7 +430,7 @@ export const garden: Make = ({ g, P }) => {
 /** A six-piece jigsaw, scattered: the piece under the pointer slides home and clicks in; finish it and the picture lights. */
 export const puzzle: Make = ({ g, svg, P }) => {
   const defs = mk("defs", {}, svg), cols = 3, rows = 2, w = 80, hh = 80, x0 = 80, y0 = 80;
-  mk("path", { d: `M${x0} ${y0}h${w * cols}v${hh * rows}h${-w * cols}Z`, class: "nf lo dash" }, g);
+  mk("path", { d: `M${x0} ${y0}h${w * cols}v${hh * rows}h${-w * cols}Z`, class: "wire faint dash" }, g);
   // one tab or socket per inside edge, so the pieces lock together: dir +1 bumps into the piece, -1 out of it
   const seg = (ax: number, ay: number, bx: number, by: number, dir: number) => {
     if (!dir) return `L${bx} ${by}`;
@@ -443,10 +443,10 @@ export const puzzle: Make = ({ g, svg, P }) => {
     seg(0, 0, w, 0, j > 0 ? sh(i, j - 1) : 0) + seg(w, 0, w, hh, i < cols - 1 ? -sv(i, j) : 0) +
     seg(w, hh, 0, hh, j < rows - 1 ? -sh(i, j) : 0) + seg(0, hh, 0, 0, i > 0 ? sv(i - 1, j) : 0) + "Z";
   const art = (parent: Element) => {
-    mk("path", { d: `M${x0 - 20} ${y0 - 20}h280v200h-280Z`, class: "k3 fo" }, parent);
-    mk("circle", { cx: 250, cy: 120, r: 26, class: "k1 sil" }, parent);
-    mk("path", { d: "M60 210C120 150 170 160 220 200S320 170 340 190V260H60Z", class: "k2 sil" }, parent);
-    mk("path", { d: "M120 210l18 -24 18 24ZM132 210v14", class: "sil" }, parent);
+    mk("path", { d: `M${x0 - 20} ${y0 - 20}h280v200h-280Z`, class: "k3 flat" }, parent);
+    mk("circle", { cx: 250, cy: 120, r: 26, class: "k1 rim" }, parent);
+    mk("path", { d: "M60 210C120 150 170 160 220 200S320 170 340 190V260H60Z", class: "k2 rim" }, parent);
+    mk("path", { d: "M120 210l18 -24 18 24ZM132 210v14", class: "rim" }, parent);
   };
   const R = rnd(21);
   type Pc = { i: number; j: number; el: SVGGElement; edge: SVGPathElement; x: Sp; y: Sp; a: Sp; tx: number; ty: number; ta: number; home: boolean };
@@ -457,7 +457,7 @@ export const puzzle: Make = ({ g, svg, P }) => {
     mk("path", { d, transform: `translate(${x0 + i * w} ${y0 + j * hh})` }, cp);
     const el = mk("g", {}, g), inner = mk("g", { "clip-path": `url(#${cid})` }, el);
     art(inner);
-    const edge = mk("path", { d, transform: `translate(${x0 + i * w} ${y0 + j * hh})`, class: "nf sil", style: "stroke-width:1.5px" }, el);
+    const edge = mk("path", { d, transform: `translate(${x0 + i * w} ${y0 + j * hh})`, class: "wire rim", style: "stroke-width:1.5px" }, el);
     Pcs.push({ i, j, el, edge, x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, a: { x: 0, v: 0 }, tx: 0, ty: 0, ta: 0, home: false });
   }
   const scatter = () => Pcs.forEach((p) => { p.home = false; p.tx = (R() - 0.5) * 70 + (p.i - 1) * 22; p.ty = (R() - 0.5) * 40 + (p.j ? 26 : -26); p.ta = (R() - 0.5) * 40; p.x.x = p.tx; p.y.x = p.ty; p.a.x = p.ta; });
@@ -469,11 +469,11 @@ export const puzzle: Make = ({ g, svg, P }) => {
       const cx = x0 + p.i * w + w / 2 + p.x.x, cy = y0 + p.j * hh + hh / 2 + p.y.x;
       if (!p.home && P.on && Math.hypot(P.x - cx, P.y - cy) < 46) { p.tx = 0; p.ty = 0; p.ta = 0; }
       go = spr(p.x, p.tx, dt, rm, 60, 11) || go; go = spr(p.y, p.ty, dt, rm, 60, 11) || go; go = spr(p.a, p.ta, dt, rm, 60, 11) || go;
-      if (!p.home && p.tx === 0 && Math.abs(p.x.x) + Math.abs(p.y.x) < 1.2) { p.home = true; p.x.x = p.y.x = p.a.x = 0; p.edge.classList.add("hi"); }
+      if (!p.home && p.tx === 0 && Math.abs(p.x.x) + Math.abs(p.y.x) < 1.2) { p.home = true; p.x.x = p.y.x = p.a.x = 0; p.edge.classList.add("bright"); }
       p.el.setAttribute("transform", `translate(${r2(p.x.x)} ${r2(p.y.x)}) rotate(${r2(p.a.x)} ${x0 + p.i * w + w / 2} ${y0 + p.j * hh + hh / 2})`);
-      if (p.home && done === 0) p.edge.classList.toggle("hi", true);
+      if (p.home && done === 0) p.edge.classList.toggle("bright", true);
     }
-    if (Pcs.every((p) => p.home)) { done += dt; Pcs.forEach((p) => p.edge.classList.toggle("lo", done > 0.6)); if (done > 5 && !P.on) { done = 0; Pcs.forEach((p) => p.edge.classList.remove("hi", "lo")); scatter(); go = true; } }
+    if (Pcs.every((p) => p.home)) { done += dt; Pcs.forEach((p) => p.edge.classList.toggle("faint", done > 0.6)); if (done > 5 && !P.on) { done = 0; Pcs.forEach((p) => p.edge.classList.remove("bright", "faint")); scatter(); go = true; } }
     return go || P.on || done > 0;
   };
 };
@@ -485,15 +485,15 @@ export const lava: Make = ({ g, svg, P }) => {
   mk("feGaussianBlur", { stdDeviation: 7 }, f);
   mk("feColorMatrix", { values: "1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -8" }, f);
   const glass = "M178 70H222L262 230H138Z";
-  mk("path", { d: glass, id: cid + "g", class: "k3 sil" }, g);
+  mk("path", { d: glass, id: cid + "g", class: "k3 rim" }, g);
   const cp = mk("clipPath", { id: cid }, defs); mk("path", { d: glass }, cp);
   const wax = mk("g", { "clip-path": `url(#${cid})` }, g), blobs = mk("g", { filter: `url(#${fid})` }, wax);
-  mk("path", { d: "M138 230H262L276 286H124Z", class: "k2 sil" }, g);
-  mk("path", { d: "M170 70L182 40H218L230 70Z", class: "k2 sil" }, g);
-  mk("path", { d: "M188 82L156 214", class: "nf paper", style: "stroke:var(--hl-plate);stroke-width:3px;opacity:.7" }, g);
+  mk("path", { d: "M138 230H262L276 286H124Z", class: "k2 rim" }, g);
+  mk("path", { d: "M170 70L182 40H218L230 70Z", class: "k2 rim" }, g);
+  mk("path", { d: "M188 82L156 214", class: "wire paper", style: "stroke:var(--l-page);stroke-width:3px;opacity:.7" }, g);
   const R = rnd(5);
-  const B = Array.from({ length: 7 }, (_, i) => ({ x: 170 + R() * 60, y: 140 + R() * 80, vy: 0, heat: R(), r: 12 + R() * 12, el: mk("circle", { class: "k1 fo" }, blobs) as SVGCircleElement, ph: i }));
-  mk("ellipse", { cx: 200, cy: 228, rx: 60, ry: 10, class: "k1 fo" }, blobs);
+  const B = Array.from({ length: 7 }, (_, i) => ({ x: 170 + R() * 60, y: 140 + R() * 80, vy: 0, heat: R(), r: 12 + R() * 12, el: mk("circle", { class: "k1 flat" }, blobs) as SVGCircleElement, ph: i }));
+  mk("ellipse", { cx: 200, cy: 228, rx: 60, ry: 10, class: "k1 flat" }, blobs);
   let t = 0;
   return (dt, _n, rm) => {
     t += dt;

@@ -1,0 +1,7 @@
+# Playground seesaw parts, in Linework units.
+# a slab with rounded corners (c) and a softened top edge (b), centred on x and y, standing on z = 0
+fn slab(w, d, h, c, b) = loft([[0, rect(w, d, c)], [h - b, rect(w, d, c)], [h - b * 0.3, rect(w - b * 0.6, d - b * 0.6, c - b * 0.3)], [h, rect(w - 2 * b, d - 2 * b, c - b)]])
+part plank = slab(82, 7, 2.6, 2.6, 0.6).move(41, 10, 14)
+part seat = slab(11, 11, 1.8, 2.4, 0.7)
+part tyre = torus(4, 1.6, sides: 32).turn(x: 90)
+part frame = tube([[31, 0, 0], [40, 0, 14.2], [49, 0, 0]], 0.9)

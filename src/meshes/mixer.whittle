@@ -1,0 +1,10 @@
+# A tilt-head stand mixer, in Linework units: the base, the column, the head along +y, an open bowl with a handle, and a flat beater in the xz plane.
+# a slab with rounded corners (c) and a softened top edge (b), centred on x and y, standing on z = 0
+fn slab(w, d, h, c, b) = loft([[0, rect(w, d, c)], [h - b, rect(w, d, c)], [h - b * 0.3, rect(w - b * 0.6, d - b * 0.6, c - b * 0.3)], [h, rect(w - 2 * b, d - 2 * b, c - b)]])
+part base = slab(32, 44, 6, 5, 1.4).move(16, 22, 0)
+part column = loft([[6, rect(20, 12, 3.4)], [46, rect(15.2, 10, 3.4)]]).move(16, 6, 0)
+part head = lathe([[0, 0], [5.6, 0], [6.8, 0.9], [7.2, 3.4], [7.2, 30], [6.6, 37], [5, 41.4], [2.6, 43.4], [0, 44]], sides: 40).turn(-90, 0, 0)
+let bucket = lathe([[0, 0], [6.6, 0], [7.2, 1], [10.4, 3.4], [12.4, 8], [13.2, 13], [13.4, 15.6], [13.8, 16.2], [13.6, 16.8], [12.8, 16.6], [12.6, 13], [11.8, 8.2], [9.8, 4], [6.4, 1.6], [0, 1.6]], sides: 56)
+let grip = tube([for i in 0..17: [13.2 + 3.2 * cos(-90 + 11.25 * i), 0, 10 + 4.2 * sin(-90 + 11.25 * i)]], 0.65)
+part bowl = group(bucket, grip)
+part beater = extrude([[-1, 0], [1, 0], [1, -2], [4, -3.4], [3.4, -9.6], [0, -13], [-3.4, -9.6], [-4, -3.4], [-1, -2]], 0.9, holes: [[[-2.4, -4.2], [2.4, -4.2], [2, -9], [0, -11], [-2, -9]]]).move(z: -0.45).turn(90, 0, 0)

@@ -25,7 +25,7 @@ function word(g: SVGGElement, text: string, y: number, size: number, cls: string
 }
 const place = (l: L, dx = l.sx.x, dy = l.sy.x, a = l.a.x, s = l.s.x, sy = s) =>
   l.el.setAttribute("transform", `translate(${(l.x + dx).toFixed(1)} ${(l.y + dy).toFixed(1)}) rotate(${a.toFixed(1)}) scale(${s.toFixed(3)} ${sy.toFixed(3)}) translate(${-l.x} ${-l.y})`);
-const base = (g: SVGGElement, y: number) => mk("path", { d: `M40 ${y}H360`, class: "nf lo" }, g);
+const base = (g: SVGGElement, y: number) => mk("path", { d: `M40 ${y}H360`, class: "wire faint" }, g);
 
 /** The letters run from the pointer and spring back into the word when it moves on. */
 export const scatter: Make = ({ g, P }) => {
@@ -47,8 +47,8 @@ export const scatter: Make = ({ g, P }) => {
 
 /** The letters lean toward the pointer and swell as it comes near, as if it pulled them. */
 export const pull: Make = ({ g, P }) => {
-  const W = word(g, "MAGNET", 170, 64, "k1 sil");
-  const field = mk("circle", { r: 0, class: "nf s1 dash" }, g);
+  const W = word(g, "MAGNET", 170, 64, "k1 rim");
+  const field = mk("circle", { r: 0, class: "wire s1 dash" }, g);
   return (dt, _n, rm) => {
     let go = false;
     for (const l of W) {
@@ -66,8 +66,8 @@ export const pull: Make = ({ g, P }) => {
 
 /** A ripple runs out along the word from where the pointer is, and the letters ride it. */
 export const waves: Make = ({ g, P }) => {
-  const line = mk("path", { class: "nf s2", style: "stroke-width:2px" }, g);
-  const W = word(g, "RIPPLE", 160, 66, "k2 sil");
+  const line = mk("path", { class: "wire s2", style: "stroke-width:2px" }, g);
+  const W = word(g, "RIPPLE", 160, 66, "k2 rim");
   const amp: Sp = { x: 0, v: 0 };
   let t = 0, cx = 200;
   return (dt, _n, rm) => {
@@ -87,10 +87,10 @@ export const waves: Make = ({ g, P }) => {
 /** The letters nearest the pointer grow heavy; the rest stay light. */
 export const weight: Make = ({ g, P }) => {
   const W = word(g, "WEIGHT", 160, 64, "ink");
-  W.forEach((l) => l.el.setAttribute("style", "paint-order:stroke;stroke:var(--hl-hi);stroke-linejoin:round"));
-  const scale = mk("path", { class: "nf lo", d: "M60 222H340" }, g);
+  W.forEach((l) => l.el.setAttribute("style", "paint-order:stroke;stroke:var(--l-lit);stroke-linejoin:round"));
+  const scale = mk("path", { class: "wire faint", d: "M60 222H340" }, g);
   void scale;
-  const ticks = W.map((l) => mk("path", { class: "nf hi" }, g));
+  const ticks = W.map((l) => mk("path", { class: "wire bright" }, g));
   return (dt, _n, rm) => {
     let go = false;
     W.forEach((l, i) => {
@@ -122,7 +122,7 @@ export const flip: Make = ({ g, P }) => {
       go = spr(k.a, k.on * 180, dt, rm, 70, 11) || go;
       const a = k.a.x, back = a > 90;
       k.c.setAttribute("transform", `translate(${k.x.toFixed(1)} 160) scale(${Math.max(0.02, Math.abs(Math.cos((a * Math.PI) / 180))).toFixed(3)} 1)`);
-      k.card.setAttribute("class", back ? "k2 sil" : "sil");
+      k.card.setAttribute("class", back ? "k2 rim" : "rim");
       k.t.setAttribute("class", back ? "paper" : "ink");
       k.t.textContent = back ? k.b : k.f;
     }
@@ -133,7 +133,7 @@ export const flip: Make = ({ g, P }) => {
 /** The letters near the pointer scramble into noise and settle back into the word as it moves away. */
 export const scramble: Make = ({ g, P }) => {
   const W = word(g, "DECODE", 150, 60, "ink", 0.8);
-  const bar = mk("path", { class: "nf s1", style: "stroke-width:3px" }, g);
+  const bar = mk("path", { class: "wire s1", style: "stroke-width:3px" }, g);
   const R = rnd(9), GL = "#%&@*+=?/<>01X$";
   const left = W.map(() => 0);
   let t = 0;
@@ -161,10 +161,10 @@ export const spotlight: Make = ({ g, P, svg }) => {
   const id = "lw-spot-" + Math.random().toString(36).slice(2, 8);
   const defs = mk("defs", {}, svg), cp = mk("clipPath", { id }, defs), hole = mk("circle", { r: 0 }, cp);
   const out = mk("g", {}, g), solidG = mk("g", { "clip-path": `url(#${id})` }, g);
-  const T1 = mk("text", { x: 200, y: 160, "font-size": 104, class: "nf sil" }, out);
-  const T2 = mk("text", { x: 200, y: 160, "font-size": 104, class: "k1 sil" }, solidG);
+  const T1 = mk("text", { x: 200, y: 160, "font-size": 104, class: "wire rim" }, out);
+  const T2 = mk("text", { x: 200, y: 160, "font-size": 104, class: "k1 rim" }, solidG);
   T1.textContent = T2.textContent = "LOOK";
-  const ring = mk("circle", { r: 0, class: "nf hi" }, g);
+  const ring = mk("circle", { r: 0, class: "wire bright" }, g);
   const r: Sp = { x: 0, v: 0 }, x: Sp = { x: 200, v: 0 }, y: Sp = { x: 160, v: 0 };
   return (dt, _n, rm) => {
     let go = spr(r, P.on ? 64 : 0, dt, rm, 120, 14);
@@ -178,13 +178,13 @@ export const spotlight: Make = ({ g, P, svg }) => {
 
 /** Letters hanging on threads from a rail: brush past and they swing. */
 export const hanging: Make = ({ g, P }) => {
-  mk("path", { d: "M36 56H364", class: "sil nf", style: "stroke-width:2px" }, g);
+  mk("path", { d: "M36 56H364", class: "rim wire", style: "stroke-width:2px" }, g);
   const text = "SWING", n = text.length, w = 62, x0 = 200 - ((n - 1) * w) / 2;
   const H = [...text].map((ch, i) => {
     const len = 90 + (i % 2) * 22, c = mk("g", {}, g);
-    mk("path", { d: `M0 0V${len - 30}`, class: "nf" }, c);
+    mk("path", { d: `M0 0V${len - 30}`, class: "wire" }, c);
     mk("circle", { cy: 0, r: 2.5, class: "ink" }, c);
-    const t = mk("text", { y: len, "font-size": 64, class: i === 2 ? "k1 sil" : "ink" }, c);
+    const t = mk("text", { y: len, "font-size": 64, class: i === 2 ? "k1 rim" : "ink" }, c);
     t.textContent = ch;
     return { x: x0 + i * w, len, c, a: { x: 0, v: 0 } as Sp };
   });
@@ -206,7 +206,7 @@ export const hanging: Make = ({ g, P }) => {
 /** The letters stretch tall toward the pointer, the nearest most, standing on their baseline. */
 export const stretch: Make = ({ g, P }) => {
   base(g, 214);
-  const W = word(g, "STRETCH", 190, 54, "k3 sil", 0.8);
+  const W = word(g, "STRETCH", 190, 54, "k3 rim", 0.8);
   W.forEach((l) => l.el.setAttribute("dominant-baseline", "alphabetic"));
   W.forEach((l) => { l.y = 212; at(l.el, { y: 212 }); });
   return (dt, _n, rm) => {
@@ -223,7 +223,7 @@ export const stretch: Make = ({ g, P }) => {
 /** The letters leave their line and circle the pointer; when it goes they fall back into the word. */
 export const orbit: Make = ({ g, P }) => {
   const W = word(g, "ORBIT", 160, 58, "ink");
-  const core = mk("circle", { r: 0, class: "k2 sil" }, g);
+  const core = mk("circle", { r: 0, class: "k2 rim" }, g);
   const pull: Sp = { x: 0, v: 0 };
   let t = 0;
   const pos = W.map((l) => ({ x: l.x, y: l.y }));
@@ -247,8 +247,8 @@ export const orbit: Make = ({ g, P }) => {
 
 /** A word in wet paint: the letters near the pointer start to drip, and the drips run down and dry where they stop. */
 export const drip: Make = ({ g, P }) => {
-  const W = word(g, "WET PAINT", 140, 52, "k1 sil");
-  const dp = mk("path", { class: "k1 fo" }, g), heads = mk("path", { class: "k1 fo" }, g);
+  const W = word(g, "WET PAINT", 140, 52, "k1 rim");
+  const dp = mk("path", { class: "k1 flat" }, g), heads = mk("path", { class: "k1 flat" }, g);
   const R = rnd(27);
   const D: { x: number; y: number; len: number; max: number; v: number; w: number }[] = [];
   let quiet = 0;
@@ -275,11 +275,11 @@ export const stencil: Make = ({ g, svg, P }) => {
   const cp = mk("clipPath", { id: cid }, defs);
   const ws = word(cp as unknown as SVGGElement, "SPRAY", 160, 78, "");
   void ws;
-  mk("rect", { x: 30, y: 70, width: 340, height: 180, rx: 6, class: "sil" }, g);
+  mk("rect", { x: 30, y: 70, width: 340, height: 180, rx: 6, class: "rim" }, g);
   const paintG = mk("g", { "clip-path": `url(#${cid})` }, g);
-  const coats = [mk("path", { class: "k1 fo" }, paintG), mk("path", { class: "k2 fo" }, paintG), mk("path", { class: "k3 fo" }, paintG)];
-  const over = mk("path", { class: "k1 fo", "fill-opacity": 0.18 }, g);
-  word(g, "SPRAY", 160, 78, "nf sil");
+  const coats = [mk("path", { class: "k1 flat" }, paintG), mk("path", { class: "k2 flat" }, paintG), mk("path", { class: "k3 flat" }, paintG)];
+  const over = mk("path", { class: "k1 flat", "fill-opacity": 0.18 }, g);
+  word(g, "SPRAY", 160, 78, "wire rim");
   const R = rnd(3), parts: string[][] = [[], [], []], mist: string[] = [];
   let t = 0, quiet = 0;
   return (dt, _n, rm) => {

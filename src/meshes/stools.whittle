@@ -1,0 +1,7 @@
+# A bar stool and a round pedestal bar table, in Linework units, about the z axis.
+fn hoop(r, n) = [for i in 0..n: [r * cos(360 * i / n), r * sin(360 * i / n), 0]]
+let foot = lathe([[0, 0], [7.4, 0], [7.4, 0.5], [6.6, 1.3], [2.2, 1.9], [1.3, 2.8], [1.3, 15], [0, 15]], sides: 48)
+fn stay(x, y) = tube([[x, y, 9.4], [3.7 * x, 3.7 * y, 8]], 0.32)
+part base = group(foot, tube(hoop(5.2, 32), 0.45, closed: true).move(z: 8), stay(1, 1), stay(-1, 1), stay(1, -1), stay(-1, -1))
+part seat = lathe([[0, -13], [0.9, -13], [0.9, 0], [2.4, 0.4], [6.4, 2.4], [7.7, 3], [8.1, 4], [8, 5], [7.3, 5.7], [0, 6]], sides: 48)
+part table = lathe([[0, 0], [10, 0], [10, 0.6], [9, 1.4], [2.6, 2.2], [1.8, 3.2], [1.8, 27.2], [4, 27.8], [4, 28.6], [12, 28.6], [12.6, 29.2], [12.6, 30.4], [12, 31], [0, 31]], sides: 56)
