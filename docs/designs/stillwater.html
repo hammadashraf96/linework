@@ -15,7 +15,7 @@
 [data-theme="dusk"] { --bg: #171a2b; --bg2: #20243a; --ink: #f1ece4; --ink2: #aeb0c4; --line: #33384f; --acc: #f2a77c; --on-acc: #171a2b; --w1: #2b3466; --w2: #0b0d1e; --pad: #4f7a52; color-scheme: dark; }
 [data-theme="ink"] { --bg: #f3f1ec; --bg2: #e6e2d8; --ink: #121212; --ink2: #555049; --line: #d5d0c4; --acc: #121212; --on-acc: #f3f1ec; --w1: #2a2a2a; --w2: #050505; --pad: #5f7f3a; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.65 Hanken, system-ui, sans-serif; transition: background-color .5s, color .5s; }
-.lw-ink { --hairline-plate: var(--tb, var(--bg2)); --hairline-hi: var(--ta, var(--acc)); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg); }
+.lw-ink { --lw-page: var(--tb, var(--bg2)); --lw-lit: var(--ta, var(--acc)); --lw-edge: var(--ink2); --lw-line: var(--line); --lw-faint: var(--bg); }
 .wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
 /* Hero: the pond is the page */
 .pond { position: relative; height: min(100dvh, 960px); min-height: 620px; color: #f3f1e8; overflow: hidden; background: var(--w2); }
@@ -125,7 +125,7 @@ footer { padding-block: 40px; text-align: center; color: var(--ink2); font-size:
 
   <section class="wrap" id="visit"><div class="visit"><div><h2>Find us at the end of Mill Lane.</h2><a class="btn" href="#classes">Book a class</a><small>Pay at the table · cancel a class up to a day before</small></div><dl><dt>Tue–Fri</dt><dd>10 – 6</dd><dt>Sat–Sun</dt><dd>9 – 7</dd><dt>Monday</dt><dd>Closed, for cleaning the pond</dd></dl></div></section>
 </main>
-<footer>Stillwater · a made-up tea house: a Linework design, MIT</footer>
+<footer>Stillwater · a made-up tea house: a Linework design, © Hammad Ashraf</footer>
 
 <script type="module">
 import { still } from "./kit.js?v=4";

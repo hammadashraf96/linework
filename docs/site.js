@@ -1,8 +1,8 @@
 import { stage } from "./swap.js?v=1";
 
-const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.13.3/dist";
+const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.14.0/dist";
 let lib = null;
-const load = () => (lib ||= import("./lib/linework.js?v=21"));
+const load = () => (lib ||= import("./lib/linework.js?v=22"));
 // Color (shaded materials and a light that follows the pointer) or plain line; the choice is kept between visits
 let color = localStorage.getItem("lw-line") !== "1";
 const figs = new Set();
@@ -60,7 +60,7 @@ if (bench) {
   };
   choose(".swatch", "ink", (k) => {
     const c = INKS[k];
-    ["--hairline-c1", "--hairline-c2", "--hairline-c3", "--hairline-hi"].forEach((v, i) => (c ? box.style.setProperty(v, c[i % 3]) : box.style.removeProperty(v)));
+    ["--lw-c1", "--lw-c2", "--lw-c3", "--lw-lit"].forEach((v, i) => (c ? box.style.setProperty(v, c[i % 3]) : box.style.removeProperty(v)));
     // in color, the set also paints the materials: the big parts, the middle ones, the panels
     ["--lw-m1", "--lw-m2", "--lw-m4"].forEach((v, i) => (c ? box.style.setProperty(v, c[[1, 0, 2][i]]) : box.style.removeProperty(v)));
   });
@@ -139,10 +139,10 @@ if (document.getElementById("code-import")) {
     const call = `${n}(document.getElementById("${n}"), { play: true, label: "Say what it means on your page." });`;
     set("code-import", {
       cdn: `<script type="module">\n  import { ${n} } from "${CDN}/${n}.js";\n  ${call}\n</script>`,
-      self: `<!-- Copy dist/${n}.js to vendor/linework-${n}.js, with LICENSE and LICENSE-hairline from the repository root -->\n<script type="module">\n  import { ${n} } from "./vendor/linework-${n}.js";\n  ${call}\n</script>`,
+      self: `<!-- Copy dist/${n}.js to vendor/linework-${n}.js, with LICENSE from the repository root -->\n<script type="module">\n  import { ${n} } from "./vendor/linework-${n}.js";\n  ${call}\n</script>`,
       late: `<script type="module">\n  const el = document.getElementById("${n}");\n  new IntersectionObserver(async ([e], io) => {\n    if (!e.isIntersecting) return;\n    io.disconnect();\n    try { (await import("${CDN}/${n}.js")).${n}(el, { play: true, label: "Say what it means on your page." }); }\n    catch { el.remove(); }\n  }, { rootMargin: "200px" }).observe(el);\n</script>`,
     }[src]);
-    set("code-css", `#${n} {\n  --hairline-plate: var(--color-paper);  /* the color behind the drawing */\n  --hairline-edge: var(--color-ink);     /* outlines */\n  --hairline-mid: var(--color-muted);    /* inner lines */\n  --hairline-lo: var(--color-rule);      /* faint lines */\n  --hairline-hi: var(--color-accent);    /* what the pointer lights */\n}`);
+    set("code-css", `#${n} {\n  --lw-page: #ffffff;   /* the color behind the drawing */\n  --lw-edge: #1b2430;   /* outlines */\n  --lw-line: #6b7480;   /* inner lines */\n  --lw-faint: #cfd6dd;  /* faint lines */\n  --lw-lit: #d9431e;    /* what the pointer lights */\n}`);
   };
   const sel = document.getElementById("pick-name");
   sel.addEventListener("change", () => { n = sel.value; draw(); });
@@ -158,10 +158,14 @@ if (document.getElementById("code-install")) {
   set("code-install", ways.plugin);
 }
 
-// Copy buttons
-document.querySelectorAll(".copy").forEach((b) => b.addEventListener("click", async () => {
-  const text = b.previousElementSibling.textContent;
-  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
-  catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = "Selected"; }
-  setTimeout(() => (b.textContent = "Copy"), 1600);
-}));
+// Copy buttons: each sits in the strip above its code. If the browser won't copy, the code is selected instead.
+document.querySelectorAll(".listing").forEach((listing) => {
+  const button = listing.querySelector(".copy"), code = listing.querySelector("code");
+  let back = 0;
+  button.addEventListener("click", async () => {
+    let word = "Copied";
+    try { await navigator.clipboard.writeText(code.textContent); } catch { getSelection().selectAllChildren(code); word = "Selected"; }
+    button.textContent = word; clearTimeout(back);
+    back = setTimeout(() => { button.textContent = "Copy"; }, 1600);
+  });
+});

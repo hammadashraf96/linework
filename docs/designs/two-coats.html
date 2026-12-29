@@ -15,7 +15,7 @@
 [data-theme="sky"] { --bg: #f1f5fb; --bg2: #e2eaf6; --ink: #0f1b2e; --ink2: #4c5a70; --line: #0f1b2e; --acc: #3b78d8; --on-acc: #fff; --wall: #9cc1f2; --c2: #0f1b2e; --c3: #f29e4c; }
 [data-theme="charcoal"] { --bg: #1b1c1e; --bg2: #26272a; --ink: #f2efe8; --ink2: #aaa69d; --line: #f2efe8; --acc: #ff6a3d; --on-acc: #1b1c1e; --wall: #ff6a3d; --c2: #7fb3a4; --c3: #f2d16b; color-scheme: dark; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Epilogue, system-ui, sans-serif; transition: background-color .4s, color .4s; }
-.lw-ink { --hairline-plate: var(--bg); --hairline-hi: var(--ink); --hairline-edge: var(--ink2); --hairline-mid: var(--bg2); --hairline-lo: var(--bg2); --hairline-c1: var(--c3); --hairline-c2: var(--c2); --hairline-c3: var(--wall); }
+.lw-ink { --lw-page: var(--bg); --lw-lit: var(--ink); --lw-edge: var(--ink2); --lw-line: var(--bg2); --lw-faint: var(--bg2); --lw-c1: var(--c3); --lw-c2: var(--c2); --lw-c3: var(--wall); }
 .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
 .d { font-family: Darker, Impact, sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: .9; }
 header { display: flex; align-items: center; gap: 24px; padding-block: 20px; }
@@ -135,7 +135,7 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 26px; }
     </div>
   </section>
 </div>
-<footer class="wrap"><a class="brand" href="#top"><i></i>Two Coats</a><span>Denver and 20 miles around</span><span>A made-up firm: a Linework design, MIT</span></footer>
+<footer class="wrap"><a class="brand" href="#top"><i></i>Two Coats</a><span>Denver and 20 miles around</span><span>A made-up firm: a Linework design, © Hammad Ashraf</span></footer>
 <script type="module">
 import { still } from "./kit.js?v=4";
 // Wall color chips recolor the painting's wall; the quote follows the choices

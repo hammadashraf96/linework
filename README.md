@@ -2,7 +2,7 @@
 
 ![Linework: drawings that answer the pointer](docs/og.png)
 
-A hundred and fifty-five original drawings for web pages that move when you point at them. A hundred are isometric line drawings: point at the door and it swings open; point at the clock and its hands turn to you. Fifty-five more play: creatures that follow you, words whose letters run, dot fields that part, and strings and toys you pluck and pull. No framework, 11 to 57 KB a drawing.
+A hundred and fifty-five original drawings for web pages that move when you point at them. A hundred are isometric line drawings: point at the door and it swings open; point at the clock and its hands turn to you. Fifty-five more play: creatures that follow you, words whose letters run, dot fields that part, and strings and toys you pluck and pull. No framework, 10 to 72 KB a drawing.
 
 **Gallery and docs:** https://hammadashraf96.github.io/linework/
 
@@ -169,14 +169,14 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.13.3/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.14.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and fifty-five (about 490 KB, 167 KB gzipped). Options: `label` (the accessible name; `""` makes the drawing decorative, hidden from screen readers), `play` (moves on its own until pointed at; still under reduced motion) `theme` (`"auto"`, `"light"` or `"dark"`) and `color` (`true` paints the hundred line drawings: each part gets a shaded material, a light follows the pointer and the drawing casts a soft shadow; the play drawings are colored already). The call returns `{ update(options), destroy() }`: `update` changes any of the four, and `destroy` puts the box's own attributes back.
+Each drawing is `dist/<name>.js`; `dist/linework.js` has all hundred and fifty-five (about 510 KB, 175 KB gzipped). Options: `label` (the accessible name; `""` makes the drawing decorative, hidden from screen readers), `play` (moves on its own until pointed at; still under reduced motion) `theme` (`"auto"`, `"light"` or `"dark"`) and `color` (`true` paints the hundred line drawings: each part gets a shaded material, a light follows the pointer and the drawing casts a soft shadow; the play drawings are colored already). The call returns `{ update(options), destroy() }`: `update` changes any of the four, and `destroy` puts the box's own attributes back.
 
-Colors come from your page through six custom properties: `--hairline-plate` (the color behind the drawing), `--hairline-edge`, `--hairline-mid`, `--hairline-lo`, `--hairline-hi` (what the pointer lights) and `--hairline-glow` (lamps, beams and sand), plus `--hairline-stroke` for the line width. The fifty-five play drawings also use three colors, `--hairline-c1`, `--hairline-c2` and `--hairline-c3` (tomato, cobalt and lime unless you set them), and `--hairline-font` for their letters. In color, `--lw-m1` to `--lw-m4` set the materials (big parts, middle parts, small fittings, flat panels; each drawing has its own real colors, kept in `src/colours.ts`, unless you set them), `--hairline-ink` the line color over the paint and `--lw-shadow` the shadow's strength.
+Colors come from your page through six custom properties: `--lw-page` (the color behind the drawing), `--lw-edge`, `--lw-line`, `--lw-faint`, `--lw-lit` (what the pointer lights) and `--lw-glow` (lamps, beams and sand), plus `--lw-stroke` for the line width. The fifty-five play drawings also use three colors, `--lw-c1`, `--lw-c2` and `--lw-c3` (tomato, cobalt and lime unless you set them), and `--lw-font` for their letters. In color, `--lw-m1` to `--lw-m4` set the materials (big parts, middle parts, small fittings, flat panels; each drawing has its own real colors, kept in `src/colours.ts`, unless you set them), `--lw-ink` the line color over the paint and `--lw-shadow` the shadow's strength.
 
 ## Effects and resources
 
@@ -223,16 +223,19 @@ npm run build
 
 `build.mjs` writes `dist/` and copies it to `docs/lib` for the site. The hundred line drawings are scenes in `src/scenes/` (`originals.ts` holds the first seven, `batch1.ts` to `batch5.ts` the rest), each written as parts and one behavior and drawn by `src/scene.ts`; `src/kit.ts` mounts them. `src/figures/` holds one small entry file per drawing, so that each gets its own file in `dist/`. The fifty-five play drawings are in `src/play/`: `kit.ts` gives each one the pointer's place, speed and stillness every frame, with springs and Verlet ropes, and `creatures.ts`, `type.ts`, `dots.ts` and `strings.ts` hold ten each. `catalog.json` lists every drawing.
 
-The rounded parts (a teapot, a rocket, the bowl of a mixer) are meshes: each `src/meshes/<name>.sculta` is a short [Sculta](https://github.com/wrong-nebula/sculta) script, and `tools/meshes.mjs` turns it into `src/meshes/<name>.ts`, which is committed, so building needs no Sculta. Only to change a mesh:
+The rounded parts (a teapot, a rocket, the bowl of a mixer) are written in Whittle, our own language for solid models, which also builds the models in [3D Designs](https://github.com/hammadashraf96/3d-designs). Each `src/meshes/<name>.whittle` is a short script, `tools/whittle/` works it out, and `tools/meshes.mjs` packs the result into `src/meshes/<name>.ts`, which is committed. To change a shape, edit its script and run:
 
 ```
-SCULTA=/path/to/sculta node tools/meshes.mjs teapot
+node tools/meshes.mjs teapot
 ```
 
 A scene places a mesh with `mesh(M.part, { at, s, rz, rx, crease })` and poses it like any other part. A pose turns about an axis (`"x"`, `"y"`, `"z"` or any vector), can spin a part inside that turn (`pre`), and can cut it at a height (`zlo`, `zhi`) or a depth (`ylo`), so that a slice drops into its slot or sand runs out of a bulb. Parts can be `glow` (lamps and beams), `glow solid` (sand), `glass` (unfilled) or `lit-only` (seen only while lit, as running water).
 
-## Credits and license
+## Permission and credits
 
-MIT, see `LICENSE`. The drawings are original. The meshes are made with Sculta (GPL-3.0), used only as a tool: none of it is in this repository or in `dist/`, only the shapes it made. The engine under them is the core of [Hairline](https://github.com/lucasmarkes/hairline) by Lucas Marques (MIT): its four files are in `src/core/` with their license in `LICENSE-hairline`: `iso.ts`, `motion.ts` and `stage.ts` unchanged, and `styles.ts` adapted for Linework (glow, glass, lit-only parts and the play drawings' colors). Every file in `dist/` starts with a line crediting Linework and Hairline.
+Copyright © 2026 Hammad Ashraf. All rights reserved. Linework is used by permission: to use a drawing, a design, an effect or any of the code, [ask first](https://hammadashraf96.github.io/#contact) and say who you are and where it goes. See `LICENSE`. Versions up to 0.13.3 were released under the MIT license, and copies of those stay under it.
 
-The site is built with [Hallmark](https://github.com/Nutlope/hallmark) (Terrazzo theme, MIT) and a token scale after [Astryx](https://github.com/meta/astryx) (MIT); its code snippets take their structure from [Snippet](https://21st.dev/@aadixc0de/components/snippet) on 21st.dev. Fonts: Syne, Onest and JetBrains Mono (SIL Open Font License).
+The drawings, the engine (`src/engine/`), the shape language (`tools/whittle/`), the designs, the effects and the site are our own work. Made by others:
+
+- Fonts on the site: Familjen Grotesk and IBM Plex Mono, SIL Open Font License. The designs load theirs from Fontsource and Fontshare.
+- [esbuild](https://esbuild.github.io/) (MIT) packs the files when they are built. None of it ships.

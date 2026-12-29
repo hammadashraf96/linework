@@ -15,7 +15,7 @@
 [data-theme="acid"] { --bg: #111317; --ink: #f1f3ee; --ink2: #8f949c; --line: #2a2e35; --acc: #d5ff3f; --on-acc: #111317; --c2: #7b5cff; --c3: #ff5ca8; }
 [data-theme="poster"] { --bg: #efe5cf; --ink: #151311; --ink2: #6d6458; --line: #cfc2a5; --acc: #d1301f; --on-acc: #efe5cf; --c2: #1d3fb8; --c3: #151311; color-scheme: light; }
 body { background: var(--bg); color: var(--ink); font: 400 16px/1.55 Archivo, system-ui, sans-serif; transition: background-color .4s, color .4s; }
-.lw-ink { --hairline-plate: var(--bg); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--line); --hairline-c1: var(--acc); --hairline-c2: var(--c2); --hairline-c3: var(--c3); --hairline-font: Anton, Impact, sans-serif; }
+.lw-ink { --lw-page: var(--bg); --lw-lit: var(--acc); --lw-edge: var(--ink2); --lw-line: var(--line); --lw-faint: var(--line); --lw-c1: var(--acc); --lw-c2: var(--c2); --lw-c3: var(--c3); --lw-font: Anton, Impact, sans-serif; }
 .wrap { width: min(1320px, 100% - 32px); margin-inline: auto; }
 .big { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .86; letter-spacing: -.005em; }
 header { display: flex; align-items: center; gap: 24px; padding-block: 18px; border-bottom: 2px solid var(--ink); }
@@ -133,7 +133,7 @@ footer .row { display: flex; flex-wrap: wrap; gap: 12px 32px; color: var(--ink2)
       </div>
     </section>
   </main>
-  <footer><p class="huge" aria-hidden="true">Gatefold</p><div class="row"><span>12 Wharf Lane, open 11 am to late</span><span>A made-up venue: a Linework design, MIT</span></div></footer>
+  <footer><p class="huge" aria-hidden="true">Gatefold</p><div class="row"><span>12 Wharf Lane, open 11 am to late</span><span>A made-up venue: a Linework design, © Hammad Ashraf</span></div></footer>
 </div>
 <script type="module">
 import { still } from "./kit.js?v=4";

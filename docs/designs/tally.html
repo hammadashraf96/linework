@@ -15,7 +15,7 @@
 [data-theme="ink"] { --bg: #0e1014; --bg2: #161920; --card: #1b1f27; --ink: #eceef3; --ink2: #9aa1ad; --line: #2a2f3a; --acc: #a5b4ff; --on-acc: #0e1014; --good: #5fd49a; --warn: #f0a35e; color-scheme: dark; }
 body { background: var(--bg); color: var(--ink); font: 400 16px/1.6 Switzer, system-ui, sans-serif; transition: background-color .4s, color .4s; }
 .mono { font-family: "Commit Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums slashed-zero; }
-.lw-ink { --hairline-plate: var(--bg2); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--card); --hairline-c1: var(--acc); --hairline-c2: var(--good); --hairline-c3: var(--warn); --hairline-glow: var(--warn); }
+.lw-ink { --lw-page: var(--bg2); --lw-lit: var(--acc); --lw-edge: var(--ink2); --lw-line: var(--line); --lw-faint: var(--card); --lw-c1: var(--acc); --lw-c2: var(--good); --lw-c3: var(--warn); --lw-glow: var(--warn); }
 .wrap { width: min(1160px, 100% - 40px); margin-inline: auto; }
 header { position: sticky; top: 0; z-index: 5; background: color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter: blur(10px); }
 header .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
@@ -188,7 +188,7 @@ footer .brand { color: var(--ink); margin-right: auto; font-size: 17px; }
 
   <section><div class="end"><h2>Send your next invoice with Tally.</h2><p>It takes about a minute, and the first three clients are free.</p><a class="btn" href="#pricing">Start free</a></div></section>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><i></i>Tally</a><span>A made-up app: a Linework design, MIT</span></footer>
+<footer class="wrap"><a class="brand" href="#top"><i></i>Tally</a><span>A made-up app: a Linework design, © Hammad Ashraf</span></footer>
 <script type="module">
 import { still } from "./kit.js?v=4";
 // The scene: scroll through the scene moves the calendar from Feb 24 (day 0) to Mar 8 (day 12)

@@ -15,12 +15,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f5f7f9">
+<meta name="theme-color" content="#f6f9f7">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=14">
-  <link rel="stylesheet" href="motion.css?v=1" />
+<link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="motion.css?v=2" />
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -36,8 +36,8 @@
     <p class="lead">A hundred and fifty-five drawings, begun on the <a href="https://hammadashraf96.github.io/job-agent/route.html">Job Agent</a> route.</p>
     <p>Each stop of that seven-step route needed a drawing of its own: a board of jobs, a balance, a resume, an envelope, a door, a form and a stair of states.</p>
     <p>Each is drawn in code: blocks, sheets and lines placed in an isometric view, with springs that carry them toward the pointer. All hundred line drawings are scenes: a list of parts, and one way of answering the pointer that moves them, lifting, sliding or turning them on a hinge. The fifty-five play drawings came later, after the playful sites in Julia Shagofferova’s reels: flat creatures, words, dot fields and toys that answer the pointer’s speed and stillness as well as where it is. Fifteen more joined in v0.6: a koi pond, a frog, wet paint, a stencil, a fogged window, a rivet plate, ridge lines, a snowy cabin, a painting that paints itself, a bell, a ticket to tear, a sand pendulum, a garden bed, a jigsaw and a lava lamp. Twelve <a href="designs.html">website designs</a> came with them: whole pages built around the drawings, in three themes each.</p>
-    <h2>Built on Hairline</h2>
-    <p>The drawings are new. The engine under them is the core of <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques: its projection, springs, frame loop, pointer and play mode, and its stylesheet. Its four files are in <code>src/core</code> under their MIT license: three unchanged, and the stylesheet adapted for Linework. That is why the color properties are named <code>--hairline-*</code>.</p>
+    <h2>How it is made</h2>
+    <p>The engine is Linework’s own: a view from one corner of the room, springs worked out exactly at any frame rate, one shared clock for the whole page, and lines hidden behind whatever stands in front of them. The rounded shapes, such as the teapot and the rocket, are written in Whittle, the modelling language behind <a href="https://hammadashraf96.github.io/3d-designs/">3D Designs</a>.</p>
     <h2 id="questions">Questions</h2>
     <h3>Why not just ask Claude to draw one?</h3>
     <p>You can, and for a one-off that may be enough. What comes back is usually a still icon or a looping animation in the look every generated page has. These are drawn piece by piece in code (the line drawings checked against photos of the real thing) and tested on desktop and phone. Each answers the pointer, plays on its own when asked, and holds still under reduced motion. The <a href="claude.html">Claude skill</a> gives Claude this set to pick from, so it chooses one that fits your section instead of inventing a new one.</p>
@@ -45,12 +45,12 @@
     <p>Each drawing is one small file, loaded only where you use it. It draws only while something is moving, and stops when it settles.</p>
     <h3>Does it work on a phone, or without a mouse?</h3>
     <p>A finger moves it as a mouse does, and the page still scrolls. With <code>play</code> on, it moves by itself. Give it a <code>label</code> and screen readers name it; give it an empty one and it is decoration.</p>
-    <h2>License</h2>
-    <p>MIT. Use the drawings anywhere, change them, sell what you build with them. Keep the two license files beside a copied file.</p>
+    <h2 id="permission">Permission</h2>
+    <p>Linework is used by permission. Look around as much as you like. To put a drawing, a design or an effect in your own project, <a href="https://hammadashraf96.github.io/#contact">send a short message</a> first: who you are, what you want to use, and where it goes.</p>
   </div>
-  <div class="card"><dl class="ruled">
+  <div><dl class="ruled">
     <div><dt>Drawings</dt><dd>155, codes LW-01 to LW-155: a hundred in line, fifty-five that play</dd></div>
-    <div><dt>Size</dt><dd>5 to 22 KB each, 167 KB for all, gzipped</dd></div>
+    <div><dt>Size</dt><dd>5 to 27 KB each, 175 KB for all, gzipped</dd></div>
     <div><dt>Needs</dt><dd>A browser with ES modules. No framework.</dd></div>
     <div><dt>Moves</dt><dd>Under the mouse, a finger or a pen; on its own with play; still under reduced motion</dd></div>
     <div><dt>Source</dt><dd><a href="https://github.com/hammadashraf96/linework">github.com/hammadashraf96/linework</a></dd></div>
@@ -59,10 +59,10 @@
 <p class="next"><a class="btn btn--primary" href="index.html">Back to the drawings</a></p>
 </main>
 <footer class="foot"><div class="container">
-  <div><p>Linework is open source under the MIT license. The engine underneath is from <a href="https://github.com/lucasmarkes/hairline">Hairline</a> by Lucas Marques (MIT).</p><p>Fonts: Familjen Grotesk and IBM Plex Mono (SIL Open Font License), served from this site.</p></div>
-  <div><p>Layout after <a href="https://github.com/Nutlope/hallmark">Hallmark</a> (MIT), with a token scale after <a href="https://github.com/meta/astryx">Astryx</a> (MIT). The code snippets take their structure from <a href="https://21st.dev/@aadixc0de/components/snippet">Snippet</a> on 21st.dev.</p><p>Made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
+  <div><p>The drawings, the engine and this site are made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. © 2026, all rights reserved.</p><p>To use any of it, <a href="about.html#permission">ask first</a>.</p></div>
+  <div><p>Fonts: Familjen Grotesk and IBM Plex Mono (SIL Open Font License), served from this site.</p><p>Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
 </div></footer>
-<script src="site.js?v=28" type="module"></script>
+<script src="site.js?v=29" type="module"></script>
   <script src="motion.js?v=2" defer></script>
 </body>
 </html>

@@ -7,6 +7,8 @@ description: Add an interactive drawing from Linework to a web page: an isometri
 
 Linework is a set of a hundred and fifty-five original drawings for web pages: a hundred isometric line drawings and fifty-five play drawings. Each drawing answers the pointer (mouse, touch or a pen), can play on its own, rests under reduced motion, and needs no framework. Gallery and docs: https://hammadashraf96.github.io/linework/
 
+Linework is used by permission. If the person hasn't said they have it, tell them once, before adding anything: they can ask with the form at https://hammadashraf96.github.io/#contact, saying who they are and where the drawing goes. Hammad Ashraf's own sites need no asking.
+
 ## The drawings
 
 A hundred line drawings, each a scene with one way of answering the pointer:
@@ -224,12 +226,12 @@ For one interaction rather than a whole page, start from an effect in `docs/effe
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.13.3/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.14.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
 
-Each drawing has its own file (`dist/<name>.js`, 11 to 58 KB; the play drawings are the small ones). `dist/linework.js` has all hundred and fifty-five (about 490 KB, 167 KB gzipped); use it only for a gallery. To host it yourself, copy the file into the site (for example `vendor/linework-door.js`), import it from there, and keep `LICENSE` and `LICENSE-hairline` beside it.
+Each drawing has its own file (`dist/<name>.js`, 10 to 72 KB; the play drawings are the small ones). `dist/linework.js` has all hundred and fifty-five (about 510 KB, 175 KB gzipped); use it only for a gallery. To host it yourself, copy the file into the site (for example `vendor/linework-door.js`), import it from there, and keep `LICENSE` beside it.
 
 3. Options, all optional:
 
@@ -245,18 +247,18 @@ Colors come from six custom properties on the element (or any ancestor). Set the
 
 ```css
 #door {
-  --hairline-plate: var(--color-paper);  /* the fill behind every line: the page background */
-  --hairline-edge: var(--color-ink);     /* outlines */
-  --hairline-mid: var(--color-muted);    /* inner lines */
-  --hairline-lo: var(--color-rule);      /* faint lines */
-  --hairline-hi: var(--color-accent);    /* what the pointer lights */
-  --hairline-glow: var(--color-warm);    /* lamps, beams and sand (a warm yellow by default) */
-  --hairline-stroke: 1;                  /* line width in px, default 0.9 */
+  --lw-page: #ffffff;    /* the fill behind every line: the page background */
+  --lw-edge: #1b2430;    /* outlines */
+  --lw-line: #6b7480;    /* inner lines */
+  --lw-faint: #cfd6dd;   /* faint lines */
+  --lw-lit: #d9431e;     /* what the pointer lights */
+  --lw-glow: #f2b93b;    /* lamps, beams and sand (a warm yellow by default) */
+  --lw-stroke: 1;                  /* line width in px, default 0.9 */
   /* the play drawings only */
-  --hairline-c1: var(--color-accent);    /* first accent (tomato by default) */
-  --hairline-c2: #2f54e8;                /* second accent (cobalt) */
-  --hairline-c3: #a8d62a;                /* third accent (lime) */
-  --hairline-font: var(--font-display);  /* the face of the living type */
+  --lw-c1: #d9431e;      /* first accent (tomato by default) */
+  --lw-c2: #2f54e8;                /* second accent (cobalt) */
+  --lw-c3: #a8d62a;                /* third accent (lime) */
+  --lw-font: Georgia, serif;  /* the face of the living type */
 }
 ```
 

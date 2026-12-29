@@ -16,7 +16,7 @@
 [data-theme="clay"] { --bg: #f6ece1; --bg2: #eedccb; --ink: #2b1c14; --ink2: #6a4f40; --line: #dcc4ae; --acc: #b4532d; --on-acc: #fff7ef; --pop: #2f5d50; }
 [data-theme="night"] { --bg: #141a14; --bg2: #1c241b; --ink: #e8eedf; --ink2: #a8b59f; --line: #2e3a2c; --acc: #c9d8b6; --on-acc: #141a14; --pop: #e98a6b; color-scheme: dark; }
 body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Jost, system-ui, sans-serif; transition: background-color .4s, color .4s; }
-.lw-ink { --hairline-plate: var(--bg); --hairline-hi: var(--acc); --hairline-edge: var(--ink2); --hairline-mid: var(--line); --hairline-lo: var(--bg2); --hairline-c1: var(--pop); --hairline-c2: var(--acc); --hairline-c3: var(--ink2); }
+.lw-ink { --lw-page: var(--bg); --lw-lit: var(--acc); --lw-edge: var(--ink2); --lw-line: var(--line); --lw-faint: var(--bg2); --lw-c1: var(--pop); --lw-c2: var(--acc); --lw-c3: var(--ink2); }
 .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
 .serif { font-family: "EB Garamond", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
 header { display: flex; align-items: center; gap: 28px; padding-block: 22px; }
@@ -167,7 +167,7 @@ footer .brand { font-size: 22px; color: var(--ink); margin-right: auto; }
     </section>
 </div>
 </main>
-<footer class="wrap"><a class="brand" href="#top"><i></i>Fernhouse</a><span>Greenhouse visits on Saturdays</span><span>hello@fernhouse.example</span><span>A made-up shop: a Linework design, MIT</span></footer>
+<footer class="wrap"><a class="brand" href="#top"><i></i>Fernhouse</a><span>Greenhouse visits on Saturdays</span><span>hello@fernhouse.example</span><span>A made-up shop: a Linework design, © Hammad Ashraf</span></footer>
 <script type="module">
 import { still } from "./kit.js?v=4";
 // Hanging plants. Each rope is a chain of points; every frame they fall a little, then sticks pull them back to length.
