@@ -222,11 +222,11 @@ For one interaction rather than a whole page, start from an effect in `docs/effe
 <div id="door" style="max-width:420px"></div>
 ```
 
-2. The drawing, as a module. From the CDN, pinned to a release:
+2. The drawing, as a module. From the CDN, pinned to one version:
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.14.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@08c6b393dc9f75e2efe54a345fd27c5e11815f4c/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
