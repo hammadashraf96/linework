@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Print shop · Linework</title>
+<meta name="description" content="Turn a picture or a word into dots, stitches, pins, tiles or leaded glass. Twelve crafts that answer the pointer, saved as PNG or SVG. Nothing is uploaded.">
+<link rel="canonical" href="https://hammadashraf96.github.io/linework/print.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Linework">
+<meta property="og:title" content="Print shop · Linework">
+<meta property="og:description" content="Turn a picture or a word into dots, stitches, pins, tiles or leaded glass. Twelve crafts that answer the pointer, saved as PNG or SVG. Nothing is uploaded.">
+<meta property="og:url" content="https://hammadashraf96.github.io/linework/print.html">
+<meta property="og:image" content="https://hammadashraf96.github.io/linework/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f9f7">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/familjen-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/familjen-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=16">
+  <link rel="stylesheet" href="motion.css?v=2" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="container">
+  <a class="brand" href="index.html">Linework</a>
+  <nav aria-label="Pages"><ul class="tabs"><li><a href="index.html">Drawings</a></li><li><a href="designs.html">Designs</a></li><li><a href="effects.html">Effects</a></li><li><a href="print.html" aria-current="page">Print shop</a></li><li><a href="resources.html">Resources</a></li><li><a href="use.html">Use it</a></li><li><a href="claude.html">Claude skill</a></li><li><a href="about.html">About</a></li></ul></nav>
+  <a class="btn btn--secondary" href="https://github.com/hammadashraf96/linework">GitHub</a>
+</div></header>
+<main id="main" class="container">
+<section class="shop-head">
+  <h1>Print shop</h1>
+  <p class="lead">Put a picture on the press and pick a craft. Move over the print and it answers.</p>
+</section>
+<section class="shop" aria-label="The press">
+  <div class="shop-bed">
+    <div class="bench-stage bed" id="bed"><canvas id="print" role="img" aria-label="Four inks: a macaw"></canvas><p class="bed-drop" aria-hidden="true">Drop it on the press</p></div>
+    <div class="bed-foot"><div><h2 id="name">Four inks</h2><p id="what">Cyan, magenta, yellow and black dots on their own screens. The pointer knocks the plates out of line.</p></div><button type="button" class="toggle" id="play" aria-pressed="true">Plays</button></div>
+  </div>
+  <div class="shop-set">
+    <div class="set"><h3>Picture</h3><div class="chips" role="group" aria-label="Picture"><button type="button" class="chip" data-picture="macaw" aria-pressed="true">Macaw</button><button type="button" class="chip" data-picture="lighthouse" aria-pressed="false">Lighthouse</button><button type="button" class="chip" data-picture="pear" aria-pressed="false">Pear</button><button type="button" class="chip" data-picture="word" aria-pressed="false">A word</button><button type="button" class="chip" data-picture="yours" aria-pressed="false">Your own…</button></div>
+      <input type="file" id="file" accept="image/*" hidden>
+      <label class="field" id="word-row" hidden>The word<input id="word" type="text" value="Hello" maxlength="24" autocomplete="off"></label></div>
+    <div class="set"><h3>Color</h3><div class="chips" role="group" aria-label="Color"><button type="button" class="chip" data-full="1" aria-pressed="true">The picture's</button><button type="button" class="chip" data-full="0" aria-pressed="false">One ink</button></div>
+      <div class="inks" id="inks" role="group" aria-label="Paper and ink"></div>
+      <div class="wells"><label><input type="color" id="paper" value="#f8f4e9">Paper</label><label><input type="color" id="ink" value="#1c2430">Ink</label></div></div>
+    <div class="set"><h3>Marks</h3>
+      <label class="slide">Size<input type="range" id="size" min="7" max="26" value="11" step="any"></label>
+      <label class="slide">Contrast<input type="range" id="strength" min="0" max="1" value="0.5" step="0.02"></label>
+      <label class="field" id="words-row" hidden>Set in these words<input id="words" type="text" value="Linework" maxlength="60" autocomplete="off"></label></div>
+    <div class="set shop-out"><button type="button" class="btn btn--primary" id="png">Save PNG</button><button type="button" class="btn" id="svg">Save SVG</button><button type="button" class="btn" id="mix">Surprise me</button></div>
+    <p class="shop-note" id="note" role="status"></p>
+  </div>
+  <div class="crafts" id="crafts" role="group" aria-label="Craft"></div>
+</section>
+<p class="next"><a class="btn btn--primary" href="resources.html">Next: Resources</a></p>
+</main>
+<footer class="foot"><div class="container">
+  <div><p>The drawings, the engine and this site are made by <a href="https://hammadashraf96.github.io/">Hammad Ashraf</a>. © 2026, all rights reserved.</p><p>To use any of it, <a href="about.html#permission">ask first</a>.</p></div>
+  <div><p>Fonts: Familjen Grotesk and IBM Plex Mono (SIL Open Font License), served from this site.</p><p>Source on <a href="https://github.com/hammadashraf96/linework">GitHub</a>.</p></div>
+</div></footer>
+<script type="module" src="print/shop.js?v=1"></script>
+<script src="motion.js?v=2" defer></script>
+</body>
+</html>

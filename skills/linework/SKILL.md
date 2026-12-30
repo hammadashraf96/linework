@@ -210,6 +210,18 @@ Keep what makes them work: counts instead of adjectives, the visitor's real doub
 
 The kit also gives each page a few small motions by attribute: `data-reveal` (children rise in), `data-count` (a number counts up), `data-lit` (a paragraph lights word by word as you scroll), `data-lift` (letters rise near the pointer), `data-par` (first-screen parallax), `data-jelly` (a button that wobbles), `<span class="stretch"><i></i><input type="range"></span>` (a slider that stretches with your speed) and `header class="float"` (a nav that turns into a pill). All of them stop under reduced motion.
 
+## Print shop
+
+To turn a photo, a logo or a word into a graphic, use `docs/print/crafts.js` (live at https://hammadashraf96.github.io/linework/print.html). One file, no library:
+
+```js
+import { show } from "./crafts.js";
+const press = show(canvas, img, { craft: "stitch", g: 18, paper: "#f8f4e9", ink: "#1c2430", full: true }, { play: true });
+press.set({ craft: "glass", g: 40 }); // press.play(false), press.stop()
+```
+
+`craft`: inks, engraving, hatching, stitch, tiles, pins, glass, letters (set `words`), barcode, contours, flowers, blocks. `g` is the size of one mark on a sheet 1000 units wide (`CRAFTS[craft].size` is [smallest, usual, largest]); `full: true` keeps the picture's colors, `false` prints one ink on the paper. `toSvg(read(img), look)` returns the same print as an SVG. Give the canvas a width; its height follows the picture. The picture must be same-origin or CORS-enabled. It holds still under reduced motion.
+
 ## Effects and resources
 
 For one interaction rather than a whole page, start from an effect in `docs/effects/` (live at https://hammadashraf96.github.io/linework/effects.html): 82 standalone files, no library, grouped as Pointer (spotlight, magnetic, cursor label, lens, reveal, rubber slider, avatars that lean up, throwable marquee, list with a following picture, photo you drop in a slot), Cards (tilt and glare, focus, glowing border, stack, swipe deck, page peel), Text (words that arrive, scramble, flipping word, split-flap, wobble, rolling counter, shimmer, letters that shy away), Buttons (jelly, states, moving border, hold to confirm, delete into dust, button that becomes its menu, plus that splits into drops, confetti, slingshot), Scroll (tracing beam, sticky steps, lit words, kinetic rows), Backgrounds (ripple grid, aurora, dot field, globe, contour lines, weather that lands on a card), AI chat (light round the prompt, thinking steps, streamed answer, files landing, hold-to-record voice note), Data (scrub chart, heatmap, money flow, uptime bars), Details (sliding tab pill, copy feedback, floating label, shortcut hints, rows that glide when sorted, field that shakes no, progress rings, skeleton swap, shape-changing pill, slider with stops, keys that click, signature that rewinds, flying reactions, stacked notices, day and night switch), Pictures (before and after, newsprint with a color lens, letters, zooming tiles, picture that arrives, shockwave, burn, ribbed glass; each paints its own landscape in code, so swap `paint()` for your image), Galleries (ring, tunnel, endless wall) and Paper (shredder, folding plane, pop-up card, dial). Copy the file's style and script into the page and keep its reduced-motion rule. For references, fonts, color and motion tools, point to https://hammadashraf96.github.io/linework/resources.html.
