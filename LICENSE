@@ -1,28 +1,50 @@
+Linework License
 Copyright © 2026 Hammad Ashraf. All rights reserved.
 
-Use by permission only.
+Linework is free for people and small teams. Larger companies pay.
+"Linework" here means everything in this project: the drawings, designs,
+effects, print crafts, code and Claude skill.
 
-You may look at this project and use its website as a visitor. For anything
-else you need written permission from Hammad Ashraf first. That includes:
+1. WHO USES IT FREE
 
-- copying, downloading to reuse, or republishing any part of it
-- changing it or building something else from it
-- using it, or any part of it, in another website, app, video or product
-- selling it, or offering it as part of something that is sold
-- using it to train or test an AI model
+- a person, including a freelancer, for personal or paid work
+- a company with 3 people or fewer
+- a nonprofit
+- anyone trying it out, before it goes on a public or commercial project
 
-People who got the Linework skill from Agensi (https://agensi.io/skills/linework)
-already have permission to use its drawings, designs, effects and print crafts
-on their own websites, and to change them to fit. They may not resell them,
-republish them as a collection, or use them to train an AI model.
+2. WHO NEEDS A COMPANY LICENSE
 
-To ask for permission, use the contact form at
-https://hammadashraf96.github.io/#contact and say who you are and what you
-want to use it for. Permission covers only the person and the use it was given
-for, and it can be withdrawn if its terms are broken.
+A company with 4 people or more. It costs US $25 a month for each person at
+the company who adds, changes or designs with Linework. There is no minimum,
+and people who only visit or view the result are not counted. To buy one,
+write to https://hammadashraf96.github.io/#contact with the company's name and
+the number of people. The license starts when payment is agreed in writing.
+If you stop paying, what you already published can stay up as it is, but you
+may not add or change anything more with Linework.
 
-Parts made by other people (for example fonts, photos, map data and libraries
-loaded from other servers) are listed in the README and keep their own licenses.
-Copies that were released earlier under another license stay under that license.
+3. WHAT YOU MAY DO
 
-This project is provided as it is, without any warranty.
+With a free or a company license you may use Linework in websites, apps,
+videos and other work, commercial or not, and change it to fit. Prints you
+make from your own pictures are yours to use in the same way. A freelancer or
+small team may use it in work for a client of any size, and the client may
+keep using that finished work. If the client's own people go on to add or
+change Linework, section 2 applies to the client.
+
+4. WHAT NOBODY MAY DO
+
+- sell, rent, sublicense or give away Linework itself, changed or not, as a
+  library, template pack, icon or drawing set, or a similar product
+- republish it as a collection
+- use it to train an AI model (using the Claude skill to build your own work
+  is fine)
+
+5. THE REST
+
+This license ends if its terms are broken. Parts made by other people (for
+example fonts, and libraries loaded from other servers) are listed in the
+README and keep their own licenses. Copies released earlier under the MIT
+license (version 0.13.3 and before) stay under that license.
+
+Linework is provided as it is, without any warranty. The author is not liable
+for any damage that comes from using it.

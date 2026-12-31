@@ -169,7 +169,7 @@ A hundred and fifty-five original drawings for web pages that move when you poin
 ```html
 <div id="door" style="max-width:420px"></div>
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@08c6b393dc9f75e2efe54a345fd27c5e11815f4c/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.16.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
@@ -235,9 +235,9 @@ node tools/meshes.mjs teapot
 
 A scene places a mesh with `mesh(M.part, { at, s, rz, rx, crease })` and poses it like any other part. A pose turns about an axis (`"x"`, `"y"`, `"z"` or any vector), can spin a part inside that turn (`pre`), and can cut it at a height (`zlo`, `zhi`) or a depth (`ylo`), so that a slice drops into its slot or sand runs out of a bulb. Parts can be `glow` (lamps and beams), `glow solid` (sand), `glass` (unfilled) or `lit-only` (seen only while lit, as running water).
 
-## Permission and credits
+## License and credits
 
-Copyright © 2026 Hammad Ashraf. All rights reserved. Linework is used by permission: to use a drawing, a design, an effect or any of the code, [ask first](https://hammadashraf96.github.io/#contact) and say who you are and where it goes. If you got the skill from [Agensi](https://agensi.io/skills/linework), you already have permission for your own websites. See `LICENSE`. Versions up to 0.13.3 were released under the MIT license, and copies of those stay under it.
+Copyright © 2026 Hammad Ashraf. Free for a person or freelancer (paid and client work included), a company of 3 people or fewer, a nonprofit, and anyone trying it out. A company of 4 or more needs a license: $25 a month for each person who works with Linework, no minimum. [Write to buy one](https://hammadashraf96.github.io/#contact). Nobody may sell or republish Linework itself, or train an AI model on it. The full terms are in `LICENSE`. Versions up to 0.13.3 were released under the MIT license, and copies of those stay under it.
 
 The drawings, the engine (`src/engine/`), the shape language (`tools/whittle/`), the designs, the effects and the site are our own work. Made by others:
 

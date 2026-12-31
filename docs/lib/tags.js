@@ -1,4 +1,4 @@
-/*! Linework, by Hammad Ashraf: https://hammadashraf96.github.io/linework/. Use by permission: see LICENSE. */
+/*! Linework, by Hammad Ashraf: https://hammadashraf96.github.io/linework/. Free for people and small teams, paid for companies: see LICENSE. */
 var kA={page:["--lw-page","#ffffff","#0b0c0f"],edge:["--lw-edge","#a2a5ae","#5c5f69"],line:["--lw-line","#c2c4cb","#3f414a"],faint:["--lw-faint","#dfe0e5","#2a2b32"],lit:["--lw-lit","#22242a","#d2d7e2"],ink:["--lw-ink","#12141a","#eceef4"],glow:["--lw-glow","#f6c34f","#d9a336"],c1:["--lw-c1","#f2552c","#ff7553"],c2:["--lw-c2","#2f54e8","#7088ff"],c3:["--lw-c3","#a8d62a","#c2ec50"]},Z=A=>Object.entries(kA).map(([C,[I,B,w]])=>`--l-${C}:var(${I},${A(B,w)})`).join(";"),mA=`
 :where([data-linework]){position:relative;display:block;aspect-ratio:5/4;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 [data-linework]{${Z(A=>A)}}

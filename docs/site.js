@@ -1,6 +1,6 @@
 import { stage } from "./swap.js?v=1";
 
-const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@08c6b393dc9f75e2efe54a345fd27c5e11815f4c/dist";
+const CDN = "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.16.0/dist";
 let lib = null;
 const load = () => (lib ||= import("./lib/linework.js?v=22"));
 // Color (shaded materials and a light that follows the pointer) or plain line; the choice is kept between visits

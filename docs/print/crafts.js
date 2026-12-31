@@ -1,6 +1,6 @@
 // Print shop, the crafts: a picture is read as a small grid of colors, then redrawn as dots, stitches, pins or panes.
 // Every mark goes through a "sink" (canvas or SVG), so what moves on screen is what gets saved. No library.
-// Copyright © 2026 Hammad Ashraf. All rights reserved. Used by permission.
+// Copyright © 2026 Hammad Ashraf. License: https://hammadashraf96.github.io/linework/about.html#license
 
 export const W = 1000; // every sheet is 1000 units wide; its height follows the picture
 
