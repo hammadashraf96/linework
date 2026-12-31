@@ -1,5 +1,5 @@
 // The print shop's own pictures, painted in code: a macaw, a lighthouse, a pear, and any word you type.
-// Copyright © 2026 Hammad Ashraf. All rights reserved. Used by permission.
+// Copyright © 2026 Hammad Ashraf. License: https://hammadashraf96.github.io/linework/about.html#license
 
 const sheet = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return [c, c.getContext("2d")]; };
 const fade = (g, a, b, ...stops) => { const f = a.length === 2 ? g.createLinearGradient(...a, ...b) : g.createRadialGradient(...a, ...b); stops.forEach((c, i) => f.addColorStop(i / (stops.length - 1), c)); return f; };

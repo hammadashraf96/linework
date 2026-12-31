@@ -2,7 +2,7 @@
 import { build } from "esbuild";
 import { cpSync, rmSync, readFileSync } from "node:fs";
 const NAMES = JSON.parse(readFileSync("catalog.json", "utf8")).map((d) => d.id);
-const common = { bundle: true, format: "esm", minify: true, target: "es2020", legalComments: "eof", banner: { js: "/*! Linework, by Hammad Ashraf: https://hammadashraf96.github.io/linework/. Use by permission: see LICENSE. */" }, logLevel: "warning", pure: ["box", "cyl", "face", "line", "mesh", "shell", "lift", "slide", "hinge"] };
+const common = { bundle: true, format: "esm", minify: true, target: "es2020", legalComments: "eof", banner: { js: "/*! Linework, by Hammad Ashraf: https://hammadashraf96.github.io/linework/. Free for people and small teams, paid for companies: see LICENSE. */" }, logLevel: "warning", pure: ["box", "cyl", "face", "line", "mesh", "shell", "lift", "slide", "hinge"] };
 rmSync("dist", { recursive: true, force: true });
 await Promise.all([
   build({ ...common, entryPoints: ["src/index.ts"], outfile: "dist/linework.js" }),

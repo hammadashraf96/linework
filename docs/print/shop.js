@@ -1,5 +1,5 @@
 // The print shop's bench: pick a picture, a craft and two colors, and take the print away. Pictures never leave the browser.
-// Copyright © 2026 Hammad Ashraf. All rights reserved. Used by permission.
+// Copyright © 2026 Hammad Ashraf. License: https://hammadashraf96.github.io/linework/about.html#license
 import { CRAFTS, W, onCanvas, print, read, show, toSvg } from "./crafts.js?v=1";
 import { PICTURES, word } from "./pictures.js?v=1";
 

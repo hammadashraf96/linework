@@ -106,7 +106,7 @@ def fx(id, name, cat, what, css, html, js="", dark=False):
     doc = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{name} · Linework effects</title><link rel="icon" href="data:,">
-<!-- {name}: {what} From Linework, © Hammad Ashraf, used by permission: https://hammadashraf96.github.io/linework/about.html#permission -->
+<!-- {name}: {what} From Linework, © Hammad Ashraf, license: https://hammadashraf96.github.io/linework/about.html#license -->
 <style>
 {BASE}
 {bg}{css.strip()}

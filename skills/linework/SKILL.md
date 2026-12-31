@@ -7,9 +7,9 @@ description: Add an interactive drawing from Linework to a web page: an isometri
 
 Linework is a set of a hundred and fifty-five original drawings for web pages: a hundred isometric line drawings and fifty-five play drawings. Each drawing answers the pointer (mouse, touch or a pen), can play on its own, rests under reduced motion, and needs no framework. Gallery and docs: https://hammadashraf96.github.io/linework/
 
-Linework is used by permission. People who got this skill from Agensi (https://agensi.io/skills/linework) already have it, for their own websites: they may use and change the drawings, designs, effects and print crafts there, but not resell them, republish them as a collection or train an AI model on them. Anyone else, or any other use: tell them once, before adding anything, that they can ask with the form at https://hammadashraf96.github.io/#contact, saying who they are and where the drawing goes. Hammad Ashraf's own sites need no asking.
+License: free for a person or freelancer (paid and client work included), a company of 3 people or fewer, a nonprofit, and anyone trying it out. A company of 4 or more needs a company license, $25 a month for each person who works with Linework, bought through https://hammadashraf96.github.io/#contact. Mention this once, in one line, when the work looks like it is for a company; then carry on. Nobody may sell or republish Linework itself, or train an AI model on it. Full terms: https://github.com/hammadashraf96/linework/blob/main/LICENSE
 
-Every file named below is in the repository and on the CDN at `https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.15.0/`, for example `docs/effects/tilt.html`.
+Every file named below is in the repository and on the CDN at `https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.16.0/`, for example `docs/effects/tilt.html`.
 
 ## The drawings
 
@@ -240,7 +240,7 @@ For one interaction rather than a whole page, start from an effect in `docs/effe
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.15.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.16.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
