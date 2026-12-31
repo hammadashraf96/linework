@@ -237,7 +237,7 @@ A scene places a mesh with `mesh(M.part, { at, s, rz, rx, crease })` and poses i
 
 ## Permission and credits
 
-Copyright © 2026 Hammad Ashraf. All rights reserved. Linework is used by permission: to use a drawing, a design, an effect or any of the code, [ask first](https://hammadashraf96.github.io/#contact) and say who you are and where it goes. See `LICENSE`. Versions up to 0.13.3 were released under the MIT license, and copies of those stay under it.
+Copyright © 2026 Hammad Ashraf. All rights reserved. Linework is used by permission: to use a drawing, a design, an effect or any of the code, [ask first](https://hammadashraf96.github.io/#contact) and say who you are and where it goes. If you got the skill from [Agensi](https://agensi.io/skills/linework), you already have permission for your own websites. See `LICENSE`. Versions up to 0.13.3 were released under the MIT license, and copies of those stay under it.
 
 The drawings, the engine (`src/engine/`), the shape language (`tools/whittle/`), the designs, the effects and the site are our own work. Made by others:
 
