@@ -7,7 +7,9 @@ description: Add an interactive drawing from Linework to a web page: an isometri
 
 Linework is a set of a hundred and fifty-five original drawings for web pages: a hundred isometric line drawings and fifty-five play drawings. Each drawing answers the pointer (mouse, touch or a pen), can play on its own, rests under reduced motion, and needs no framework. Gallery and docs: https://hammadashraf96.github.io/linework/
 
-Linework is used by permission. If the person hasn't said they have it, tell them once, before adding anything: they can ask with the form at https://hammadashraf96.github.io/#contact, saying who they are and where the drawing goes. Hammad Ashraf's own sites need no asking.
+Linework is used by permission. People who got this skill from Agensi (https://agensi.io/skills/linework) already have it, for their own websites: they may use and change the drawings, designs, effects and print crafts there, but not resell them, republish them as a collection or train an AI model on them. Anyone else, or any other use: tell them once, before adding anything, that they can ask with the form at https://hammadashraf96.github.io/#contact, saying who they are and where the drawing goes. Hammad Ashraf's own sites need no asking.
+
+Every file named below is in the repository and on the CDN at `https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.15.0/`, for example `docs/effects/tilt.html`.
 
 ## The drawings
 
@@ -238,7 +240,7 @@ For one interaction rather than a whole page, start from an effect in `docs/effe
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@08c6b393dc9f75e2efe54a345fd27c5e11815f4c/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.15.0/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```
@@ -292,4 +294,4 @@ new IntersectionObserver(async ([e], io) => {
 
 ## Check it
 
-After adding one, open the page and confirm: the drawing shows at the size you meant, the lines are in the page's colors, it moves when you point at it (and on its own with `play`), the console has no errors, and it is still on a phone-sized screen. Credit it where the page credits its other parts: "Line drawing by Linework (MIT)".
+After adding one, open the page and confirm: the drawing shows at the size you meant, the lines are in the page's colors, it moves when you point at it (and on its own with `play`), the console has no errors, and it is still on a phone-sized screen. Credit it where the page credits its other parts: "Line drawing by Linework".
