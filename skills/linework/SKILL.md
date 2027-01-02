@@ -9,7 +9,7 @@ Linework is a set of a hundred and fifty-five original drawings for web pages: a
 
 License: free for a person or freelancer (paid and client work included), a company of 3 people or fewer, a nonprofit, and anyone trying it out. A company of 4 or more needs a company license, $25 a month for each person who works with Linework, bought through https://hammadashraf96.github.io/#contact. Mention this once, in one line, when the work looks like it is for a company; then carry on. Nobody may sell or republish Linework itself, or train an AI model on it. Full terms: https://github.com/hammadashraf96/linework/blob/main/LICENSE
 
-Every file named below is in the repository and on the CDN at `https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.16.0/`, for example `docs/effects/tilt.html`.
+Every file named below is in the repository and on the CDN at `https://cdn.jsdelivr.net/gh/hammadashraf96/linework@0.16/`, for example `docs/effects/tilt.html`.
 
 ## The drawings
 
@@ -236,11 +236,11 @@ For one interaction rather than a whole page, start from an effect in `docs/effe
 <div id="door" style="max-width:420px"></div>
 ```
 
-2. The drawing, as a module. From the CDN, pinned to one version:
+2. The drawing, as a module. From the CDN. `@0.16` brings fixes to the drawings on its own, within about a week; write a full version such as `@v0.16.1` to freeze it:
 
 ```html
 <script type="module">
-  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@v0.16.0/dist/door.js";
+  import { door } from "https://cdn.jsdelivr.net/gh/hammadashraf96/linework@0.16/dist/door.js";
   door(document.getElementById("door"), { play: true, label: "A door that opens as you come near: sign in." });
 </script>
 ```

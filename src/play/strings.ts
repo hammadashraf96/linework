@@ -56,8 +56,8 @@ export const tags: Make = ({ g, P }) => {
       else { if (P.on) push(t.r, P.x, P.y, 22); go = stepRope(t.r, dt, 900, [0], 10, 0.97) > 0.08 || go; }
       const n = t.r.p.length, a = t.r.p[n - 1], b = t.r.p[n - 2];
       t.str.setAttribute("d", pl(t.r.p));
-      const ang = (Math.atan2(a[0] - b[0], b[1] - a[1]) * -180) / Math.PI;
-      t.el.setAttribute("transform", `translate(${r2(a[0])} ${r2(a[1] + 3)}) rotate(${r2(ang)})`);
+      const ang = (Math.atan2(a[0] - b[0], a[1] - b[1]) * -180) / Math.PI;
+      t.el.setAttribute("transform", `translate(${r2(a[0])} ${r2(a[1])}) rotate(${r2(ang)}) translate(0 3)`);
     }
     return go || P.on;
   };
